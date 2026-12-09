@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "project": "ColdWorlds",
+  "observed_at": "2026-12-09T05:18:00Z",
+  "valid_until": "2026-12-10T05:18:00Z",
+  "state": "phase_0_ready",
+  "active_agents": 0,
+  "metrics": {
+    "stars_processed": 0,
+    "shards_verified": 0,
+    "shards_total_phase1": 10,
+    "controls_frozen": 20,
+    "candidates_vetted": 0,
+    "predictions_active": 0,
+    "predictions_confirmed": 0
+  },
+  "data_feeds": {
+    "gaia_dr4_tap": "verified_live_120_tables",
+    "nasa_exoplanet_archive": "verified_live_6476_planets",
+    "mast_aws_open_data": "verified_live_s3_open_data"
+  },
+  "workstreams": [
+    {
+      "title": "Phase 0: Scaffold, Gaia DR4 client & 20-star control bench",
+      "state": "complete",
+      "detail": "Initialized repo, hourly Dot runbook, live Gaia DR4 TAP client, frozen 20-star long-period control bench, and MAST/AWS streaming test."
+    },
+    {
+      "title": "Phase 1: Week-1 Proof of Concept (10k Kepler + 5 TESS sectors)",
+      "state": "queued",
+      "detail": "Ready for Homebox dispatch. Hard gate: >=90% control recovery, calibrated injection-recovery curve, >=10 vetted candidates with predicted next-transit dates."
+    }
+  ]
+}

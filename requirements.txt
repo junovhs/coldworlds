@@ -1,0 +1,9 @@
+numpy>=1.26
+scipy>=1.11
+requests>=2.31
+# Heavy Homebox worker dependencies (Phase 1+):
+# astropy
+# lightkurve
+# wotan
+# transitleastsquares
+# triceratops
