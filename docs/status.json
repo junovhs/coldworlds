@@ -23,12 +23,20 @@
     {
       "title": "Phase 0: Scaffold, Gaia DR4 client & 20-star control bench",
       "state": "complete",
-      "detail": "Initialized repo, hourly Dot runbook, live Gaia DR4 TAP client, frozen 20-star long-period control bench, and MAST/AWS streaming test."
+      "detail": "Initialized repo, hourly Dot runbook, live Gaia DR4 TAP client, frozen 20-star long-period control bench, and AWS Open Data S3 streaming verifier."
     },
     {
       "title": "Phase 1: Week-1 Proof of Concept (10k Kepler + 5 TESS sectors)",
       "state": "queued",
-      "detail": "Ready for Homebox dispatch. Hard gate: >=90% control recovery, calibrated injection-recovery curve, >=10 vetted candidates with predicted next-transit dates."
+      "detail": "Ready for the hourly Dot to dispatch P1-CTRL-01. Hard gate: >=90% control recovery, calibrated injection-recovery curve, >=10 vetted candidates with predicted next-transit dates."
+    }
+  ],
+  "results": [
+    {
+      "title": "Phase 0 initialized: live Gaia DR4 + 20-planet frozen control bench",
+      "detail": "Verified 120 live gaiadr4.* TAP tables, NASA Exoplanet Archive (6,476 planets), <1s AWS Open Data S3 streaming for Kepler & TESS, and froze 20 known long-period cold-planet controls (20/20 Gaia DR4 matched).",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/controls/benchmark_v1.json",
+      "at": "2026-12-09T05:21:00Z"
     }
   ]
 }

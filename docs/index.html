@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07080b">
+<title>ColdWorlds · Live Hourly Census</title>
+<meta name="description" content="An open 24/7 search across 17 years of Kepler, K2, TESS, and ESA Gaia DR4 data for cold long-period giant planets, with hourly checkpoints and self-scoring transit predictions.">
+<style>
+:root {
+  --bg: #07080b;
+  --surface: #0f1219;
+  --surface-2: #151924;
+  --border: rgba(255,255,255,.09);
+  --text: #eef2f8;
+  --muted: #8e98ad;
+  --accent: #f2c879;
+  --ok: #5be0a4;
+  --warn: #f5b95b;
+  --err: #ff6b78;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+header.mast {
+  border-bottom: 1px solid var(--border);
+  background: rgba(7,8,11,.85);
+  backdrop-filter: blur(10px);
+  position: sticky; top: 0; z-index: 10;
+}
+.mast-inner {
+  max-width: 1040px; margin: 0 auto; padding: 14px 22px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; letter-spacing: .01em; }
+.brand svg { width: 26px; height: 26px; }
+.brand small { display: block; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); line-height: 1; }
+nav { display: flex; gap: 18px; font-size: 13.5px; }
+nav a { color: var(--muted); }
+nav a:hover, nav a.active { color: var(--text); }
+.hero { padding: 48px 0 32px; border-bottom: 1px solid var(--border); }
+.kicker { font-size: 11px; text-transform: uppercase; letter-spacing: .14em; color: var(--accent); font-weight: 600; }
+h1 { margin: 8px 0 12px; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -.02em; }
+.hero p { max-width: 720px; color: var(--muted); margin: 0 0 20px; font-size: 15.5px; }
+.status-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+.chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  border: 1px solid var(--border); background: var(--surface);
+}
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.chip.running::before { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+.chip.complete::before { background: var(--ok); }
+.chip.blocked::before { background: var(--err); }
+.metrics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;
+  margin: 28px 0 0;
+}
+.metric {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+}
+.metric b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; color: var(--text); line-height: 1.2; }
+.metric span { font-size: 12px; color: var(--muted); }
+section { padding: 34px 0; border-bottom: 1px solid var(--border); }
+h2 { margin: 0 0 16px; font-size: 18px; letter-spacing: -.01em; }
+.two-col { display: grid; grid-template-columns: 1.35fr 1fr; gap: 32px; }
+@media (max-width: 780px) { .two-col { grid-template-columns: 1fr; } }
+.card-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+}
+.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+.card-title { font-weight: 600; color: var(--text); }
+.card-meta { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.card p { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
+.pill {
+  font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 600;
+  background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+}
+.pill.complete, .pill.verified { color: var(--ok); border-color: rgba(91,224,164,.3); }
+.pill.running { color: var(--accent); border-color: rgba(242,200,121,.35); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+td code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; color: var(--accent); }
+footer { padding: 28px 0 44px; color: var(--muted); font-size: 12.5px; }
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 26 26" aria-hidden="true">
+        <circle cx="13" cy="13" r="11.5" fill="#121622" stroke="rgba(255,255,255,.22)"/>
+        <ellipse cx="13" cy="13" rx="9" ry="4.2" fill="none" stroke="#f2c879" stroke-width="1.3" transform="rotate(-22 13 13)"/>
+        <circle cx="13" cy="13" r="2.2" fill="#fff"/>
+        <circle cx="20.4" cy="10.2" r="1.5" fill="#5be0a4"/>
+      </svg>
+      <span><small>Live Census</small>ColdWorlds</span>
+    </a>
+    <nav>
+      <a href="#checkpoints" class="active">Follow along</a>
+      <a href="#shards">Shards</a>
+      <a href="#predictions">Predictions</a>
+      <a href="https://github.com/junovhs/coldworlds/blob/main/RESEARCH_LEDGER.md" target="_blank" rel="noopener">Ledger</a>
+      <a href="https://github.com/junovhs/coldworlds" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="kicker">Kepler + K2 + TESS + Gaia DR4</span>
+    <h1>Follow along</h1>
+    <p>An autonomous 24/7 search stitching lonely single transits across 17 years of NASA light curves and weighing companions with ESA Gaia DR4 astrometry. Hourly checkpoints and timestamped next-transit predictions are published live here.</p>
+    <div class="status-row">
+      <span class="chip" id="s-state">Loading…</span>
+      <span id="s-observed"></span>
+      <span>·</span>
+      <a href="status.json">status.json</a>
+    </div>
+    <div class="metrics" id="s-metrics">
+      <div class="metric"><b id="m-stars">—</b><span>Stars processed</span></div>
+      <div class="metric"><b id="m-shards">—</b><span>Phase 1 shards verified</span></div>
+      <div class="metric"><b id="m-controls">—</b><span>Frozen controls</span></div>
+      <div class="metric"><b id="m-cands">—</b><span>Vetted candidates</span></div>
+      <div class="metric"><b id="m-preds">—</b><span>Active predictions</span></div>
+      <div class="metric"><b id="m-hits">—</b><span>Confirmed re-transits</span></div>
+    </div>
+  </div>
+
+  <section id="checkpoints">
+    <div class="two-col">
+      <div>
+        <h2>Latest hourly checkpoints</h2>
+        <ul class="card-list" id="s-results"><li class="card"><p>Loading checkpoints…</p></li></ul>
+      </div>
+      <div>
+        <h2>Working on</h2>
+        <ul class="card-list" id="s-work"><li class="card"><p>Loading workstreams…</p></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="shards">
+    <h2>Shard queue</h2>
+    <div class="card" style="padding:0; overflow-x:auto;">
+      <table>
+        <thead><tr><th>Shard</th><th>Mission</th><th>Scope</th><th>Stars</th><th>Status</th></tr></thead>
+        <tbody id="s-shards"><tr><td colspan="5" style="color:var(--muted)">Loading shard manifest…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="predictions">
+    <h2>Timestamped next-transit predictions</h2>
+    <p style="color:var(--muted); margin:-8px 0 16px; font-size:13.5px;">Every vetted long-period candidate gets a public, git-timestamped next-transit prediction that future TESS sectors score automatically.</p>
+    <div class="card" style="padding:0; overflow-x:auto;">
+      <table>
+        <thead><tr><th>Target</th><th>Mission Pair</th><th>Allowed Period(s)</th><th>Next Predicted Transit (UTC)</th><th>Gaia DR4</th><th>Status</th></tr></thead>
+        <tbody id="s-preds"><tr><td colspan="6" style="color:var(--muted)">Loading predictions…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  Independent open science built on public NASA (Kepler/K2/TESS) and ESA (Gaia DR4) archives. Auto-refreshes every 60 seconds.
+</footer>
+
+<script>
+const RAW = "https://raw.githubusercontent.com/junovhs/coldworlds/main";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtTime = iso => {
+  if (!iso) return "";
+  try { return new Date(iso).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); }
+  catch { return iso; }
+};
+
+async function loadAll() {
+  const bust = "?t=" + Math.floor(Date.now() / 60000);
+  try {
+    const st = await (await fetch("status.json" + bust)).json();
+    const chip = document.getElementById("s-state");
+    chip.textContent = (st.state || "idle").replace(/_/g, " ");
+    chip.className = "chip " + (st.state || "");
+    document.getElementById("s-observed").textContent = "Updated " + fmtTime(st.observed_at);
+
+    const m = st.metrics || {};
+    document.getElementById("m-stars").textContent = (m.stars_processed ?? 0).toLocaleString();
+    document.getElementById("m-shards").textContent = `${m.shards_verified ?? 0} / ${m.shards_total_phase1 ?? 10}`;
+    document.getElementById("m-controls").textContent = m.controls_frozen ?? 20;
+    document.getElementById("m-cands").textContent = m.candidates_vetted ?? 0;
+    document.getElementById("m-preds").textContent = m.predictions_active ?? 0;
+    document.getElementById("m-hits").textContent = m.predictions_confirmed ?? 0;
+
+    const resEl = document.getElementById("s-results");
+    const results = st.results || [];
+    resEl.innerHTML = results.length ? results.map(r => `
+      <li class="card">
+        <div class="card-head">
+          <a class="card-title" href="${esc(r.href || '#')}" target="_blank" rel="noopener">${esc(r.title)}</a>
+          <span class="card-meta">${esc(fmtTime(r.at))}</span>
+        </div>
+        <p>${esc(r.detail)}</p>
+      </li>`).join("") : `<li class="card"><p>No checkpoints published yet.</p></li>`;
+
+    const workEl = document.getElementById("s-work");
+    workEl.innerHTML = (st.workstreams || []).map(w => `
+      <li class="card">
+        <div class="card-head">
+          <span class="card-title">${esc(w.title)}</span>
+          <span class="pill ${esc(w.state)}">${esc(w.state)}</span>
+        </div>
+        <p>${esc(w.detail)}</p>
+      </li>`).join("");
+  } catch (e) {
+    document.getElementById("s-state").textContent = "Feed unavailable";
+  }
+
+  try {
+    const man = await (await fetch(RAW + "/shards/manifest.json" + bust)).json();
+    const tbody = document.getElementById("s-shards");
+    tbody.innerHTML = (man.shards || []).map(s => `
+      <tr>
+        <td><code>${esc(s.id)}</code></td>
+        <td>${esc(s.mission)}</td>
+        <td>${esc(s.scope)}</td>
+        <td>${(s.target_stars ?? 0).toLocaleString()}</td>
+        <td><span class="pill ${esc(s.status)}">${esc(s.status)}</span></td>
+      </tr>`).join("");
+  } catch {}
+
+  try {
+    const pr = await (await fetch(RAW + "/predictions/active.json" + bust)).json();
+    const tbody = document.getElementById("s-preds");
+    const rows = pr.predictions || [];
+    tbody.innerHTML = rows.length ? rows.map(p => `
+      <tr>
+        <td><code>${esc(p.target_id)}</code></td>
+        <td>${esc(p.missions)}</td>
+        <td>${esc(p.periods_days)}</td>
+        <td>${esc(p.next_transit_utc)}</td>
+        <td>${esc(p.gaia_dr4_note || "—")}</td>
+        <td><span class="pill ${esc(p.status || 'pending')}">${esc(p.status || 'pending')}</span></td>
+      </tr>`).join("") : `<tr><td colspan="6" style="color:var(--muted)">No active predictions yet — Phase 1 control bench runs first.</td></tr>`;
+  } catch {}
+}
+
+loadAll();
+setInterval(loadAll, 60000);
+</script>
+</body>
+</html>
