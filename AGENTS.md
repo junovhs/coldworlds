@@ -24,7 +24,7 @@ Every 60 minutes, execute these 6 steps in order:
 3. **Enrich new survivors:** For any candidate clearing Stage 3 vetting (`FPP < 0.015`, `NFPP < 1e-3`, pixel centroid `< 3σ`), run live **ESA Gaia DR4 TAP** (`src/gaia_dr4.py`) + **NASA Exoplanet Archive** crossmatches and publish its diagnostic card.
 4. **Score due predictions:** Check `predictions/active.json` against newly arrived TESS sectors; update `predictions/scoreboard.json` (`Hit` / `Alias Ruled Out` / `Pending`).
 5. **Dispatch next bounded shard:** Pick the next `pending` shard in `shards/manifest.json` (~2,500–5,000 stars, ~40–50 min runtime on Homebox) and dispatch it.
-6. **Commit & push hourly checkpoint:** Update `shards/manifest.json`, `RESEARCH_LEDGER.md` (newest entry at top), and `docs/status.json` (valid JSON, refreshed `observed_at` / `valid_until`).
+6. **Commit & push hourly checkpoint:** Update `shards/manifest.json`, `RESEARCH_LEDGER.md` (newest entry at top), and `docs/status.json` (valid JSON, refreshed `observed_at` / `valid_until`). Optional `docs/status.json` fields that the live observatory dashboard (`docs/index.html`) lights up automatically: `control_recovery_pct` (0–100) and `plots` (`[{"title": "...", "src": "plots/...", "caption": "..."}]` for committed static `matplotlib` PNGs).
 
 ---
 

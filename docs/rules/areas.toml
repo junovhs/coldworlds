@@ -2,7 +2,7 @@
 
 [areas.product]
 page = "product.md"
-prefixes = ["README.md", "AGENTS.md", "RESEARCH_LEDGER.md", "docs/index.html", "docs/status.json", "predictions/"]
+prefixes = ["README.md", "AGENTS.md", "RESEARCH_LEDGER.md", "docs/index.html", "docs/status.json", "docs/_astro/", "docs/.nojekyll", "predictions/", "site/"]
 
 [areas.pipeline]
 page = "pipeline.md"

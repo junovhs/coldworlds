@@ -1,7 +1,6 @@
 __pycache__/
 *.pyc
-.venv/
-*.fits
-*.fits.gz
-scratch/
 .pytest_cache/
+site/node_modules/
+site/dist/
+site/.astro/
