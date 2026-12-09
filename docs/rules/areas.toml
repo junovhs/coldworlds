@@ -1,0 +1,13 @@
+# ColdWorlds rule areas. The longest matching prefix wins.
+
+[areas.product]
+page = "product.md"
+prefixes = ["README.md", "AGENTS.md", "RESEARCH_LEDGER.md", "docs/index.html", "docs/status.json", "predictions/"]
+
+[areas.pipeline]
+page = "pipeline.md"
+prefixes = ["src/", "controls/", "tests/", "requirements.txt"]
+
+[areas.operations]
+page = "operations.md"
+prefixes = ["shards/", "docs/rules/", "docs/decisions/"]
