@@ -1,11 +1,11 @@
 ---
 import Layout from "../components/Layout.astro";
 import explainer from "../assets/explainer.svg?raw";
-import planet from "../assets/planet-hero.svg?raw";
+import HeroTransit from "../components/HeroTransit.astro";
 import transit from "../assets/transit.svg?raw";
 import detectionBar from "../assets/detection-bar.svg?raw";
-import telescope from "../assets/telescope.svg?raw";
-import moon from "../assets/moon.svg?raw";
+import webb from "../assets/engraving/webb.webp?url";
+import globe from "../assets/engraving/cratered-globe.webp?url";
 import { loadAll } from "../lib/data";
 import { fmtWhen, misses, num, renderCounters, renderFocus, renderGate, renderGrid, renderLedgerList, renderNow, renderPipe } from "../lib/view";
 
@@ -27,7 +27,7 @@ const description = "ColdWorlds searches seventeen years of public Kepler, K2 an
       <p class="lede">Most planets we know circle their stars in days. Planets like Jupiter take years, so a telescope catches them rarely, if at all. We search seventeen years of public telescope records for those rare moments, and we do it in the open, so you can follow along.</p>
       <p class="note" id="announce-note"><b>No new planets announced yet.</b> When we announce one, it will be <a href="/circulars/">here</a>, with a date you can check.</p>
     </div>
-    <div class="hero-art" set:html={planet} />
+    <HeroTransit />
     <aside class="now frame shadow-y" aria-label="Right now">
       <div id="now" set:html={renderNow(status)} />
       <div id="live" class="live" aria-live="polite"></div>
@@ -96,18 +96,18 @@ const description = "ColdWorlds searches seventeen years of public Kepler, K2 an
           </figcaption>
         </figure>
       )}
-      <div class="scope-art" set:html={telescope} />
+      <div class="scope-art"><img src={webb} width="720" height="480" loading="lazy" decoding="async" alt="Halftone illustration of the James Webb Space Telescope" /></div>
     </div>
   </section>
 
   <section class="block pair">
     <div id="circulars" class="circ">
-      <div class="moon-art" set:html={moon} />
+      <div class="moon-art" aria-hidden="true"><img src={globe} width="600" height="600" loading="lazy" decoding="async" alt="" /></div>
       <span class="label blue">04 / ANNOUNCEMENTS</span>
       <h2>Circulars</h2>
       <p>We announce only what is new and has passed vetting, always with a predicted date anyone can check. Circulars are numbered and never edited. Mistakes get a new circular, in public.</p>
       {(status.circulars ?? []).length === 0 ? (
-        <a class="empty frame shadow-k lift" href="/circulars/format/"><span class="mono strong">NO CIRCULARS ISSUED YET</span><span>See what one will look like →</span></a>
+        <a class="empty frame shadow-k lift" href="/circulars/format/"><span class="mono strong">NO CIRCULARS ISSUED YET</span><span><span class="link-ink">See what one will look like →</span></span></a>
       ) : (
         <ul class="list">{(status.circulars ?? []).map((c) => <li><span class="when">{c.number}</span><a href={c.href}>{c.title}</a></li>)}</ul>
       )}
