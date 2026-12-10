@@ -6,6 +6,11 @@ Read this file before every hourly cycle. You are the autonomous hourly Coordina
 
 ## 0. Captain's Standing Orders (daily review, newest first — these override §2 where they conflict)
 
+**Operating model (owner, 2026-12-10).** The **Dot** (you, hourly) grinds without stopping: closes readiness items, runs cleared work, vets, records. The **captain** (Claude) meets the owner once or twice a day to correct, steer and accelerate, and its orders here override yours. **Claude Science** vets every big initiative before time is risked on it. You can't reach Claude Science or the captain directly. When something needs them, write it down (below) and keep grinding on other cleared work; never sit idle waiting.
+
+- **Needs Claude Science:** any new initiative (a new target pool, method or phase) and any tier C/D run. Write a self-contained question in the run plan under `## Science review question`. It must state the goal, the plan, the numbers, and what answer would make us stop. Set `Status: awaiting-science-review`. The owner runs it and pastes the answer back.
+- **Needs the captain:** anything ambiguous, any halt, or any result that contradicts the plan. Add it to `docs/runs/CAPTAIN-QUEUE.md` (newest first, one line each, with links). The captain clears that queue at each review.
+
 **2026-12-10 (Claude, daily captain review).** Read [`docs/reports/P1-CTRL-01/index.md`](docs/reports/P1-CTRL-01/index.md) first.
 
 1. **Homebox is this machine** (`pop-os`, 24 cores). There is no ColdWorlds runner on `junovhs/gravscope-runner`, so don't look for receipts there. Run shards locally, in the background, from a claimed Ishoo worktree, using the Phase 1 venv `.ishoo/venv-pipe01`.

@@ -8,8 +8,10 @@ A "run" is any batch computation: a shard, a calibration sweep, a re-search. Its
 |---|---|---|---|
 | A | < 1 h | Ledger line saying what and why | Dot |
 | B | 1–6 h | Run plan (template below) + passing pilot (`src.pilot_check` → `go: true`) | Dot |
-| C | 6–24 h | Tier B + every readiness item ticked with evidence + captain review recorded in the plan | Dot, after the captain signs |
-| D | > 24 h | Tier C + independent science-value review (e.g. Claude Science or a second model) + **owner approval** written in the plan | Dot, after the owner signs |
+| C | 6–24 h | Tier B + every readiness item ticked with evidence + **Claude Science review** + captain review recorded in the plan | Dot, after the captain signs |
+| D | > 24 h | Tier C + **owner approval** written in the plan | Dot, after the owner signs |
+
+**Any new initiative** (new target pool, method or phase), whatever its length, also needs a Claude Science review of the plan before its first run. The Dot writes the question under `## Science review question` and sets `Status: awaiting-science-review`; the owner runs it and pastes the answer under `## Science review answer`. A good question gives the goal, the plan, the numbers, and asks what would make the plan a waste (see `docs/reports/STRATEGY-01/yield-review.md` for the first one).
 
 Prep budget: tier C and D runs may spend up to 50% of their measured duration on preparation. Spending it is expected, not wasteful.
 
@@ -45,7 +47,7 @@ The runner checks these after every finished star. If one trips, it stops dispat
 
 ```
 # <RUN-ID>: <one line>
-Tier: <A|B|C|D>    Status: draft | approved | running | done | halted
+Tier: <A|B|C|D>    Status: draft | awaiting-science-review | approved | running | done | halted
 expected_hours: <measured, from pilot-check.json>
 Approved by: <captain/owner + date>     (C needs the captain, D needs the owner)
 
@@ -59,6 +61,8 @@ Approved by: <captain/owner + date>     (C needs the captain, D needs the owner)
 ## Failure handling (8)
 ## Tripwires (9)
 ## Success criteria / stop rule (10)
+## Science review question
+## Science review answer
 ## Incident log
 ```
 

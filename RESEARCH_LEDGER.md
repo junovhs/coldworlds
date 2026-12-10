@@ -1,6 +1,6 @@
 # ColdWorlds Research Ledger
 
-## 2026-12-10T03:20Z — Correction to the 02:02 checkpoint
+## 2026-12-10T03:00Z — Correction to the 02:02 checkpoint
 - The 34 P1-KEP-01 receipts in the 02:02 entry came from the run that the captain stopped at 02:06. They were discarded because they lacked the TLS vetting fields, and P1-KEP-01 itself was cancelled by the Phase 1 rewrite below. `stars_processed` returns to 0; the checkpoint files stay as a record.
 
 ## 2026-12-10 — Phase 1 rewritten; run-readiness gates adopted (owner-approved)

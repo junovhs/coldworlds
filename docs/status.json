@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T03:15:00Z",
-  "valid_until": "2026-12-11T03:15:00Z",
+  "observed_at": "2026-12-10T03:00:00Z",
+  "valid_until": "2026-12-11T03:00:00Z",
   "state": "phase_1_readiness",
   "active_agents": 0,
   "metrics": {
@@ -42,7 +42,7 @@
       "title": "Why we stopped before a 4-day run",
       "detail": "Most long-period planets in random Kepler stars are already found (164 known candidates in our 10,000-star list). We redirected to where new ones are likely, and set rules so no long run starts without passing a readiness check.",
       "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/STRATEGY-01/yield-review.md",
-      "at": "2026-12-10T03:15:00Z"
+      "at": "2026-12-10T03:00:00Z"
     },
     {
       "title": "18 of 20 known planets found blind",
