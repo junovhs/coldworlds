@@ -45,6 +45,7 @@ Every 60 minutes, execute these 6 steps in order:
 4. **Score due predictions:** Check `predictions/active.json` against newly arrived TESS sectors; update `predictions/scoreboard.json` (`Hit` / `Alias Ruled Out` / `Pending`).
 5. **Advance the plan:** If no run is active, take the next §3 step. Start a run only if its tier's readiness requirements in `docs/runs/README.md` are met; otherwise spend the cycle closing readiness items. Never dispatch from `shards/manifest.json` just because an entry says `pending`.
 6. **Commit & push hourly checkpoint:** Update `shards/manifest.json`, `RESEARCH_LEDGER.md` (newest entry at top), and `docs/status.json` (valid JSON, refreshed `observed_at` / `valid_until`). Optional `docs/status.json` fields that the live observatory dashboard (`docs/index.html`) lights up automatically: `control_recovery_pct` (0–100) and `plots` (`[{"title": "...", "src": "plots/...", "caption": "..."}]` for committed static `matplotlib` PNGs).
+   - The public dashboard is **https://coldworlds.strangesystems.dev** (Cloudflare Pages). A timer on Homebox (`coldworlds-deploy.timer`) redeploys `docs/` from `origin/main` within about 10 minutes of a push, so you never deploy by hand. To rebuild the site itself, use Node 24 (`~/.nvm/versions/node/v24.22.0/bin`): `npm --prefix site run build`.
 
 ---
 

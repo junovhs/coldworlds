@@ -8,7 +8,7 @@ const distDir = path.join(siteDir, "dist");
 const docsDir = path.resolve(siteDir, "..", "docs");
 
 // Preserve live data artifacts and Ishoo rulebook/decisions inside docs/.
-const KEEP = new Set(["status.json", "plots", "reports", "decisions", "rules"]);
+const KEEP = new Set(["status.json", "plots", "reports", "decisions", "rules", "runs"]);
 
 mkdirSync(docsDir, { recursive: true });
 for (const entry of readdirSync(docsDir)) {

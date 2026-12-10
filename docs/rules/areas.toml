@@ -10,4 +10,4 @@ prefixes = ["src/", "controls/", "tests/", "requirements.txt", "requirements-pha
 
 [areas.operations]
 page = "operations.md"
-prefixes = ["shards/", ".github/", "docs/rules/", "docs/decisions/", "docs/runs/"]
+prefixes = ["shards/", ".github/", "docs/rules/", "docs/decisions/", "docs/runs/", "scripts/"]

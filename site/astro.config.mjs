@@ -1,8 +1,8 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://junovhs.github.io",
-  base: "/coldworlds",
+  site: "https://coldworlds.strangesystems.dev",
+  base: "/",
   build: {
     assets: "_astro",
   },
