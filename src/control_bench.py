@@ -22,7 +22,7 @@ from pathlib import Path
 
 TLS_ITERATIONS = 6          # search, mask the best signal's transits, search again ...
                             # ... stopping at the first pass below TLS_SDE_MIN (attempt 2)
-TLS_SDE_MIN = 7.0           # Hippke & Heller (2019) ~1% false-alarm level
+TLS_SDE_MIN = 12.0          # READY-01: SDE 7 let 55/58 flipped (pure-noise) stars through; 12 + transit_consistency let 0/66
 TLS_BIN_DAYS = 0.0208333    # 30-min grid for the periodic pass (all controls > 3.5 h)
 DIP_SNR_MIN = 7.1           # single-dip credit threshold, fixed before first scoring
 GAP_SPLIT_DAYS = 0.5        # data intervals are split at gaps longer than this
@@ -236,8 +236,11 @@ def score_control(row, receipt):
     out = {"pl_name": row["pl_name"], "host": f"{receipt['mission']} {receipt['archive_id']}",
            "transits_in_baseline": len(expected), "transits_observed": len(observed),
            "periodic_match": None, "dip_matches": []}
+    from src.transit_consistency import passes
     for peak in receipt["periodic"]["peaks"]:
         if peak["sde"] is None or peak["sde"] < TLS_SDE_MIN:
+            break  # the search stops at the first pass below threshold; later passes never run
+        if not passes(peak, min_sde=TLS_SDE_MIN):
             continue
         m = orbit_match(peak, row["pl_tranmid_bjd"], row["pl_orbper_days"], row["pl_trandur_hr"], fmt)
         if m["orbit_match"]:
@@ -296,6 +299,7 @@ def run_score(bench_path, receipts_dir, inputs_path, targets_path):
     n = sum(r["recovered"] for r in results)
     return {"benchmark_sha256": _digest(bench_path), "seal_sha256": _digest(receipts_dir / "sealed.json"),
             "thresholds": {"tls_sde_min": TLS_SDE_MIN, "dip_snr_min": DIP_SNR_MIN,
+                           "transit_consistency": "src/transit_consistency.py (>=3 transits each >=0.5 of an equal share, >=75% of transits with data)",
                            "period_rel_tol": 0.01, "min_phase_matched_windows": 2},
             "recovered": n, "total": len(results), "recovery_pct": round(100 * n / len(results), 1),
             "controls": results}
