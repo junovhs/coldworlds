@@ -1,0 +1,11 @@
+# Validated Python 3.10 development versions; no legacy MonoTools stack.
+lightkurve==2.6.0
+wotan==2.1.1
+transitleastsquares==2.3.0
+nuance==0.8.1
+jax==0.6.2
+jaxlib==0.6.2
+tinygp==0.3.0
+numpy==2.2.6
+scipy==1.15.3
+astroquery==0.4.12

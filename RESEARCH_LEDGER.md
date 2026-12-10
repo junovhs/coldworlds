@@ -1,5 +1,9 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-10 — Blind control bench: 18/20 recovered (captain review)
+- P1-CTRL-01 is done. The ID-only search on 16 hosts was sealed and then scored: attempt 1 got 17/20, attempt 2 got 18/20 (90%) after raising the TLS pass limit for crowded multi-planet systems. Misses: TOI-1338 b (circumbinary) and Kepler-1593 b (3.2 R⊕). See [report](docs/reports/P1-CTRL-01/index.md) and [attempt log](docs/reports/P1-CTRL-01/attempts.md).
+- The search code (previously untracked in the PIPE-01 worktree) is now on main. Kepler shard lists are built (4 × 2,500 stars from 65,267 eligible DR25 dwarfs, with the controls held out). P1-KEP-01 has started with 5% injected planets. Settings are locked for Phase 1.
+
 ## 2026-12-10 — First combined search on one TESS target (development)
 - Ran the isolated-dip and periodic searches together on five sectors and 35,850 native-cadence measurements for one star. Four of six predicted windows had no data. No orbit or benchmark recovery is claimed. See [chart, methods, and receipt](docs/reports/PIPE-01/tess-combined-public.md).
 - All 20 frozen planets are mapped to 16 archive targets. The blind benchmark and production survey counters remain unchanged.

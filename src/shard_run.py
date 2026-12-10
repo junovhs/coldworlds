@@ -1,0 +1,130 @@
+"""Run one production shard (e.g. shards/P1-KEP-01.json) resumably, then seal and score injections.
+
+  run    searches every star in the shard (one subprocess per star, resumable:
+         stars with a receipt are skipped), injecting synthetic planets into
+         the deterministic 5% subset. Injection truth is written to
+         <out>/injections/, never into the search receipt.
+  seal   hashes all receipts into <out>/sealed.json and writes a compact
+         summary: stars done/failed, injection recovery, SDE>=7 peaks on
+         un-injected stars (candidate/false-alarm pool for vetting).
+
+Receipts land in <out>/receipts/<kic>.json; raw FITS never touches disk.
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+
+from src.control_bench import TLS_SDE_MIN, _digest, score_control, search_host
+
+T_START = {"Kepler": 131.5, "TESS": 1325.0}   # first mission timestamp (BKJD / BTJD)
+
+
+def one(mission, archive_id, out):
+    from src.injection import plan
+    truth = plan(archive_id, T_START[mission])
+    receipt = search_host(mission, archive_id, {}, inject=truth)
+    (out / "receipts" / f"{archive_id}.json").write_text(json.dumps(receipt, allow_nan=False))
+    if truth:
+        (out / "injections" / f"{archive_id}.json").write_text(json.dumps(truth))
+    return receipt["runtime_s"]
+
+
+def _subprocess(mission, archive_id, out):
+    env = {**os.environ, "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "PYTHONWARNINGS": "ignore",
+           "XLA_FLAGS": "--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=1"}
+    for _ in range(2):  # one in-place retry for transient archive/native failures
+        r = subprocess.run([sys.executable, "-m", "src.shard_run", "one", mission, str(archive_id), "--out", str(out)],
+                           env=env, capture_output=True, text=True)
+        if r.returncode == 0:
+            break
+    if r.returncode:
+        tail = [l for l in r.stderr.strip().splitlines() if "arn" not in l][-2:]
+        raise RuntimeError(f"exit {r.returncode}: {' | '.join(tail)}")
+    return float(r.stdout.strip() or 0)
+
+
+def run(shard_path, out, workers, limit=None):
+    shard = json.loads(Path(shard_path).read_text())
+    for d in ("receipts", "injections"):
+        (out / d).mkdir(parents=True, exist_ok=True)
+    quarantine = set((out / "quarantine.txt").read_text().split()) if (out / "quarantine.txt").exists() else set()
+    todo = [(t["mission"], t["archive_id"]) for t in shard["targets"]
+            if not (out / "receipts" / f"{t['archive_id']}.json").exists() and str(t["archive_id"]) not in quarantine]
+    todo = todo[:limit] if limit else todo
+    print(f"{shard['shard']}: {len(todo)} stars to search", flush=True)
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futs = {pool.submit(_subprocess, m, a, out): a for m, a in todo}
+        for fut in as_completed(futs):
+            a = futs[fut]
+            try:
+                print(f"done {a} {fut.result():.0f}s", flush=True)
+            except Exception as exc:  # one retry happens on the next `run`; second failure quarantines
+                failed = out / "failed.json"
+                log = json.loads(failed.read_text()) if failed.exists() else {}
+                log.setdefault(str(a), []).append(str(exc)[:300])
+                failed.write_text(json.dumps(log, indent=1))
+                if len(log[str(a)]) >= 2:
+                    with open(out / "quarantine.txt", "a") as q:
+                        q.write(f"{a}\n")
+                print(f"FAILED {a}: {exc}", file=sys.stderr, flush=True)
+
+
+def seal(shard_path, out):
+    shard = json.loads(Path(shard_path).read_text())
+    receipts = sorted((out / "receipts").glob("*.json"))
+    inj_results, pool = [], []
+    for rp in receipts:
+        rec = json.loads(rp.read_text())
+        ip = out / "injections" / rp.name
+        if ip.exists():
+            tr = json.loads(ip.read_text())
+            row = {"pl_name": f"inj-{rec['archive_id']}", "pl_orbper_days": tr["period_days"],
+                   "pl_tranmid_bjd": tr["epoch"] + 2454833.0, "pl_trandur_hr": tr["duration_hours"]}
+            res = score_control(row, rec)
+            inj_results.append({**{k: tr[k] for k in ("period_days", "radius_earth", "depth_approx")},
+                                "transits_observed": res["transits_observed"], "recovered_by": res["recovered_by"]})
+        else:
+            for pk in rec["periodic"]["peaks"]:
+                if pk["sde"] is not None and pk["sde"] >= TLS_SDE_MIN:
+                    pool.append({"archive_id": rec["archive_id"], "iteration": pk["iteration"],
+                                 "period_days": pk["period_days"], "epoch": pk["epoch"], "sde": pk["sde"],
+                                 "depth": pk["depth"], "windows_with_data": sum(w["cadences"] >= 3 for w in pk["windows"])})
+    n_rec = sum(r["recovered_by"] is not None for r in inj_results)
+    summary = {"shard": shard["shard"], "shard_sha256": _digest(shard_path),
+               "sealed_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+               "stars_total": len(shard["targets"]), "stars_processed": len(receipts),
+               "quarantined": (out / "quarantine.txt").read_text().split() if (out / "quarantine.txt").exists() else [],
+               "injections": {"n": len(inj_results), "recovered": n_rec, "results": inj_results},
+               "sde_pool_uninjected": {"n_peaks": len(pool), "n_stars": len({p["archive_id"] for p in pool}),
+                                       "peaks": sorted(pool, key=lambda p: -p["sde"])},
+               "receipts": {p.name: _digest(p) for p in receipts}}
+    import gzip  # one compact committed bundle; per-star receipt files stay out of git (.gitignore)
+    with gzip.open(out / "receipts.jsonl.gz", "wt") as z:
+        for rp in receipts:
+            z.write(rp.read_text().strip() + "\n")
+    summary["bundle_sha256"] = _digest(out / "receipts.jsonl.gz")
+    (out / "sealed.json").write_text(json.dumps(summary, indent=1))
+    return {k: v for k, v in summary.items() if k not in ("receipts", "sde_pool_uninjected")} | \
+        {"sde_pool": {k: summary["sde_pool_uninjected"][k] for k in ("n_peaks", "n_stars")}}
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run"); r.add_argument("shard", type=Path); r.add_argument("--out", type=Path, required=True)
+    r.add_argument("--workers", type=int, default=22); r.add_argument("--limit", type=int)
+    o = sub.add_parser("one"); o.add_argument("mission"); o.add_argument("archive_id", type=int)
+    o.add_argument("--out", type=Path, required=True)
+    s = sub.add_parser("seal"); s.add_argument("shard", type=Path); s.add_argument("--out", type=Path, required=True)
+    a = ap.parse_args()
+    if a.cmd == "one":
+        print(one(a.mission, a.archive_id, a.out))
+    elif a.cmd == "run":
+        run(a.shard, a.out, a.workers, a.limit)
+    else:
+        print(json.dumps(seal(a.shard, a.out), indent=1))

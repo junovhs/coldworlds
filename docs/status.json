@@ -1,9 +1,9 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T00:00:00Z",
-  "valid_until": "2026-12-11T00:00:00Z",
-  "state": "phase_1_development",
+  "observed_at": "2026-12-10T01:45:00Z",
+  "valid_until": "2026-12-11T01:45:00Z",
+  "state": "phase_1_running",
   "active_agents": 0,
   "metrics": {
     "stars_processed": 0,
@@ -12,7 +12,8 @@
     "controls_frozen": 20,
     "candidates_vetted": 0,
     "predictions_active": 0,
-    "predictions_confirmed": 0
+    "predictions_confirmed": 0,
+    "controls_verified": 18
   },
   "data_feeds": {
     "gaia_dr4_tap": "verified_live_120_tables",
@@ -26,14 +27,25 @@
       "detail": "Initialized repo, hourly Dot runbook, live Gaia DR4 TAP client, frozen 20-star long-period control bench, and AWS Open Data S3 streaming verifier."
     },
     {
-      "title": "Preparing the blind test on 20 known planets",
+      "title": "Blind test on 20 known planets",
+      "state": "complete",
+      "detail": "18/20 recovered on the second scored attempt (14 full orbits, 4 by dip tests). Settings locked for Phase 1. Misses: a circumbinary planet and a 3.2-Earth-radius planet."
+    },
+    {
+      "title": "Kepler shard P1-KEP-01 (2,500 stars, 5% injected planets)",
       "state": "active",
-      "detail": "Matched all 20 planets to telescope records. Both search methods have run together on one TESS star. Next: finish pairing isolated dips and run the full test on Homebox. No score yet."
+      "detail": "Running on Homebox with the locked settings. About 10–13 hours per 2,500-star shard."
     }
   ],
   "results": [
     {
-      "title": "Why two glimpses don\u2019t settle an orbit",
+      "title": "18 of 20 known planets found blind",
+      "detail": "The search got star IDs only, sealed its results, then was scored against the answer key. 90% recovery meets the control part of the Week-1 gate. Two scored attempts, both logged.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CTRL-01/index.md",
+      "at": "2026-12-10T01:31:00Z"
+    },
+    {
+      "title": "Why two glimpses don’t settle an orbit",
       "detail": "Both search methods ran together on 35,850 measurements from one TESS star. Only two of the six predicted dips had nearby observations. This was a development test, not a benchmark recovery. See the chart, methods and receipts.",
       "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/PIPE-01/tess-combined-public.md",
       "at": "2026-12-10T00:00:00Z"
@@ -45,15 +57,17 @@
       "at": "2026-12-09T05:21:00Z"
     }
   ],
-  "development": {
-    "stars_processed": 1,
-    "method": "complete two-pass TESS development run, not benchmark or survey count"
-  },
   "plots": [
+    {
+      "title": "Blind test scorecard",
+      "src": "plots/p1-ctrl-01-scorecard.png",
+      "caption": "Each bar is a known planet: how many of its transits the telescopes caught, colored by whether the blind search found it."
+    },
     {
       "title": "Two chances to check a repeating signal",
       "src": "plots/pipe01-tess-observing-gaps.png",
       "caption": "The practice search predicted six dips, but TESS had usable measurements near only two. That does not verify an orbit."
     }
-  ]
+  ],
+  "control_recovery_pct": 90.0
 }

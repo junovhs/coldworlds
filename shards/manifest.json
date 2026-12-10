@@ -1,94 +1,100 @@
 {
-  "version": 1,
-  "phase": "phase_1_week1_poc",
-  "detector_version": "v1_frozen_pending",
-  "shards": [
-    {
-      "id": "P1-CTRL-01",
-      "mission": "Kepler",
-      "scope": "20 frozen long-period control stars (controls/benchmark_v1.json)",
-      "target_stars": 20,
-      "status": "pending",
-      "receipt_sha256": null
-    },
-    {
-      "id": "P1-KEP-01",
-      "mission": "Kepler",
-      "scope": "Kepler Q1-Q17 long-cadence shard 01 (2,500 stars + 5% injection-recovery)",
-      "target_stars": 2500,
-      "status": "pending",
-      "receipt_sha256": null
-    },
-    {
-      "id": "P1-KEP-02",
-      "mission": "Kepler",
-      "scope": "Kepler Q1-Q17 long-cadence shard 02 (2,500 stars + 5% injection-recovery)",
-      "target_stars": 2500,
-      "status": "pending",
-      "receipt_sha256": null
-    },
-    {
-      "id": "P1-KEP-03",
-      "mission": "Kepler",
-      "scope": "Kepler Q1-Q17 long-cadence shard 03 (2,500 stars + 5% injection-recovery)",
-      "target_stars": 2500,
-      "status": "pending",
-      "receipt_sha256": null
-    },
-    {
-      "id": "P1-KEP-04",
-      "mission": "Kepler",
-      "scope": "Kepler Q1-Q17 long-cadence shard 04 (2,500 stars + 5% injection-recovery)",
-      "target_stars": 2500,
-      "status": "pending",
-      "receipt_sha256": null
-    },
-    {
-      "id": "P1-TESS-S01",
-      "mission": "TESS",
-      "scope": "TESS Sector 1 SPOC 2-min + cross-sector duotransit stitch",
-      "target_stars": 20000,
-      "status": "pending",
-      "receipt_sha256": null
-    },
-    {
-      "id": "P1-TESS-S02",
-      "mission": "TESS",
-      "scope": "TESS Sector 2 SPOC 2-min + cross-sector duotransit stitch",
-      "target_stars": 20000,
-      "status": "pending",
-      "receipt_sha256": null
-    },
-    {
-      "id": "P1-TESS-S03",
-      "mission": "TESS",
-      "scope": "TESS Sector 3 SPOC 2-min + cross-sector duotransit stitch",
-      "target_stars": 20000,
-      "status": "pending",
-      "receipt_sha256": null
-    },
-    {
-      "id": "P1-TESS-S04",
-      "mission": "TESS",
-      "scope": "TESS Sector 4 SPOC 2-min + cross-sector duotransit stitch",
-      "target_stars": 20000,
-      "status": "pending",
-      "receipt_sha256": null
-    },
-    {
-      "id": "P1-TESS-S05",
-      "mission": "TESS",
-      "scope": "TESS Sector 5 SPOC 2-min + cross-sector duotransit stitch",
-      "target_stars": 20000,
-      "status": "pending",
-      "receipt_sha256": null
-    }
-  ],
-  "development_checkpoint": {
-    "at": "2026-12-10T00:00:00Z",
-    "stars_processed": 1,
-    "receipt": "docs/reports/PIPE-01/tess-combined-pilot.json",
-    "receipt_sha256": "83072323d5e53d0d23d72682c5e0aa9e0c5b358d46502527aae7fadc85ad9cd6",
-    "scope": "combined development search; not a verified shard or benchmark score"
+ "version": 1,
+ "phase": "phase_1_week1_poc",
+ "detector_version": "v1_rc (locked for Phase 1 after P1-CTRL-01 attempt 2)",
+ "shards": [
+  {
+   "id": "P1-CTRL-01",
+   "mission": "Kepler",
+   "scope": "20 frozen long-period control stars (controls/benchmark_v1.json)",
+   "target_stars": 20,
+   "status": "verified",
+   "receipt_sha256": "ccc1d4bdd6bc39e13fad690c672a6cda2f70a8250c754d36170345d5950f551e",
+   "result": "18/20 recovered (90%), attempt 2",
+   "report": "docs/reports/P1-CTRL-01/index.md"
+  },
+  {
+   "id": "P1-KEP-01",
+   "mission": "Kepler",
+   "scope": "Kepler Q1-Q17 long-cadence shard 01 (2,500 stars + 5% injection-recovery)",
+   "target_stars": 2500,
+   "status": "running",
+   "receipt_sha256": null,
+   "star_list": "shards/P1-KEP-01.json"
+  },
+  {
+   "id": "P1-KEP-02",
+   "mission": "Kepler",
+   "scope": "Kepler Q1-Q17 long-cadence shard 02 (2,500 stars + 5% injection-recovery)",
+   "target_stars": 2500,
+   "status": "pending",
+   "receipt_sha256": null,
+   "star_list": "shards/P1-KEP-02.json"
+  },
+  {
+   "id": "P1-KEP-03",
+   "mission": "Kepler",
+   "scope": "Kepler Q1-Q17 long-cadence shard 03 (2,500 stars + 5% injection-recovery)",
+   "target_stars": 2500,
+   "status": "pending",
+   "receipt_sha256": null,
+   "star_list": "shards/P1-KEP-03.json"
+  },
+  {
+   "id": "P1-KEP-04",
+   "mission": "Kepler",
+   "scope": "Kepler Q1-Q17 long-cadence shard 04 (2,500 stars + 5% injection-recovery)",
+   "target_stars": 2500,
+   "status": "pending",
+   "receipt_sha256": null,
+   "star_list": "shards/P1-KEP-04.json"
+  },
+  {
+   "id": "P1-TESS-S01",
+   "mission": "TESS",
+   "scope": "TESS Sector 1 SPOC 2-min + cross-sector duotransit stitch",
+   "target_stars": 20000,
+   "status": "pending",
+   "receipt_sha256": null
+  },
+  {
+   "id": "P1-TESS-S02",
+   "mission": "TESS",
+   "scope": "TESS Sector 2 SPOC 2-min + cross-sector duotransit stitch",
+   "target_stars": 20000,
+   "status": "pending",
+   "receipt_sha256": null
+  },
+  {
+   "id": "P1-TESS-S03",
+   "mission": "TESS",
+   "scope": "TESS Sector 3 SPOC 2-min + cross-sector duotransit stitch",
+   "target_stars": 20000,
+   "status": "pending",
+   "receipt_sha256": null
+  },
+  {
+   "id": "P1-TESS-S04",
+   "mission": "TESS",
+   "scope": "TESS Sector 4 SPOC 2-min + cross-sector duotransit stitch",
+   "target_stars": 20000,
+   "status": "pending",
+   "receipt_sha256": null
+  },
+  {
+   "id": "P1-TESS-S05",
+   "mission": "TESS",
+   "scope": "TESS Sector 5 SPOC 2-min + cross-sector duotransit stitch",
+   "target_stars": 20000,
+   "status": "pending",
+   "receipt_sha256": null
   }
+ ],
+ "development_checkpoint": {
+  "at": "2026-12-10T00:00:00Z",
+  "stars_processed": 1,
+  "receipt": "docs/reports/PIPE-01/tess-combined-pilot.json",
+  "receipt_sha256": "83072323d5e53d0d23d72682c5e0aa9e0c5b358d46502527aae7fadc85ad9cd6",
+  "scope": "combined development search; not a verified shard or benchmark score"
+ }
 }
