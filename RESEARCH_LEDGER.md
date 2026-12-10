@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-10T08:04:33Z — A coverage check caught short records during calibration
+- Verified 170 unsealed receipts (138 new, 32 reused); 1 fall below eight archived quarterly products. No calibration result yet. [Chart and receipt audit](docs/reports/P1-CAL-checkpoints/0800-coverage-audit.md).
+
 ## 2026-12-10T07:05Z — Instrument fixed; 500-star calibration started (captain)
 - 32-star re-pilot with DEC-14: **go**. 335 s per star at 16 workers (was 673), 0/32 failures, big injections 3/3, vetting pool 1/28 plain stars (4%, was 92%). Threads: about 1.1 cores per worker. The high load average (peak 41) is idle runnable threads, not oversubscription. [pilot-check](docs/reports/READY-01/repilot32/pilot-check.json). READY-01 is done. Captain ruling on the Dot's 07:05 flag: the load ≤ 24 criterion is waived on direct evidence (1.1 cores per worker, CPU about 12% idle, 335 s per star measured under that load); a cheaper thread fix stays open as OPS-10.
 - P1-CAL started at 07:05 UTC (tier B, captain-approved, [run plan](docs/runs/P1-CAL.md)): 500 stars, 34 with planted signals, 468 newly searched, measured ETA 2.7 h.

@@ -1,0 +1,1051 @@
+{
+  "audited_at": "2026-12-10T08:04:33Z",
+  "progress": {
+    "shard": "P1-CAL",
+    "pid": 3029406,
+    "state": "running",
+    "started_at": "2026-12-10T07:04:59Z",
+    "stars_total": 500,
+    "stars_before": 32,
+    "stars_this_run": 468,
+    "done": 138,
+    "failed": 0,
+    "updated_at": "2026-12-10T08:04:09Z"
+  },
+  "manifest_sha256": "84c723fa59db0f22c616a360be5a11935f46c4db56bc5b88480fc8994ce206a3",
+  "verified": 170,
+  "new": 138,
+  "reused": 32,
+  "below_eight_products": [
+    {
+      "kic": 8878085,
+      "reused_repilot": false,
+      "archive_products": 4,
+      "sha256": "791ead76a5ae9685a2a97c5777710aa790d12edc707343381ffb2720971b2a3a"
+    }
+  ],
+  "receipts": [
+    {
+      "kic": 1719974,
+      "reused_repilot": true,
+      "archive_products": 18,
+      "sha256": "a912a4e646b979c05c8995f1b8b584fd1b696d9770e8e176ed145c7f326d33fd"
+    },
+    {
+      "kic": 2019912,
+      "reused_repilot": true,
+      "archive_products": 17,
+      "sha256": "f530f81bd5f5349ca7f8617637b74b33d0bdb0fe20752fb2ddbec907a2c6d1a0"
+    },
+    {
+      "kic": 2285835,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "9ff31f8702a8c68fa3fc56970e7112069d55f7ba0fc8f3aadea322ac49f27246"
+    },
+    {
+      "kic": 2834414,
+      "reused_repilot": true,
+      "archive_products": 18,
+      "sha256": "4184750ab0f56440823a24f7a675dd3267905dbe1c9555bd2352576a69f9e8e5"
+    },
+    {
+      "kic": 3097891,
+      "reused_repilot": false,
+      "archive_products": 14,
+      "sha256": "82414f10bbebf76d16e23e7b3ba6e11de18957489607d3bf4c94df04f63dd768"
+    },
+    {
+      "kic": 3117123,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "1aa6bdf4bc3320472b44f041854729ebb7fade6711bfcf7de19c035479603c3c"
+    },
+    {
+      "kic": 3120742,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "0268ec5a2a7c66b1fb0f20dda2ea10ed39ad818e824be3114b57fd40ca520a5b"
+    },
+    {
+      "kic": 3230640,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "248dbb64e765e6ecc1bc5fab6e91ddc78ce8540eb1fc5014c4783aed7b3d495a"
+    },
+    {
+      "kic": 3337693,
+      "reused_repilot": false,
+      "archive_products": 18,
+      "sha256": "d65a72ca0f4ba6aaa1a267ef28e870d9530c284f33b3a626cd3de29f435db980"
+    },
+    {
+      "kic": 3449994,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "32d1ca22e9d811715cb395225c3a020810742cc41eed161b85882f0e8b327713"
+    },
+    {
+      "kic": 3455841,
+      "reused_repilot": false,
+      "archive_products": 14,
+      "sha256": "20b3a09d018b98d76bee2ad04d1b3065eee304841f21f8ee2df9c0563122670f"
+    },
+    {
+      "kic": 3534584,
+      "reused_repilot": false,
+      "archive_products": 14,
+      "sha256": "476f6901058b82323b015ccb8614ecfd6e36e98706b1d3c94af6137baac7e11c"
+    },
+    {
+      "kic": 3553321,
+      "reused_repilot": false,
+      "archive_products": 14,
+      "sha256": "f2bc8286a86210be5b968b4a872632e3b3d14589281eb8760dab9058d5c4fb7e"
+    },
+    {
+      "kic": 3838956,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "d2101096b909ddbe35efa9324ee3c8022b921c95e4de949aecdcb01f5e177d63"
+    },
+    {
+      "kic": 3863928,
+      "reused_repilot": false,
+      "archive_products": 14,
+      "sha256": "35b69d9e85abe40cdba5db832c18dbed7974b4904efddb9187cab692782d7680"
+    },
+    {
+      "kic": 3953970,
+      "reused_repilot": true,
+      "archive_products": 17,
+      "sha256": "80c666d79250c9aa02a3bdf2c31367875093a73cfb24ceb7cc21bd7a7adee1bf"
+    },
+    {
+      "kic": 3962622,
+      "reused_repilot": false,
+      "archive_products": 15,
+      "sha256": "6c7d71c895c8bec3d9e81d9407b0b043ad4c48541dcb0c2ab28c489b8b33b58a"
+    },
+    {
+      "kic": 4048215,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "483ef54ec518f5f0ccc52466925415f0bb5cd2b6107bb8d8f003734ff2d1cfc1"
+    },
+    {
+      "kic": 4078223,
+      "reused_repilot": true,
+      "archive_products": 14,
+      "sha256": "5553b31aee019633984ec4a6603629f5696221ff19666149b125dd00b9aa3200"
+    },
+    {
+      "kic": 4174643,
+      "reused_repilot": true,
+      "archive_products": 14,
+      "sha256": "93a3c794df9755e35eb8987a1a9b9bd658e85bbc7367e2f8b427bb2ef9ff567d"
+    },
+    {
+      "kic": 4245790,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "86e5ff0a92a3dc71e0e3fb46d750b95d5d6de0f1b750bc26eec1ba54db9a58c3"
+    },
+    {
+      "kic": 4358823,
+      "reused_repilot": true,
+      "archive_products": 17,
+      "sha256": "f6d3bd988a1d128e90d090b3d9136635ce4a981f077141fef497c60a34419d34"
+    },
+    {
+      "kic": 4481377,
+      "reused_repilot": true,
+      "archive_products": 14,
+      "sha256": "de28c2e7a6221418dbdb97a973070121ab71ce0a7d5a308110af96afbe7bc5f5"
+    },
+    {
+      "kic": 4650270,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "94302d20f282b8c56c4540a53c5378ed49e3659ac7eac95e65d5aff519d00899"
+    },
+    {
+      "kic": 4677674,
+      "reused_repilot": false,
+      "archive_products": 16,
+      "sha256": "45216fc3f89abd337f149c33027c95146f17bc471c5fe75460bd61af40dfd324"
+    },
+    {
+      "kic": 4813563,
+      "reused_repilot": false,
+      "archive_products": 13,
+      "sha256": "bfcc7fce8cd47bffcb831d9995f629ee4f397f223552d0d3da42d9549d7fdbec"
+    },
+    {
+      "kic": 4859338,
+      "reused_repilot": false,
+      "archive_products": 18,
+      "sha256": "6ecae377f042d7499e8b8bec5ec152fcfef90e0edeeb922ec7dd2b5e5bc19079"
+    },
+    {
+      "kic": 4916754,
+      "reused_repilot": true,
+      "archive_products": 17,
+      "sha256": "eea471c14063820d9131333b56ff9d87e70c2ad966203cf237145b33773c7eff"
+    },
+    {
+      "kic": 5079371,
+      "reused_repilot": false,
+      "archive_products": 14,
+      "sha256": "1ba0304ea0f9dc83dd5cbc6a139048bdf55330292230c7f4704f6776347d6267"
+    },
+    {
+      "kic": 5083239,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "5208e1e4799c62b4d8278c24e9d0c72269aec501284df23bb3a0c1a656b485d3"
+    },
+    {
+      "kic": 5087491,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "46c1a7f4e47bb14b6d3a293e634bbe6219f4d8fbc1881a970858b2e7f792f85c"
+    },
+    {
+      "kic": 5126229,
+      "reused_repilot": false,
+      "archive_products": 18,
+      "sha256": "66fce1b5bd0630839d5b70e8159a7dc0080e7f4d4240a27b362b887ae09bf4e5"
+    },
+    {
+      "kic": 5191975,
+      "reused_repilot": true,
+      "archive_products": 14,
+      "sha256": "04c5a7e7f31df1fe9b530c6cd96b13f612411c3066bb84e4ff667b5b3b30134c"
+    },
+    {
+      "kic": 5209632,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "6a9cdf4823754ad967a8cb35c67db3670cf1e694219c55a2d9f4cf0b59576214"
+    },
+    {
+      "kic": 5255285,
+      "reused_repilot": false,
+      "archive_products": 13,
+      "sha256": "4f603971e3d1962d5755b31e63e1c2d3784b1a60a3b97c4d56fb861a38671338"
+    },
+    {
+      "kic": 5288230,
+      "reused_repilot": true,
+      "archive_products": 14,
+      "sha256": "9c7f87e6907b8f29cfc4973be072150ee3e02fda3041b5536328f3cb398cfebf"
+    },
+    {
+      "kic": 5299313,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "154586a3783b7299b780e331eb85112733002a3a9456bb5d6d3479ece5133a9e"
+    },
+    {
+      "kic": 5353395,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "a58676524270152c18837575577bc3e9716fb4c07d6ab41ca2b8a17429234876"
+    },
+    {
+      "kic": 5427524,
+      "reused_repilot": false,
+      "archive_products": 14,
+      "sha256": "a3cc1c3ce4eb0b953640b5f1935ca4361b2ee42ee21061e2daaa7e88b0eb4329"
+    },
+    {
+      "kic": 5535635,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "acb47fabda235830246d898cb4be5f10773b07dc6733551a0fe66945a5bbbf4b"
+    },
+    {
+      "kic": 5683718,
+      "reused_repilot": false,
+      "archive_products": 13,
+      "sha256": "6d59286b25c51ad523f963a2949be5751a24e0e0f827804c8cec29ec93ce0ef6"
+    },
+    {
+      "kic": 5685194,
+      "reused_repilot": false,
+      "archive_products": 13,
+      "sha256": "04d178a8fc416e6376994e0fb0fff894474e56944f548e696a26ff6d02dbca7d"
+    },
+    {
+      "kic": 5737016,
+      "reused_repilot": false,
+      "archive_products": 18,
+      "sha256": "206c16b2f8f4395d9c85c0ff2ca0b647a42b61e3131cb549905966756ede22b5"
+    },
+    {
+      "kic": 5787977,
+      "reused_repilot": true,
+      "archive_products": 18,
+      "sha256": "e23fcd6d7523b6304ca93b16aedb9a6463ab09f6fcc2e1a53a4f26ea75b466d3"
+    },
+    {
+      "kic": 5793093,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "45e00b026275dd812f67adc6a4d4d3a78c70566ac8192605ca9bf78af3b8dba4"
+    },
+    {
+      "kic": 5820888,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "854ebeb76401b2ee8a866bf3e67fe288277c46cb1ecc5b5d52cfd4c42cdedee7"
+    },
+    {
+      "kic": 5821875,
+      "reused_repilot": true,
+      "archive_products": 17,
+      "sha256": "b187311adf04d0a85047db5345871b456f723fd0b72f5dd4480aef6543beae46"
+    },
+    {
+      "kic": 5858804,
+      "reused_repilot": false,
+      "archive_products": 13,
+      "sha256": "64db55a066a7edcc7bdabb5b2cd12575be0615d1d793143cf659f47b810f820f"
+    },
+    {
+      "kic": 5871790,
+      "reused_repilot": true,
+      "archive_products": 17,
+      "sha256": "03d2ab2cbcadf9a7fb97df0ca754bca66164c4cf70aa32e761d45ba4ed04b7b3"
+    },
+    {
+      "kic": 5893398,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "7d6d63328270308fe4fc7d4a5e07ba22563c548c95b892bf57cde62a1ce73e89"
+    },
+    {
+      "kic": 5905048,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "f8b45dfa24e95c14ce768d65e117378b9d8490c8975f08fbc166c5b69396b4e7"
+    },
+    {
+      "kic": 5906690,
+      "reused_repilot": true,
+      "archive_products": 17,
+      "sha256": "1e1f08fc24c8438caeb8009cda347da842f2552ecfbc3d562fc728d74679c0e3"
+    },
+    {
+      "kic": 5951649,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "a09899f129ad86bb3e42743064b19201ec35b1da6e7750afb58216c2da821af0"
+    },
+    {
+      "kic": 5952853,
+      "reused_repilot": false,
+      "archive_products": 18,
+      "sha256": "e08fad19c7c561f69ad1a3033846037522654886d482f7851727bac43b3ce317"
+    },
+    {
+      "kic": 6102172,
+      "reused_repilot": false,
+      "archive_products": 13,
+      "sha256": "fa2359b0ea64050a1d36294a27ec0dc8e75a74b83965781b93c69b20404bfb40"
+    },
+    {
+      "kic": 6138727,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "3dc7a764bd68611743f594964c1411eba37df3da7de276388dd84ed353a6f307"
+    },
+    {
+      "kic": 6265589,
+      "reused_repilot": false,
+      "archive_products": 13,
+      "sha256": "1bd7fa9351896b356de248efd3f6bb7cebc6239b181c622cee055a698abfd45d"
+    },
+    {
+      "kic": 6302902,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "206522496f1b82c784fcd787f0af564ef9ead561b58ec56638bf2f85d1b90a02"
+    },
+    {
+      "kic": 6312639,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "356edb2a887d74d5ec3dc6ece2b4f9327cfa300dd3f0a9566452680ca7637edb"
+    },
+    {
+      "kic": 6372065,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "e0d3c83e8a188c9d01a8e670c46eb9e435d4738738353a74533ef086b6c5ee57"
+    },
+    {
+      "kic": 6390261,
+      "reused_repilot": true,
+      "archive_products": 17,
+      "sha256": "6df20a5460f5d308ea372b382f74cc3033854ee87a8c7ea464997b4595a5c3c3"
+    },
+    {
+      "kic": 6526178,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "51b588d7058ac1d43e740632a44a1ba458e695372eabffc40e0bda9446b5a70c"
+    },
+    {
+      "kic": 6545018,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "c73ea7aada3dfaf567dbee4e089974090bec9c9b5fddafb6cd2f4cf5f04fe211"
+    },
+    {
+      "kic": 6665116,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "4ce3a6ed438f23e41a3dcac1fe6a7bc007c049b6918d29a986d854d96d791af3"
+    },
+    {
+      "kic": 6780263,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "e47e35cd4492fc419019f8b11f1e7fb9c60c05594bb5624512385c12516ec0b4"
+    },
+    {
+      "kic": 6803785,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "3ee062d63b83852a1b790daad6a9fbd1671a263b1f99dfbef0a3688164fc96aa"
+    },
+    {
+      "kic": 6875460,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "e2bbc93605436861c87ba52a50ca7081d1c1120384c556f6f82f26205b5917bb"
+    },
+    {
+      "kic": 6935874,
+      "reused_repilot": false,
+      "archive_products": 18,
+      "sha256": "31076787eb467acc814b83cbee7da47a6223844711c9840bd178210ad55eeffa"
+    },
+    {
+      "kic": 6936106,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "9a5d3d47b33dc8c20d685934917349c10c6251a2e295efe9898954b2fd8d6bf7"
+    },
+    {
+      "kic": 6938264,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "f9be2b9f88eac9519d47064a33746779dea9496dcb787231691bc6b46a960cef"
+    },
+    {
+      "kic": 7190871,
+      "reused_repilot": true,
+      "archive_products": 17,
+      "sha256": "8c85e5c28649ef0016e8a4d3ee411dfb77132beb05f244f3a05f742f532f8df8"
+    },
+    {
+      "kic": 7283087,
+      "reused_repilot": true,
+      "archive_products": 17,
+      "sha256": "567e7610ffc93f6fb84857fa5ee2c86b6d88ac347410c8538ae8da55a45e74d5"
+    },
+    {
+      "kic": 7387045,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "60366f5aaa83e9f5471f7e3cd77226391e63a2d0f19907d4b3273e13c4665acf"
+    },
+    {
+      "kic": 7420600,
+      "reused_repilot": false,
+      "archive_products": 18,
+      "sha256": "1176a9de9f8104b811bfabb45cef163ca14952715b6aea8c62df119cae57eecb"
+    },
+    {
+      "kic": 7595906,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "2a01585184edfa8c4b196f01c6e58c34971e4e4e3bcc8c5915b380d51f395e9f"
+    },
+    {
+      "kic": 7596944,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "bdbe00afdea0596628283a2f4923b1f4990002f5628b4eba47fbdc2d75a17c55"
+    },
+    {
+      "kic": 7629033,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "96bb56b27df0e1d297e7a90ebac9dafc2a927259386e2923bbafbeda815e4675"
+    },
+    {
+      "kic": 7679090,
+      "reused_repilot": false,
+      "archive_products": 18,
+      "sha256": "ce7e01e833d4b153373c2a9803b547a61bf332b0f0fa3e7be3662f06e9e3b061"
+    },
+    {
+      "kic": 7698301,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "2072bd731605c72a557ef804c118dea7a1196f867d21717156ac28cd3580e22c"
+    },
+    {
+      "kic": 7702221,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "3ab694ac0f3c6f9fd7c709ac787a8c74495ac483f74ea9c66113b688dc68218a"
+    },
+    {
+      "kic": 7748789,
+      "reused_repilot": false,
+      "archive_products": 18,
+      "sha256": "b34e84f39ab8bddd4ea22416422857a33b2c19122b5602904c85476f2d6264b7"
+    },
+    {
+      "kic": 7902363,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "399411151f89fe71d4361ee692099a89b40c0567b2457077f4419f70b0fc2888"
+    },
+    {
+      "kic": 7906892,
+      "reused_repilot": false,
+      "archive_products": 18,
+      "sha256": "a4d520abe2cd16d7f7a4b3da9de92b07a72447669ce863fe591b9641837356aa"
+    },
+    {
+      "kic": 7976968,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "ca98f668ef0962de53cf539983c53355c0a1d22e961bd9d77bba09de3e2d62f8"
+    },
+    {
+      "kic": 8017288,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "eab2770e6dcc306288f57677b8345611c415e0a5a7df960544378f707840f3e3"
+    },
+    {
+      "kic": 8086589,
+      "reused_repilot": true,
+      "archive_products": 18,
+      "sha256": "582cdfc6db318a37eb781212d235687940366e9584a58d60b08be978f6446dfb"
+    },
+    {
+      "kic": 8095835,
+      "reused_repilot": false,
+      "archive_products": 9,
+      "sha256": "6f35b806a75f2c373cec7e7da36405c134cf20ed3a408055a48f7f05f904ca75"
+    },
+    {
+      "kic": 8171848,
+      "reused_repilot": false,
+      "archive_products": 9,
+      "sha256": "6898392fa09d8aa0f5d98771fb4cdbb1ad17d44547b8854fe5a3d9f505cc905d"
+    },
+    {
+      "kic": 8221960,
+      "reused_repilot": true,
+      "archive_products": 17,
+      "sha256": "cc2f988e1f13a103f2953cc7d995f3860777b7038edafe199a1e79ed74395a84"
+    },
+    {
+      "kic": 8232306,
+      "reused_repilot": false,
+      "archive_products": 18,
+      "sha256": "a8dce7a026780005441b28feb2b3941ed495f3d8853afbddd1f9a9fff493bf24"
+    },
+    {
+      "kic": 8235260,
+      "reused_repilot": false,
+      "archive_products": 18,
+      "sha256": "5c18c00e97e8dd27ab527245afd613840ecdaa1a5c9efe14c7b1dd2470e066f4"
+    },
+    {
+      "kic": 8241468,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "a68517982bf1012839d2b572a9ca4bafa2876e21015114937754ce48411bb2a3"
+    },
+    {
+      "kic": 8331290,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "64f6e54de09532ce7460c8a1e45a6ffa79e7f2964662b084c847f5e815f27b2a"
+    },
+    {
+      "kic": 8331644,
+      "reused_repilot": false,
+      "archive_products": 18,
+      "sha256": "96cbeddcbbde23fc5995f7b840358a1096a3dee4419b37ce966dd4e8d219e6eb"
+    },
+    {
+      "kic": 8358012,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "98ef1ba4978812d43fb8b5e3289f505d622cfcdcb59e454aa93c31cd363de9ff"
+    },
+    {
+      "kic": 8395626,
+      "reused_repilot": true,
+      "archive_products": 18,
+      "sha256": "c951ff3776c489b146e2f780ea32c58fb6a279e2df8b63997d6bbf61759fe9a4"
+    },
+    {
+      "kic": 8483140,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "d9ca70fb2b54e7da7d2f903f745d92d85811d3b3cc230c1a2998e9a37598b5c1"
+    },
+    {
+      "kic": 8490244,
+      "reused_repilot": false,
+      "archive_products": 18,
+      "sha256": "dd679b219ca0070bbd07ec0d7aa36260853c59d05088904a48c5631b9ecf35a5"
+    },
+    {
+      "kic": 8543546,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "03f3afeabf637cf042e8373f8076be065a2d2697c9b4e1e92e8be52b604ed151"
+    },
+    {
+      "kic": 8558932,
+      "reused_repilot": true,
+      "archive_products": 17,
+      "sha256": "47cb98398edc9df9dac7e65f5de38ebdf9ec9f22ba53a4d7eb54897d4edda366"
+    },
+    {
+      "kic": 8565716,
+      "reused_repilot": false,
+      "archive_products": 18,
+      "sha256": "92f6e6bedc24bef0170e1964e5cd672d47df8e3deacc421893f9c8f4d433bfc0"
+    },
+    {
+      "kic": 8607443,
+      "reused_repilot": true,
+      "archive_products": 17,
+      "sha256": "138d680d6709f5213741092ca056c3a639cc2ece6f3ec0d2509a28a187ee61cc"
+    },
+    {
+      "kic": 8673409,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "203b100d35f4ec3ed7d951fb99a9f123c5df8a88c569f56e8d9b6defad34b842"
+    },
+    {
+      "kic": 8674868,
+      "reused_repilot": true,
+      "archive_products": 17,
+      "sha256": "c4d01cf590b152935deb512c5af2b9dfd5b286305b7f32a53b508d6d92cbb4f0"
+    },
+    {
+      "kic": 8702424,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "988042def77b6f69a28ca89fd77af7a92a484c69bfc7e50999568daa676933a0"
+    },
+    {
+      "kic": 8742270,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "bef1f1ab1154dec6400f72d7ddec57b470b386baca4dc01d0b598bc738aad58b"
+    },
+    {
+      "kic": 8747047,
+      "reused_repilot": true,
+      "archive_products": 18,
+      "sha256": "01ff6b0caa441d574963666ad1ca0a667ff695f7c8af2102a2cf29b38025890f"
+    },
+    {
+      "kic": 8753961,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "61bdc68032118d26aee03c1394a2c87a3cebed1b3d0ed568a6594c3916d346c6"
+    },
+    {
+      "kic": 8878085,
+      "reused_repilot": false,
+      "archive_products": 4,
+      "sha256": "791ead76a5ae9685a2a97c5777710aa790d12edc707343381ffb2720971b2a3a"
+    },
+    {
+      "kic": 8974977,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "5fe463b2b3cc6b94570936014716fe9ce857d78d3bb0838d296b1abb30e320cd"
+    },
+    {
+      "kic": 9028487,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "4deec21cc9041867bfacae7fdc23bf8017582bdcf195da8c4a86f91729f15f9a"
+    },
+    {
+      "kic": 9159012,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "b39798b7bb070f5c4b258d92f77afa95beeda26f255f2e6ff24913fc7a869849"
+    },
+    {
+      "kic": 9245879,
+      "reused_repilot": false,
+      "archive_products": 18,
+      "sha256": "38e6a0a8eb329f8e7496b60e4d15a0318fe285ec433f928d62d55ba5c82e1bc9"
+    },
+    {
+      "kic": 9291754,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "28801f20be67601a2567650849233a395aab13544ad962044ba438730cb03823"
+    },
+    {
+      "kic": 9300181,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "4a371219f02192afa52c8c6edcb18f9503f0b59f6f077f343c812e7a5626a00a"
+    },
+    {
+      "kic": 9329389,
+      "reused_repilot": true,
+      "archive_products": 16,
+      "sha256": "14cff15e8c4ccb3edbcd6e593b4dc69c5815885b91c77124a5a0f31041e05a6c"
+    },
+    {
+      "kic": 9406659,
+      "reused_repilot": false,
+      "archive_products": 18,
+      "sha256": "800950520ab7bb3247c0c2ed072565fe37f23245dc95f37ab0b1cd10cebab6b1"
+    },
+    {
+      "kic": 9410349,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "a14edabb6cd613d47de03a5f4a2eaf9d6cab614dc3251f0b50246ae91be0cfdc"
+    },
+    {
+      "kic": 9449447,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "ddf9e06e457c21abbed1cdf61cd28a338cf1ed6c8944a1a2760945f08ed24986"
+    },
+    {
+      "kic": 9450529,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "b2b99aa880e565691710f9f99efdb161c9a6d007173286cdf053f66e195ff6c9"
+    },
+    {
+      "kic": 9489186,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "7f40578668b79d31d5a1f3ce4d83b2438cf51e0942d5d68800a93e985ff4489f"
+    },
+    {
+      "kic": 9508665,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "daa1d4c2d97c057eb94f540809ea421ed4788761bd00d8fda7f5c3adfe775618"
+    },
+    {
+      "kic": 9550035,
+      "reused_repilot": false,
+      "archive_products": 18,
+      "sha256": "9a10c98b69238088d85f3c00f8fb9f27f52eef67972a0c10b057827351087073"
+    },
+    {
+      "kic": 9612139,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "62b80d09391c1fcd50f3472a3331e64add5a2df58a70fdae8bcaec85d09ee4ee"
+    },
+    {
+      "kic": 9652261,
+      "reused_repilot": false,
+      "archive_products": 18,
+      "sha256": "5cb798d05f4cb42fe202358755958de815e273381dedc9f98eba428c8a99975d"
+    },
+    {
+      "kic": 9716176,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "9273521ec01b8094ad4af531e9de946ff11c70b2afd1b18e5a2a06116f26b303"
+    },
+    {
+      "kic": 9775280,
+      "reused_repilot": true,
+      "archive_products": 17,
+      "sha256": "9f5c6f62b6d5a9a5117401fb500aa6a3a09b5c3a020afcca8ac090cbc8c87339"
+    },
+    {
+      "kic": 9872273,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "9bb04d7cdd7dca70a1f7a44df822251fc225e469e85b56bc695c96fd63c3be23"
+    },
+    {
+      "kic": 9892560,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "8f942192e2f5fd18b5f5934c3d73a488811fd35e5eeaed8238b489e245d96fe5"
+    },
+    {
+      "kic": 9994397,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "002875ab5dce0dd419ad6fc70c8d666fbc58f3a1e4d19ba06dbad0ae8cbee86d"
+    },
+    {
+      "kic": 10005151,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "4ec780fb407eea88f75148750c3f7872dddf26048828b4de3b8ed6ea90a297b9"
+    },
+    {
+      "kic": 10017240,
+      "reused_repilot": false,
+      "archive_products": 18,
+      "sha256": "bbd3bb8af94529d4197519debc1a13f7d197f9525b66eb5d5db00336aee62061"
+    },
+    {
+      "kic": 10054396,
+      "reused_repilot": false,
+      "archive_products": 18,
+      "sha256": "f75a2f1449d2cb8ebff526a4caeaafa1eeac8736ed34b7a5034996c7b1e7e64e"
+    },
+    {
+      "kic": 10071059,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "5f0faefa340d5da34e670e1e05fefcb925991607dccf381e4add34102e46eb75"
+    },
+    {
+      "kic": 10083606,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "c3ddb85b9020f3b205fa640a0c409dd4e177fa85936bebb0073c0192afaf7eb7"
+    },
+    {
+      "kic": 10122162,
+      "reused_repilot": false,
+      "archive_products": 16,
+      "sha256": "f1972ae80c9616e74f67861c00063e7e6bb7fcdf0839523b7bab3c947c23b0c1"
+    },
+    {
+      "kic": 10135493,
+      "reused_repilot": false,
+      "archive_products": 18,
+      "sha256": "fc62cba3cffc0d645c6e8f1085348c95f3f7032ad46a2ee06aed8af187907731"
+    },
+    {
+      "kic": 10140662,
+      "reused_repilot": true,
+      "archive_products": 17,
+      "sha256": "b571d5f598d92ae7613715d1a495c0b6bf9d1d9578dacd191dbe26ff343cc6a8"
+    },
+    {
+      "kic": 10157371,
+      "reused_repilot": false,
+      "archive_products": 14,
+      "sha256": "81fe5c212e0eab6e1f823de1d32073060aaf43ccb9f52118739eeff65248885c"
+    },
+    {
+      "kic": 10274244,
+      "reused_repilot": false,
+      "archive_products": 18,
+      "sha256": "375029462e2fa9c35babf0a1ea331d0588e5eb46928feb2f2ac284b8b3c00cef"
+    },
+    {
+      "kic": 10294613,
+      "reused_repilot": false,
+      "archive_products": 14,
+      "sha256": "45e34a20f018ae7b6dcfe72b9e50f10c7b045ebb2f4f066dcd759f318f3d32e6"
+    },
+    {
+      "kic": 10322400,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "583e8c9fa3e24d5e8a42a31d55e85d6bad84f28da513156a8b547997db9c5cb8"
+    },
+    {
+      "kic": 10336951,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "5e52a99f760f85ad6dd028b30c15146ff4a94c73b461fdb314be41776462fb0c"
+    },
+    {
+      "kic": 10384744,
+      "reused_repilot": true,
+      "archive_products": 17,
+      "sha256": "602afe9cde484cc8488aed66db43c0601bf5e13b5d5dddc0b61055dd24ec8120"
+    },
+    {
+      "kic": 10394581,
+      "reused_repilot": false,
+      "archive_products": 18,
+      "sha256": "3037db13c0d05bdfa94c8a56738ebc93920f86c0c7aa41c489fc6984e6e51af4"
+    },
+    {
+      "kic": 10647165,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "093f25f67240095b697396f348c526b8bab9f888253a0a1aac70c533815048bc"
+    },
+    {
+      "kic": 10665247,
+      "reused_repilot": true,
+      "archive_products": 17,
+      "sha256": "e2178920c93f035955d318494ba788337d195d3d270134e3a121600ffd544206"
+    },
+    {
+      "kic": 10666592,
+      "reused_repilot": false,
+      "archive_products": 18,
+      "sha256": "8d103341d466a39f22bb043a6e0cdc46ff76fe22e035b70691e5d144cccb2062"
+    },
+    {
+      "kic": 10718791,
+      "reused_repilot": false,
+      "archive_products": 14,
+      "sha256": "98618a82a44bdbaf7fdab6843b07ca5a110a3ed71ce735488d41046cc9389cef"
+    },
+    {
+      "kic": 10803099,
+      "reused_repilot": false,
+      "archive_products": 18,
+      "sha256": "4aa871a1c7ed12eb67e4d4d4ff9b3bbe7018209ef0357f2582aa8caaf053eeb3"
+    },
+    {
+      "kic": 10877632,
+      "reused_repilot": false,
+      "archive_products": 14,
+      "sha256": "7a4257df1e06d3af7c3e4f0c549d2cdc470fcb95b89ba5ab3c791db87b8b2d13"
+    },
+    {
+      "kic": 10904751,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "d4b4980570cf477ebf9fcf84ff6c9f6121d6b4d6de700a0c801a010417b21cc4"
+    },
+    {
+      "kic": 10914096,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "a3f2a971630f8e626bbbeb5d0bafeede06090680b1c2ea42216d0e6fe185938a"
+    },
+    {
+      "kic": 10972639,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "dc6d8964c17f9378d2e86fa13bbec39cdf832fc90f275ac408ab578ede352da8"
+    },
+    {
+      "kic": 11046434,
+      "reused_repilot": false,
+      "archive_products": 14,
+      "sha256": "8f4f0a5dcd0d31773a98624d32ee06f1e9416f3c1555ca55c890f11348add294"
+    },
+    {
+      "kic": 11081036,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "ce3e912aee4b0e2a2292664072ccf41af9afcf2895ce3732955ff4aeb6827361"
+    },
+    {
+      "kic": 11081845,
+      "reused_repilot": true,
+      "archive_products": 17,
+      "sha256": "c502f32b2abf05344707e2b805c2aef256d821c11a7a33a2ed7c2bc2ed23405a"
+    },
+    {
+      "kic": 11100527,
+      "reused_repilot": false,
+      "archive_products": 14,
+      "sha256": "48aba608a28d58f461779b1f477610bd04cd95d7474c9c871c706172f9be0c4c"
+    },
+    {
+      "kic": 11129596,
+      "reused_repilot": false,
+      "archive_products": 14,
+      "sha256": "8125f939317635ef48216d105462f1d6256f682a4e5253782e260ff94e61512a"
+    },
+    {
+      "kic": 11175626,
+      "reused_repilot": true,
+      "archive_products": 17,
+      "sha256": "d26b5fa189f2cd5db12f0beecc140e358b0c8fa4095b1618c5febb4af5ed183f"
+    },
+    {
+      "kic": 11457640,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "1b16827fdcd9471a0820b5793f7c59947fbd218c64ad828e9c5ab6f7bc8d00c9"
+    },
+    {
+      "kic": 11494709,
+      "reused_repilot": false,
+      "archive_products": 14,
+      "sha256": "963246b779d13d55e55a7ce9e6c798fcdf900160d484e9b28b44f8a2506ea193"
+    },
+    {
+      "kic": 11496000,
+      "reused_repilot": false,
+      "archive_products": 15,
+      "sha256": "1585ae0d67b9324b9e397dcebe27b268ce8e7cf9093e4e2e9ffacb345021fe38"
+    },
+    {
+      "kic": 11516160,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "51bcbcff5d256ff27c76eb594aa06143c3a0cd3a71d3b2e00e67408ed9c3a8e0"
+    },
+    {
+      "kic": 11808347,
+      "reused_repilot": false,
+      "archive_products": 18,
+      "sha256": "ade350ae96965940749e65a1273f6b946d6e70a89cf2d1a7d8940f770e26fb16"
+    },
+    {
+      "kic": 12070394,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "b14c1e9d4cf07848911ae7ab0fa7a420ae28f3760d09cdec00d962536db7c6bc"
+    },
+    {
+      "kic": 12317131,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "203b074d4fa0bcaf661fbf229eed507560c79cc461b2abf2baa12f5f0efb6919"
+    },
+    {
+      "kic": 12353043,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "a1f7d155ab57470eee0b89e120a5ad73a9fe77c31591aba5729f691e740de0b9"
+    },
+    {
+      "kic": 12507748,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "0e7875e7183d8bb4feb12e073fcd685e3f6f037f4f295e8c27dfc5d3aaced113"
+    },
+    {
+      "kic": 12734905,
+      "reused_repilot": false,
+      "archive_products": 17,
+      "sha256": "eb2499d06d8982cf0a2524599f7a32828378c89c0863bb765fbf6aac0debe820"
+    }
+  ],
+  "state": "unsealed_partial",
+  "coverage_note": "Fewer than eight distinct quarterly Kepler long-cadence products cannot satisfy the eight-quarter requirement. Eight products alone do not prove eight quarters."
+}

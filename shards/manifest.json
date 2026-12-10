@@ -101,12 +101,15 @@
     {
       "id": "P1-CAL",
       "mission": "Kepler",
-      "scope": "500 calibration stars (96 KEP-01 pilot + next 404), 5% injected",
+      "scope": "500 frozen calibration targets, including 34 planted-signal trials",
       "target_stars": 500,
-      "status": "pending",
+      "status": "running",
       "receipt_sha256": null,
       "issue": "CAL-01",
-      "run_plan": "docs/runs/P1-CAL.md"
+      "run_plan": "docs/runs/P1-CAL.md",
+      "verified_unsealed_receipts": 170,
+      "checkpoint": "docs/reports/P1-CAL-checkpoints/0800-coverage-audit.json",
+      "checkpoint_sha256": "51929b410e0ad68cda58638f5e14805741958ff3bfd1c4b5cd753d034bae7f8a"
     },
     {
       "id": "P1-HOSTS",

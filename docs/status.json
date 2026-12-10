@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T07:05:24Z",
-  "valid_until": "2026-12-10T08:05:24Z",
+  "observed_at": "2026-12-10T08:04:33Z",
+  "valid_until": "2026-12-10T09:04:33Z",
   "state": "phase_1_readiness",
   "active_agents": 0,
   "metrics": {
@@ -48,6 +48,12 @@
     }
   ],
   "results": [
+    {
+      "title": "A coverage check caught short records during calibration",
+      "detail": "Checked 170 records so far. 1 cannot meet the minimum of eight observing quarters. Calibration is still running.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-checkpoints/0800-coverage-audit.md",
+      "at": "2026-12-10T08:04:33Z"
+    },
     {
       "title": "Twice as fast, and 4% instead of 92%",
       "detail": "With the new noise rule, a 32-star trial took 335 seconds per star (down from 673), and only 1 of 28 ordinary stars was flagged for a closer look (down from 92%). All 3 planted planets were found.",
@@ -97,7 +103,7 @@
       "at": "2026-12-10T01:31:00Z"
     },
     {
-      "title": "Why two glimpses don’t settle an orbit",
+      "title": "Why two glimpses don\u2019t settle an orbit",
       "detail": "Both search methods ran together on 35,850 measurements from one TESS star. Only two of the six predicted dips had nearby observations. This was a development test, not a benchmark recovery. See the chart, methods and receipts.",
       "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/PIPE-01/tess-combined-public.md",
       "at": "2026-12-10T00:00:00Z"
@@ -110,6 +116,11 @@
     }
   ],
   "plots": [
+    {
+      "title": "A coverage check caught short records during calibration",
+      "src": "plots/p1-cal-0800-coverage.png",
+      "caption": "Orange bars flag stars with too few archived light-curve products."
+    },
     {
       "title": "Noise makes one or two dips. Planets make every dip.",
       "src": "plots/ready01-consistency.png",
@@ -149,8 +160,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "Searching 500 Kepler stars to calibrate the improved search.",
-    "detail": "The search is now twice as fast and far harder to fool. On a 32-star trial, only 1 of 28 ordinary stars produced a signal worth a closer look, compared with nearly all of them before. This 500-star run measures how many real planets we catch and how often noise slips through. It should finish in about three hours.",
+    "title": "Checking how well the search works on 500 Kepler stars",
+    "detail": "We're adding practice planets to some brightness records to see what the search misses. A coverage check found a few stars with too few observing seasons; we'll account for those before drawing conclusions.",
     "started": "2026-12-10"
   },
   "bench": {
@@ -162,5 +173,11 @@
     "curves_calibrated": false,
     "phase2_plan_approved": false
   },
-  "circulars": []
+  "circulars": [],
+  "calibration_work": {
+    "unsealed_receipts_verified": 170,
+    "new_searches": 138,
+    "reused": 32,
+    "below_eight_archive_products": 1
+  }
 }
