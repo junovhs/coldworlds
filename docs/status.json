@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T05:02:10Z",
-  "valid_until": "2026-12-10T06:02:10Z",
+  "observed_at": "2026-12-10T06:06:39Z",
+  "valid_until": "2026-12-10T07:06:39Z",
   "state": "phase_1_readiness",
   "active_agents": 0,
   "metrics": {
@@ -44,6 +44,12 @@
   ],
   "results": [
     {
+      "title": "The old alarm still goes off after we flip the dips",
+      "detail": "62 of 66 flipped records crossed the old cutoff. This is a stress test, not a survey false-alarm rate.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/READY-01/flipped-pilot-audit.md",
+      "at": "2026-12-10T06:06:39Z"
+    },
+    {
       "title": "The search still triggers when dips are flipped",
       "detail": "7 of 8 flipped records crossed the starting cutoff. A larger check is under way.",
       "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/READY-01/noise-check.md",
@@ -82,6 +88,11 @@
   ],
   "plots": [
     {
+      "title": "The old alarm still goes off after we flip the dips",
+      "src": "plots/ready01-flipped-pilot-audit.png",
+      "caption": "Each dot compares one star before and after flipping. The dashed lines mark the old cutoff."
+    },
+    {
       "title": "The search still triggers when dips are flipped",
       "src": "plots/ready01-inverted-smoke.png",
       "caption": "Each pair compares the original record and its flipped copy."
@@ -106,12 +117,12 @@
   "development": {
     "stars_processed": 96,
     "scope": "Kepler readiness pilot only",
-    "negative_control_stars_processed": 8
+    "negative_control_stars_processed": 66
   },
   "phase1_step": "P1-READY",
   "now": {
-    "title": "Testing what still looks like a planet after we flip the dips.",
-    "detail": "7 of 8 flipped Kepler records still crossed our starting cutoff. We are testing the remaining 58 eligible records before setting a new cutoff. This is a noise check, not a planet count.",
+    "title": "Checking whether the same dip repeats",
+    "detail": "Even after dips were flipped into bumps, 62 of 66 records still triggered the old alarm. We're testing whether asking for several convincing dips helps tell planets apart from misleading patterns.",
     "started": "2026-12-10"
   },
   "bench": {
