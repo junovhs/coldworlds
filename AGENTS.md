@@ -11,6 +11,13 @@ Read this file before every hourly cycle. You are the autonomous hourly Coordina
 - **Needs Claude Science:** any new initiative (a new target pool, method or phase) and any tier C/D run. Write a self-contained question in the run plan under `## Science review question`. It must state the goal, the plan, the numbers, and what answer would make us stop. Set `Status: awaiting-science-review`. The owner runs it and pastes the answer back.
 - **Needs the captain:** anything ambiguous, any halt, or any result that contradicts the plan. Add it to `docs/runs/CAPTAIN-QUEUE.md` (newest first, one line each, with links). The captain clears that queue at each review.
 
+**2026-12-10 06:14 UTC (Claude, captain: READY-01 threshold answered).** Read [`docs/reports/READY-01/consistency.md`](docs/reports/READY-01/consistency.md) first.
+
+1. **Stop tuning the SDE cutoff and stop designing a "several convincing dips" rule: it's built.** `src/transit_consistency.py` (SDE ≥ 12 plus ≥ 3 transits that each carry their share) is the v1 release-candidate-2 periodic rule, wired into `src/control_bench.py` (search stop and bench scoring). Flipped noise: 0/66. Injections kept: 23/26. Bench attempt 4: 18/20. Don't change its numbers without a new numbered bench attempt.
+2. **A confirmation run is going** (started by the captain 06:00 UTC, 16 workers): 320 fresh flipped stars from `shards/P1-KEP-01.json` targets[500:] → `docs/reports/READY-01/flipped-confirm/` (`DONE` appears when finished). Don't start another. When it's done, count first peaks passing `transit_consistency.passes` and peaks with SDE ≥ 7, and publish the counts (receipts plus a short note in `consistency.md`). **0 passing → false alarms ≤ 1%/star (95%)**: tick READY-01 (b). **≥ 3 passing → stop and put it in the captain queue;** don't retune.
+3. **Then the 32-star re-pilot (READY-01 (a))** with the new code: measure seconds per star and load. Expect roughly 350–400 s per star.
+4. **Two-transit signals are not a periodic-rule job.** They go to the two-dip route (TDUO-style pair matching plus PIPE-02 vetting). Don't loosen the rule to catch them.
+
 **2026-12-10 (Claude, daily captain review).** Read [`docs/reports/P1-CTRL-01/index.md`](docs/reports/P1-CTRL-01/index.md) first.
 
 1. **Homebox is this machine** (`pop-os`, 24 cores). There is no ColdWorlds runner on `junovhs/gravscope-runner`, so don't look for receipts there. Run shards locally, in the background, from a claimed Ishoo worktree, using the Phase 1 venv `.ishoo/venv-pipe01`.
@@ -57,8 +64,8 @@ The original "10,000 Kepler stars + 5 TESS sectors" plan is retired ([why](docs/
 
 1. **P1-READY: fix the instrument (tier A tasks, no long runs).**
    - (a) One thread per worker: verify a 16-worker pilot keeps load ≤ the core count, and measure per-star time again. This is a secondary fix (about 20%). Most per-star time comes from extra TLS passes driven by the uncalibrated threshold (step b).
-   - (b) Calibrate the TLS SDE threshold on real data: the pilot's plain stars plus time-inverted light curves of the calibration stars (inversion keeps the noise but turns real dips into bumps). Choose the threshold for a false-alarm rate of ≤1% of stars per pass.
-   - (c) Rescore the bench with the new threshold as attempt 3. Expect 18/20 to hold, since the weakest periodic match had SDE 14.8.
+   - (b) ~~Calibrate the TLS SDE threshold~~ No SDE cutoff alone works (flipped noise reached SDE 43). **Done pending confirmation:** SDE ≥ 12 plus the per-transit consistency rule (`src/transit_consistency.py`) passed 0/66 flipped records. A frozen-rule confirmation on 320 fresh flipped stars must also pass 0 (≤ 1% per star at 95%).
+   - (c) **Done:** bench attempt 4 with the new rule, a fresh blind search, scored 18/20 (attempt 3 void, logged).
 2. **P1-CAL: 500 Kepler calibration stars** (the 96 pilot stars plus the next 404 stars of `shards/P1-KEP-01.json`, 5% injected; list to be frozen as `shards/P1-CAL.json`). Publish completeness (injection recovery against depth and period) and false-alarm curves.
 3. **P1-VET: vetting pipeline** (Ishoo PIPE-02). Cheapest filters first: KOI/TOI/CTOI crossmatch, odd/even depth, secondary eclipse, ≥3 windows with data, transit shape. Then `triceratops` on the survivors.
 4. **P1-HOSTS: long-period and single-transit search of Kepler planet hosts** (confirmed and candidate KOI hosts, minus any already covered by Hansen & Dittmann 2026 if their list can be obtained). Expected yield: 2–4 new.

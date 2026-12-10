@@ -1,5 +1,9 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-10T06:14Z — A noise filter that keeps the planets (captain)
+- No SDE cutoff alone separates noise from planets (flipped noise reached SDE 43). Adding a per-transit consistency rule (SDE ≥ 12 and ≥ 3 transits that each carry their share of the signal, `src/transit_consistency.py`) passed 0/66 flipped records and kept 23/26 found pilot injections; the 3 lost have only two transits. [Report](docs/reports/READY-01/consistency.md).
+- Bench attempt 4 (a fresh blind search with the rule): **18/20**, the same misses as attempt 2. Attempt 3 was a void look (old receipts lacked per-transit fields) and is logged. TLS passes per host fell from 4.9 to 3.1. A confirmation run of 320 fresh flipped stars with the rule frozen is under way. [Attempts](docs/reports/P1-CTRL-01/attempts.md).
+
 ## 2026-12-10T06:06:39Z — The old alarm still goes off after we flip the dips
 - Verified 58 more flipped runs: 62/66 crossed the old cutoff, versus 61/66 originals. No survey rate or recovery change. [Chart and paired receipts](docs/reports/READY-01/flipped-pilot-audit.md).
 
