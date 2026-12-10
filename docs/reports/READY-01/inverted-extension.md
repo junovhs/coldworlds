@@ -1,0 +1,3 @@
+# READY-01: extend the existing noise diagnostic
+
+Tier A instrument check, capped at 40 minutes. Eight stars in the first batch took 65.8–96.3 seconds per worker under eight-way load. Extend the same fixed one-pass TLS test to the remaining 58 eligible unmodified pilot targets, with at most 16 single-CPU workers. This is not a new target pool or search method: it reuses the 96-star pilot and the same flux reflection. Eligibility is at least eight usable products and 20,000 retained measurements; it was not based on score. The test measures first-pass exceedance only. The target remains 1% per star per pass; the small, reused sample is diagnostic, not adequate to certify the goal. No benchmark inspection or production settings change.

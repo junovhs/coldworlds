@@ -1,0 +1,86 @@
+{
+  "archive_id": 5820888,
+  "transform": "reflect_flattened_flux_about_median",
+  "segments": 17,
+  "periodic": {
+    "cadences": 64798,
+    "settings": {
+      "iterations": 1,
+      "stop_below_sde": 7.0,
+      "period_days": [
+        30,
+        1000
+      ],
+      "n_transits_min": 2,
+      "bin_days": 0.0208333,
+      "wotan": {
+        "method": "biweight",
+        "window_length": 3.0,
+        "break_tolerance": 0.5
+      },
+      "mask_width": "2x duration"
+    },
+    "versions": {
+      "wotan": "2.1.1",
+      "transitleastsquares": "2.3.0",
+      "lightkurve": "2.6.0"
+    },
+    "peaks": [
+      {
+        "iteration": 0,
+        "period_days": 445.08723658480153,
+        "epoch": 533.9292755445631,
+        "duration_days": 0.18610475586911956,
+        "depth": 0.9965504477524052,
+        "sde": 38.75977336649162,
+        "windows": [
+          {
+            "epoch": 533.9292755445631,
+            "cadences": 9
+          },
+          {
+            "epoch": 979.0165121293646,
+            "cadences": 9
+          },
+          {
+            "epoch": 1424.1037487141662,
+            "cadences": 9
+          }
+        ],
+        "vetting": {
+          "snr": 39.6475863,
+          "FAP": 8e-05,
+          "odd_even_mismatch": 1.458516,
+          "transit_count": 3.0,
+          "distinct_transit_count": 3.0,
+          "empty_transit_count": 0.0,
+          "rp_rs": 0.0528188,
+          "snr_pink_per_transit": [
+            49.3077411,
+            0.6213758,
+            34.7522437
+          ],
+          "depth_mean_odd": [
+            0.9999453,
+            4.5e-05
+          ],
+          "depth_mean_even": [
+            0.996299,
+            0.002455
+          ],
+          "transit_depths": [
+            0.9956581,
+            0.9999453,
+            0.9969398
+          ],
+          "snr_per_transit": [
+            39.985696,
+            0.5038995,
+            28.1820384
+          ]
+        }
+      }
+    ]
+  },
+  "runtime_s": 116.6
+}
