@@ -1,4 +1,5 @@
 """Scorer guards that would silently inflate the control-bench recovery rate."""
+import hashlib
 import json
 import tempfile
 import unittest
@@ -31,14 +32,40 @@ class ScoreControlTests(unittest.TestCase):
         one = receipt(sde=None, coverage=((120.0, 200.0),), events=dip)
         self.assertEqual(score_control(ROW, one)["recovered_by"], "single_dip")
 
+    def test_two_dips_at_the_same_transit_are_not_paired_dips(self):
+        same = receipt(sde=None, events=[{"epoch": 150.05, "snr": 9.0}, {"epoch": 150.07, "snr": 9.0}])
+        self.assertFalse(score_control(ROW, same)["recovered"])
+        apart = receipt(sde=None, events=[{"epoch": 150.05, "snr": 9.0}, {"epoch": 250.02, "snr": 9.0}])
+        self.assertEqual(score_control(ROW, apart)["recovered_by"], "paired_dips")
+
 
 class SealTests(unittest.TestCase):
+    def _dir(self, d, receipts):
+        d = Path(d)
+        (d / "inputs").write_text("{}")
+        seal = {"search_manifest_sha256": hashlib.sha256(b"{}").hexdigest(), "receipts": receipts, "failures": {}}
+        (d / "sealed.json").write_text(json.dumps(seal))
+        return d
+
     def test_receipt_edited_after_sealing_is_rejected(self):
         with tempfile.TemporaryDirectory() as d:
-            d = Path(d)
+            d = self._dir(d, {"kepler-1.json": "0" * 64})
             (d / "kepler-1.json").write_text("{}")
-            (d / "sealed.json").write_text(json.dumps({"receipts": {"kepler-1.json": "0" * 64}, "failures": {}}))
             with self.assertRaisesRegex(ValueError, "changed after sealing"):
+                run_score(d / "bench", d, d / "inputs", d / "targets")
+
+    def test_receipt_added_after_sealing_is_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = self._dir(d, {})
+            (d / "kepler-1.json").write_text("{}")
+            with self.assertRaisesRegex(ValueError, "added after sealing"):
+                run_score(d / "bench", d, d / "inputs", d / "targets")
+
+    def test_seal_from_a_different_manifest_is_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = self._dir(d, {})
+            (d / "inputs").write_text('{"other": 1}')
+            with self.assertRaisesRegex(ValueError, "not made from this search manifest"):
                 run_score(d / "bench", d, d / "inputs", d / "targets")
 
 

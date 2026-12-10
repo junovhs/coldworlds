@@ -246,13 +246,17 @@ def score_control(row, receipt):
     tol = max(half, 0.25)
     for seg in receipt["segments"]:
         for ev in seg.get("events", []):
-            if ev["snr"] >= DIP_SNR_MIN and any(abs(ev["epoch"] - e) <= tol for e in observed):
-                out["dip_matches"].append({"epoch": ev["epoch"], "snr": ev["snr"]})
+            if ev["snr"] < DIP_SNR_MIN:
+                continue
+            near = [e for e in observed if abs(ev["epoch"] - e) <= tol]
+            if near:
+                out["dip_matches"].append({"epoch": ev["epoch"], "snr": ev["snr"], "expected_epoch": near[0]})
+    distinct = len({d["expected_epoch"] for d in out["dip_matches"]})  # two dips at one transit are one transit
     if out["periodic_match"]:
         out["recovered_by"] = "periodic"
     elif len(observed) < 2 and out["dip_matches"]:
         out["recovered_by"] = "single_dip"   # TLS cannot see < 2 transits by construction
-    elif len(observed) >= 2 and len(out["dip_matches"]) >= 2:
+    elif len(observed) >= 2 and distinct >= 2:
         out["recovered_by"] = "paired_dips"
     else:
         out["recovered_by"] = None
@@ -262,9 +266,15 @@ def score_control(row, receipt):
 
 def run_score(bench_path, receipts_dir, inputs_path, targets_path):
     seal = json.loads((receipts_dir / "sealed.json").read_text())
+    if seal.get("search_manifest_sha256") != _digest(inputs_path):
+        raise ValueError("Seal was not made from this search manifest")
     for name, sha in seal["receipts"].items():
         if _digest(receipts_dir / name) != sha:
             raise ValueError(f"Receipt {name} changed after sealing")
+    unsealed = sorted(p.name for p in receipts_dir.glob("*.json") if p.name != "sealed.json"
+                      and p.name not in seal["receipts"])
+    if unsealed:
+        raise ValueError(f"Receipts added after sealing: {unsealed}")
     bench = json.loads(Path(bench_path).read_text())
     inputs = json.loads(Path(inputs_path).read_text())
     if inputs["benchmark_sha256"] != _digest(bench_path):
@@ -278,7 +288,7 @@ def run_score(bench_path, receipts_dir, inputs_path, targets_path):
     for i, row in enumerate(bench["controls"]):
         mission, aid = by_row[i]
         rp = receipts_dir / f"{mission.lower()}-{aid}.json"
-        if not rp.exists():
+        if rp.name not in seal["receipts"]:
             results.append({"pl_name": row["pl_name"], "host": f"{mission} {aid}", "recovered": False,
                             "recovered_by": None, "error": seal["failures"].get(f"{mission}-{aid}", "missing")})
             continue
