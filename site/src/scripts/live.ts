@@ -4,7 +4,7 @@ import type { BenchPlanet, Live, Score, Status } from "../lib/view";
 import detectionBar from "../assets/detection-bar.svg?raw";
 
 const FIGURES = { "P1-READY": detectionBar };
-import { RAW, ago, parseLedger, renderCounters, renderGate, renderGrid, renderLedgerFull, renderLedgerList, renderFocus, renderLive, renderNow, renderPipe } from "../lib/view";
+import { RAW, ago, parseLedger, renderCounters, renderGate, renderGrid, renderLedgerFull, renderLedgerList, renderResearchFigures, renderFocus, renderLive, renderNow, renderPipe } from "../lib/view";
 
 const REFRESH_MS = 3 * 60 * 1000;
 const LIVE_MS = 30 * 1000;   // the feed itself changes at most every 2 minutes
@@ -79,8 +79,12 @@ export function boot() {
 
 export function bootNotebook() {
   async function refresh() {
-    const md = await getText([`${RAW}/RESEARCH_LEDGER.md`]);
+    const [md, status] = await Promise.all([
+      getText([`${RAW}/RESEARCH_LEDGER.md`]),
+      getJson<Status>([`${RAW}/docs/status.json`, "/status.json"]),
+    ]);
     if (md) set("ledger-full", renderLedgerFull(parseLedger(md)));
+    if (Array.isArray(status?.plots)) set("research-figures", renderResearchFigures(status.plots));
   }
   refresh();
   setInterval(() => { if (!document.hidden) refresh(); }, REFRESH_MS);

@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T08:58:54Z",
-  "valid_until": "2026-12-10T09:58:54Z",
+  "observed_at": "2026-12-10T10:02:50Z",
+  "valid_until": "2026-12-10T11:02:50Z",
   "state": "phase_1_readiness",
   "active_agents": 0,
   "metrics": {
@@ -48,6 +48,12 @@
     }
   ],
   "results": [
+    {
+      "title": "The years Kepler wasn\u2019t looking",
+      "detail": "We\u2019ve checked 479 of 500 brightness records. A new side-by-side chart shows why a record spanning years can still miss most chances to see a planet cross its star.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-checkpoints/1000-coverage-gaps.md",
+      "at": "2026-12-10T10:02:50Z"
+    },
     {
       "title": "Years apart doesn\u2019t mean years of coverage",
       "detail": "We checked 309 of the 500 star records. One practice planet is in a record with only four observing quarters, half the minimum. We\u2019ll show how that gap affects the final score.",
@@ -123,6 +129,11 @@
   ],
   "plots": [
     {
+      "title": "The years Kepler wasn\u2019t looking",
+      "src": "plots/p1-cal-1000-gaps.png",
+      "caption": "Usable brightness measurements for two Kepler stars. The lower record has four observing quarters; the upper record has all eighteen. Blank intervals can hide planetary transits."
+    },
+    {
       "title": "Years apart doesn\u2019t mean years of coverage",
       "src": "plots/p1-cal-0900-quarters.png",
       "caption": "Distinct Kepler observing quarters with usable data. One record falls below eight quarters and contains a practice planet. This chart measures coverage, not recovered planets."
@@ -172,7 +183,7 @@
   "phase1_step": "P1-CAL",
   "now": {
     "title": "Measuring how many practice planets the search finds",
-    "detail": "We've checked 309 of the 500 star records. One practice planet has too little observing coverage for the eight-quarter minimum. We'll show the results with and without that record.",
+    "detail": "We\u2019ve checked 479 of the 500 brightness records so far. The search is still running, and the results are not ready yet. Compare years of Kepler observations in the lab notebook.",
     "started": "2026-12-10"
   },
   "bench": {
@@ -186,8 +197,8 @@
   },
   "circulars": [],
   "calibration_work": {
-    "unsealed_receipts_verified": 309,
-    "new_searches": 277,
+    "unsealed_receipts_verified": 479,
+    "new_searches": 447,
     "reused": 32,
     "below_eight_distinct_quarters": 1,
     "below_eight_with_planted_signal": 1

@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-10T10:02:50Z — The years Kepler wasn’t looking
+- Verified 479 of 500 unsealed records. A chart compares four observing quarters with eighteen; one record remains below the eight-quarter minimum. [Chart and coverage audit](docs/reports/P1-CAL-checkpoints/1000-coverage-gaps.md).
+
 ## 2026-12-10T08:58:54Z — Years apart doesn’t mean years of coverage
 - Verified 309 unsealed calibration receipts. Distinct Kepler quarters confirmed that one planted-signal record (Q2/6/10/14) falls below eight. No recovery result yet. [Chart and target audit](docs/reports/P1-CAL-checkpoints/0900-quarter-audit.md).
 

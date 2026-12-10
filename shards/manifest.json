@@ -107,9 +107,9 @@
       "receipt_sha256": null,
       "issue": "CAL-01",
       "run_plan": "docs/runs/P1-CAL.md",
-      "verified_unsealed_receipts": 309,
-      "checkpoint": "docs/reports/P1-CAL-checkpoints/0900-quarter-audit.json",
-      "checkpoint_sha256": "e176a5a9f1a4e049d95a6cb4b3a457f7b357c2772c29ab12b0d7442ead841116"
+      "verified_unsealed_receipts": 479,
+      "checkpoint": "docs/reports/P1-CAL-checkpoints/1000-quarter-audit.json",
+      "checkpoint_sha256": "556a2f0defe015fb8a8ca2809bc49d60111269c2d82a5d4cd01341a146c4e793"
     },
     {
       "id": "P1-HOSTS",
