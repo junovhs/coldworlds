@@ -1,0 +1,1542 @@
+{
+  "verified_at": "2026-12-10T03:57:58.027682+00:00",
+  "pilot_manifest_sha256": "28e5e4ea3327934aa6bca9f58458eb4ba57b888b101e142be88fbd13cbc462a9",
+  "pilot_log_sha256": "7fe8b11d94cad9c9ddcbcc4a165c45ef820c47f6cc01ca0d5ea5438baeccab7d",
+  "first_pass_flagged_at_7": 61,
+  "all_six_passes": 53,
+  "inverted_smoke_targets": [
+    11129596,
+    4677674,
+    8702424,
+    6665116,
+    5893398,
+    5535635,
+    10054396,
+    5952853
+  ],
+  "stars": [
+    {
+      "id": 2285835,
+      "receipt_sha256": "ea501fe8c8ab295f5fc3303deb0d64f94b4d8f445083c1eb3e3a019e596d6533",
+      "cadences": 64794,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        54.35329260788011,
+        11.906408957842729,
+        10.419023925828583,
+        9.299662629036831,
+        7.3209551906674895,
+        7.584023899817662
+      ],
+      "injected": true,
+      "runtime_s": 857.1
+    },
+    {
+      "id": 3097891,
+      "receipt_sha256": "2b6919c7361009e7ffdf3eb4ae38dd73fdca04dedfa0aad49e124920171d0890",
+      "cadences": 54966,
+      "n_segments": 14,
+      "quarter_products": 14,
+      "scores": [
+        20.152902286640323,
+        16.476005851174932,
+        9.001434260230376,
+        12.460533705295544,
+        8.310730808805438,
+        8.322998030280596
+      ],
+      "injected": false,
+      "runtime_s": 659.9
+    },
+    {
+      "id": 3117123,
+      "receipt_sha256": "a10890900361d0f54b5a672a9d30d0b57bab4f695216103beb26992753cc3432",
+      "cadences": 64796,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        15.447208168778047,
+        8.182411471901895,
+        8.35087530491034,
+        7.536468222784252,
+        6.8469013891039285
+      ],
+      "injected": false,
+      "runtime_s": 783.7
+    },
+    {
+      "id": 3120742,
+      "receipt_sha256": "63baa3c5184291d235d5cdc10131eba93cc61d652f0f554887a7e642e690137b",
+      "cadences": 64795,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        18.0149274744962,
+        18.098977868064974,
+        17.514727482869702,
+        17.35399313790377,
+        17.827260462167914,
+        16.823380613139808
+      ],
+      "injected": true,
+      "runtime_s": 1239.9
+    },
+    {
+      "id": 3230640,
+      "receipt_sha256": "6dba004f9856d61e32cb7a40ee68534f1121ecbb6115d4bc5f842a3f838df382",
+      "cadences": 64794,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        9.82941871212044,
+        9.750811789218945,
+        7.3210087005802675,
+        7.078724734113743,
+        6.7805567622751965
+      ],
+      "injected": false,
+      "runtime_s": 693.1
+    },
+    {
+      "id": 3337693,
+      "receipt_sha256": "75df72efcad6eef167f80d3b04d762fd307b06f515ea27e2efeb6ca4924386b4",
+      "cadences": 65263,
+      "n_segments": 18,
+      "quarter_products": 18,
+      "scores": [
+        13.04757566593444,
+        10.059279184884815,
+        8.435587866319608,
+        8.245817773010751,
+        7.687065745078028,
+        5.773452957575437
+      ],
+      "injected": false,
+      "runtime_s": 763.6
+    },
+    {
+      "id": 3449994,
+      "receipt_sha256": "a490bb800526be2295f59734fd3bc7caee3c38f9d4c38922e2fd00d77c6ed41f",
+      "cadences": 64795,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        67.41070603680863,
+        10.852815598889904,
+        8.99146444458035,
+        7.749176780280473,
+        6.670245519792022
+      ],
+      "injected": true,
+      "runtime_s": 762.4
+    },
+    {
+      "id": 3455841,
+      "receipt_sha256": "7fa0d88fc4a77f12f5312a90bc125da4823ab28f43a832abb6f108fb348469cb",
+      "cadences": 51817,
+      "n_segments": 14,
+      "quarter_products": 14,
+      "scores": [
+        9.036713377201037,
+        6.7345070783781535
+      ],
+      "injected": false,
+      "runtime_s": 312.5
+    },
+    {
+      "id": 3534584,
+      "receipt_sha256": "7b91916a52010534c5e8514e3c07bacc40f97a483c4d569632b66e6ccb097b3d",
+      "cadences": 54971,
+      "n_segments": 14,
+      "quarter_products": 14,
+      "scores": [
+        17.796459755445035,
+        9.112123457371577,
+        7.989344710364162,
+        9.108204256801192,
+        7.703332977760116,
+        7.589537493745066
+      ],
+      "injected": false,
+      "runtime_s": 623.5
+    },
+    {
+      "id": 3553321,
+      "receipt_sha256": "c318fc7d6339ec5e5e5a208ea092de4955100d9a7bb10215fcdb55dced862de8",
+      "cadences": 51817,
+      "n_segments": 14,
+      "quarter_products": 14,
+      "scores": [
+        82.75050817951167,
+        5.436540981654299
+      ],
+      "injected": true,
+      "runtime_s": 321.7
+    },
+    {
+      "id": 3838956,
+      "receipt_sha256": "be80a4b8b60ef8b25f9db64d5e7483b98ee71c332443cabad08e44d5cbbef57b",
+      "cadences": 64799,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        14.985626302292282,
+        11.724362558977033,
+        7.5217897434431755,
+        8.307408319138469,
+        8.254629266076368,
+        7.842065089387908
+      ],
+      "injected": false,
+      "runtime_s": 807.1
+    },
+    {
+      "id": 3863928,
+      "receipt_sha256": "348d2f1db9c3d808641338a887848021fbff64cd119a5ece4fcec00282f4ed16",
+      "cadences": 51817,
+      "n_segments": 14,
+      "quarter_products": 14,
+      "scores": [
+        6.870566957494839
+      ],
+      "injected": false,
+      "runtime_s": 243.2
+    },
+    {
+      "id": 4245790,
+      "receipt_sha256": "86866c65adffe9abc9208ce0fb321518c581bf91ea168decbdbd824c019ef0de",
+      "cadences": 64792,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        12.139238413308073,
+        10.731205847688699,
+        10.297309612715924,
+        9.792133106942467,
+        8.674474305942198,
+        9.22556963068033
+      ],
+      "injected": false,
+      "runtime_s": 808.4
+    },
+    {
+      "id": 4650270,
+      "receipt_sha256": "a046b3c93cdcd02ded529a74ff1c9341a6a3f4269a546e91f462bbe473409e7d",
+      "cadences": 64794,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        12.319638607776044,
+        12.353956918207075,
+        12.63010102807346,
+        11.040390794794103,
+        10.488576322758897,
+        6.471797794525503
+      ],
+      "injected": false,
+      "runtime_s": 783.1
+    },
+    {
+      "id": 4677674,
+      "receipt_sha256": "ce04d48c1091d321177e2b328a555aacb2273a0921117223c477a5b3198a89d5",
+      "cadences": 63173,
+      "n_segments": 16,
+      "quarter_products": 16,
+      "scores": [
+        6.223796448152515
+      ],
+      "injected": false,
+      "runtime_s": 295.1
+    },
+    {
+      "id": 4813563,
+      "receipt_sha256": "80e6891f865a176cf19880a3b4ae4f79c8f77eed406603ced95d8e74cefce667",
+      "cadences": 50173,
+      "n_segments": 13,
+      "quarter_products": 13,
+      "scores": [
+        22.08190552121618,
+        9.089422527490681,
+        11.10487482985009,
+        9.110706133830735,
+        6.8341290747239105
+      ],
+      "injected": false,
+      "runtime_s": 575.8
+    },
+    {
+      "id": 4859338,
+      "receipt_sha256": "e7e9796fa8f543929a9624a51edfc662e726bb99743df31ea3928e9561f227a3",
+      "cadences": 65266,
+      "n_segments": 18,
+      "quarter_products": 18,
+      "scores": [
+        8.418291470429539,
+        6.9528887150877186
+      ],
+      "injected": false,
+      "runtime_s": 400.0
+    },
+    {
+      "id": 5079371,
+      "receipt_sha256": "ad0bce0e9bee22cc5af28797a11aa9a427441daadb53ee651b52db9ecf34daeb",
+      "cadences": 50642,
+      "n_segments": 14,
+      "quarter_products": 14,
+      "scores": [
+        7.769798128423155,
+        8.61491754691503,
+        7.215792468915682,
+        6.344538061237863
+      ],
+      "injected": false,
+      "runtime_s": 456.8
+    },
+    {
+      "id": 5083239,
+      "receipt_sha256": "cb49b6c70c6a1a53a0e5050910a48cef5a876ae5e541444678712444682f218e",
+      "cadences": 64792,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        11.768378437251998,
+        9.797002858560175,
+        9.813710141211306,
+        9.739888301172657,
+        10.124295024455153,
+        9.059919799051512
+      ],
+      "injected": false,
+      "runtime_s": 833.3
+    },
+    {
+      "id": 5255285,
+      "receipt_sha256": "c234d829d5be332aca0422e7f2df91f9e7535378f5ce135ac50b443d5be66559",
+      "cadences": 50173,
+      "n_segments": 13,
+      "quarter_products": 13,
+      "scores": [
+        15.276299996589632,
+        7.340449475279458,
+        7.619252870655248,
+        9.402644012477074,
+        7.062932666107013,
+        6.60643823641864
+      ],
+      "injected": false,
+      "runtime_s": 676.4
+    },
+    {
+      "id": 5353395,
+      "receipt_sha256": "1fdff4156de5ee08325e6406bf049a0c98b0ec85e7e1d295b7173f19629be701",
+      "cadences": 64794,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        7.730474064378341,
+        7.701696695322657,
+        7.688405137851492,
+        7.7352991015715125,
+        7.532171181144475,
+        8.659515963646378
+      ],
+      "injected": false,
+      "runtime_s": 854.9
+    },
+    {
+      "id": 5427524,
+      "receipt_sha256": "75d44229c19a8f9f4c40649e079eb7b890bfb2761953c2047b91def9839a95c3",
+      "cadences": 50642,
+      "n_segments": 14,
+      "quarter_products": 14,
+      "scores": [
+        7.697551965107696,
+        7.950425840291303,
+        7.652177698236003,
+        7.505692913541655,
+        7.063696230529666,
+        6.836855731080246
+      ],
+      "injected": true,
+      "runtime_s": 631.8
+    },
+    {
+      "id": 5535635,
+      "receipt_sha256": "ccee81d26c8f8539c128664189215217b0f44df4ea7eadff1f0f76299fd9c925",
+      "cadences": 64798,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        10.302869699229053,
+        7.323570972906119,
+        7.1142509355328185,
+        7.132344349131086,
+        7.109803351994282,
+        7.0748062385728705
+      ],
+      "injected": false,
+      "runtime_s": 773.3
+    },
+    {
+      "id": 5683718,
+      "receipt_sha256": "4916dacda5a79e71c5e5aa273e1129d7510aa9193f8822eda83d0786a1d13461",
+      "cadences": 50173,
+      "n_segments": 13,
+      "quarter_products": 13,
+      "scores": [
+        62.95708298000395,
+        11.057943655130973,
+        9.366298756851952,
+        9.030513855078414,
+        9.8284948526339,
+        8.064638845005536
+      ],
+      "injected": true,
+      "runtime_s": 654.5
+    },
+    {
+      "id": 5685194,
+      "receipt_sha256": "74af6681760cccf3d7ef78bb1004e423bfec90df1451c97614aaedc034982589",
+      "cadences": 50173,
+      "n_segments": 13,
+      "quarter_products": 13,
+      "scores": [
+        7.571500829499786,
+        7.369304135568352,
+        7.163808140219772,
+        7.501121118248393,
+        7.778993912791545,
+        6.665327268155589
+      ],
+      "injected": false,
+      "runtime_s": 655.5
+    },
+    {
+      "id": 5820888,
+      "receipt_sha256": "67d9735b69fd8b27b52f3e1a4ab4f575859e75c5628dd77abcfd2cc1f6a447cb",
+      "cadences": 64798,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        6.719371986392423
+      ],
+      "injected": false,
+      "runtime_s": 289.3
+    },
+    {
+      "id": 5858804,
+      "receipt_sha256": "6787af3342f8fe59cc595a1f139ed06372e85c7d3621e81f0c125d7e67a84d84",
+      "cadences": 50173,
+      "n_segments": 13,
+      "quarter_products": 13,
+      "scores": [
+        58.263867170945595,
+        10.77015632547653,
+        9.435581300888742,
+        8.364136131698338,
+        7.038686644091188,
+        6.834853779465559
+      ],
+      "injected": true,
+      "runtime_s": 649.7
+    },
+    {
+      "id": 5893398,
+      "receipt_sha256": "4bcdaf43005acdc5bb33381d9dc8c468cb2b020dd50313a73249fcb2dba855a7",
+      "cadences": 64797,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        11.860526512403977,
+        8.715986956690733,
+        7.620142447658463,
+        7.496383430016872,
+        6.465672182475785
+      ],
+      "injected": false,
+      "runtime_s": 755.6
+    },
+    {
+      "id": 5905048,
+      "receipt_sha256": "2a4853f0c65ca0f48c5b8aaa7514d38a43e0abfecd4f44ed545abc01257f4e7a",
+      "cadences": 64798,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        12.931675270804845,
+        10.981529093442159,
+        10.07551529959245,
+        6.062357164856196
+      ],
+      "injected": false,
+      "runtime_s": 632.3
+    },
+    {
+      "id": 5952853,
+      "receipt_sha256": "94c92152d8a8d2436703fbdc0da84d690c1b1a6e83e2047b4d7332135738343d",
+      "cadences": 65266,
+      "n_segments": 18,
+      "quarter_products": 18,
+      "scores": [
+        12.579743367808744,
+        9.308940882237295,
+        7.941164495635468,
+        7.6744425541328,
+        9.771868236502986,
+        8.68294864389936
+      ],
+      "injected": false,
+      "runtime_s": 769.2
+    },
+    {
+      "id": 6138727,
+      "receipt_sha256": "7516bdb1382847b19a89aa7fac98df2ce5fe6d8739c71530a03744dac2ce68bb",
+      "cadences": 64797,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        48.7804726136293,
+        12.817148166188387,
+        8.586484274999847,
+        6.45494521549997
+      ],
+      "injected": true,
+      "runtime_s": 601.5
+    },
+    {
+      "id": 6302902,
+      "receipt_sha256": "4eb2976a29b78c75abc3a46d9ac6844f5e1f9a80d5fdfcc1c2df1c62a8e2756b",
+      "cadences": 64797,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        50.771097491353366,
+        15.439944552032854,
+        11.379720304660074,
+        17.463303930885136,
+        10.696723779084287,
+        6.618410077004168
+      ],
+      "injected": true,
+      "runtime_s": 806.0
+    },
+    {
+      "id": 6312639,
+      "receipt_sha256": "0ea9ebb0ffc57221162791529cd8d5a4322ff69a22d45f36c5558632f1402bba",
+      "cadences": 64797,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        65.94644541222702,
+        8.05711848908707,
+        8.039212447976807,
+        9.414866397138052,
+        7.185279404304723,
+        7.328558496991302
+      ],
+      "injected": true,
+      "runtime_s": 829.5
+    },
+    {
+      "id": 6665116,
+      "receipt_sha256": "bd326f842b3a1bf30e4df7d50af3adfc9c66c401f899016be42604a1db73d571",
+      "cadences": 64794,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        11.848526304032019,
+        11.540931789118513,
+        9.389860433726051,
+        8.655924328530876,
+        8.37197086774309,
+        8.396217657342385
+      ],
+      "injected": false,
+      "runtime_s": 888.5
+    },
+    {
+      "id": 6780263,
+      "receipt_sha256": "e8e10e168ec1544e102bfc04ac79da4b0726aa42405220d24e9b1b843e51ca31",
+      "cadences": 64793,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        7.462611567510604,
+        7.72022491054389,
+        6.734591568149424
+      ],
+      "injected": false,
+      "runtime_s": 513.0
+    },
+    {
+      "id": 6803785,
+      "receipt_sha256": "d4e16f243baac70c196081b08d5e4902ae11263b32f2b1a86d73f1f161523780",
+      "cadences": 64797,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        10.247774256125217,
+        11.835884956144758,
+        11.2086468776311,
+        8.584653668549425,
+        8.462281297471653,
+        6.574191089197456
+      ],
+      "injected": false,
+      "runtime_s": 851.9
+    },
+    {
+      "id": 6875460,
+      "receipt_sha256": "bdeb480fb9ea6cac0ce668d4154820dc173393c632ea8458407b4defd2a60675",
+      "cadences": 64794,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        49.378854635039254,
+        17.441776618864562,
+        11.912690856708203,
+        11.69647258368343,
+        12.469910223860865,
+        11.270408239115591
+      ],
+      "injected": true,
+      "runtime_s": 817.5
+    },
+    {
+      "id": 6935874,
+      "receipt_sha256": "9805fda46c34a476de3dda114b0c3e4ee99faa64a710f04202ed7592b136156e",
+      "cadences": 65261,
+      "n_segments": 18,
+      "quarter_products": 18,
+      "scores": [
+        9.585475607948487,
+        8.666684138190806,
+        8.733855069676284,
+        8.8927545422459,
+        7.2329947799105945,
+        6.5030643107820465
+      ],
+      "injected": false,
+      "runtime_s": 735.9
+    },
+    {
+      "id": 7387045,
+      "receipt_sha256": "0d93da06c38b78bc12aa1995033f0cdaec40da55c362a6aa7e66229178a53bd6",
+      "cadences": 64796,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        9.759347468130025,
+        8.111057849070397,
+        9.608503734080605,
+        9.353252002217745,
+        8.385269753362197,
+        7.542579736272632
+      ],
+      "injected": false,
+      "runtime_s": 851.4
+    },
+    {
+      "id": 7420600,
+      "receipt_sha256": "fe0f616d3543e5e4e58eaa3f15b75526571230d7d37eabda2dab4f507534f621",
+      "cadences": 65261,
+      "n_segments": 18,
+      "quarter_products": 18,
+      "scores": [
+        8.985927964016343,
+        8.37628786249891,
+        7.315503203814046,
+        6.561618245618904
+      ],
+      "injected": false,
+      "runtime_s": 596.7
+    },
+    {
+      "id": 7596944,
+      "receipt_sha256": "7351a09c2b4ea20020ae33a955b3b169f445796c02061efa720bc338f6113784",
+      "cadences": 64792,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        35.58281155711502,
+        10.43056062942586,
+        8.776586635335665,
+        8.829935424302253,
+        8.695371487071712,
+        7.0805749574212475
+      ],
+      "injected": true,
+      "runtime_s": 817.7
+    },
+    {
+      "id": 7629033,
+      "receipt_sha256": "a2484a4aea3283a6b4fcb6ecc36bf7391fe57104871759229621b8d0b48c4b17",
+      "cadences": 64796,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        10.272554618339084,
+        10.142236567418044,
+        6.370683503613194
+      ],
+      "injected": false,
+      "runtime_s": 530.7
+    },
+    {
+      "id": 7679090,
+      "receipt_sha256": "cbfe6474064e3b72d0726a4ec1096e6f613102a8c0185f89bfeb9f92df0eb498",
+      "cadences": 65263,
+      "n_segments": 18,
+      "quarter_products": 18,
+      "scores": [
+        6.222625406562905
+      ],
+      "injected": false,
+      "runtime_s": 308.0
+    },
+    {
+      "id": 7698301,
+      "receipt_sha256": "2b259c1361e7b0e93a4e838ee2cfa5cd29fe26b5c70f2c5a8e8fc86c8c88cc04",
+      "cadences": 64796,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        9.166064006491215,
+        8.306985296314414,
+        7.309984084337131,
+        7.609364388385432,
+        6.666912263935508
+      ],
+      "injected": false,
+      "runtime_s": 724.8
+    },
+    {
+      "id": 7702221,
+      "receipt_sha256": "7c731f0cde302c1aafae15667a59bd32937043ef72cc73f61f971fe53894ad13",
+      "cadences": 64796,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        11.52789021080072,
+        7.363618401906543,
+        7.078128976957644,
+        6.870054219566944
+      ],
+      "injected": false,
+      "runtime_s": 540.1
+    },
+    {
+      "id": 7748789,
+      "receipt_sha256": "89daa515b086d1b0f680058104cca8050835c070ee1df04b67cb72da9000e11d",
+      "cadences": 65263,
+      "n_segments": 18,
+      "quarter_products": 18,
+      "scores": [
+        137.63296395494612,
+        11.52130844274307,
+        11.145402787851221,
+        10.060898663654507,
+        11.79488485841661,
+        7.812663838503544
+      ],
+      "injected": true,
+      "runtime_s": 819.5
+    },
+    {
+      "id": 7902363,
+      "receipt_sha256": "c4ab48f884552b4ffca97f817c3d88c65a4c726ec22807686c0c04e5a3e6dfd1",
+      "cadences": 64794,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        7.862310602530785,
+        7.688987742064915,
+        6.461943870981406
+      ],
+      "injected": true,
+      "runtime_s": 528.4
+    },
+    {
+      "id": 7906892,
+      "receipt_sha256": "a613621c8935b770c96abb47124ea2fd62f11a34bd32a7afa35f832ab748b25e",
+      "cadences": 65265,
+      "n_segments": 18,
+      "quarter_products": 18,
+      "scores": [
+        10.03828284956726,
+        9.140917283638009,
+        8.777782071873686,
+        7.561068576136069,
+        6.593486142265907
+      ],
+      "injected": false,
+      "runtime_s": 717.0
+    },
+    {
+      "id": 8171848,
+      "receipt_sha256": "d985c77a59a78570d4c61fee1e3b26e5e4bde02e28a9c1331672539d777a89fb",
+      "cadences": 33297,
+      "n_segments": 9,
+      "quarter_products": 9,
+      "scores": [
+        101.60242906451633,
+        10.461984890965761,
+        7.649472621595116,
+        8.967714574789102,
+        7.451177554599118,
+        7.459530414705718
+      ],
+      "injected": true,
+      "runtime_s": 504.2
+    },
+    {
+      "id": 8232306,
+      "receipt_sha256": "2f6c78eb7318fa275095b7846875a0c3887c22bc60075cd73adbaf22c8c11b8b",
+      "cadences": 65263,
+      "n_segments": 18,
+      "quarter_products": 18,
+      "scores": [
+        43.59910894398908,
+        10.32953654165569,
+        10.466569728166926,
+        11.422763097590538,
+        6.552626959835336
+      ],
+      "injected": true,
+      "runtime_s": 681.7
+    },
+    {
+      "id": 8235260,
+      "receipt_sha256": "4b19e8a4f01f4a940e2492fc51c0f197549442a20e4c81e5432dfb3c827534c1",
+      "cadences": 65263,
+      "n_segments": 18,
+      "quarter_products": 18,
+      "scores": [
+        7.67257472264634,
+        6.78245768489604
+      ],
+      "injected": false,
+      "runtime_s": 409.2
+    },
+    {
+      "id": 8241468,
+      "receipt_sha256": "2b605e52c103f05130081f4e26b4eb067ecce1b6264332b6a481a818592a9f0a",
+      "cadences": 64794,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        39.27725217905194,
+        11.669835087748508,
+        11.953673114569696,
+        13.043670266481492,
+        9.74032614014222,
+        11.59580935475679
+      ],
+      "injected": true,
+      "runtime_s": 853.0
+    },
+    {
+      "id": 8331644,
+      "receipt_sha256": "48af4f53dbe3acca5e02ff08889f820fc34a8dff9253f66d2dcf9113218dd50f",
+      "cadences": 65268,
+      "n_segments": 18,
+      "quarter_products": 18,
+      "scores": [
+        12.996961028601314,
+        14.208900205480713,
+        12.002795346039223,
+        12.025048610658438,
+        10.73386394802573,
+        9.125830833759593
+      ],
+      "injected": false,
+      "runtime_s": 788.7
+    },
+    {
+      "id": 8490244,
+      "receipt_sha256": "ebbac54116e929a67a06a51eb31865c1bfd31129777d50c3298c6aa220349733",
+      "cadences": 65262,
+      "n_segments": 18,
+      "quarter_products": 18,
+      "scores": [
+        10.934438089306246,
+        10.049796137559241,
+        9.183279778889958,
+        6.790620560227766
+      ],
+      "injected": false,
+      "runtime_s": 625.9
+    },
+    {
+      "id": 8543546,
+      "receipt_sha256": "518386164a984d0782abddc400f7203e161e1db03e34b16db14d6b3a5e04c5bc",
+      "cadences": 64792,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        92.4238078481269,
+        9.116303657417584,
+        7.322642547518575,
+        7.137821645872671,
+        6.267922602164397
+      ],
+      "injected": true,
+      "runtime_s": 689.9
+    },
+    {
+      "id": 8565716,
+      "receipt_sha256": "09c34084d9f80b8d7f05683b23e8ddffcab95db40bcce93dc8a6366f77c4ade9",
+      "cadences": 65262,
+      "n_segments": 18,
+      "quarter_products": 18,
+      "scores": [
+        6.8127863170855925
+      ],
+      "injected": false,
+      "runtime_s": 299.5
+    },
+    {
+      "id": 8702424,
+      "receipt_sha256": "3e03c5cdef778acc930c6f2c8be3c47dfec2ab62808de7248ff01c90a1740945",
+      "cadences": 64793,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        8.210110662183556,
+        8.346431550918046,
+        7.8078142219202,
+        7.501077043856645,
+        7.572814965714092,
+        8.076282829304995
+      ],
+      "injected": false,
+      "runtime_s": 843.4
+    },
+    {
+      "id": 8753961,
+      "receipt_sha256": "cadbc327b17cb5f5e382c8074d54b1fb1946f8eb42cb01cc64d0331348912272",
+      "cadences": 64794,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        11.521753923288195,
+        9.295975482866837,
+        7.244984386797623,
+        6.302212181779238
+      ],
+      "injected": false,
+      "runtime_s": 582.2
+    },
+    {
+      "id": 8878085,
+      "receipt_sha256": "bb4ab78fbace0ae40ef1dc2cae87f887acdc2051b03b77e759dfab64936d2d4d",
+      "cadences": 17052,
+      "n_segments": 4,
+      "quarter_products": 4,
+      "scores": [
+        7.055640280350758,
+        7.875812898197419,
+        6.718522180154323
+      ],
+      "injected": true,
+      "runtime_s": 176.0
+    },
+    {
+      "id": 8974977,
+      "receipt_sha256": "3df52e1e55eae0a66b2140af7e86d132cfaf69051159c481acfc0211a942327d",
+      "cadences": 64797,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        8.46668936383256,
+        7.185617572202113,
+        7.295396583075626,
+        6.475026414200142
+      ],
+      "injected": false,
+      "runtime_s": 630.7
+    },
+    {
+      "id": 9028487,
+      "receipt_sha256": "ea43eecaec8aa497d607a3864445d7ab2fbabada8d4919cc4f7061e866991e89",
+      "cadences": 64793,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        8.708751953313996,
+        10.197004324604798,
+        8.050102126603013,
+        7.6202377466253015,
+        7.698918717411088,
+        7.06320550993881
+      ],
+      "injected": false,
+      "runtime_s": 858.1
+    },
+    {
+      "id": 9159012,
+      "receipt_sha256": "1797227e998d018224b5ba332b74b8a84ad71b22bbfcc00a7b69bc975200ffa9",
+      "cadences": 64793,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        13.980775711635527,
+        15.59458816799251,
+        11.302668341766424,
+        10.247387177133335,
+        8.34834935443283,
+        7.165103016044133
+      ],
+      "injected": false,
+      "runtime_s": 791.7
+    },
+    {
+      "id": 9291754,
+      "receipt_sha256": "4cf1239c9a09e9601dc9075921ac934de13240cd36672153f54fd2b2c370150b",
+      "cadences": 64793,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        13.366788167400932,
+        9.273980297463094,
+        13.192449972834192,
+        8.636256302671374,
+        7.846784006500363,
+        10.67656252301163
+      ],
+      "injected": false,
+      "runtime_s": 847.7
+    },
+    {
+      "id": 9300181,
+      "receipt_sha256": "aff6ea0fa776de45eec38a74ed385fd3463b3790513b826533ef0f7718d8a806",
+      "cadences": 64797,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        9.086811921410984,
+        9.690912694484178,
+        8.337736281414236,
+        7.259857941012579,
+        6.990703992321056
+      ],
+      "injected": false,
+      "runtime_s": 740.5
+    },
+    {
+      "id": 9406659,
+      "receipt_sha256": "38da7b3d93a5aa0ad66d6ee53e4860d228d41b21c33ad478d4d5140b82726572",
+      "cadences": 65266,
+      "n_segments": 18,
+      "quarter_products": 18,
+      "scores": [
+        48.007222623790405,
+        12.203583959112985,
+        12.515816855099951,
+        12.467139867893493,
+        11.653816943274919,
+        11.750449919350087
+      ],
+      "injected": true,
+      "runtime_s": 795.3
+    },
+    {
+      "id": 9410349,
+      "receipt_sha256": "2137f85cb30d69a335de8b3234161b341cab8e5a954ab70f417c28b17c7db93c",
+      "cadences": 64793,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        75.7200776881252,
+        14.245046404792584,
+        9.58104084900981,
+        10.770828631811638,
+        8.206754801844191,
+        7.926358376433695
+      ],
+      "injected": true,
+      "runtime_s": 774.1
+    },
+    {
+      "id": 9449447,
+      "receipt_sha256": "d9a79b3b694f1b4c14f6ead3830890aeca58a7e3deaf57a0ba4b905fd3eb94e4",
+      "cadences": 64792,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        9.845273782522014,
+        10.067544796753022,
+        8.986122028502578,
+        8.18873485994194,
+        9.65259002906122,
+        6.382860753759054
+      ],
+      "injected": false,
+      "runtime_s": 818.6
+    },
+    {
+      "id": 9489186,
+      "receipt_sha256": "7d8f58dc8d3ac7adc662256a2cd780d4048f5ce16e052ae4f0acda43145b13db",
+      "cadences": 64797,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        8.672038889331079,
+        7.321396019657835,
+        6.893662428575135
+      ],
+      "injected": false,
+      "runtime_s": 547.7
+    },
+    {
+      "id": 9550035,
+      "receipt_sha256": "fda4ca9ddb0057fc43e4785fac4af7b4307b83bbb09cfce2d52d1d33a3ec84d7",
+      "cadences": 65266,
+      "n_segments": 18,
+      "quarter_products": 18,
+      "scores": [
+        8.366228850596858,
+        6.874695919037398
+      ],
+      "injected": false,
+      "runtime_s": 408.9
+    },
+    {
+      "id": 9652261,
+      "receipt_sha256": "286390749a88dc79bfcac53ff55c68e543cd346d6e1bb943aec826fd50f5741d",
+      "cadences": 65266,
+      "n_segments": 18,
+      "quarter_products": 18,
+      "scores": [
+        9.388703790652114,
+        10.262248303114703,
+        8.795880534677801,
+        8.883695313184356,
+        9.02150350740037,
+        8.380113373242784
+      ],
+      "injected": false,
+      "runtime_s": 792.5
+    },
+    {
+      "id": 9716176,
+      "receipt_sha256": "99a2d2e0c9a01935e4b52709819808e95a6e56313f2f1cf739087c9cca6aa042",
+      "cadences": 64793,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        8.740536806113068,
+        8.180137141593613,
+        6.472463838632581
+      ],
+      "injected": false,
+      "runtime_s": 522.9
+    },
+    {
+      "id": 9872273,
+      "receipt_sha256": "5b1008de97cd358a0ca32e19df536e999d24af3b59f3689907cd30d17e380e98",
+      "cadences": 64794,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        78.42978329967421,
+        10.477607631797833,
+        8.364646337589107,
+        8.515509103905858,
+        8.128697664281908,
+        8.170374505350377
+      ],
+      "injected": true,
+      "runtime_s": 848.9
+    },
+    {
+      "id": 9892560,
+      "receipt_sha256": "45df9aba5e8b77c1c5cc3e57e0ae0cbeadebf405ee38e5fae42d6bc519365a5c",
+      "cadences": 64797,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        9.373321285369471,
+        6.548458672119614
+      ],
+      "injected": false,
+      "runtime_s": 421.8
+    },
+    {
+      "id": 10054396,
+      "receipt_sha256": "f1c8e3628e5cccf5fce2cf8be3265ab779322a063cc22898417981820f8ce33a",
+      "cadences": 65261,
+      "n_segments": 18,
+      "quarter_products": 18,
+      "scores": [
+        15.928811918773611,
+        10.61981778141889,
+        11.814896552831115,
+        12.079584106390643,
+        7.03472632529816,
+        9.80870039877542
+      ],
+      "injected": false,
+      "runtime_s": 788.4
+    },
+    {
+      "id": 10071059,
+      "receipt_sha256": "406d9242f4b7ff8c1990457a05c1445fadb1ff31da0f603bb42c7c2a98caaea3",
+      "cadences": 64791,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        9.41953335091622,
+        10.548420154011481,
+        7.278087677510147,
+        7.087187843717151,
+        7.260898012337241,
+        7.170515621719348
+      ],
+      "injected": false,
+      "runtime_s": 835.0
+    },
+    {
+      "id": 10135493,
+      "receipt_sha256": "33b4a6f5fba46ed36c98681167cc0e809fd8d5ef6de4184a3eae9118b28ddde7",
+      "cadences": 65260,
+      "n_segments": 18,
+      "quarter_products": 18,
+      "scores": [
+        9.186338149884167,
+        7.006957912490295,
+        6.722109692959308
+      ],
+      "injected": false,
+      "runtime_s": 437.8
+    },
+    {
+      "id": 10274244,
+      "receipt_sha256": "830935545d52639f73bcf70d9a418b53448db0310cc06dab6bc973056c047825",
+      "cadences": 65283,
+      "n_segments": 18,
+      "quarter_products": 18,
+      "scores": [
+        66.79795316112569,
+        90.57203542239542,
+        183.55808771919797,
+        55.35751171641857,
+        69.43812873176599,
+        91.42956227702224
+      ],
+      "injected": false,
+      "runtime_s": 815.2
+    },
+    {
+      "id": 10294613,
+      "receipt_sha256": "e9771e4f8b563db3492ef3565270bf876c335b1f125f706acd32c6320649f391",
+      "cadences": 51735,
+      "n_segments": 14,
+      "quarter_products": 14,
+      "scores": [
+        16.350725959225525,
+        11.745024481225588,
+        8.030958440897152,
+        8.36546848786875,
+        11.449954136374968,
+        7.692055924743195
+      ],
+      "injected": true,
+      "runtime_s": 636.8
+    },
+    {
+      "id": 10394581,
+      "receipt_sha256": "dbc7b56d00a9b1021f3481687edf9d6ff7b13c6f23b85b414f2b723be205c01b",
+      "cadences": 65260,
+      "n_segments": 18,
+      "quarter_products": 18,
+      "scores": [
+        11.633565629064412,
+        9.72597852306293,
+        8.431621701893276,
+        8.894392257374127,
+        8.389881628505819,
+        7.831916705399735
+      ],
+      "injected": false,
+      "runtime_s": 616.1
+    },
+    {
+      "id": 10666592,
+      "receipt_sha256": "20abd6896886baebbf648001962bbc4dbc3c1c3809bce6fe917b9ba6671bda24",
+      "cadences": 65283,
+      "n_segments": 18,
+      "quarter_products": 18,
+      "scores": [
+        64.00435352594927,
+        24.198265839613324,
+        26.619343780865066,
+        27.26333261341799,
+        28.10540466855112,
+        29.03192224037957
+      ],
+      "injected": true,
+      "runtime_s": 1101.4
+    },
+    {
+      "id": 10718791,
+      "receipt_sha256": "2a3a59550b233b4027788c8a19099cd67be539af6c52c79fb8edc1545880dac7",
+      "cadences": 51502,
+      "n_segments": 14,
+      "quarter_products": 14,
+      "scores": [
+        7.628580351577091,
+        7.292131460577482,
+        7.626172799210974,
+        7.725741423265166,
+        6.9881270482531885
+      ],
+      "injected": false,
+      "runtime_s": 579.4
+    },
+    {
+      "id": 10803099,
+      "receipt_sha256": "ba68208b4e140922631e4bb81989da1798f4a3703e37d025360621041be4b8da",
+      "cadences": 65262,
+      "n_segments": 18,
+      "quarter_products": 18,
+      "scores": [
+        143.50765256245637,
+        7.551526464481485,
+        7.209420485393221,
+        7.499934423592563,
+        6.761526434858073
+      ],
+      "injected": true,
+      "runtime_s": 659.0
+    },
+    {
+      "id": 10914096,
+      "receipt_sha256": "f2a679fc011e0746f46bac51bc704e92d77e5a52e6b1664b3c289ac6d540725a",
+      "cadences": 64793,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        38.06156143012728,
+        11.398734232494835,
+        7.02788638138577,
+        6.9470127697672615
+      ],
+      "injected": true,
+      "runtime_s": 618.6
+    },
+    {
+      "id": 10972639,
+      "receipt_sha256": "ef347b5d04ce746bacc10b4f7f9fb4f871bfc10a2306fbf86d6bccf6129f8850",
+      "cadences": 64792,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        10.876736118907749,
+        11.144693545607298,
+        9.439876875140165,
+        7.72297875209373,
+        7.737109315029604,
+        7.104686037872389
+      ],
+      "injected": false,
+      "runtime_s": 842.5
+    },
+    {
+      "id": 11046434,
+      "receipt_sha256": "436ede8b5cdfd28802998eba70581f0fc7ea5e5922720ab37a68c6495d8e5299",
+      "cadences": 51733,
+      "n_segments": 14,
+      "quarter_products": 14,
+      "scores": [
+        7.427607367209944,
+        8.542438122621862,
+        7.285426640686164,
+        6.474414158757043
+      ],
+      "injected": false,
+      "runtime_s": 551.9
+    },
+    {
+      "id": 11081036,
+      "receipt_sha256": "ca77866f504a1431de9418a527a0bd33fe0216a8e336ee0dfd42d660ca501483",
+      "cadences": 64792,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        9.044342546496855,
+        9.737405695899394,
+        8.813853962791605,
+        7.598629812749417,
+        7.470853357291799,
+        6.7018799409325815
+      ],
+      "injected": false,
+      "runtime_s": 836.0
+    },
+    {
+      "id": 11100527,
+      "receipt_sha256": "b16d78cb209e65e42cf1a28f9dc2fef3077484c3132681ece11961a902409e87",
+      "cadences": 51733,
+      "n_segments": 14,
+      "quarter_products": 14,
+      "scores": [
+        12.924181877604065,
+        14.11490113998248,
+        8.87445978695799,
+        9.629588914947735,
+        10.475783773471749,
+        9.223602280896877
+      ],
+      "injected": false,
+      "runtime_s": 686.8
+    },
+    {
+      "id": 11129596,
+      "receipt_sha256": "96a0fbe82add82685e2514d4494f365c426b3bc47e0c1edc95b5f4dbd3e7abfd",
+      "cadences": 51501,
+      "n_segments": 14,
+      "quarter_products": 14,
+      "scores": [
+        15.219834673203794,
+        7.94609221142091,
+        7.577242693439174,
+        7.645283879916711,
+        8.232414804889473,
+        7.439833518743253
+      ],
+      "injected": false,
+      "runtime_s": 719.6
+    },
+    {
+      "id": 11494709,
+      "receipt_sha256": "ad2956e992d30d6b97ac8eb012840bcd71f5cd795bf0b7d5172b41445de6a4e6",
+      "cadences": 51503,
+      "n_segments": 14,
+      "quarter_products": 14,
+      "scores": [
+        46.68879707436795,
+        7.699173940834118,
+        7.331191269028224,
+        6.764599931272279
+      ],
+      "injected": true,
+      "runtime_s": 527.7
+    },
+    {
+      "id": 11496000,
+      "receipt_sha256": "445157a87c26841a629d6782fc3e7d4ec56e33d1158cfc006d606ef6f1e38ad4",
+      "cadences": 51972,
+      "n_segments": 15,
+      "quarter_products": 15,
+      "scores": [
+        183.35067314541396,
+        8.182250997051202,
+        8.571369976263215,
+        7.3196727204103755,
+        7.710850627383233,
+        7.428252609762595
+      ],
+      "injected": true,
+      "runtime_s": 583.6
+    },
+    {
+      "id": 11516160,
+      "receipt_sha256": "2a233035fe1ec5ff74670d25b98dd7ea2b674e07ae152569e37d07fe37587256",
+      "cadences": 64795,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        13.520059206264484,
+        9.769572382637886,
+        8.618569092170233,
+        8.406075524404766,
+        6.7498544778551395
+      ],
+      "injected": false,
+      "runtime_s": 767.4
+    },
+    {
+      "id": 11808347,
+      "receipt_sha256": "33173e14713213acf4215c90eb80bd7528da91ba309cbfafb9beed4881cc9d90",
+      "cadences": 65266,
+      "n_segments": 18,
+      "quarter_products": 18,
+      "scores": [
+        143.48864831042397,
+        21.743569889395072,
+        13.500211984725182,
+        12.686046906416644,
+        14.720351294826171,
+        9.664830229556994
+      ],
+      "injected": true,
+      "runtime_s": 776.8
+    },
+    {
+      "id": 12070394,
+      "receipt_sha256": "aaf9f3fb89cd8cfc118cf83e047a13cb7f08ab5546a7651d20a6261ee87f12bf",
+      "cadences": 64797,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        8.330652733832995,
+        9.611595602622575,
+        7.9032182965168305,
+        7.176028316670917,
+        7.115403115693786,
+        7.525282392503798
+      ],
+      "injected": false,
+      "runtime_s": 850.4
+    },
+    {
+      "id": 12317131,
+      "receipt_sha256": "86d114d19448897bdfc5882b44ba10fbffda0847d5dfebc78910146d99acba9c",
+      "cadences": 64797,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        7.189272258163765,
+        6.735350467260481
+      ],
+      "injected": false,
+      "runtime_s": 398.1
+    },
+    {
+      "id": 12353043,
+      "receipt_sha256": "8810a26abe130fd2fcd44b1fd8290802d614b53ad2302117ef5b7ae6856d7939",
+      "cadences": 64797,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        35.47915056914399,
+        13.275961612029295,
+        8.224133530727357,
+        9.350703868358247,
+        7.7471286783075985,
+        8.44811141650809
+      ],
+      "injected": true,
+      "runtime_s": 824.1
+    },
+    {
+      "id": 12734905,
+      "receipt_sha256": "4b2f9770a1c4195007aaaa0646e565313490d5e9ca4aef040f0dc70c5b9282fc",
+      "cadences": 64795,
+      "n_segments": 17,
+      "quarter_products": 17,
+      "scores": [
+        15.117520997327135,
+        8.343484716160516,
+        8.996491232522756,
+        9.43625495692125,
+        9.039601763106377,
+        10.418122148982407
+      ],
+      "injected": false,
+      "runtime_s": 828.7
+    }
+  ]
+}

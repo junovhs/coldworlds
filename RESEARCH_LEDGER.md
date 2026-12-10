@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-10T03:58:44Z — Kepler readiness pilot verified
+- Verified 96 completed searches; 61/66 unmodified stars exceeded SDE 7 and 53/96 ran six passes. This is not a false-alarm estimate. [Plot and per-pass receipt](docs/reports/P1-KEP-01/readiness-pilot.md).
+
 ## 2026-12-10T03:50Z — Bench scorer hardened; 18/20 re-verified (captain)
 - Fixed three scorer holes from the Dot's audit (ISS-02): two dips at one transit no longer count as paired dips, receipts outside the seal are refused, and the seal must match the search manifest. Re-scoring the sealed attempt-2 receipts gives 18/20 again, so the published result stands. No new search was run; metrics are unchanged.
 
