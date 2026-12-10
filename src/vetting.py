@@ -74,8 +74,12 @@ def tls_diagnostics(peak):
             "empty_or_unmeasured_windows": len(windows) - len(events)}
 
 def run_kepler_screen(paths):
-    records = [(p, p.read_bytes()) for p in paths]
-    targets = [json.loads(data) for _, data in records]
+    return run_kepler_screen_records([p.read_bytes() for p in paths])
+
+
+def run_kepler_screen_records(records):
+    """Screen trusted receipt bytes without unpacking a compressed bundle to disk."""
+    targets = [json.loads(data) for data in records]
     if any(t["mission"] != "Kepler" for t in targets):
         raise ValueError("This screen supports only Kepler receipts")
     ids = sorted({int(t["archive_id"]) for t in targets})
@@ -90,7 +94,7 @@ def run_kepler_screen(paths):
         raise ValueError("Catalogue returned an unexpected target")
     by_id = {i: [r for r in rows if int(r["kepid"]) == i] for i in ids}
     results = []
-    for (_, data), target in zip(records, targets):
+    for data, target in zip(records, targets):
         kic = int(target["archive_id"])
         for peak in target["periodic"]["peaks"]:
             if passes(peak):
