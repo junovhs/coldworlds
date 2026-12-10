@@ -1,4 +1,7 @@
-"""Measure first-pass TLS scores on flux-inverted Kepler light curves."""
+"""Measure TLS scores on flux-inverted Kepler light curves.
+
+Default is the first pass only (READY-01). --full runs the release multi-pass search
+(same stop rule as control_bench.periodic_search) for the P1-CAL-NULL check."""
 import argparse
 import json
 import time
@@ -12,11 +15,11 @@ def invert_flux(flux):
     return 2 * np.median(flux) - flux
 
 
-def measure(archive_id):
+def measure(archive_id, full=False):
     import numpy as np
     from wotan import flatten
     from src.blind_search import read_manifest_target
-    from src.control_bench import TLS_BIN_DAYS, _bin, periodic_search
+    from src.control_bench import TLS_BIN_DAYS, TLS_ITERATIONS, _bin, periodic_search
 
     started = time.monotonic()
     parts = []
@@ -43,10 +46,11 @@ def measure(archive_id):
     inv = invert_flux(f[order][ix])
     if not np.all(inv > 0):
         raise ValueError("Reflection produced nonpositive normalized flux")
-    result = periodic_search(t, inv, max_passes=1)
+    result = periodic_search(t, inv, max_passes=TLS_ITERATIONS if full else 1)
     if not result["peaks"] or result["peaks"][0]["sde"] is None:
         raise ValueError("No finite TLS score")
     return {"archive_id": archive_id, "transform": "reflect_flattened_flux_about_median",
+            "search": "full" if full else "first_pass",
             "segments": len(parts), "periodic": result, "runtime_s": round(time.monotonic()-started, 1)}
 
 
@@ -54,8 +58,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive_id", type=int)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--full", action="store_true", help="run every pass of the release search")
     args = parser.parse_args()
-    result = measure(args.archive_id)
+    result = measure(args.archive_id, full=args.full)
     tmp = args.out.with_suffix(".tmp")
     tmp.write_text(json.dumps(result, allow_nan=False, indent=2) + "\n")
     tmp.replace(args.out)

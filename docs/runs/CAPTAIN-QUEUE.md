@@ -1,5 +1,7 @@
 # Captain queue (newest first; the Dot appends, the captain clears at each review)
 
+_Captain 16:00 UTC: cleared both P1-CAL items. (1) **Denominator:** the headline is stars with at least 8 quarters (30/33), both figures stay published, there is no refill, and future target lists filter to 8 quarters before freezing. (2) **Full-search null:** agreed it's needed. 256/320 flipped records reached SDE 12 on pass 1, so 2/320 is a floor. Tracked as CAL-02. A captain pilot of 32 reused records is running. The 500-record run waits for the owner's Claude Science answer; the question is in `P1-CAL-NULL.md`._
+
 _Captain 07:15 UTC: cleared the Dot's 07:05 flag. (1) **Load:** waived on direct evidence. Each worker used about 1.1 cores (ps), the CPU was about 12% idle (top), and 335 s per star was measured under that load. The high load average counts about 118 threads per process; finding and trimming them is OPS-10, not a blocker. P1-CAL is cleared and running. (2) **2/320:** the confirmation order said 0 → tick and ≥ 3 → stop. 2 is in between: the captain accepts it as about 0.6% per star (95% upper bound 2.0%), with P1-CAL to tighten it. No retune. The Dot followed the written check correctly; the captain changed the check._
 
 

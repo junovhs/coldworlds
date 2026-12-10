@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T07:05:24Z",
-  "valid_until": "2026-12-10T08:05:24Z",
+  "observed_at": "2026-12-10T15:54:25Z",
+  "valid_until": "2026-12-10T17:54:25Z",
   "state": "phase_1_readiness",
   "active_agents": 0,
   "metrics": {
@@ -37,17 +37,82 @@
       "detail": "A literature check showed 10,000 random Kepler stars would give about 1 new planet candidate. Phase 1 now targets Kepler planet hosts and TESS stars seen years apart, after fixing the detector threshold and calibrating on 500 stars."
     },
     {
-      "title": "500-star calibration run",
-      "state": "active",
-      "detail": "Started 07:05 UTC, about 2.7 hours. Measures how many planted planets we find and how often noise gets through."
+      "title": "Calibration searches finished",
+      "state": "complete",
+      "detail": "The practice-planet results are public. The full-search false-alarm check is still open."
     },
     {
       "title": "Measure how often noise fools the search",
       "state": "complete",
       "detail": "Confirmed on 320 fresh flipped records: 2 passed the new rule, against 310 with the old cutoff (about 0.6% per star)."
+    },
+    {
+      "title": "Narrowing down the Kepler signals",
+      "detail": "We checked what Kepler previously flagged on the same 14 stars. Its archive listed 16 events, but none had the same repeating interval as the signals we’re checking. That doesn’t mean the remaining patterns are planets.",
+      "state": "active"
     }
   ],
   "results": [
+    {
+      "title": "A known planet shows what a repeatable dip looks like",
+      "detail": "Kepler’s pictures dimmed at all 29 usable crossings of a known planet. Three less certain signals didn’t show the same consistency. Their dips were often smaller than changes outside the event, and none has cleared vetting.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-vetting/pixel-controls/index.md",
+      "at": "2026-12-10T15:04:27Z"
+    },
+    {
+      "title": "Kepler’s images show why it’s hard to pin down these dips",
+      "detail": "We compared pictures during four possible events with pictures taken just before and after. The two halfway dips showed light loss in the brightest pixel, but the picture was changing outside the dips too. We can’t yet tell which star the signal came from.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-vetting/pixel-differences/index.md",
+      "at": "2026-12-10T14:05:37Z"
+    },
+    {
+      "title": "The halfway dip didn’t repeat consistently",
+      "detail": "We checked the same star one orbit at a time. It got dimmer halfway through two cycles, but slightly brighter in the third. That’s why the dip we saw in the combined record isn’t enough to call this an eclipse.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-vetting/individual-dips/index.md",
+      "at": "2026-12-10T13:01:08Z"
+    },
+    {
+      "title": "One Kepler signal has a second dip worth checking",
+      "detail": "We measured halfway between the predicted dips for four long-period signals. One showed a second drop in brightness. Two stars eclipsing each other can make this pattern, but we need to check the individual dips and where the light is coming from.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-vetting/halfway-dips/index.md",
+      "at": "2026-12-10T12:02:38Z"
+    },
+    {
+      "title": "The 46 patterns don’t match Kepler’s archived events",
+      "detail": "We checked what Kepler previously flagged on the same 14 stars. Its archive listed 16 events, but none had the same repeating interval as the signals we’re checking. That doesn’t mean the remaining patterns are planets.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-vetting/archive-history/index.md",
+      "at": "2026-12-10T12:01:41Z"
+    },
+    {
+      "title": "The first check leaves 14 stars to examine",
+      "detail": "We compared the possible repeating dips on 32 stars with known signals and the spacecraft’s own repeating patterns. 18 stars had nothing left after that first check. The other 14 still need vetting.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-vetting/index.md",
+      "at": "2026-12-10T11:01:44Z"
+    },
+    {
+      "title": "The search found 30 of 34 practice planets",
+      "detail": "We planted artificial dips in real Kepler records to see what the search misses. It found 30 of 34 signals. Separately, 32 unmodified records need a closer look. None is a discovery.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL/index.md",
+      "at": "2026-12-10T10:11:42Z"
+    },
+    {
+      "title": "The years Kepler wasn’t looking",
+      "detail": "We’ve checked 479 of 500 brightness records. A new side-by-side chart shows why a record spanning years can still miss most chances to see a planet cross its star.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-checkpoints/1000-coverage-gaps.md",
+      "at": "2026-12-10T10:02:50Z"
+    },
+    {
+      "title": "Years apart doesn’t mean years of coverage",
+      "detail": "We checked 309 of the 500 star records. One practice planet is in a record with only four observing quarters, half the minimum. We’ll show how that gap affects the final score.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-checkpoints/0900-quarter-audit.md",
+      "at": "2026-12-10T08:58:54Z"
+    },
+    {
+      "title": "A coverage check caught short records during calibration",
+      "detail": "Checked 170 records so far. 1 cannot meet the minimum of eight observing quarters. Calibration is still running.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-checkpoints/0800-coverage-audit.md",
+      "at": "2026-12-10T08:04:33Z"
+    },
     {
       "title": "Twice as fast, and 4% instead of 92%",
       "detail": "With the new noise rule, a 32-star trial took 335 seconds per star (down from 673), and only 1 of 28 ordinary stars was flagged for a closer look (down from 92%). All 3 planted planets were found.",
@@ -111,6 +176,61 @@
   ],
   "plots": [
     {
+      "title": "How steady is the dip?",
+      "src": "plots/p1-cal-pixel-controls.png",
+      "caption": "A known planet dimmed in every usable event image. Three unvetted signals had mixed results; the comparison does not classify them."
+    },
+    {
+      "title": "Where did the light change?",
+      "src": "plots/p1-cal-pixel-differences.png",
+      "caption": "Four Kepler image comparisons show changes during a possible event alongside changes outside it. No source is confirmed."
+    },
+    {
+      "title": "The halfway dip didn’t repeat consistently",
+      "src": "plots/p1-cal-individual-dips.png",
+      "caption": "Primary and halfway depths shown separately by date. One primary window lacked enough data to measure; no signal passed full vetting."
+    },
+    {
+      "title": "One Kepler signal has a second dip worth checking",
+      "src": "plots/p1-cal-halfway-dips.png",
+      "caption": "Halfway dip depth for four signals. One has a measurable dip in the stacked record. None has passed full vetting."
+    },
+    {
+      "title": "The 46 patterns don’t match Kepler’s archived events",
+      "src": "plots/p1-cal-archive-history.png",
+      "caption": "Each row is one Kepler star. Crosses are previously listed periods; dots are unvetted search peaks. The audit found no direct matches."
+    },
+    {
+      "title": "The first check leaves 14 stars to examine",
+      "src": "plots/p1-cal-initial-vetting.png",
+      "caption": "A count of possible repeating patterns, not planets. After the first check, 46 patterns on 14 stars still need vetting."
+    },
+    {
+      "title": "The search found 30 of 34 practice planets",
+      "src": "plots/p1-cal-completeness.png",
+      "caption": "Recovery by dip depth and orbit length. Blue is all completed trials; gold uses the eight-quarter minimum."
+    },
+    {
+      "title": "How often noise fooled the first search pass",
+      "src": "plots/p1-cal-first-pass-noise.png",
+      "caption": "First-pass noise check on 320 independent records; not a false-alarm estimate for the full search."
+    },
+    {
+      "title": "The years Kepler wasn’t looking",
+      "src": "plots/p1-cal-1000-gaps.png",
+      "caption": "Usable brightness measurements for two Kepler stars. The lower record has four observing quarters; the upper record has all eighteen. Blank intervals can hide planetary transits."
+    },
+    {
+      "title": "Years apart doesn’t mean years of coverage",
+      "src": "plots/p1-cal-0900-quarters.png",
+      "caption": "Distinct Kepler observing quarters with usable data. One record falls below eight quarters and contains a practice planet. This chart measures coverage, not recovered planets."
+    },
+    {
+      "title": "A coverage check caught short records during calibration",
+      "src": "plots/p1-cal-0800-coverage.png",
+      "caption": "Orange bars flag stars with too few archived light-curve products."
+    },
+    {
       "title": "Noise makes one or two dips. Planets make every dip.",
       "src": "plots/ready01-consistency.png",
       "caption": "Red crosses are flipped records (pure noise); blue dots are planted planets. The shaded area is the new rule: no noise falls inside it."
@@ -149,8 +269,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "Searching 500 Kepler stars to calibrate the improved search.",
-    "detail": "The search is now twice as fast and far harder to fool. On a 32-star trial, only 1 of 28 ordinary stars produced a signal worth a closer look, compared with nearly all of them before. This 500-star run measures how many real planets we catch and how often noise slips through. It should finish in about three hours.",
+    "title": "Checking how often the full search is fooled by noise",
+    "detail": "The 500-star calibration showed the search finds planted planets well: all 24 large ones on stars with enough data. Our earlier noise test only looked at the search's first pass, though. We're now running the whole search on records turned upside down, where any 'planet' it reports must be a false alarm. A 32-record trial is running first.",
     "started": "2026-12-10"
   },
   "bench": {
@@ -162,5 +282,27 @@
     "curves_calibrated": false,
     "phase2_plan_approved": false
   },
-  "circulars": []
+  "circulars": [],
+  "calibration_work": {
+    "completed_records": 500,
+    "target_records": 500,
+    "planted_signals_found": 30,
+    "planted_signals_completed": 34,
+    "unmodified_records_flagged": 32,
+    "unmodified_records_checked": 466,
+    "below_eight_distinct_quarters": 1
+  },
+  "vetting_work": {
+    "stars_initially_screened": 32,
+    "peaks_screened": 75,
+    "stars_with_unvetted_peaks": 14,
+    "archive_peaks_checked": 46,
+    "archive_period_matches": 0,
+    "additional_fixed_ephemeris_profiles": 4,
+    "individual_event_windows_checked": 6,
+    "pixel_windows_measured": 4,
+    "pixel_difference_windows": 4,
+    "comparison_control_windows": 29,
+    "comparison_unvetted_windows": 9
+  }
 }

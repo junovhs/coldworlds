@@ -279,3 +279,12 @@ h1, h2, .h-page, .brand { padding-bottom: 0.14em; font-family: var(--display); f
 }
 @media (prefers-reduced-motion: reduce) { .cur, .dot.on, .meter i { animation: none; transition: none; } html { scroll-behavior: auto; } }
 @media print { .site-head nav, .skip, .cur, .edge { display: none; } }
+
+.research-figures { margin-top: 32px; }
+.research-figures > h2 { margin-bottom: 6px; }
+.research-figures > p { margin: 0 0 18px; }
+.figure-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; align-items: start; }
+.figure-grid figure { margin: 0; min-width: 0; border: 1px solid var(--rule); }
+.figure-grid figure img { display: block; width: 100%; height: auto; }
+.figure-grid figcaption { padding: 12px 14px; }
+.figure-grid figcaption p { margin: 4px 0 0; }

@@ -58,3 +58,17 @@ describe("live run feed", () => {
     expect(renderLive(null, now)).toBe("");
   });
 });
+
+describe("research figures", () => {
+  it("links the published image and escapes the accessible caption", async () => {
+    const { renderResearchFigures } = await import("./view");
+    const html = renderResearchFigures([
+      { title: "An <audit>", src: "plots/quarters.png", caption: 'Check "usable" data.' },
+      { title: "Ignore", src: "plots/../../other.svg", caption: "" },
+    ]);
+    expect(html).toContain('https://raw.githubusercontent.com/junovhs/coldworlds/main/docs/plots/quarters.png');
+    expect(html).toContain('alt="Check &quot;usable&quot; data."');
+    expect(html).toContain('An &lt;audit&gt;');
+    expect(html).not.toContain('Ignore');
+  });
+});

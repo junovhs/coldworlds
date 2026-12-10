@@ -11,6 +11,7 @@ export interface Status {
   now?: { title: string; detail: string; started?: string };
   bench?: { score: string; attempts: number; scored?: string };
   gate?: { curves_calibrated?: boolean; phase2_plan_approved?: boolean };
+  plots?: Array<{ title: string; src: string; caption: string }>;
   circulars?: Array<{ number: string; title: string; issued: string; href: string }>;
 }
 
@@ -191,6 +192,17 @@ export function inlineMd(text: string): string {
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${esc(href(u.replace(/&amp;/g, "&")))}">${t}</a>`)
     .replace(/`([^`]+)`/g, "<code>$1</code>")
     .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+}
+
+/** Show published figures, not arbitrary HTML or remote embed URLs from the feed. */
+export function renderResearchFigures(plots: Status["plots"]): string {
+  if (!Array.isArray(plots)) return "";
+  const valid = plots.filter((p) => p && typeof p.title === "string" && typeof p.caption === "string"
+      && typeof p.src === "string" && /^plots\/[A-Za-z0-9_-]+\.(png|svg|webp|jpe?g)$/.test(p.src));
+  return valid.map((p) => {
+    const src = `${RAW}/docs/${p.src}`;
+    return `<figure><a href="${esc(src)}"><img src="${esc(src)}" alt="${esc(p.caption)}" loading="lazy" decoding="async" /></a><figcaption><strong>${esc(p.title)}</strong><p>${esc(p.caption)}</p></figcaption></figure>`;
+  }).join("");
 }
 
 export function renderLedgerList(entries: LedgerEntry[], limit: number): string {
