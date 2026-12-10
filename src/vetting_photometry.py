@@ -58,7 +58,41 @@ def folded_profile(t, flux, error, period, epoch, duration):
             "normalization": float(norm)}
 
 
-def inspect(path, iteration, *, include_fold=False):
+def event_depths(t, flux, error, period, epoch, duration):
+    """Measure each predicted primary and halfway dip against its own local baseline."""
+    if not (len(t) and np.isfinite([period, epoch, duration]).all() and 0 < duration < period/8):
+        raise ValueError("Invalid series or ephemeris for separate dip checks")
+    t, flux, error = (np.asarray(a, dtype=float) for a in (t, flux, error))
+    valid = np.isfinite(t) & np.isfinite(flux) & np.isfinite(error) & (error > 0)
+    t, flux, error = t[valid], flux[valid], error[valid]
+    if not len(t):
+        raise ValueError("No usable measurements")
+    results = []
+    for name, offset in (("primary", 0), ("halfway", 0.5)):
+        e0 = epoch + offset * period
+        for n in range(int(np.ceil((t.min()-e0)/period)), int(np.floor((t.max()-e0)/period)) + 1):
+            e = e0 + n * period
+            rel = (t - e) / duration
+            inside = abs(rel) < 0.5
+            before = (rel <= -1) & (rel >= -2)
+            after = (rel >= 1) & (rel <= 2)
+            use = inside | before | after
+            counts = dict(inside=int(inside.sum()), before=int(before.sum()), after=int(after.sum()))
+            row = dict(kind=name, cycle=n, epoch_bkjd=float(e), cadences=counts,
+                       depth_ppm=None, formal_error_ppm=None)
+            if min(counts.values()) >= 3:
+                norm = np.median(flux[before | after])
+                if norm > 0 and np.isfinite(norm):
+                    with np.errstate(divide="ignore", invalid="ignore"):
+                        depth, err = BoxLeastSquares(t[use], flux[use]/norm, dy=error[use]/norm
+                                                     ).compute_stats(period, duration, e)["depth"]
+                    if np.isfinite([depth, err]).all() and err > 0:
+                        row.update(depth_ppm=float(depth*1e6), formal_error_ppm=float(err*1e6))
+            results.append(row)
+    return results
+
+
+def inspect(path, iteration, *, include_fold=False, include_events=False):
     raw = path.read_bytes()
     r = json.loads(raw)
     if r["mission"] != "Kepler" or r["time_format"] != "bkjd":
@@ -108,6 +142,8 @@ def inspect(path, iteration, *, include_fold=False):
             "fixed_ephemeris_bls": fixed_ephemeris_stats(t, f, dy, period, epoch, duration),
             "caveat": "Formal errors do not account for correlated noise. A phase-0.5 check does not rule out an eccentric binary. This is not a Stage 3 pass."}
 
+    if include_events:
+        result["individual_windows"] = event_depths(t, f, dy, period, epoch, duration)
     if include_fold:
         result["folded_profile"] = folded_profile(t, f, dy, period, epoch, duration)
     return result
@@ -118,5 +154,6 @@ if __name__ == "__main__":
     parser.add_argument("receipt", type=Path)
     parser.add_argument("--iteration", type=int, default=0)
     parser.add_argument("--include-fold", action="store_true")
+    parser.add_argument("--include-events", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(inspect(args.receipt, args.iteration, include_fold=args.include_fold), indent=2, allow_nan=False))
+    print(json.dumps(inspect(args.receipt, args.iteration, include_fold=args.include_fold, include_events=args.include_events), indent=2, allow_nan=False))
