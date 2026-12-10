@@ -1,0 +1,1189 @@
+{
+  "kic": 5456359,
+  "inputs": [
+    "P1-CAL"
+  ],
+  "stage3_pass": false,
+  "peaks": [
+    {
+      "kic": 5456359,
+      "period_days": 37.301219606365386,
+      "epoch": 123.13741608899616,
+      "sde": 12.907142888063927,
+      "iteration": 0,
+      "input_sha256": "8a578ae2970238b67b9b3e4de4ba91bc141e44f93226ddf410ca391f6b754dda",
+      "tls_diagnostics": {
+        "duration_hours": 22.25,
+        "tls_odd_even_mismatch": 1.5744321,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 123.13741608899616,
+            "cadences": 44,
+            "depth_ppm": 341.4,
+            "tls_snr": 9.43708
+          },
+          {
+            "window": 2,
+            "epoch": 160.43863569536154,
+            "cadences": 46,
+            "depth_ppm": 310.8,
+            "tls_snr": 8.7841633
+          },
+          {
+            "window": 3,
+            "epoch": 197.73985530172695,
+            "cadences": 44,
+            "depth_ppm": 341.2,
+            "tls_snr": 9.4311053
+          },
+          {
+            "window": 4,
+            "epoch": 235.04107490809233,
+            "cadences": 46,
+            "depth_ppm": 354.5,
+            "tls_snr": 10.0173574
+          },
+          {
+            "window": 5,
+            "epoch": 272.3422945144577,
+            "cadences": 45,
+            "depth_ppm": 320.7,
+            "tls_snr": 8.9643425
+          },
+          {
+            "window": 6,
+            "epoch": 309.64351412082306,
+            "cadences": 46,
+            "depth_ppm": 320.0,
+            "tls_snr": 9.0435938
+          },
+          {
+            "window": 7,
+            "epoch": 346.94473372718846,
+            "cadences": 44,
+            "depth_ppm": 334.7,
+            "tls_snr": 9.2510948
+          },
+          {
+            "window": 8,
+            "epoch": 384.24595333355387,
+            "cadences": 20,
+            "depth_ppm": 297.2,
+            "tls_snr": 5.5388762
+          },
+          {
+            "window": 9,
+            "epoch": 421.5471729399193,
+            "cadences": 44,
+            "depth_ppm": 345.9,
+            "tls_snr": 9.5606096
+          },
+          {
+            "window": 10,
+            "epoch": 458.8483925462847,
+            "cadences": 46,
+            "depth_ppm": 326.7,
+            "tls_snr": 9.2333796
+          },
+          {
+            "window": 11,
+            "epoch": 496.14961215265,
+            "cadences": 44,
+            "depth_ppm": 345.8,
+            "tls_snr": 9.5564975
+          },
+          {
+            "window": 12,
+            "epoch": 533.4508317590154,
+            "cadences": 44,
+            "depth_ppm": 304.7,
+            "tls_snr": 8.4213215
+          },
+          {
+            "window": 15,
+            "epoch": 645.3544905781115,
+            "cadences": 45,
+            "depth_ppm": 332.6,
+            "tls_snr": 9.2960441
+          },
+          {
+            "window": 16,
+            "epoch": 682.6557101844769,
+            "cadences": 46,
+            "depth_ppm": 332.3,
+            "tls_snr": 9.3911616
+          },
+          {
+            "window": 17,
+            "epoch": 719.9569297908423,
+            "cadences": 2,
+            "depth_ppm": 368.9,
+            "tls_snr": 2.1737414
+          },
+          {
+            "window": 18,
+            "epoch": 757.2581493972077,
+            "cadences": 46,
+            "depth_ppm": 301.5,
+            "tls_snr": 8.5202031
+          },
+          {
+            "window": 19,
+            "epoch": 794.5593690035731,
+            "cadences": 45,
+            "depth_ppm": 289.6,
+            "tls_snr": 8.0957964
+          },
+          {
+            "window": 20,
+            "epoch": 831.8605886099384,
+            "cadences": 44,
+            "depth_ppm": 256.9,
+            "tls_snr": 7.1011421
+          },
+          {
+            "window": 21,
+            "epoch": 869.1618082163038,
+            "cadences": 44,
+            "depth_ppm": 252.8,
+            "tls_snr": 6.9877231
+          },
+          {
+            "window": 25,
+            "epoch": 1018.3666866417655,
+            "cadences": 44,
+            "depth_ppm": 328.4,
+            "tls_snr": 9.0755488
+          },
+          {
+            "window": 26,
+            "epoch": 1055.6679062481307,
+            "cadences": 45,
+            "depth_ppm": 280.5,
+            "tls_snr": 7.8390339
+          },
+          {
+            "window": 27,
+            "epoch": 1092.9691258544963,
+            "cadences": 45,
+            "depth_ppm": 317.8,
+            "tls_snr": 8.8830535
+          },
+          {
+            "window": 28,
+            "epoch": 1130.2703454608616,
+            "cadences": 45,
+            "depth_ppm": 336.1,
+            "tls_snr": 9.3943013
+          },
+          {
+            "window": 29,
+            "epoch": 1167.5715650672269,
+            "cadences": 45,
+            "depth_ppm": 274.9,
+            "tls_snr": 7.6839699
+          },
+          {
+            "window": 30,
+            "epoch": 1204.8727846735924,
+            "cadences": 45,
+            "depth_ppm": 309.8,
+            "tls_snr": 8.6580717
+          },
+          {
+            "window": 31,
+            "epoch": 1242.1740042799577,
+            "cadences": 45,
+            "depth_ppm": 270.2,
+            "tls_snr": 7.5530246
+          },
+          {
+            "window": 35,
+            "epoch": 1391.3788827054193,
+            "cadences": 45,
+            "depth_ppm": 188.6,
+            "tls_snr": 5.2704444
+          },
+          {
+            "window": 36,
+            "epoch": 1428.6801023117846,
+            "cadences": 45,
+            "depth_ppm": 329.2,
+            "tls_snr": 9.2010456
+          },
+          {
+            "window": 37,
+            "epoch": 1465.9813219181501,
+            "cadences": 45,
+            "depth_ppm": 322.3,
+            "tls_snr": 9.0074885
+          },
+          {
+            "window": 38,
+            "epoch": 1503.2825415245154,
+            "cadences": 45,
+            "depth_ppm": 321.7,
+            "tls_snr": 8.9923406
+          },
+          {
+            "window": 39,
+            "epoch": 1540.5837611308807,
+            "cadences": 45,
+            "depth_ppm": 315.8,
+            "tls_snr": 8.8267153
+          },
+          {
+            "window": 40,
+            "epoch": 1577.8849807372462,
+            "cadences": 45,
+            "depth_ppm": 415.7,
+            "tls_snr": 11.6186456
+          }
+        ],
+        "empty_or_unmeasured_windows": 8
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "kic": 5456359,
+      "period_days": 37.301219606365386,
+      "epoch": 153.01770497784457,
+      "sde": 12.105786180528753,
+      "iteration": 1,
+      "input_sha256": "8a578ae2970238b67b9b3e4de4ba91bc141e44f93226ddf410ca391f6b754dda",
+      "tls_diagnostics": {
+        "duration_hours": 22.82,
+        "tls_odd_even_mismatch": 0.8924084,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 153.01770497784457,
+            "cadences": 45,
+            "depth_ppm": 296.2,
+            "tls_snr": 8.3698988
+          },
+          {
+            "window": 2,
+            "epoch": 190.31892458420995,
+            "cadences": 47,
+            "depth_ppm": 291.0,
+            "tls_snr": 8.4034513
+          },
+          {
+            "window": 3,
+            "epoch": 227.62014419057533,
+            "cadences": 46,
+            "depth_ppm": 342.7,
+            "tls_snr": 9.7928417
+          },
+          {
+            "window": 4,
+            "epoch": 264.92136379694074,
+            "cadences": 46,
+            "depth_ppm": 293.7,
+            "tls_snr": 8.3906952
+          },
+          {
+            "window": 5,
+            "epoch": 302.2225834033061,
+            "cadences": 45,
+            "depth_ppm": 338.4,
+            "tls_snr": 9.5644208
+          },
+          {
+            "window": 6,
+            "epoch": 339.5238030096715,
+            "cadences": 46,
+            "depth_ppm": 313.3,
+            "tls_snr": 8.9506334
+          },
+          {
+            "window": 7,
+            "epoch": 376.8250226160369,
+            "cadences": 46,
+            "depth_ppm": 277.3,
+            "tls_snr": 7.9233762
+          },
+          {
+            "window": 8,
+            "epoch": 414.12624222240225,
+            "cadences": 47,
+            "depth_ppm": 303.8,
+            "tls_snr": 8.7751909
+          },
+          {
+            "window": 9,
+            "epoch": 451.42746182876766,
+            "cadences": 46,
+            "depth_ppm": 318.7,
+            "tls_snr": 9.1048675
+          },
+          {
+            "window": 10,
+            "epoch": 488.72868143513307,
+            "cadences": 46,
+            "depth_ppm": 345.8,
+            "tls_snr": 9.8790774
+          },
+          {
+            "window": 11,
+            "epoch": 526.0299010414984,
+            "cadences": 47,
+            "depth_ppm": 325.8,
+            "tls_snr": 9.4107851
+          },
+          {
+            "window": 14,
+            "epoch": 637.9335598605946,
+            "cadences": 45,
+            "depth_ppm": 302.7,
+            "tls_snr": 8.5540812
+          },
+          {
+            "window": 15,
+            "epoch": 675.2347794669599,
+            "cadences": 46,
+            "depth_ppm": 302.2,
+            "tls_snr": 8.6348688
+          },
+          {
+            "window": 16,
+            "epoch": 712.5359990733253,
+            "cadences": 47,
+            "depth_ppm": 232.5,
+            "tls_snr": 6.7149699
+          },
+          {
+            "window": 17,
+            "epoch": 749.8372186796907,
+            "cadences": 45,
+            "depth_ppm": 315.9,
+            "tls_snr": 8.9271576
+          },
+          {
+            "window": 18,
+            "epoch": 787.1384382860562,
+            "cadences": 45,
+            "depth_ppm": 307.2,
+            "tls_snr": 8.6828537
+          },
+          {
+            "window": 19,
+            "epoch": 824.4396578924216,
+            "cadences": 45,
+            "depth_ppm": 323.0,
+            "tls_snr": 9.1290501
+          },
+          {
+            "window": 20,
+            "epoch": 861.7408774987869,
+            "cadences": 46,
+            "depth_ppm": 271.4,
+            "tls_snr": 7.7535375
+          },
+          {
+            "window": 21,
+            "epoch": 899.0420971051523,
+            "cadences": 47,
+            "depth_ppm": 286.8,
+            "tls_snr": 8.2843667
+          },
+          {
+            "window": 24,
+            "epoch": 1010.9457559242485,
+            "cadences": 46,
+            "depth_ppm": 285.4,
+            "tls_snr": 8.1559507
+          },
+          {
+            "window": 25,
+            "epoch": 1048.2469755306138,
+            "cadences": 47,
+            "depth_ppm": 333.0,
+            "tls_snr": 9.6176908
+          },
+          {
+            "window": 26,
+            "epoch": 1085.5481951369793,
+            "cadences": 46,
+            "depth_ppm": 341.0,
+            "tls_snr": 9.7421068
+          },
+          {
+            "window": 27,
+            "epoch": 1122.8494147433446,
+            "cadences": 47,
+            "depth_ppm": 201.1,
+            "tls_snr": 5.8071535
+          },
+          {
+            "window": 28,
+            "epoch": 1160.15063434971,
+            "cadences": 41,
+            "depth_ppm": 145.3,
+            "tls_snr": 3.9193576
+          },
+          {
+            "window": 29,
+            "epoch": 1197.4518539560754,
+            "cadences": 43,
+            "depth_ppm": 318.5,
+            "tls_snr": 8.7974416
+          },
+          {
+            "window": 30,
+            "epoch": 1234.753073562441,
+            "cadences": 45,
+            "depth_ppm": 285.1,
+            "tls_snr": 8.0582695
+          },
+          {
+            "window": 31,
+            "epoch": 1272.054293168806,
+            "cadences": 47,
+            "depth_ppm": 220.6,
+            "tls_snr": 6.3713377
+          },
+          {
+            "window": 34,
+            "epoch": 1383.957951987902,
+            "cadences": 46,
+            "depth_ppm": 444.7,
+            "tls_snr": 12.705065
+          },
+          {
+            "window": 35,
+            "epoch": 1421.2591715942676,
+            "cadences": 47,
+            "depth_ppm": 187.7,
+            "tls_snr": 5.4208408
+          },
+          {
+            "window": 36,
+            "epoch": 1458.5603912006331,
+            "cadences": 45,
+            "depth_ppm": 299.6,
+            "tls_snr": 8.4663867
+          },
+          {
+            "window": 37,
+            "epoch": 1495.8616108069987,
+            "cadences": 46,
+            "depth_ppm": 303.2,
+            "tls_snr": 8.6620041
+          },
+          {
+            "window": 38,
+            "epoch": 1533.1628304133637,
+            "cadences": 45,
+            "depth_ppm": 315.4,
+            "tls_snr": 8.9120451
+          },
+          {
+            "window": 39,
+            "epoch": 1570.4640500197293,
+            "cadences": 47,
+            "depth_ppm": 265.9,
+            "tls_snr": 7.6793889
+          }
+        ],
+        "empty_or_unmeasured_windows": 6
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "kic": 5456359,
+      "period_days": 37.29694728966204,
+      "epoch": 145.61679300048158,
+      "sde": 12.244645190709416,
+      "iteration": 2,
+      "input_sha256": "8a578ae2970238b67b9b3e4de4ba91bc141e44f93226ddf410ca391f6b754dda",
+      "tls_diagnostics": {
+        "duration_hours": 22.82,
+        "tls_odd_even_mismatch": 1.439445,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 145.61679300048158,
+            "cadences": 47,
+            "depth_ppm": 295.2,
+            "tls_snr": 8.6754671
+          },
+          {
+            "window": 3,
+            "epoch": 220.21068757980566,
+            "cadences": 46,
+            "depth_ppm": 315.1,
+            "tls_snr": 9.1629037
+          },
+          {
+            "window": 4,
+            "epoch": 257.5076348694677,
+            "cadences": 47,
+            "depth_ppm": 151.5,
+            "tls_snr": 4.4517233
+          },
+          {
+            "window": 5,
+            "epoch": 294.8045821591297,
+            "cadences": 46,
+            "depth_ppm": 282.5,
+            "tls_snr": 8.2158784
+          },
+          {
+            "window": 6,
+            "epoch": 332.1015294487918,
+            "cadences": 46,
+            "depth_ppm": 308.1,
+            "tls_snr": 8.9583851
+          },
+          {
+            "window": 7,
+            "epoch": 369.39847673845384,
+            "cadences": 47,
+            "depth_ppm": 328.9,
+            "tls_snr": 9.6684069
+          },
+          {
+            "window": 8,
+            "epoch": 406.6954240281159,
+            "cadences": 46,
+            "depth_ppm": 334.6,
+            "tls_snr": 9.7297311
+          },
+          {
+            "window": 9,
+            "epoch": 443.99237131777795,
+            "cadences": 45,
+            "depth_ppm": 305.0,
+            "tls_snr": 8.7715793
+          },
+          {
+            "window": 10,
+            "epoch": 481.28931860744,
+            "cadences": 46,
+            "depth_ppm": 329.3,
+            "tls_snr": 9.575864
+          },
+          {
+            "window": 11,
+            "epoch": 518.5862658971021,
+            "cadences": 45,
+            "depth_ppm": 358.2,
+            "tls_snr": 10.3005794
+          },
+          {
+            "window": 14,
+            "epoch": 630.4771077660881,
+            "cadences": 37,
+            "depth_ppm": 183.5,
+            "tls_snr": 4.7843458
+          },
+          {
+            "window": 15,
+            "epoch": 667.7740550557502,
+            "cadences": 47,
+            "depth_ppm": 280.8,
+            "tls_snr": 8.254846
+          },
+          {
+            "window": 16,
+            "epoch": 705.0710023454122,
+            "cadences": 45,
+            "depth_ppm": 358.2,
+            "tls_snr": 10.3030439
+          },
+          {
+            "window": 17,
+            "epoch": 742.3679496350743,
+            "cadences": 47,
+            "depth_ppm": 285.6,
+            "tls_snr": 8.3940349
+          },
+          {
+            "window": 18,
+            "epoch": 779.6648969247364,
+            "cadences": 47,
+            "depth_ppm": 329.9,
+            "tls_snr": 9.6962311
+          },
+          {
+            "window": 19,
+            "epoch": 816.9618442143984,
+            "cadences": 44,
+            "depth_ppm": 247.8,
+            "tls_snr": 7.0479811
+          },
+          {
+            "window": 20,
+            "epoch": 854.2587915040605,
+            "cadences": 45,
+            "depth_ppm": 368.4,
+            "tls_snr": 10.5939105
+          },
+          {
+            "window": 21,
+            "epoch": 891.5557387937225,
+            "cadences": 45,
+            "depth_ppm": 262.3,
+            "tls_snr": 7.5450931
+          },
+          {
+            "window": 24,
+            "epoch": 1003.4465806627086,
+            "cadences": 45,
+            "depth_ppm": 333.9,
+            "tls_snr": 9.6042274
+          },
+          {
+            "window": 25,
+            "epoch": 1040.7435279523706,
+            "cadences": 47,
+            "depth_ppm": 301.9,
+            "tls_snr": 8.8728183
+          },
+          {
+            "window": 26,
+            "epoch": 1078.0404752420327,
+            "cadences": 47,
+            "depth_ppm": 279.7,
+            "tls_snr": 8.2223829
+          },
+          {
+            "window": 27,
+            "epoch": 1115.3374225316948,
+            "cadences": 46,
+            "depth_ppm": 307.7,
+            "tls_snr": 8.9484462
+          },
+          {
+            "window": 28,
+            "epoch": 1152.6343698213568,
+            "cadences": 46,
+            "depth_ppm": 228.2,
+            "tls_snr": 6.6349448
+          },
+          {
+            "window": 29,
+            "epoch": 1189.9313171110186,
+            "cadences": 47,
+            "depth_ppm": 274.1,
+            "tls_snr": 8.055035
+          },
+          {
+            "window": 30,
+            "epoch": 1227.2282644006807,
+            "cadences": 46,
+            "depth_ppm": 269.1,
+            "tls_snr": 7.824181
+          },
+          {
+            "window": 31,
+            "epoch": 1264.5252116903428,
+            "cadences": 46,
+            "depth_ppm": 323.9,
+            "tls_snr": 9.4175766
+          },
+          {
+            "window": 34,
+            "epoch": 1376.416053559329,
+            "cadences": 46,
+            "depth_ppm": 238.7,
+            "tls_snr": 6.9416846
+          },
+          {
+            "window": 36,
+            "epoch": 1451.009948138653,
+            "cadences": 47,
+            "depth_ppm": 310.5,
+            "tls_snr": 9.1269303
+          },
+          {
+            "window": 37,
+            "epoch": 1488.306895428315,
+            "cadences": 5,
+            "depth_ppm": 437.5,
+            "tls_snr": 4.1941934
+          },
+          {
+            "window": 39,
+            "epoch": 1562.9007900076392,
+            "cadences": 47,
+            "depth_ppm": 341.0,
+            "tls_snr": 10.0230339
+          }
+        ],
+        "empty_or_unmeasured_windows": 9
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "kic": 5456359,
+      "period_days": 37.301219606365386,
+      "epoch": 130.611968713455,
+      "sde": 13.919347372204188,
+      "iteration": 3,
+      "input_sha256": "8a578ae2970238b67b9b3e4de4ba91bc141e44f93226ddf410ca391f6b754dda",
+      "tls_diagnostics": {
+        "duration_hours": 22.25,
+        "tls_odd_even_mismatch": 1.7186178,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 130.611968713455,
+            "cadences": 5,
+            "depth_ppm": 341.6,
+            "tls_snr": 3.3500158
+          },
+          {
+            "window": 3,
+            "epoch": 205.2144079261858,
+            "cadences": 45,
+            "depth_ppm": 321.8,
+            "tls_snr": 9.4692
+          },
+          {
+            "window": 4,
+            "epoch": 242.51562753255118,
+            "cadences": 44,
+            "depth_ppm": 375.5,
+            "tls_snr": 10.9241819
+          },
+          {
+            "window": 5,
+            "epoch": 279.81684713891656,
+            "cadences": 45,
+            "depth_ppm": 192.1,
+            "tls_snr": 5.6516276
+          },
+          {
+            "window": 6,
+            "epoch": 317.1180667452819,
+            "cadences": 45,
+            "depth_ppm": 318.3,
+            "tls_snr": 9.3660476
+          },
+          {
+            "window": 7,
+            "epoch": 354.4192863516473,
+            "cadences": 45,
+            "depth_ppm": 317.4,
+            "tls_snr": 9.3393478
+          },
+          {
+            "window": 8,
+            "epoch": 391.7205059580127,
+            "cadences": 46,
+            "depth_ppm": 302.6,
+            "tls_snr": 9.0024822
+          },
+          {
+            "window": 9,
+            "epoch": 429.02172556437813,
+            "cadences": 45,
+            "depth_ppm": 266.9,
+            "tls_snr": 7.8534973
+          },
+          {
+            "window": 10,
+            "epoch": 466.32294517074354,
+            "cadences": 46,
+            "depth_ppm": 332.5,
+            "tls_snr": 9.8905601
+          },
+          {
+            "window": 11,
+            "epoch": 503.62416477710883,
+            "cadences": 34,
+            "depth_ppm": 221.8,
+            "tls_snr": 5.6716273
+          },
+          {
+            "window": 15,
+            "epoch": 652.8290432025703,
+            "cadences": 45,
+            "depth_ppm": 325.9,
+            "tls_snr": 9.5905877
+          },
+          {
+            "window": 16,
+            "epoch": 690.1302628089358,
+            "cadences": 27,
+            "depth_ppm": 302.5,
+            "tls_snr": 6.8948285
+          },
+          {
+            "window": 18,
+            "epoch": 764.7327020216666,
+            "cadences": 46,
+            "depth_ppm": 302.6,
+            "tls_snr": 9.0009189
+          },
+          {
+            "window": 19,
+            "epoch": 802.033921628032,
+            "cadences": 37,
+            "depth_ppm": 211.5,
+            "tls_snr": 5.6428029
+          },
+          {
+            "window": 20,
+            "epoch": 839.3351412343973,
+            "cadences": 45,
+            "depth_ppm": 297.8,
+            "tls_snr": 8.7621362
+          },
+          {
+            "window": 21,
+            "epoch": 876.6363608407627,
+            "cadences": 45,
+            "depth_ppm": 320.4,
+            "tls_snr": 9.4267658
+          },
+          {
+            "window": 25,
+            "epoch": 1025.8412392662244,
+            "cadences": 46,
+            "depth_ppm": 282.3,
+            "tls_snr": 8.3968488
+          },
+          {
+            "window": 26,
+            "epoch": 1063.1424588725897,
+            "cadences": 27,
+            "depth_ppm": 319.3,
+            "tls_snr": 7.2783727
+          },
+          {
+            "window": 27,
+            "epoch": 1100.443678478955,
+            "cadences": 46,
+            "depth_ppm": 263.1,
+            "tls_snr": 7.8274338
+          },
+          {
+            "window": 28,
+            "epoch": 1137.7448980853205,
+            "cadences": 44,
+            "depth_ppm": 291.6,
+            "tls_snr": 8.4838732
+          },
+          {
+            "window": 29,
+            "epoch": 1175.0461176916858,
+            "cadences": 45,
+            "depth_ppm": 311.1,
+            "tls_snr": 9.152847
+          },
+          {
+            "window": 30,
+            "epoch": 1212.3473372980513,
+            "cadences": 44,
+            "depth_ppm": 309.8,
+            "tls_snr": 9.0126586
+          },
+          {
+            "window": 31,
+            "epoch": 1249.6485569044166,
+            "cadences": 46,
+            "depth_ppm": 312.0,
+            "tls_snr": 9.2813076
+          },
+          {
+            "window": 35,
+            "epoch": 1398.8534353298783,
+            "cadences": 46,
+            "depth_ppm": 430.7,
+            "tls_snr": 12.8127184
+          },
+          {
+            "window": 36,
+            "epoch": 1436.1546549362436,
+            "cadences": 18,
+            "depth_ppm": 235.5,
+            "tls_snr": 4.3819532
+          },
+          {
+            "window": 37,
+            "epoch": 1473.455874542609,
+            "cadences": 45,
+            "depth_ppm": 326.5,
+            "tls_snr": 9.607638
+          },
+          {
+            "window": 38,
+            "epoch": 1510.7570941489744,
+            "cadences": 44,
+            "depth_ppm": 342.7,
+            "tls_snr": 9.9722965
+          },
+          {
+            "window": 39,
+            "epoch": 1548.0583137553397,
+            "cadences": 46,
+            "depth_ppm": 311.3,
+            "tls_snr": 9.2622077
+          }
+        ],
+        "empty_or_unmeasured_windows": 12
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "kic": 5456359,
+      "period_days": 37.30335600941279,
+      "epoch": 138.0846077419294,
+      "sde": 16.141224117364974,
+      "iteration": 4,
+      "input_sha256": "8a578ae2970238b67b9b3e4de4ba91bc141e44f93226ddf410ca391f6b754dda",
+      "tls_diagnostics": {
+        "duration_hours": 22.82,
+        "tls_odd_even_mismatch": 0.1939865,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 138.0846077419294,
+            "cadences": 46,
+            "depth_ppm": 315.2,
+            "tls_snr": 9.6985594
+          },
+          {
+            "window": 2,
+            "epoch": 175.3879637513422,
+            "cadences": 46,
+            "depth_ppm": 266.9,
+            "tls_snr": 8.2128481
+          },
+          {
+            "window": 3,
+            "epoch": 212.691319760755,
+            "cadences": 46,
+            "depth_ppm": 303.9,
+            "tls_snr": 9.3498383
+          },
+          {
+            "window": 4,
+            "epoch": 249.99467577016776,
+            "cadences": 46,
+            "depth_ppm": 283.0,
+            "tls_snr": 8.7079406
+          },
+          {
+            "window": 5,
+            "epoch": 287.2980317795806,
+            "cadences": 47,
+            "depth_ppm": 249.9,
+            "tls_snr": 7.7711496
+          },
+          {
+            "window": 6,
+            "epoch": 324.60138778899335,
+            "cadences": 45,
+            "depth_ppm": 377.8,
+            "tls_snr": 11.4989297
+          },
+          {
+            "window": 7,
+            "epoch": 361.9047437984061,
+            "cadences": 46,
+            "depth_ppm": 333.1,
+            "tls_snr": 10.2486497
+          },
+          {
+            "window": 9,
+            "epoch": 436.5114558172317,
+            "cadences": 45,
+            "depth_ppm": 339.3,
+            "tls_snr": 10.327281
+          },
+          {
+            "window": 10,
+            "epoch": 473.8148118266445,
+            "cadences": 47,
+            "depth_ppm": 250.0,
+            "tls_snr": 7.7765069
+          },
+          {
+            "window": 11,
+            "epoch": 511.1181678360573,
+            "cadences": 46,
+            "depth_ppm": 306.9,
+            "tls_snr": 9.4419314
+          },
+          {
+            "window": 15,
+            "epoch": 660.3315918737085,
+            "cadences": 20,
+            "depth_ppm": 284.0,
+            "tls_snr": 5.7627346
+          },
+          {
+            "window": 16,
+            "epoch": 697.6349478831212,
+            "cadences": 46,
+            "depth_ppm": 328.4,
+            "tls_snr": 10.1047765
+          },
+          {
+            "window": 17,
+            "epoch": 734.938303892534,
+            "cadences": 2,
+            "depth_ppm": 283.6,
+            "tls_snr": 1.8195612
+          },
+          {
+            "window": 18,
+            "epoch": 772.2416599019468,
+            "cadences": 46,
+            "depth_ppm": 290.3,
+            "tls_snr": 8.9337737
+          },
+          {
+            "window": 19,
+            "epoch": 809.5450159113595,
+            "cadences": 46,
+            "depth_ppm": 256.5,
+            "tls_snr": 7.8917995
+          },
+          {
+            "window": 20,
+            "epoch": 846.8483719207724,
+            "cadences": 47,
+            "depth_ppm": 332.7,
+            "tls_snr": 10.3480786
+          },
+          {
+            "window": 21,
+            "epoch": 884.1517279301852,
+            "cadences": 46,
+            "depth_ppm": 340.3,
+            "tls_snr": 10.4721468
+          },
+          {
+            "window": 25,
+            "epoch": 1033.3651519678363,
+            "cadences": 39,
+            "depth_ppm": 250.6,
+            "tls_snr": 7.099731
+          },
+          {
+            "window": 27,
+            "epoch": 1107.971863986662,
+            "cadences": 47,
+            "depth_ppm": 267.6,
+            "tls_snr": 8.3231733
+          },
+          {
+            "window": 28,
+            "epoch": 1145.2752199960746,
+            "cadences": 46,
+            "depth_ppm": 267.0,
+            "tls_snr": 8.2146715
+          },
+          {
+            "window": 29,
+            "epoch": 1182.5785760054875,
+            "cadences": 15,
+            "depth_ppm": 448.6,
+            "tls_snr": 7.8820913
+          },
+          {
+            "window": 30,
+            "epoch": 1219.8819320149003,
+            "cadences": 47,
+            "depth_ppm": 317.3,
+            "tls_snr": 9.8702073
+          },
+          {
+            "window": 31,
+            "epoch": 1257.185288024313,
+            "cadences": 46,
+            "depth_ppm": 271.9,
+            "tls_snr": 8.3676879
+          },
+          {
+            "window": 35,
+            "epoch": 1406.3987120619643,
+            "cadences": 45,
+            "depth_ppm": 363.1,
+            "tls_snr": 11.0506317
+          },
+          {
+            "window": 36,
+            "epoch": 1443.702068071377,
+            "cadences": 45,
+            "depth_ppm": 293.1,
+            "tls_snr": 8.9199028
+          },
+          {
+            "window": 38,
+            "epoch": 1518.3087800902026,
+            "cadences": 45,
+            "depth_ppm": 342.3,
+            "tls_snr": 10.4169495
+          },
+          {
+            "window": 39,
+            "epoch": 1555.6121360996153,
+            "cadences": 47,
+            "depth_ppm": 288.3,
+            "tls_snr": 8.9676941
+          }
+        ],
+        "empty_or_unmeasured_windows": 12
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    }
+  ]
+}

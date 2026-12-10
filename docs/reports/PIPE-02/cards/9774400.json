@@ -1,0 +1,165 @@
+{
+  "kic": 9774400,
+  "inputs": [
+    "P1-CAL"
+  ],
+  "stage3_pass": false,
+  "peaks": [
+    {
+      "kic": 9774400,
+      "period_days": 32.45544894038048,
+      "epoch": 126.3486911153092,
+      "sde": 30.976228851634982,
+      "iteration": 0,
+      "input_sha256": "1d69d83d1d7ed5f38d5ac950fe4536241f10c5141a611e2c9f8b9702f3b55d47",
+      "tls_diagnostics": null,
+      "outcome": "known_false_positive",
+      "stage": "KOI_crossmatch",
+      "matches": [
+        {
+          "kepid": 9774400,
+          "kepoi_name": "K06212.01",
+          "kepler_name": null,
+          "koi_disposition": "FALSE POSITIVE",
+          "koi_period": 10.818248422,
+          "koi_fpflag_ss": 1,
+          "period_ratio": 3
+        }
+      ],
+      "stage3": "not_applicable",
+      "stage3_pass": false,
+      "gaia_dr4_rows": [],
+      "pending": []
+    },
+    {
+      "kic": 9774400,
+      "period_days": 32.45544894038048,
+      "epoch": 137.15077934949153,
+      "sde": 38.85658501161966,
+      "iteration": 1,
+      "input_sha256": "1d69d83d1d7ed5f38d5ac950fe4536241f10c5141a611e2c9f8b9702f3b55d47",
+      "tls_diagnostics": null,
+      "outcome": "known_false_positive",
+      "stage": "KOI_crossmatch",
+      "matches": [
+        {
+          "kepid": 9774400,
+          "kepoi_name": "K06212.01",
+          "kepler_name": null,
+          "koi_disposition": "FALSE POSITIVE",
+          "koi_period": 10.818248422,
+          "koi_fpflag_ss": 1,
+          "period_ratio": 3
+        }
+      ],
+      "stage3": "not_applicable",
+      "stage3_pass": false,
+      "gaia_dr4_rows": [],
+      "pending": []
+    },
+    {
+      "kic": 9774400,
+      "period_days": 32.45544894038048,
+      "epoch": 147.97041892771114,
+      "sde": 58.44360956767607,
+      "iteration": 2,
+      "input_sha256": "1d69d83d1d7ed5f38d5ac950fe4536241f10c5141a611e2c9f8b9702f3b55d47",
+      "tls_diagnostics": null,
+      "outcome": "known_false_positive",
+      "stage": "KOI_crossmatch",
+      "matches": [
+        {
+          "kepid": 9774400,
+          "kepoi_name": "K06212.01",
+          "kepler_name": null,
+          "koi_disposition": "FALSE POSITIVE",
+          "koi_period": 10.818248422,
+          "koi_fpflag_ss": 1,
+          "period_ratio": 3
+        }
+      ],
+      "stage3": "not_applicable",
+      "stage3_pass": false,
+      "gaia_dr4_rows": [],
+      "pending": []
+    },
+    {
+      "kic": 9774400,
+      "period_days": 32.45367446414422,
+      "epoch": 131.78941016879708,
+      "sde": 30.591590502286785,
+      "iteration": 3,
+      "input_sha256": "1d69d83d1d7ed5f38d5ac950fe4536241f10c5141a611e2c9f8b9702f3b55d47",
+      "tls_diagnostics": null,
+      "outcome": "known_false_positive",
+      "stage": "KOI_crossmatch",
+      "matches": [
+        {
+          "kepid": 9774400,
+          "kepoi_name": "K06212.01",
+          "kepler_name": null,
+          "koi_disposition": "FALSE POSITIVE",
+          "koi_period": 10.818248422,
+          "koi_fpflag_ss": 1,
+          "period_ratio": 3
+        }
+      ],
+      "stage3": "not_applicable",
+      "stage3_pass": false,
+      "gaia_dr4_rows": [],
+      "pending": []
+    },
+    {
+      "kic": 9774400,
+      "period_days": 32.45544894038048,
+      "epoch": 142.5650657561495,
+      "sde": 40.408901302499146,
+      "iteration": 4,
+      "input_sha256": "1d69d83d1d7ed5f38d5ac950fe4536241f10c5141a611e2c9f8b9702f3b55d47",
+      "tls_diagnostics": null,
+      "outcome": "known_false_positive",
+      "stage": "KOI_crossmatch",
+      "matches": [
+        {
+          "kepid": 9774400,
+          "kepoi_name": "K06212.01",
+          "kepler_name": null,
+          "koi_disposition": "FALSE POSITIVE",
+          "koi_period": 10.818248422,
+          "koi_fpflag_ss": 1,
+          "period_ratio": 3
+        }
+      ],
+      "stage3": "not_applicable",
+      "stage3_pass": false,
+      "gaia_dr4_rows": [],
+      "pending": []
+    },
+    {
+      "kic": 9774400,
+      "period_days": 32.45367446414422,
+      "epoch": 120.97022936065414,
+      "sde": 65.79720885827034,
+      "iteration": 5,
+      "input_sha256": "1d69d83d1d7ed5f38d5ac950fe4536241f10c5141a611e2c9f8b9702f3b55d47",
+      "tls_diagnostics": null,
+      "outcome": "known_false_positive",
+      "stage": "KOI_crossmatch",
+      "matches": [
+        {
+          "kepid": 9774400,
+          "kepoi_name": "K06212.01",
+          "kepler_name": null,
+          "koi_disposition": "FALSE POSITIVE",
+          "koi_period": 10.818248422,
+          "koi_fpflag_ss": 1,
+          "period_ratio": 3
+        }
+      ],
+      "stage3": "not_applicable",
+      "stage3_pass": false,
+      "gaia_dr4_rows": [],
+      "pending": []
+    }
+  ]
+}

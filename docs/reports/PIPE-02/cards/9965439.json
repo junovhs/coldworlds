@@ -1,0 +1,35 @@
+{
+  "kic": 9965439,
+  "inputs": [
+    "P1-CAL"
+  ],
+  "stage3_pass": false,
+  "peaks": [
+    {
+      "kic": 9965439,
+      "period_days": 46.40624754917305,
+      "epoch": 146.59040064034696,
+      "sde": 53.55234346688028,
+      "iteration": 0,
+      "input_sha256": "210c62facd98ef205529bb7ad06efcff9f617c17bbc56a2eed4abcedeb295544",
+      "tls_diagnostics": null,
+      "outcome": "catalogued_signal",
+      "stage": "KOI_crossmatch",
+      "matches": [
+        {
+          "kepid": 9965439,
+          "kepoi_name": "K00722.01",
+          "kepler_name": "Kepler-655 b",
+          "koi_disposition": "CONFIRMED",
+          "koi_period": 46.40626,
+          "koi_fpflag_ss": 0,
+          "period_ratio": 1
+        }
+      ],
+      "stage3": "not_applicable",
+      "stage3_pass": false,
+      "gaia_dr4_rows": [],
+      "pending": []
+    }
+  ]
+}

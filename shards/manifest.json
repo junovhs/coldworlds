@@ -157,6 +157,14 @@
           "unvetted_signal_windows": 9,
           "receipt_sha256": "c77e440d554b1e6d63cd5442abc32973533b74b391a263c7f7f18f7f73634b0c",
           "report": "docs/reports/P1-CAL-vetting/pixel-controls/index.md"
+        },
+        "pipeline_cards": {
+          "unique_stars": 32,
+          "ready_leads_included": 3,
+          "known_control_checks": 2,
+          "stage3_passes": 0,
+          "receipt_sha256": "f32d97b6789eeb9f130872659981858172a9bc51600868de04660c19d7741d18",
+          "report": "docs/reports/PIPE-02/index.md"
         }
       }
     },

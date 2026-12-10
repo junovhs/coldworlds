@@ -1,6 +1,6 @@
-# The search found 30 of 34 practice planets
+# The search found 30 of 33 practice planets in well-observed stars
 
-We planted artificial dips in real Kepler records to see what the search misses. It found 30 of 34 signals. Separately, 32 unmodified records need a closer look. None is a discovery.
+We planted artificial dips in real Kepler records to see what the search misses. It found 30 of 33 signals in stars with at least eight observing quarters (30 of 34 across all stars). Separately, 32 unmodified records need a closer look. None is a discovery.
 
 The first chart shows which kinds of dips were easier to find. The second asks a different question: what still triggers the search when we turn dips into bumps? That test ran only the first pass, so it does not tell us how often the full search gets fooled.
 
