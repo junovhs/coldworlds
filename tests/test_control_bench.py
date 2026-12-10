@@ -11,16 +11,21 @@ ROW = {"pl_name": "Test b", "pl_orbper_days": 100.0, "pl_tranmid_bjd": 2454833.0
        "pl_trandur_hr": 12.0}
 
 
-def receipt(sde, coverage=((100.0, 400.0),), events=()):
+def receipt(sde, coverage=((100.0, 400.0),), events=(), snrs=(8.0, 8.0, 8.0)):
     windows = [{"epoch": e, "cadences": 10} for e in (150.0, 250.0, 350.0)]
     return {"mission": "Kepler", "archive_id": 1, "time_format": "bkjd", "coverage": [list(c) for c in coverage],
             "segments": [{"events": list(events)}],
-            "periodic": {"peaks": [{"iteration": 0, "period_days": 100.0, "sde": sde, "windows": windows}]}}
+            "periodic": {"peaks": [{"iteration": 0, "period_days": 100.0, "sde": sde, "windows": windows,
+                                     "vetting": {"snr_per_transit": list(snrs)}}]}}
 
 
 class ScoreControlTests(unittest.TestCase):
     def test_correct_orbit_above_threshold_is_recovered(self):
         self.assertEqual(score_control(ROW, receipt(sde=12.0))["recovered_by"], "periodic")
+
+    def test_correct_orbit_resting_on_one_transit_is_not_credited(self):
+        # READY-01: flipped-noise peaks look like this; the right period alone is not enough.
+        self.assertFalse(score_control(ROW, receipt(sde=30.0, snrs=(25.0, 0.5, 0.3)))["recovered"])
 
     def test_correct_orbit_below_sde_threshold_is_not_credited(self):
         self.assertFalse(score_control(ROW, receipt(sde=5.0))["recovered"])
