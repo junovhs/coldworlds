@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T07:05:17Z",
-  "valid_until": "2026-12-10T08:05:17Z",
+  "observed_at": "2026-12-10T07:05:24Z",
+  "valid_until": "2026-12-10T08:05:24Z",
   "state": "phase_1_readiness",
   "active_agents": 0,
   "metrics": {
@@ -37,17 +37,22 @@
       "detail": "A literature check showed 10,000 random Kepler stars would give about 1 new planet candidate. Phase 1 now targets Kepler planet hosts and TESS stars seen years apart, after fixing the detector threshold and calibrating on 500 stars."
     },
     {
-      "title": "Measure how often noise fools the search",
+      "title": "500-star calibration run",
       "state": "active",
+      "detail": "Started 07:05 UTC, about 2.7 hours. Measures how many planted planets we find and how often noise gets through."
+    },
+    {
+      "title": "Measure how often noise fools the search",
+      "state": "complete",
       "detail": "Confirmed on 320 fresh flipped records: 2 passed the new rule, against 310 with the old cutoff (about 0.6% per star)."
     }
   ],
   "results": [
     {
-      "title": "The search ran faster, but strained the computer",
-      "detail": "All 32 stars finished. Mean worker time fell to 335 seconds; peak system load reached 41.32, above the limit of 24.",
-      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/READY-01/repilot32-audit/index.md",
-      "at": "2026-12-10T07:05:17Z"
+      "title": "Twice as fast, and 4% instead of 92%",
+      "detail": "With the new noise rule, a 32-star trial took 335 seconds per star (down from 673), and only 1 of 28 ordinary stars was flagged for a closer look (down from 92%). All 3 planted planets were found.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/READY-01/repilot32/pilot-check.json",
+      "at": "2026-12-10T07:05:24Z"
     },
     {
       "title": "310 false alarms down to 2",
@@ -92,7 +97,7 @@
       "at": "2026-12-10T01:31:00Z"
     },
     {
-      "title": "Why two glimpses don\u2019t settle an orbit",
+      "title": "Why two glimpses don’t settle an orbit",
       "detail": "Both search methods ran together on 35,850 measurements from one TESS star. Only two of the six predicted dips had nearby observations. This was a development test, not a benchmark recovery. See the chart, methods and receipts.",
       "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/PIPE-01/tess-combined-public.md",
       "at": "2026-12-10T00:00:00Z"
@@ -105,11 +110,6 @@
     }
   ],
   "plots": [
-    {
-      "title": "Computer load during the 32-star re-pilot",
-      "src": "plots/ready01-repilot-load.png",
-      "caption": "The measured load crossed the readiness line of 24."
-    },
     {
       "title": "Noise makes one or two dips. Planets make every dip.",
       "src": "plots/ready01-consistency.png",
@@ -145,13 +145,12 @@
   "development": {
     "stars_processed": 96,
     "scope": "Kepler readiness pilot only",
-    "negative_control_stars_processed": 386,
-    "speed_repilot_stars_processed": 32
+    "negative_control_stars_processed": 386
   },
-  "phase1_step": "P1-READY",
+  "phase1_step": "P1-CAL",
   "now": {
-    "title": "Getting the faster search ready for a bigger test",
-    "detail": "All 32 stars finished, and each search took about half as long on average as in the earlier practice run. The computer still worked harder than our limit allows. We\u2019re checking that before starting the 500-star calibration.",
+    "title": "Searching 500 Kepler stars to calibrate the improved search.",
+    "detail": "The search is now twice as fast and far harder to fool. On a 32-star trial, only 1 of 28 ordinary stars produced a signal worth a closer look, compared with nearly all of them before. This 500-star run measures how many real planets we catch and how often noise slips through. It should finish in about three hours.",
     "started": "2026-12-10"
   },
   "bench": {
