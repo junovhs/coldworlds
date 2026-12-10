@@ -1,0 +1,711 @@
+{
+ "benchmark_sha256": "f8d4d0d92e675c0d2aeccc907587cbdc01d774dfd3e589853631775d3713ffd0",
+ "seal_sha256": "4d049541abe6a749a64564b09410f288c329cffb9f289d18dcbf97b5c5bb30dc",
+ "thresholds": {
+  "tls_sde_min": 12.0,
+  "dip_snr_min": 7.1,
+  "transit_consistency": "src/transit_consistency.py (>=3 transits each >=0.5 of an equal share, >=75% of transits with data)",
+  "period_rel_tol": 0.01,
+  "min_phase_matched_windows": 2
+ },
+ "recovered": 18,
+ "total": 20,
+ "recovery_pct": 90.0,
+ "controls": [
+  {
+   "pl_name": "KOI-351 h",
+   "host": "Kepler 11442793",
+   "transits_in_baseline": 5,
+   "transits_observed": 3,
+   "periodic_match": {
+    "iteration": 0,
+    "sde": 61.02365397125816,
+    "relative_period_error": 4.5088935493947646e-05,
+    "covered_phase_matches": 3,
+    "orbit_match": true
+   },
+   "dip_matches": [
+    {
+     "epoch": 140.48304514937627,
+     "snr": 54.95600776962072,
+     "expected_epoch": 140.50056000007316
+    },
+    {
+     "epoch": 472.11915791192587,
+     "snr": 58.70804009118518,
+     "expected_epoch": 472.10352000007316
+    },
+    {
+     "epoch": 1466.886806442024,
+     "snr": 68.51706719154537,
+     "expected_epoch": 1466.9124000000731
+    }
+   ],
+   "recovered_by": "periodic",
+   "recovered": true
+  },
+  {
+   "pl_name": "Kepler-87 c",
+   "host": "Kepler 10028792",
+   "transits_in_baseline": 7,
+   "transits_observed": 4,
+   "periodic_match": {
+    "iteration": 1,
+    "sde": 28.852365901506847,
+    "relative_period_error": 8.516975556065622e-05,
+    "covered_phase_matches": 4,
+    "orbit_match": true
+   },
+   "dip_matches": [
+    {
+     "epoch": 286.1136762558963,
+     "snr": 8.109570749452569,
+     "expected_epoch": 286.22033999999985
+    },
+    {
+     "epoch": 860.0507562798157,
+     "snr": 7.457312056884572,
+     "expected_epoch": 859.9157399999998
+    }
+   ],
+   "recovered_by": "periodic",
+   "recovered": true
+  },
+  {
+   "pl_name": "Kepler-1593 b",
+   "host": "Kepler 8459663",
+   "transits_in_baseline": 8,
+   "transits_observed": 7,
+   "periodic_match": null,
+   "dip_matches": [],
+   "recovered_by": null,
+   "recovered": false
+  },
+  {
+   "pl_name": "Kepler-30 d",
+   "host": "Kepler 3832474",
+   "transits_in_baseline": 11,
+   "transits_observed": 10,
+   "periodic_match": {
+    "iteration": 1,
+    "sde": 51.45454326359619,
+    "relative_period_error": 0.0009427728656453138,
+    "covered_phase_matches": 2,
+    "orbit_match": true
+   },
+   "dip_matches": [
+    {
+     "epoch": 297.3711608971862,
+     "snr": 9.091165591929105,
+     "expected_epoch": 297.18625999992105
+    }
+   ],
+   "recovered_by": "periodic",
+   "recovered": true
+  },
+  {
+   "pl_name": "Kepler-289 c",
+   "host": "Kepler 7303287",
+   "transits_in_baseline": 11,
+   "transits_observed": 10,
+   "periodic_match": {
+    "iteration": 0,
+    "sde": 51.45794759346724,
+    "relative_period_error": 6.244331114677547e-05,
+    "covered_phase_matches": 10,
+    "orbit_match": true
+   },
+   "dip_matches": [
+    {
+     "epoch": 236.66575444569025,
+     "snr": 8.635069779118659,
+     "expected_epoch": 236.6734000002034
+    },
+    {
+     "epoch": 362.5319973595979,
+     "snr": 10.069185011255747,
+     "expected_epoch": 362.5457000002034
+    },
+    {
+     "epoch": 614.2581379317562,
+     "snr": 9.663710584767081,
+     "expected_epoch": 614.2903000002034
+    },
+    {
+     "epoch": 740.1242922097663,
+     "snr": 7.716335126732118,
+     "expected_epoch": 740.1626000002034
+    },
+    {
+     "epoch": 865.9973185652998,
+     "snr": 8.960422432781767,
+     "expected_epoch": 866.0349000002034
+    },
+    {
+     "epoch": 1243.5900259426344,
+     "snr": 9.517061347104598,
+     "expected_epoch": 1243.6518000002034
+    },
+    {
+     "epoch": 1369.442902130133,
+     "snr": 9.08861148726314,
+     "expected_epoch": 1369.5241000002034
+    },
+    {
+     "epoch": 1495.3089490955754,
+     "snr": 13.403615087312328,
+     "expected_epoch": 1495.3964000002034
+    }
+   ],
+   "recovered_by": "periodic",
+   "recovered": true
+  },
+  {
+   "pl_name": "KOI-351 f",
+   "host": "Kepler 11442793",
+   "transits_in_baseline": 11,
+   "transits_observed": 7,
+   "periodic_match": {
+    "iteration": 5,
+    "sde": 32.95352495977366,
+    "relative_period_error": 2.9334872447103813e-05,
+    "covered_phase_matches": 6,
+    "orbit_match": true
+   },
+   "dip_matches": [],
+   "recovered_by": "periodic",
+   "recovered": true
+  },
+  {
+   "pl_name": "Kepler-11 g",
+   "host": "Kepler 6541920",
+   "transits_in_baseline": 13,
+   "transits_observed": 12,
+   "periodic_match": {
+    "iteration": 3,
+    "sde": 38.33285014469956,
+    "relative_period_error": 3.7271674025708866e-05,
+    "covered_phase_matches": 12,
+    "orbit_match": true
+   },
+   "dip_matches": [
+    {
+     "epoch": 287.29878246465523,
+     "snr": 10.698673941614185,
+     "expected_epoch": 287.27929999997167
+    },
+    {
+     "epoch": 405.6665462232704,
+     "snr": 12.115711085227959,
+     "expected_epoch": 405.65999999997166
+    },
+    {
+     "epoch": 524.0628877807321,
+     "snr": 12.39087283846967,
+     "expected_epoch": 524.0406999999717
+    },
+    {
+     "epoch": 642.4149404027703,
+     "snr": 7.466209867061669,
+     "expected_epoch": 642.4213999999716
+    },
+    {
+     "epoch": 760.8230247104293,
+     "snr": 10.13131954435803,
+     "expected_epoch": 760.8020999999717
+    },
+    {
+     "epoch": 1234.3332537731549,
+     "snr": 12.15913703978964,
+     "expected_epoch": 1234.3248999999716
+    },
+    {
+     "epoch": 1352.6876844945145,
+     "snr": 10.98358613550651,
+     "expected_epoch": 1352.7055999999716
+    },
+    {
+     "epoch": 1589.4683957404923,
+     "snr": 12.68592053492509,
+     "expected_epoch": 1589.4669999999717
+    }
+   ],
+   "recovered_by": "periodic",
+   "recovered": true
+  },
+  {
+   "pl_name": "Kepler-87 b",
+   "host": "Kepler 10028792",
+   "transits_in_baseline": 13,
+   "transits_observed": 11,
+   "periodic_match": {
+    "iteration": 0,
+    "sde": 57.791057821199765,
+    "relative_period_error": 2.0069370263127417e-05,
+    "covered_phase_matches": 11,
+    "orbit_match": true
+   },
+   "dip_matches": [
+    {
+     "epoch": 279.9020704120776,
+     "snr": 32.82326342999396,
+     "expected_epoch": 279.88702100012677
+    },
+    {
+     "epoch": 394.6124376511798,
+     "snr": 31.010452101010905,
+     "expected_epoch": 394.6233710001268
+    },
+    {
+     "epoch": 509.34972995302815,
+     "snr": 33.37286082009587,
+     "expected_epoch": 509.35972100012674
+    },
+    {
+     "epoch": 624.1067177711884,
+     "snr": 31.693015411286545,
+     "expected_epoch": 624.0960710001268
+    },
+    {
+     "epoch": 738.8373944428822,
+     "snr": 31.00761305735838,
+     "expected_epoch": 738.8324210001267
+    },
+    {
+     "epoch": 853.5730541799421,
+     "snr": 31.349669477839644,
+     "expected_epoch": 853.5687710001267
+    },
+    {
+     "epoch": 968.3109304281897,
+     "snr": 31.350630211326727,
+     "expected_epoch": 968.3051210001267
+    },
+    {
+     "epoch": 1197.776061882847,
+     "snr": 31.82803049837803,
+     "expected_epoch": 1197.7778210001268
+    },
+    {
+     "epoch": 1312.5145992416,
+     "snr": 31.648567029638883,
+     "expected_epoch": 1312.5141710001267
+    },
+    {
+     "epoch": 1541.9794598326189,
+     "snr": 32.41422525744371,
+     "expected_epoch": 1541.9868710001267
+    }
+   ],
+   "recovered_by": "periodic",
+   "recovered": true
+  },
+  {
+   "pl_name": "Kepler-1333 b",
+   "host": "Kepler 5881813",
+   "transits_in_baseline": 13,
+   "transits_observed": 13,
+   "periodic_match": {
+    "iteration": 0,
+    "sde": 60.47860872866977,
+    "relative_period_error": 1.6732792177561593e-06,
+    "covered_phase_matches": 13,
+    "orbit_match": true
+   },
+   "dip_matches": [],
+   "recovered_by": "periodic",
+   "recovered": true
+  },
+  {
+   "pl_name": "Kepler-309 c",
+   "host": "Kepler 10027323",
+   "transits_in_baseline": 14,
+   "transits_observed": 11,
+   "periodic_match": {
+    "iteration": 0,
+    "sde": 33.084043918547074,
+    "relative_period_error": 1.2179549423416242e-05,
+    "covered_phase_matches": 11,
+    "orbit_match": true
+   },
+   "dip_matches": [],
+   "recovered_by": "periodic",
+   "recovered": true
+  },
+  {
+   "pl_name": "TOI-201 c",
+   "host": "TESS 350618622",
+   "transits_in_baseline": 1,
+   "transits_observed": 1,
+   "periodic_match": null,
+   "dip_matches": [
+    {
+     "epoch": 3062.6455272100347,
+     "snr": 38.37677949678316,
+     "expected_epoch": 3062.589999999851
+    }
+   ],
+   "recovered_by": "single_dip",
+   "recovered": true
+  },
+  {
+   "pl_name": "TOI-4600 c",
+   "host": "TESS 232608943",
+   "transits_in_baseline": 2,
+   "transits_observed": 1,
+   "periodic_match": null,
+   "dip_matches": [
+    {
+     "epoch": 2751.5910969921383,
+     "snr": 26.181864943933377,
+     "expected_epoch": 2751.600800000131
+    }
+   ],
+   "recovered_by": "single_dip",
+   "recovered": true
+  },
+  {
+   "pl_name": "TOI-199 b",
+   "host": "TESS 309792357",
+   "transits_in_baseline": 26,
+   "transits_observed": 10,
+   "periodic_match": {
+    "iteration": 0,
+    "sde": 102.83394263822193,
+    "relative_period_error": 0.00015828393073614113,
+    "covered_phase_matches": 2,
+    "orbit_match": true
+   },
+   "dip_matches": [
+    {
+     "epoch": 1361.034826553182,
+     "snr": 61.317131535509475,
+     "expected_epoch": 1360.9825999999382
+    },
+    {
+     "epoch": 1675.6173672836273,
+     "snr": 51.03140493932034,
+     "expected_epoch": 1675.544599999938
+    },
+    {
+     "epoch": 2095.103999066825,
+     "snr": 47.776443498637356,
+     "expected_epoch": 2094.960599999938
+    },
+    {
+     "epoch": 2199.9279616614413,
+     "snr": 13.003010334022601,
+     "expected_epoch": 2199.8145999999383
+    },
+    {
+     "epoch": 2304.879424665683,
+     "snr": 56.549155849316264,
+     "expected_epoch": 2304.668599999938
+    }
+   ],
+   "recovered_by": "periodic",
+   "recovered": true
+  },
+  {
+   "pl_name": "TOI-2134 c",
+   "host": "TESS 75878355",
+   "transits_in_baseline": 16,
+   "transits_observed": 2,
+   "periodic_match": null,
+   "dip_matches": [
+    {
+     "epoch": 2718.959830125806,
+     "snr": 128.90126437896737,
+     "expected_epoch": 2718.9693300002255
+    },
+    {
+     "epoch": 3485.797021816837,
+     "snr": 123.01053127190727,
+     "expected_epoch": 3485.7920500002256
+    }
+   ],
+   "recovered_by": "paired_dips",
+   "recovered": true
+  },
+  {
+   "pl_name": "TOI-1338 b",
+   "host": "TESS 260128333",
+   "transits_in_baseline": 27,
+   "transits_observed": 8,
+   "periodic_match": null,
+   "dip_matches": [
+    {
+     "epoch": 3192.0529082998414,
+     "snr": 92.96789245528433,
+     "expected_epoch": 3192.220490000047
+    }
+   ],
+   "recovered_by": null,
+   "recovered": false
+  },
+  {
+   "pl_name": "TOI-4600 b",
+   "host": "TESS 232608943",
+   "transits_in_baseline": 16,
+   "transits_observed": 7,
+   "periodic_match": {
+    "iteration": 0,
+    "sde": 14.766126374466111,
+    "relative_period_error": 4.210997785435218e-05,
+    "covered_phase_matches": 7,
+    "orbit_match": true
+   },
+   "dip_matches": [
+    {
+     "epoch": 2584.763209960113,
+     "snr": 17.46811262156001,
+     "expected_epoch": 2584.768299999823
+    },
+    {
+     "epoch": 2750.1327746528505,
+     "snr": 12.199106887681394,
+     "expected_epoch": 2750.1420999998227
+    },
+    {
+     "epoch": 2832.8307272397233,
+     "snr": 16.96482235235599,
+     "expected_epoch": 2832.828999999823
+    },
+    {
+     "epoch": 2915.5197136855136,
+     "snr": 13.617229019554417,
+     "expected_epoch": 2915.5158999998225
+    },
+    {
+     "epoch": 3494.3582617692746,
+     "snr": 14.919840524401526,
+     "expected_epoch": 3494.3241999998227
+    },
+    {
+     "epoch": 3577.0701549203472,
+     "snr": 17.399085197757298,
+     "expected_epoch": 3577.0110999998224
+    },
+    {
+     "epoch": 3659.770412754931,
+     "snr": 13.811344173026127,
+     "expected_epoch": 3659.6979999998225
+    }
+   ],
+   "recovered_by": "periodic",
+   "recovered": true
+  },
+  {
+   "pl_name": "TOI-2589 b",
+   "host": "TESS 157698565",
+   "transits_in_baseline": 35,
+   "transits_observed": 4,
+   "periodic_match": {
+    "iteration": 0,
+    "sde": 46.652062092504444,
+    "relative_period_error": 1.330741792496546e-05,
+    "covered_phase_matches": 4,
+    "orbit_match": true
+   },
+   "dip_matches": [
+    {
+     "epoch": 2234.1094055056938,
+     "snr": 37.86530396190864,
+     "expected_epoch": 2234.1113999999106
+    },
+    {
+     "epoch": 2973.63122220294,
+     "snr": 38.99564586782304,
+     "expected_epoch": 2973.6437999999107
+    },
+    {
+     "epoch": 3713.166398615052,
+     "snr": 37.975718326934434,
+     "expected_epoch": 3713.1761999999103
+    },
+    {
+     "epoch": 4329.447783374487,
+     "snr": 34.06137601187778,
+     "expected_epoch": 4329.453199999911
+    }
+   ],
+   "recovered_by": "periodic",
+   "recovered": true
+  },
+  {
+   "pl_name": "NGTS-39 b",
+   "host": "TESS 453147896",
+   "transits_in_baseline": 38,
+   "transits_observed": 3,
+   "periodic_match": null,
+   "dip_matches": [
+    {
+     "epoch": 2225.76623889494,
+     "snr": 20.65151191315952,
+     "expected_epoch": 2225.7607399999642
+    },
+    {
+     "epoch": 3273.511587714263,
+     "snr": 411.64978428022863,
+     "expected_epoch": 3273.4456999999643
+    }
+   ],
+   "recovered_by": "paired_dips",
+   "recovered": true
+  },
+  {
+   "pl_name": "TOI-201 b",
+   "host": "TESS 350618622",
+   "transits_in_baseline": 51,
+   "transits_observed": 20,
+   "periodic_match": {
+    "iteration": 0,
+    "sde": 141.31549085618175,
+    "relative_period_error": 4.513386656254992e-06,
+    "covered_phase_matches": 20,
+    "orbit_match": true
+   },
+   "dip_matches": [
+    {
+     "epoch": 1376.0553243186907,
+     "snr": 58.4113676111594,
+     "expected_epoch": 1376.0520999999717
+    },
+    {
+     "epoch": 1429.0382741762894,
+     "snr": 45.674420707415095,
+     "expected_epoch": 1429.0306999999716
+    },
+    {
+     "epoch": 1482.0134619267963,
+     "snr": 61.60606097484368,
+     "expected_epoch": 1482.0092999999717
+    },
+    {
+     "epoch": 1535.0141367326698,
+     "snr": 30.979487170589092,
+     "expected_epoch": 1534.9878999999717
+    },
+    {
+     "epoch": 1587.9603033680105,
+     "snr": 57.52582307796379,
+     "expected_epoch": 1587.9664999999718
+    },
+    {
+     "epoch": 1640.9732967459092,
+     "snr": 41.02421492111927,
+     "expected_epoch": 1640.9450999999717
+    },
+    {
+     "epoch": 2064.7765832257687,
+     "snr": 65.27590482774255,
+     "expected_epoch": 2064.773899999972
+    },
+    {
+     "epoch": 2117.749766438613,
+     "snr": 67.09822713122087,
+     "expected_epoch": 2117.7524999999714
+    },
+    {
+     "epoch": 2223.703334776192,
+     "snr": 65.3060016572436,
+     "expected_epoch": 2223.7096999999717
+    },
+    {
+     "epoch": 2276.6802570254226,
+     "snr": 54.99227619127566,
+     "expected_epoch": 2276.6882999999716
+    },
+    {
+     "epoch": 2329.6681232391206,
+     "snr": 53.271435992485436,
+     "expected_epoch": 2329.666899999972
+    },
+    {
+     "epoch": 2382.635761970278,
+     "snr": 63.83292054785981,
+     "expected_epoch": 2382.6454999999714
+    },
+    {
+     "epoch": 2965.3875937084767,
+     "snr": 70.91170762446453,
+     "expected_epoch": 2965.410099999972
+    },
+    {
+     "epoch": 3071.3745699674287,
+     "snr": 63.02416815016081,
+     "expected_epoch": 3071.3672999999717
+    },
+    {
+     "epoch": 3177.330515083798,
+     "snr": 67.05849373873882,
+     "expected_epoch": 3177.3244999999715
+    },
+    {
+     "epoch": 3707.1019043363485,
+     "snr": 54.24150014950717,
+     "expected_epoch": 3707.1104999999716
+    },
+    {
+     "epoch": 3866.0555506474425,
+     "snr": 59.844018201588106,
+     "expected_epoch": 3866.046299999972
+    },
+    {
+     "epoch": 3919.0285308234097,
+     "snr": 70.84896709230783,
+     "expected_epoch": 3919.0248999999717
+    },
+    {
+     "epoch": 3971.994791198163,
+     "snr": 54.61072999835168,
+     "expected_epoch": 3972.0034999999716
+    },
+    {
+     "epoch": 4024.9910462620037,
+     "snr": 58.783036660729046,
+     "expected_epoch": 4024.9820999999715
+    }
+   ],
+   "recovered_by": "periodic",
+   "recovered": true
+  },
+  {
+   "pl_name": "HIP 9618 c",
+   "host": "TESS 306263608",
+   "transits_in_baseline": 36,
+   "transits_observed": 4,
+   "periodic_match": {
+    "iteration": 1,
+    "sde": 26.68778215079921,
+    "relative_period_error": 1.6750593147526715e-05,
+    "covered_phase_matches": 4,
+    "orbit_match": true
+   },
+   "dip_matches": [
+    {
+     "epoch": 1779.1997997773908,
+     "snr": 14.848195763998085,
+     "expected_epoch": 1779.190400000196
+    },
+    {
+     "epoch": 2462.5166792762125,
+     "snr": 15.96950173775163,
+     "expected_epoch": 2462.517590000196
+    },
+    {
+     "epoch": 3250.9754901854194,
+     "snr": 15.19859721992833,
+     "expected_epoch": 3250.972040000196
+    },
+    {
+     "epoch": 3618.9262302958145,
+     "snr": 13.036353387706564,
+     "expected_epoch": 3618.9174500001964
+    }
+   ],
+   "recovered_by": "periodic",
+   "recovered": true
+  }
+ ]
+}
