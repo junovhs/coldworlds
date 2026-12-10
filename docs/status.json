@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T20:05:49Z",
-  "valid_until": "2026-12-10T21:05:49Z",
+  "observed_at": "2026-12-10T21:07:13Z",
+  "valid_until": "2026-12-10T22:07:13Z",
   "state": "blocked",
   "active_agents": 0,
   "metrics": {
@@ -53,6 +53,12 @@
     }
   ],
   "results": [
+    {
+      "title": "Before trusting a check, make sure it tested the same dip",
+      "detail": "We traced 15 follow-up measurements back to the exact searches they used. Seven matched the search records we’re vetting; eight used different inputs. None clears a signal as a candidate. The reflected-noise check is still on hold.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/PIPE-02/evidence/index.md",
+      "at": "2026-12-10T21:07:13Z"
+    },
     {
       "title": "32 fresh stars for a second noise check",
       "detail": "We set aside 32 stars with enough archived observing periods to test whether rearranging years of Kepler data creates planet-like signals. We have not run the test. The separate reflected-noise check is still on hold.",
@@ -212,6 +218,11 @@
   ],
   "plots": [
     {
+      "title": "Which checks follow the original signal?",
+      "src": "plots/pipe02-evidence-coverage.png",
+      "caption": "Seven checked records trace to the sealed search. Eight use a different input. None is a calibrated vetting result."
+    },
+    {
       "title": "What Kepler recorded for the 32-star pilot",
       "src": "plots/p1-cal-scramble-pilot-coverage.png",
       "caption": "Each row is a star. A teal square means the archive lists a product for that quarter, not that the measurements passed quality checks. All 32 span five year blocks."
@@ -335,8 +346,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "32 fresh stars for a second noise check",
-    "detail": "We set aside 32 stars with enough archived observing periods to test whether rearranging years of Kepler data creates planet-like signals. We have not run the test. The separate reflected-noise check is still on hold.",
+    "title": "Before trusting a check, make sure it tested the same dip",
+    "detail": "We traced 15 follow-up measurements back to the exact searches they used. Seven matched the search records we’re vetting; eight used different inputs. None clears a signal as a candidate. The reflected-noise check is still on hold.",
     "started": "2026-12-10"
   },
   "bench": {
@@ -383,7 +394,12 @@
     "pipeline_control_checks": 2,
     "variability_flagged_peaks": 37,
     "variability_flagged_stars": 7,
-    "peaks_without_recurrence_flag": 9
+    "peaks_without_recurrence_flag": 9,
+    "evidence_cards_verified": 32,
+    "evidence_peaks_verified": 75,
+    "diagnostics_provenance_checked": 15,
+    "sealed_diagnostics": 7,
+    "calibrated_diagnostics": 0
   },
   "hosts_readiness": {
     "catalogue_hosts": 3611,

@@ -252,5 +252,15 @@
     "manifest": "shards/P1-CAL-scramble-pilot-metadata.json",
     "metadata_sha256": "1d873fa1301fb77d6cbe4d68940c4725e845cd89f35a1d6f305049b33c217d2a",
     "report": "docs/reports/P1-CAL-scramble-pilot-readiness/index.md"
+  },
+  "stage3_evidence_audit": {
+    "cards_checked": 32,
+    "peaks_checked": 75,
+    "diagnostics_checked": 15,
+    "sealed_diagnostics": 7,
+    "stage3_passes": 0,
+    "receipt": "docs/reports/PIPE-02/evidence/audit.json",
+    "receipt_sha256": "e4cc559e73de0d8697b62d24e5946ea720bb1552a3e07ffb6a7706802b8161a4",
+    "report": "docs/reports/PIPE-02/evidence/index.md"
   }
 }

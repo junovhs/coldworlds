@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-10T21:07:13Z — Before trusting a check, make sure it tested the same dip
+- Verified 32 cards and 75 peaks against the seal: 7 of 15 selected diagnostic records link to that exact search; none is calibrated. [Figure and evidence](docs/reports/PIPE-02/evidence/index.md).
+
 ## 2026-12-10T20:05:49Z — 32 fresh stars for a second noise check
 - Froze 32 disjoint archive-qualified targets after known transit and binary exclusions; all span five year blocks. No light-curve search. [Coverage and evidence](docs/reports/P1-CAL-scramble-pilot-readiness/index.md).
 
