@@ -27,3 +27,19 @@ def test_spacecraft_bands_are_screened_but_unmatched_is_not_vetted():
     assert screen_kepler(12734905, peak(325.4), [])["outcome"] == "unvetted"
     with pytest.raises(ValueError, match="another target"):
         screen_kepler(12734905, peak(325.4), [{"kepid": 3097891}])
+
+
+def test_tls_diagnostics_do_not_turn_missing_data_into_even_or_odd_events():
+    from src.vetting import tls_diagnostics
+
+    p = {"duration_days": 0.2,
+         "windows": [{"epoch": 100, "cadences": 8}, {"epoch": 150, "cadences": 0},
+                     {"epoch": 200, "cadences": 9}],
+         "vetting": {"transit_depths": [0.998, None, 0.999], "snr_per_transit": [4, 0, 2],
+                     "odd_even_mismatch": 1.1}}
+    d = tls_diagnostics(p)
+    assert [(e["window"], e["depth_ppm"]) for e in d["events"]] == [(1, 2000), (3, 1000)]
+    assert d["empty_or_unmeasured_windows"] == 1
+    p["vetting"]["snr_per_transit"].pop()
+    with pytest.raises(ValueError, match="aligned"):
+        tls_diagnostics(p)

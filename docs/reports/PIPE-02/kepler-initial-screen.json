@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T07:03:41.304483+00:00",
+  "generated_at": "2026-12-10T08:05:06.125648+00:00",
   "tap": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
   "query": "select kepid,kepoi_name,kepler_name,koi_disposition,koi_period,koi_fpflag_ss from cumulative where kepid in (3097891,3117123,4650270,4813563,8331644,9159012,10274244,12734905)",
   "catalogue_rows": [
@@ -28,6 +28,7 @@
       "sde": 22.08190552121618,
       "iteration": 0,
       "input_sha256": "80e6891f865a176cf19880a3b4ae4f79c8f77eed406603ced95d8e74cefce667",
+      "tls_diagnostics": null,
       "outcome": "catalogued_signal",
       "stage": "KOI_crossmatch",
       "matches": [
@@ -49,6 +50,7 @@
       "sde": 66.79795316112569,
       "iteration": 0,
       "input_sha256": "830935545d52639f73bcf70d9a418b53448db0310cc06dab6bc973056c047825",
+      "tls_diagnostics": null,
       "outcome": "known_false_positive",
       "stage": "KOI_crossmatch",
       "matches": [
@@ -70,6 +72,7 @@
       "sde": 90.57203542239542,
       "iteration": 1,
       "input_sha256": "830935545d52639f73bcf70d9a418b53448db0310cc06dab6bc973056c047825",
+      "tls_diagnostics": null,
       "outcome": "known_false_positive",
       "stage": "KOI_crossmatch",
       "matches": [
@@ -91,6 +94,7 @@
       "sde": 183.55808771919797,
       "iteration": 2,
       "input_sha256": "830935545d52639f73bcf70d9a418b53448db0310cc06dab6bc973056c047825",
+      "tls_diagnostics": null,
       "outcome": "known_false_positive",
       "stage": "KOI_crossmatch",
       "matches": [
@@ -112,6 +116,7 @@
       "sde": 55.35751171641857,
       "iteration": 3,
       "input_sha256": "830935545d52639f73bcf70d9a418b53448db0310cc06dab6bc973056c047825",
+      "tls_diagnostics": null,
       "outcome": "known_false_positive",
       "stage": "KOI_crossmatch",
       "matches": [
@@ -133,6 +138,7 @@
       "sde": 69.43812873176599,
       "iteration": 4,
       "input_sha256": "830935545d52639f73bcf70d9a418b53448db0310cc06dab6bc973056c047825",
+      "tls_diagnostics": null,
       "outcome": "known_false_positive",
       "stage": "KOI_crossmatch",
       "matches": [
@@ -154,6 +160,7 @@
       "sde": 91.42956227702224,
       "iteration": 5,
       "input_sha256": "830935545d52639f73bcf70d9a418b53448db0310cc06dab6bc973056c047825",
+      "tls_diagnostics": null,
       "outcome": "known_false_positive",
       "stage": "KOI_crossmatch",
       "matches": [
@@ -175,6 +182,7 @@
       "sde": 20.152902286640323,
       "iteration": 0,
       "input_sha256": "2b6919c7361009e7ffdf3eb4ae38dd73fdca04dedfa0aad49e124920171d0890",
+      "tls_diagnostics": null,
       "outcome": "spacecraft_period_veto",
       "stage": "period_veto",
       "center_days": 372.5,
@@ -187,6 +195,34 @@
       "sde": 12.460533705295544,
       "iteration": 3,
       "input_sha256": "2b6919c7361009e7ffdf3eb4ae38dd73fdca04dedfa0aad49e124920171d0890",
+      "tls_diagnostics": {
+        "duration_hours": 4.23,
+        "tls_odd_even_mismatch": 0.2150213,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 633.7326106380344,
+            "cadences": 9,
+            "depth_ppm": 2448.4,
+            "tls_snr": 12.1407241
+          },
+          {
+            "window": 2,
+            "epoch": 970.0302453815971,
+            "cadences": 2,
+            "depth_ppm": 2091.2,
+            "tls_snr": 4.8883229
+          },
+          {
+            "window": 3,
+            "epoch": 1306.3278801251597,
+            "cadences": 9,
+            "depth_ppm": 1383.6,
+            "tls_snr": 6.860639
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
       "outcome": "unvetted",
       "stage": "initial_screen",
       "pending": [
@@ -203,6 +239,7 @@
       "sde": 12.63010102807346,
       "iteration": 2,
       "input_sha256": "a046b3c93cdcd02ded529a74ff1c9341a6a3f4269a546e91f462bbe473409e7d",
+      "tls_diagnostics": null,
       "outcome": "spacecraft_period_veto",
       "stage": "period_veto",
       "center_days": 372.5,
@@ -215,6 +252,7 @@
       "sde": 15.59458816799251,
       "iteration": 1,
       "input_sha256": "1797227e998d018224b5ba332b74b8a84ad71b22bbfcc00a7b69bc975200ffa9",
+      "tls_diagnostics": null,
       "outcome": "spacecraft_period_veto",
       "stage": "period_veto",
       "center_days": 372.5,
@@ -227,6 +265,48 @@
       "sde": 15.117520997327135,
       "iteration": 0,
       "input_sha256": "4b2f9770a1c4195007aaaa0646e565313490d5e9ca4aef040f0dc70c5b9282fc",
+      "tls_diagnostics": {
+        "duration_hours": 19.83,
+        "tls_odd_even_mismatch": 1.2776906,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 256.13697431835465,
+            "cadences": 11,
+            "depth_ppm": 200.5,
+            "tls_snr": 2.5776732
+          },
+          {
+            "window": 2,
+            "epoch": 581.4924377151672,
+            "cadences": 39,
+            "depth_ppm": 183.6,
+            "tls_snr": 4.4448623
+          },
+          {
+            "window": 3,
+            "epoch": 906.8479011119798,
+            "cadences": 20,
+            "depth_ppm": 213.2,
+            "tls_snr": 3.6950871
+          },
+          {
+            "window": 4,
+            "epoch": 1232.2033645087922,
+            "cadences": 40,
+            "depth_ppm": 216.8,
+            "tls_snr": 5.3138374
+          },
+          {
+            "window": 5,
+            "epoch": 1557.558827905605,
+            "cadences": 39,
+            "depth_ppm": 342.5,
+            "tls_snr": 8.2896554
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
       "outcome": "unvetted",
       "stage": "initial_screen",
       "pending": [
@@ -243,6 +323,34 @@
       "sde": 15.447208168778047,
       "iteration": 0,
       "input_sha256": "a10890900361d0f54b5a672a9d30d0b57bab4f695216103beb26992753cc3432",
+      "tls_diagnostics": {
+        "duration_hours": 18.66,
+        "tls_odd_even_mismatch": 2.3740778,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 476.44224219160094,
+            "cadences": 27,
+            "depth_ppm": 205.7,
+            "tls_snr": 2.2917658
+          },
+          {
+            "window": 2,
+            "epoch": 937.7588783622869,
+            "cadences": 17,
+            "depth_ppm": 695.9,
+            "tls_snr": 6.1514193
+          },
+          {
+            "window": 3,
+            "epoch": 1399.0755145329726,
+            "cadences": 38,
+            "depth_ppm": 295.5,
+            "tls_snr": 3.9050411
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
       "outcome": "unvetted",
       "stage": "initial_screen",
       "pending": [
@@ -259,6 +367,34 @@
       "sde": 12.025048610658438,
       "iteration": 3,
       "input_sha256": "48af4f53dbe3acca5e02ff08889f820fc34a8dff9253f66d2dcf9113218dd50f",
+      "tls_diagnostics": {
+        "duration_hours": 30.12,
+        "tls_odd_even_mismatch": 0.6013662,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 372.65519445193723,
+            "cadences": 61,
+            "depth_ppm": 113.6,
+            "tls_snr": 5.6452346
+          },
+          {
+            "window": 2,
+            "epoch": 854.8299600717539,
+            "cadences": 62,
+            "depth_ppm": 146.5,
+            "tls_snr": 7.3404369
+          },
+          {
+            "window": 3,
+            "epoch": 1337.0047256915707,
+            "cadences": 21,
+            "depth_ppm": 135.9,
+            "tls_snr": 3.9633437
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
       "outcome": "unvetted",
       "stage": "initial_screen",
       "pending": [

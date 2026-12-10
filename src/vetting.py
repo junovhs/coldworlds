@@ -57,6 +57,22 @@ def screen_kepler(archive_id, peak, catalog_rows):
             "pending": ["odd/even and secondary eclipse", "shape and duration", "centroid", "FPP and NFPP"]}
 
 
+def tls_diagnostics(peak):
+    """Carry through TLS's event measurements without interpreting empty windows."""
+    v = peak["vetting"]
+    windows, depths, snrs = peak["windows"], v["transit_depths"], v["snr_per_transit"]
+    if not (len(windows) == len(depths) == len(snrs)):
+        raise ValueError("TLS transit diagnostic arrays are not aligned")
+    events = []
+    for n, (window, depth, snr) in enumerate(zip(windows, depths, snrs), 1):
+        if window["cadences"] <= 0 or depth is None:
+            continue
+        events.append({"window": n, "epoch": window["epoch"], "cadences": window["cadences"],
+                       "depth_ppm": round((1 - depth) * 1_000_000, 1), "tls_snr": snr})
+    return {"duration_hours": round(24 * peak["duration_days"], 2),
+            "tls_odd_even_mismatch": v["odd_even_mismatch"], "events": events,
+            "empty_or_unmeasured_windows": len(windows) - len(events)}
+
 def run_kepler_screen(paths):
     records = [(p, p.read_bytes()) for p in paths]
     targets = [json.loads(data) for _, data in records]
@@ -78,11 +94,13 @@ def run_kepler_screen(paths):
         kic = int(target["archive_id"])
         for peak in target["periodic"]["peaks"]:
             if passes(peak):
+                screen = screen_kepler(kic, peak, by_id[kic])
+                measured = tls_diagnostics(peak) if screen["outcome"] == "unvetted" else None
                 results.append({"kic": kic, "period_days": peak["period_days"],
                                 "epoch": peak["epoch"], "sde": peak["sde"],
                                 "iteration": peak["iteration"],
                                 "input_sha256": hashlib.sha256(data).hexdigest(),
-                                **screen_kepler(kic, peak, by_id[kic])})
+                                "tls_diagnostics": measured, **screen})
     return {"generated_at": datetime.now(timezone.utc).isoformat(), "tap": TAP,
             "query": query, "catalogue_rows": rows, "screens": results}
 
