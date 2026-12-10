@@ -1,5 +1,11 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-10T03:20Z — Correction to the 02:02 checkpoint
+- The 34 P1-KEP-01 receipts in the 02:02 entry came from the run that the captain stopped at 02:06. They were discarded because they lacked the TLS vetting fields, and P1-KEP-01 itself was cancelled by the Phase 1 rewrite below. `stars_processed` returns to 0; the checkpoint files stay as a record.
+
+## 2026-12-10 — Phase 1 rewritten; run-readiness gates adopted (owner-approved)
+- The 10,000-star Kepler plan was stopped about 30 minutes into a run that would have taken about 4 days. A literature yield review, verified against the live archive, puts it at about 1 new candidate; 164 known KOIs with P > 30 d are already in our list. The new Phase 1 is: fix the instrument (threads, calibrated SDE threshold), a 500-star calibration set, vetting, Kepler planet hosts, then a TESS northern two-visit test with a ≥20%-new stop rule. See [STRATEGY-01](docs/reports/STRATEGY-01/yield-review.md).
+- Runs are now tiered by measured duration, with readiness checklists, tripwires and escalation ([docs/runs/README.md](docs/runs/README.md)). Real Kepler stars confirm that SDE ≥ 7 is too permissive (13 of 14 plain pilot stars crossed it).
 ## 2026-12-10T02:02:47Z — First Kepler survey checkpoint
 - Verified 34 of 2,500 completed star searches (0 with planted signals) from matching success logs and per-star receipts. P1-KEP-01 remains running; no recovery or false-alarm rate is claimed. [Coverage chart and receipt](docs/reports/P1-KEP-01/first-shard-progress.md).
 

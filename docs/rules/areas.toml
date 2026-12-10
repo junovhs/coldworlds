@@ -6,8 +6,8 @@ prefixes = ["README.md", "AGENTS.md", "RESEARCH_LEDGER.md", "docs/index.html", "
 
 [areas.pipeline]
 page = "pipeline.md"
-prefixes = ["src/", "controls/", "tests/", "requirements.txt"]
+prefixes = ["src/", "controls/", "tests/", "requirements.txt", "requirements-phase1.txt", "docs/reports/", "docs/plots/"]
 
 [areas.operations]
 page = "operations.md"
-prefixes = ["shards/", ".github/", "docs/rules/", "docs/decisions/"]
+prefixes = ["shards/", ".github/", "docs/rules/", "docs/decisions/", "docs/runs/"]

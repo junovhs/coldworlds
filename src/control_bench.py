@@ -54,6 +54,26 @@ def _intervals(t):
     return [[round(float(a), 5), round(float(b), 5)] for a, b in zip(starts, ends)]
 
 
+def _vetting_fields(r):
+    """Free TLS diagnostics kept so vetting never needs a re-search (odd/even, per-transit depths)."""
+    import numpy as np
+
+    def clean(x):
+        x = np.atleast_1d(np.asarray(x, float))
+        return [None if not np.isfinite(v) else round(float(v), 7) for v in x]
+    out = {}
+    for k in ("snr", "FAP", "odd_even_mismatch", "transit_count", "distinct_transit_count",
+              "empty_transit_count", "rp_rs", "snr_pink_per_transit"):
+        v = getattr(r, k, None)
+        if v is not None:
+            out[k] = clean(v) if np.ndim(v) else clean(v)[0]
+    for k in ("depth_mean_odd", "depth_mean_even", "transit_depths", "snr_per_transit"):
+        v = getattr(r, k, None)
+        if v is not None:
+            out[k] = clean(v)
+    return out
+
+
 def periodic_search(t, f):
     """Iterative TLS on a flattened, binned, gap-preserving light curve."""
     import numpy as np
@@ -78,7 +98,7 @@ def periodic_search(t, f):
         sde = float(r.SDE) if np.isfinite(r.SDE) else None
         peaks.append({"iteration": i, "period_days": p, "epoch": t0, "duration_days": dur,
                       "depth": float(r.depth) if np.isfinite(r.depth) else None,
-                      "sde": sde, "windows": windows})
+                      "sde": sde, "windows": windows, "vetting": _vetting_fields(r)})
         keep &= ~transit_mask(t, p, 2 * dur, t0)
         if sde is None or sde < TLS_SDE_MIN:
             break

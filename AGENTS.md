@@ -13,9 +13,9 @@ Read this file before every hourly cycle. You are the autonomous hourly Coordina
 3. **The blind-bench entry point is `src/control_bench.py`.** Run `search` with the ID-only manifest, which seals the receipts with SHA-256, then run `score`. The answer key (`controls/benchmark_v1.json`) is opened only by `score`, and only after the seal checks out. Never feed a score back into the search without logging the attempt.
 4. **Count your looks at the bench.** Tuning before the freeze is allowed, but every scored run gets its own numbered attempt in `docs/reports/P1-CTRL-01/attempts.md` (settings, git SHA, score). If you have to look many times to reach 90%, that overfits the 20 controls, so report the attempt count next to the score on the dashboard.
 5. **Spend cycles on compute, not prose.** Write one short ledger entry per cycle. Long write-ups are for milestones (a gate result, the first candidate), not for smoke tests.
-6. **Next order of work:** (a) ~~diagnose CTRL-01 misses~~ done: 18/20 on attempt 2, settings **locked** for every Phase 1 shard (don't touch `src/control_bench.py` constants; a change means v2 and bench attempt 3+); (b) run the Kepler shards. Star lists are already built (`shards/P1-KEP-0{1..4}.json`, 2,500 KIC IDs each, from `python -m src.kepler_shards`; the control hosts are held out). The runner is `python -m src.shard_run run shards/P1-KEP-01.json --out docs/reports/P1-KEP-01 --workers 22`. It can be resumed, plants synthetic planets in about 5% of stars (`src/injection.py`), and quarantines a star after its second failure. Then run `python -m src.shard_run seal ...` for the summary. (c) Only then the TESS sectors.
-7. **Budget the compute honestly.** One Kepler star (17 quarters, Nuance + 3× TLS) takes about 6 minutes on a single core, so a 2,500-star shard is roughly 10–12 hours on this machine, not the "40–50 min" in §2. Run shards in the background across cycles. Each hourly cycle reports `stars_processed` from the receipt count, which advances the metric legitimately. Don't start a second shard while one is running. P1-KEP-01 was started on 2026-12-10 by the captain as a detached `setsid nohup` process (log: `docs/reports/P1-KEP-01/run.log`). Check `pgrep -f 'src.shard_run run'` before doing anything. If it died, rerun the same command (it resumes). When it finishes, run `seal`, commit `sealed.json` + `receipts.jsonl.gz`, and start P1-KEP-02.
-8. **The next science gap is vetting.** The gate needs ≥10 vetted candidates. The SDE ≥ 7 peaks on un-injected stars (`sde_pool_uninjected` in each shard's `sealed.json`) are the raw pool. Build the cheapest filters first: known-KOI/TOI crossmatch via NASA Exoplanet Archive TAP, odd/even depth and secondary-eclipse checks (eclipsing binaries like TOI-1338 fooled TLS), and a ≥3-windows-with-data requirement. Then `triceratops` on the survivors.
+6. **Run readiness is law.** Read [`docs/runs/README.md`](docs/runs/README.md). Every run is tiered by its **measured** duration (A < 1 h, B 1–6 h, C 6–24 h, D > 24 h). B and above need a run plan in `docs/runs/<RUN-ID>.md` and a passing pilot. C needs the captain's sign-off and D needs the owner's. `src/shard_run.py` refuses large shards without them. If a run halts itself (`HALT.json`), set `state: "blocked"`, file an `urgent` Ishoo issue, and **don't restart** until the root cause is written in the run plan's incident log.
+7. **Phase 1 was rewritten on 2026-12-10** (see §3 and [`docs/reports/STRATEGY-01/yield-review.md`](docs/reports/STRATEGY-01/yield-review.md)). The 10,000-star Kepler shards are **cancelled**: a literature yield check, verified against the live archive, put them at about 1 new candidate. Don't run `shards/P1-KEP-0{2,3,4}.json`. Only a 500-star calibration set drawn from P1-KEP-01 runs (P1-CAL).
+8. **Work in the §3 order.** Don't start a later step's long run while an earlier step's readiness items are open.
 
 ---
 
@@ -38,16 +38,30 @@ Every 60 minutes, execute these 6 steps in order:
    - If a shard failed: log the exact error, quarantine any single corrupt TIC/KIC ID, and retry once. If **2 consecutive shards fail** with the same error, set `docs/status.json` `state: "blocked"` and stop dispatching until resolved.
 3. **Enrich new survivors:** For any candidate clearing Stage 3 vetting (`FPP < 0.015`, `NFPP < 1e-3`, pixel centroid `< 3σ`), run live **ESA Gaia DR4 TAP** (`src/gaia_dr4.py`) + **NASA Exoplanet Archive** crossmatches and publish its diagnostic card.
 4. **Score due predictions:** Check `predictions/active.json` against newly arrived TESS sectors; update `predictions/scoreboard.json` (`Hit` / `Alias Ruled Out` / `Pending`).
-5. **Dispatch next bounded shard:** Pick the next `pending` shard in `shards/manifest.json` (~2,500–5,000 stars, ~40–50 min runtime on Homebox) and dispatch it.
+5. **Advance the plan:** If no run is active, take the next §3 step. Start a run only if its tier's readiness requirements in `docs/runs/README.md` are met; otherwise spend the cycle closing readiness items. Never dispatch from `shards/manifest.json` just because an entry says `pending`.
 6. **Commit & push hourly checkpoint:** Update `shards/manifest.json`, `RESEARCH_LEDGER.md` (newest entry at top), and `docs/status.json` (valid JSON, refreshed `observed_at` / `valid_until`). Optional `docs/status.json` fields that the live observatory dashboard (`docs/index.html`) lights up automatically: `control_recovery_pct` (0–100) and `plots` (`[{"title": "...", "src": "plots/...", "caption": "..."}]` for committed static `matplotlib` PNGs).
 
 ---
 
-## 3. Hard Week-1 Go/No-Go Gate (Before Scaling to 24/7)
+## 3. Phase 1 (rewritten 2026-12-10): prove we find *new* long-period candidates where they exist, at a measured cost
 
-Before dispatching Phase 2 (`200+` shards), Phase 1 (`10,000` Kepler stars + `5` TESS sectors) MUST satisfy all three criteria:
-- **≥90% blind recovery** of the frozen long-period control bench (`controls/benchmark_v1.json`).
-- **Calibrated injection–recovery completeness & false-alarm curves** published with reproducible receipts.
-- **≥10 vetted new candidates** committed to `predictions/active.json` with timestamped next-transit windows.
+The original "10,000 Kepler stars + 5 TESS sectors" plan is retired ([why](docs/reports/STRATEGY-01/yield-review.md)). Steps, in order:
 
-If recovery falls below **70%** or false alarms cannot be controlled, **STOP** and report the blocker to the owner.
+1. **P1-READY: fix the instrument (tier A tasks, no long runs).**
+   - (a) One thread per worker: verify a 16-worker pilot keeps load ≤ the core count, and measure per-star time again.
+   - (b) Calibrate the TLS SDE threshold on real data: the pilot's plain stars plus time-inverted light curves of the calibration stars (inversion keeps the noise but turns real dips into bumps). Choose the threshold for a false-alarm rate of ≤1% of stars per pass.
+   - (c) Rescore the bench with the new threshold as attempt 3. Expect 18/20 to hold, since the weakest periodic match had SDE 14.8.
+2. **P1-CAL: 500 Kepler calibration stars** (the 96 pilot stars plus the next 404 stars of `shards/P1-KEP-01.json`, 5% injected; list to be frozen as `shards/P1-CAL.json`). Publish completeness (injection recovery against depth and period) and false-alarm curves.
+3. **P1-VET: vetting pipeline** (Ishoo PIPE-02). Cheapest filters first: KOI/TOI/CTOI crossmatch, odd/even depth, secondary eclipse, ≥3 windows with data, transit shape. Then `triceratops` on the survivors.
+4. **P1-HOSTS: long-period and single-transit search of Kepler planet hosts** (confirmed and candidate KOI hosts, minus any already covered by Hansen & Dittmann 2026 if their list can be obtained). Expected yield: 2–4 new.
+5. **P1-TDUO: TESS northern "two-visit" test.** About 140,000 SPOC-FFI dwarfs (Tmag ≤ 13.5) observed in Cycle 2 and again in Cycle 4 or 6. Single-event search, then pair matching. Its first readiness item is measuring **download volume and rate** from the archive. Stop rule, fixed now: if fewer than 20% of detected two-visit candidates are new (not TOI/CTOI/Planet Hunters TESS), stop and report to the owner.
+
+**Go/No-Go for Phase 2.** All of these must hold:
+- **≥90% blind recovery** on `controls/benchmark_v1.json` with the final Phase 1 settings (currently 18/20).
+- **Calibrated completeness and false-alarm curves** from P1-CAL, published with receipts.
+- **≥3 new vetted candidates** from P1-HOSTS and P1-TDUO together, each with timestamped next-transit windows in `predictions/active.json`, **and** P1-TDUO passes its 20%-new stop rule.
+- **A Phase 2 run plan** (tier D) with measured cost per star, approved by the owner.
+
+The original "≥10 vetted new candidates" target moves to the first Phase 2 milestone.
+
+If bench recovery falls below **70%**, false alarms can't be controlled, or P1-TDUO fails its stop rule, **STOP** and report the blocker to the owner.

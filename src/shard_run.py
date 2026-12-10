@@ -48,22 +48,62 @@ def _subprocess(mission, archive_id, out):
     return float(r.stdout.strip() or 0)
 
 
+GUARD_MIN_STARS = 200          # larger runs need an approved plan + passing pilot (docs/runs/README.md)
+TRIP_MIN_DONE = 50
+TRIP_MAX_FAIL = 0.05
+TRIP_OVERRUN = 1.5
+
+
+def readiness(shard, out, runs_dir=Path("docs/runs")):
+    """Return expected_hours if the shard may start; raise SystemExit with the reason otherwise."""
+    import re
+    if len(shard["targets"]) <= GUARD_MIN_STARS:
+        return None
+    plan = runs_dir / f"{shard['shard']}.md"
+    if not plan.exists():
+        raise SystemExit(f"REFUSED: {len(shard['targets'])} stars needs run plan {plan} (docs/runs/README.md)")
+    text = plan.read_text()
+    status = re.search(r"Status:\s*(\w+)", text)
+    hours = re.search(r"expected_hours:\s*([0-9.]+)", text)
+    if not status or status.group(1).lower() not in ("approved", "running"):
+        raise SystemExit(f"REFUSED: {plan} is not approved")
+    if not hours:
+        raise SystemExit(f"REFUSED: {plan} has no measured expected_hours")
+    pc = out / "pilot-check.json"
+    if not pc.exists() or not json.loads(pc.read_text()).get("go"):
+        raise SystemExit(f"REFUSED: no passing pilot check at {pc}")
+    return float(hours.group(1))
+
+
 def run(shard_path, out, workers, limit=None):
     shard = json.loads(Path(shard_path).read_text())
+    expected_hours = readiness(shard, out)
     for d in ("receipts", "injections"):
         (out / d).mkdir(parents=True, exist_ok=True)
+    if (out / "HALT.json").exists():
+        raise SystemExit(f"REFUSED: {out}/HALT.json exists; write root cause in the run plan, then remove it")
     quarantine = set((out / "quarantine.txt").read_text().split()) if (out / "quarantine.txt").exists() else set()
     todo = [(t["mission"], t["archive_id"]) for t in shard["targets"]
             if not (out / "receipts" / f"{t['archive_id']}.json").exists() and str(t["archive_id"]) not in quarantine]
     todo = todo[:limit] if limit else todo
     print(f"{shard['shard']}: {len(todo)} stars to search", flush=True)
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        futs = {pool.submit(_subprocess, m, a, out): a for m, a in todo}
+    started, done, failed_n = time.time(), 0, 0
+
+    def halt(reason):
+        (out / "HALT.json").write_text(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                                                   "reason": reason, "done": done, "failed": failed_n}, indent=1))
+        print(f"HALT: {reason}", file=sys.stderr, flush=True)
+
+    pool = ThreadPoolExecutor(max_workers=workers)
+    futs = {pool.submit(_subprocess, m, a, out): a for m, a in todo}
+    try:
         for fut in as_completed(futs):
             a = futs[fut]
             try:
                 print(f"done {a} {fut.result():.0f}s", flush=True)
-            except Exception as exc:  # one retry happens on the next `run`; second failure quarantines
+                done += 1
+            except Exception as exc:  # retried once in place; second whole-run failure quarantines
+                failed_n += 1
                 failed = out / "failed.json"
                 log = json.loads(failed.read_text()) if failed.exists() else {}
                 log.setdefault(str(a), []).append(str(exc)[:300])
@@ -72,6 +112,17 @@ def run(shard_path, out, workers, limit=None):
                     with open(out / "quarantine.txt", "a") as q:
                         q.write(f"{a}\n")
                 print(f"FAILED {a}: {exc}", file=sys.stderr, flush=True)
+            n = done + failed_n
+            if n >= TRIP_MIN_DONE and failed_n / n > TRIP_MAX_FAIL:
+                halt(f"failure rate {failed_n}/{n} > {TRIP_MAX_FAIL:.0%}")
+                break
+            if expected_hours and time.time() - started > TRIP_OVERRUN * expected_hours * 3600:
+                halt(f"elapsed exceeds {TRIP_OVERRUN}x expected_hours={expected_hours}")
+                break
+    finally:
+        pool.shutdown(wait=True, cancel_futures=True)
+    if (out / "HALT.json").exists():
+        raise SystemExit(2)
 
 
 def seal(shard_path, out):
@@ -117,7 +168,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run"); r.add_argument("shard", type=Path); r.add_argument("--out", type=Path, required=True)
-    r.add_argument("--workers", type=int, default=22); r.add_argument("--limit", type=int)
+    r.add_argument("--workers", type=int, default=16); r.add_argument("--limit", type=int)
     o = sub.add_parser("one"); o.add_argument("mission"); o.add_argument("archive_id", type=int)
     o.add_argument("--out", type=Path, required=True)
     s = sub.add_parser("seal"); s.add_argument("shard", type=Path); s.add_argument("--out", type=Path, required=True)

@@ -1,12 +1,12 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T02:02:47Z",
-  "valid_until": "2026-12-10T03:02:47Z",
-  "state": "phase_1_running",
+  "observed_at": "2026-12-10T03:15:00Z",
+  "valid_until": "2026-12-11T03:15:00Z",
+  "state": "phase_1_readiness",
   "active_agents": 0,
   "metrics": {
-    "stars_processed": 34,
+    "stars_processed": 0,
     "shards_verified": 1,
     "shards_total_phase1": 10,
     "controls_frozen": 20,
@@ -32,26 +32,26 @@
       "detail": "18/20 recovered on the second scored attempt (14 full orbits, 4 by dip tests). Settings locked for Phase 1. Misses: a circumbinary planet and a 3.2-Earth-radius planet."
     },
     {
-      "title": "Kepler shard P1-KEP-01 (2,500 stars, 5% injected planets)",
+      "title": "Phase 1 rewritten: fewer stars, better-chosen ones",
       "state": "active",
-      "detail": "34 of 2,500 searches completed. The shard is running; recovery and false alarms will be measured separately."
+      "detail": "A literature check showed 10,000 random Kepler stars would give about 1 new planet candidate. Phase 1 now targets Kepler planet hosts and TESS stars seen years apart, after fixing the detector threshold and calibrating on 500 stars."
     }
   ],
   "results": [
     {
-      "title": "First 34 Kepler stars searched",
-      "detail": "Each bar shows how many usable brightness measurements went into one search. We also planted test signals in some records. This is not yet a recovery score or a planet discovery.",
-      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-KEP-01/first-shard-progress.md",
-      "at": "2026-12-10T02:02:47Z"
+      "title": "Why we stopped before a 4-day run",
+      "detail": "Most long-period planets in random Kepler stars are already found (164 known candidates in our 10,000-star list). We redirected to where new ones are likely, and set rules so no long run starts without passing a readiness check.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/STRATEGY-01/yield-review.md",
+      "at": "2026-12-10T03:15:00Z"
     },
     {
       "title": "18 of 20 known planets found blind",
-      "detail": "The first complete test recovered 17 of 20; the second recovered 18 (14 repeating orbits and 4 dip matches). This meets the control target, not the full Week-1 gate. The report also logs one incomplete infrastructure retry.",
+      "detail": "The search got star IDs only, sealed its results, then was scored against the answer key. 90% recovery meets the control part of the Week-1 gate. Two scored attempts, both logged.",
       "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CTRL-01/index.md",
       "at": "2026-12-10T01:31:00Z"
     },
     {
-      "title": "Why two glimpses don\u2019t settle an orbit",
+      "title": "Why two glimpses don’t settle an orbit",
       "detail": "Both search methods ran together on 35,850 measurements from one TESS star. Only two of the six predicted dips had nearby observations. This was a development test, not a benchmark recovery. See the chart, methods and receipts.",
       "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/PIPE-01/tess-combined-public.md",
       "at": "2026-12-10T00:00:00Z"
@@ -64,11 +64,6 @@
     }
   ],
   "plots": [
-    {
-      "title": "How much data went into each Kepler search?",
-      "src": "plots/p1-kep-01-coverage-2026-12-10T0200Z.png",
-      "caption": "Each bar shows the usable brightness measurements for one of 34 completed searches. Orange marks a planted test signal."
-    },
     {
       "title": "Blind test scorecard",
       "src": "plots/p1-ctrl-01-scorecard.png",

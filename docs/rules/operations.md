@@ -1,6 +1,7 @@
 # Operations (Hourly Dot Coordinator & Homebox Shards)
 
-1. **operations.1** Keep each Homebox shard bounded to ~2,500–5,000 stars (~40–50 min runtime) with a verified SHA-256 receipt recorded in `shards/manifest.json`.
+1. **operations.1** Every run is tiered by its *measured* wall time (A < 1 h, B 1–6 h, C 6–24 h, D > 24 h) and meets that tier's readiness requirements in `docs/runs/README.md` before it starts: B+ needs a run plan and a passing pilot, C the captain's sign-off, D the owner's. Up to half a run's duration may be spent on preparation. Sealed receipts with SHA-256 are recorded in `shards/manifest.json` (OPS-02, owner directive 2026-12-10).
 2. **operations.2** Never commit status-only "checking in" updates with zero metric progress. Every hourly checkpoint updates `shards/manifest.json`, `RESEARCH_LEDGER.md` (newest at top), and valid `docs/status.json` with refreshed `observed_at` and `valid_until`.
 3. **operations.3** On a shard failure, log the exact error, quarantine any single corrupt TIC/KIC ID, and retry once. If 2 consecutive shards fail with the same error, set `docs/status.json` `state: "blocked"` and stop dispatching until the owner or a fix clears it.
 4. **operations.4** Score due windows in `predictions/active.json` against newly arrived TESS sectors and update `predictions/scoreboard.json` (`Hit`, `Alias Ruled Out`, or `Pending`).
+5. **operations.5** A run that halts itself (`HALT.json`) is never restarted until its root cause and fix are written in the run plan's incident log. Set `state: "blocked"` and file an `urgent` Ishoo issue. A fix that changes settings, targets or purpose goes back to whoever approved the tier.
