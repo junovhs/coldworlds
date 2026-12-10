@@ -41,5 +41,10 @@ def test_manifests_and_status_valid():
     manifest = json.loads((ROOT / "shards/manifest.json").read_text(encoding="utf-8"))
     preds = json.loads((ROOT / "predictions/active.json").read_text(encoding="utf-8"))
     assert status["metrics"]["controls_frozen"] == 20
-    assert len(manifest["shards"]) == 10
+    ids = [s["id"] for s in manifest["shards"]]
+    assert len(ids) == len(set(ids)), "duplicate shard ids"
+    assert {s["status"] for s in manifest["shards"]} <= {"pending", "running", "verified", "blocked", "cancelled"}
+    # The Phase 1 rewrite (DEC-07) cancelled the 10,000-star Kepler and five-sector TESS shards for good.
+    retired = [s for s in manifest["shards"] if s["id"].startswith(("P1-KEP-", "P1-TESS-S"))]
+    assert retired and all(s["status"] == "cancelled" for s in retired)
     assert "predictions" in preds
