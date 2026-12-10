@@ -74,7 +74,7 @@ def _vetting_fields(r):
     return out
 
 
-def periodic_search(t, f):
+def periodic_search(t, f, *, max_passes=TLS_ITERATIONS):
     """Iterative TLS on a flattened, binned, gap-preserving light curve."""
     import numpy as np
     from transitleastsquares import transit_mask, transitleastsquares
@@ -82,7 +82,7 @@ def periodic_search(t, f):
 
     peaks = []
     keep = np.ones(len(t), bool)
-    for i in range(TLS_ITERATIONS):
+    for i in range(max_passes):
         tt, ff = t[keep], f[keep]
         if len(tt) < 100:
             break
@@ -103,7 +103,7 @@ def periodic_search(t, f):
         if sde is None or sde < TLS_SDE_MIN:
             break
     return {"cadences": int(len(t)),
-            "settings": {"iterations": TLS_ITERATIONS, "stop_below_sde": TLS_SDE_MIN, "period_days": [30, 1000], "n_transits_min": 2,
+            "settings": {"iterations": max_passes, "stop_below_sde": TLS_SDE_MIN, "period_days": [30, 1000], "n_transits_min": 2,
                          "bin_days": TLS_BIN_DAYS, "wotan": {"method": "biweight", "window_length": 3.0,
                                                              "break_tolerance": 0.5},
                          "mask_width": "2x duration"},
