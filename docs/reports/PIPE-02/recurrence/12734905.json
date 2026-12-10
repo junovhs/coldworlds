@@ -1,0 +1,71 @@
+{
+  "kic": 12734905,
+  "inputs": [
+    "P1-CAL",
+    "READY-01"
+  ],
+  "stage3_pass": false,
+  "peaks": [
+    {
+      "kic": 12734905,
+      "period_days": 325.3554633968126,
+      "epoch": 256.13697431835465,
+      "sde": 15.117520997327135,
+      "iteration": 0,
+      "input_sha256": "eb2499d06d8982cf0a2524599f7a32828378c89c0863bb765fbf6aac0debe820",
+      "tls_diagnostics": {
+        "duration_hours": 19.83,
+        "tls_odd_even_mismatch": 1.2776906,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 256.13697431835465,
+            "cadences": 11,
+            "depth_ppm": 200.5,
+            "tls_snr": 2.5776732
+          },
+          {
+            "window": 2,
+            "epoch": 581.4924377151672,
+            "cadences": 39,
+            "depth_ppm": 183.6,
+            "tls_snr": 4.4448623
+          },
+          {
+            "window": 3,
+            "epoch": 906.8479011119798,
+            "cadences": 20,
+            "depth_ppm": 213.2,
+            "tls_snr": 3.6950871
+          },
+          {
+            "window": 4,
+            "epoch": 1232.2033645087922,
+            "cadences": 40,
+            "depth_ppm": 216.8,
+            "tls_snr": 5.3138374
+          },
+          {
+            "window": 5,
+            "epoch": 1557.558827905605,
+            "cadences": 39,
+            "depth_ppm": 342.5,
+            "tls_snr": 8.2896554
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    }
+  ]
+}

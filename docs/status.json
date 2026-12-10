@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T16:04:14Z",
-  "valid_until": "2026-12-10T17:04:14Z",
+  "observed_at": "2026-12-10T16:59:20Z",
+  "valid_until": "2026-12-10T17:59:20Z",
   "state": "phase_1_readiness",
   "active_agents": 0,
   "metrics": {
@@ -53,6 +53,12 @@
     }
   ],
   "results": [
+    {
+      "title": "Seven stars kept the same rhythm after we removed the dips",
+      "detail": "The search found the same short rhythm on seven stars after it removed the predicted dips. That points to repeating brightness changes rather than isolated crossings, but it is not a verdict. Nine other patterns did not trigger this check and still need vetting.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/PIPE-02/recurrence/index.md",
+      "at": "2026-12-10T16:59:20Z"
+    },
     {
       "title": "Which Kepler stars are worth searching again?",
       "detail": "We found 3,521 stars with known or possible planets and enough Kepler records to consider for a second look. Before searching, we need to check the usable data and whether another team already looked at the same stars.",
@@ -188,6 +194,11 @@
   ],
   "plots": [
     {
+      "title": "The same rhythm came back after masking",
+      "src": "plots/pipe02-post-mask-recurrence.png",
+      "caption": "Thirty-seven previously unexplained peaks repeated after masking. The flag is not a final verdict."
+    },
+    {
       "title": "Some Kepler stars have much longer records",
       "src": "plots/p1-hosts-readiness.png",
       "caption": "Archive listings across 3,611 stars. Seventy-eight have fewer than eight quarters listed. This checks archive coverage, not usable light curves or planets."
@@ -291,8 +302,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "Which Kepler stars are worth searching again?",
-    "detail": "We found 3,521 stars with known or possible planets and enough Kepler records to consider for a second look. Before searching, we need to check the usable data and whether another team already looked at the same stars.",
+    "title": "Seven stars kept the same rhythm after we removed the dips",
+    "detail": "The search found the same short rhythm on seven stars after it removed the predicted dips. That points to repeating brightness changes rather than isolated crossings, but it is not a verdict. Nine other patterns did not trigger this check and still need vetting.",
     "started": "2026-12-10"
   },
   "bench": {
@@ -331,7 +342,10 @@
     "comparison_control_windows": 29,
     "comparison_unvetted_windows": 9,
     "pipeline_cards": 32,
-    "pipeline_control_checks": 2
+    "pipeline_control_checks": 2,
+    "variability_flagged_peaks": 37,
+    "variability_flagged_stars": 7,
+    "peaks_without_recurrence_flag": 9
   },
   "hosts_readiness": {
     "catalogue_hosts": 3611,

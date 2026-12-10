@@ -81,6 +81,8 @@ def main():
     summary.update(card_count=len(cards), ready_overlap=list(ready),
                    control_receipt_sha256=hashlib.sha256(reference).hexdigest(),
                    counts_by_peak=dict(Counter(p["outcome"] for c in cards for p in c["peaks"])),
+                   variability_flagged_peaks=sum("variability_flag" in p for c in cards for p in c["peaks"]),
+                   variability_flagged_stars=sum(any("variability_flag" in p for p in c["peaks"]) for c in cards),
                    stage3_passes=0)
     (args.output_dir / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False)+"\n")
 

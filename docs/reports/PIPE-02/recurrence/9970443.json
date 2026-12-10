@@ -1,0 +1,26 @@
+{
+  "kic": 9970443,
+  "inputs": [
+    "P1-CAL"
+  ],
+  "stage3_pass": false,
+  "peaks": [
+    {
+      "kic": 9970443,
+      "period_days": 367.54843846357994,
+      "epoch": 180.11634588248964,
+      "sde": 13.035713144960978,
+      "iteration": 0,
+      "input_sha256": "dfe779092730623e3fbd57f1b99bfee81d79a31dafb155c35cb02ba76cc65ce8",
+      "tls_diagnostics": null,
+      "outcome": "spacecraft_period_veto",
+      "stage": "period_veto",
+      "center_days": 372.5,
+      "fraction": 0.03,
+      "stage3": "not_applicable",
+      "stage3_pass": false,
+      "gaia_dr4_rows": [],
+      "pending": []
+    }
+  ]
+}

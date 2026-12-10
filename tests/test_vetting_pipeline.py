@@ -41,3 +41,20 @@ def test_catalogue_control_fails_closed_without_gaia():
         {"kepoi_name": "K01959.01", "koi_disposition": "CONFIRMED"}]}
     with pytest.raises(ValueError, match="Gaia DR4"):
         screen_disposition(result, {"koi": "K01959.01", "gaia_dr4_rows": []})
+
+
+def test_recurrence_flags_only_unvetted_peaks_with_mask_provenance(monkeypatch):
+    params = {"period_days": 40., "epoch": 100., "sde": 18., "duration_days": .3,
+              "windows": [{"epoch": 100.+i*40., "cadences": 10} for i in range(3)],
+              "vetting": {"snr_per_transit": [5, 6, 5], "transit_depths": [.999]*3,
+                          "odd_even_mismatch": None}}
+    target = {"archive_id": 1, "mission": "Kepler", "periodic": {
+        "settings": {"mask_width": "2x duration"},
+        "peaks": [{**params, "iteration": 0}, {**params, "iteration": 1, "period_days": 40.2}]}}
+    monkeypatch.setattr(vetting, "tap", lambda _: [])
+    result = vetting.run_kepler_screen_records([json.dumps(target).encode()])["screens"]
+    assert all(p["variability_flag"]["matched_pass_pairs"][0]["later_iteration"] == 1 for p in result)
+    assert all(screen_disposition(p)["stage3"] == "pending" for p in result)
+    target["periodic"].pop("settings")
+    result = vetting.run_kepler_screen_records([json.dumps(target).encode()])["screens"]
+    assert all("variability_flag" not in p for p in result)

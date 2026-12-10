@@ -1,10 +1,13 @@
 # ColdWorlds Research Ledger
 
-## 2026-12-10T16:04:14Z — Which Kepler stars are worth searching again?
-- Froze a 3,521-host archive snapshot with at least eight quarters listed. Prior-search overlap and usable-cadence checks still block launch. [Coverage and plan](docs/reports/P1-HOSTS-readiness/index.md).
+## 2026-12-10T16:59:20Z — Seven stars kept the same rhythm after we removed the dips
+- Flagged 37 peaks across seven stars after masking. Nine peaks had no recurrence flag; no signal cleared vetting. [Chart and cards](docs/reports/PIPE-02/recurrence/index.md).
 
 ## 2026-12-10T16:30:00Z — Science review reshapes the noise check; the real problem sits at 300–500 days
-- Claude Science advised against the 500-record reflected run (likely an uninformative fail; ≤1% per star isn't survey-grade) and asked for a scrambled null. Checked against receipts: the suspected rule weakness doesn't apply (the 75% clause blocks it; now tested). 14/466 real stars are unexplained: 7 variability signals at 30–37 d and 7 long-period 3-transit signals, the same zone as both reflected passes. Extra passes do add false alarms (1 of 7 pilot records so far). The full search on all 256 high-SDE reflected records is running; the scrambled null is CAL-03. Gate standard: DEC-15. [Plan](docs/runs/P1-CAL-NULL.md).
+- Claude Science advised against the 500-record reflected run (likely an uninformative fail; ≤1% per star isn't survey-grade) and asked for a scrambled null. Checked against receipts: the suspected rule weakness doesn't apply (the 75% clause blocks it; now tested). 14/466 real stars are unexplained: 7 variability signals at 30–37 d and 7 long-period 3-transit signals, the same zone as both reflected passes. Extra passes do add false alarms (1 of 7 pilot records so far). The full search on all 256 high-SDE reflected records is running; the scrambled null is CAL-04. Gate standard: DEC-15. [Plan](docs/runs/P1-CAL-NULL.md).
+
+## 2026-12-10T16:04:14Z — Which Kepler stars are worth searching again?
+- Froze a 3,521-host archive snapshot with at least eight quarters listed. Prior-search overlap and usable-cadence checks still block launch. [Coverage and plan](docs/reports/P1-HOSTS-readiness/index.md).
 
 ## 2026-12-10T16:00:04Z — The vetting pipeline separates a known planet from a false alarm
 - Made 32 automated cards; the planet control passed and the binary failed at the catalogue check. No new signals cleared vetting. [Chart, code and cards](docs/reports/PIPE-02/index.md).

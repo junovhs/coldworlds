@@ -16,6 +16,7 @@ KEPLER_YEAR_DAYS = 372.5
 ARTIFACT_FRACTION = 0.03
 PERIOD_FRACTION = 0.01
 EB_HARMONICS = (1/3, 1/2, 1, 2, 3)
+RECURRENCE_FRACTION = 0.01
 
 
 def screen_kepler(archive_id, peak, catalog_rows):
@@ -73,6 +74,25 @@ def tls_diagnostics(peak):
             "tls_odd_even_mismatch": v["odd_even_mismatch"], "events": events,
             "empty_or_unmeasured_windows": len(windows) - len(events)}
 
+def post_mask_matches(peak, peaks):
+    """Return later searches that found the same period after masking this peak."""
+    period = float(peak["period_days"])
+    if not isfinite(period) or period <= 0:
+        raise ValueError("Invalid reference period")
+    matches = []
+    for other in peaks:
+        if other["iteration"] <= peak["iteration"]:
+            continue
+        retry = float(other["period_days"])
+        if not isfinite(retry) or retry <= 0:
+            raise ValueError("Invalid later-pass period")
+        if period * (1 - RECURRENCE_FRACTION) <= retry <= period * (1 + RECURRENCE_FRACTION):
+            matches.append({"iteration": other["iteration"], "period_days": retry,
+                            "difference_fraction": abs(retry / period - 1),
+                            "sde": other.get("sde")})
+    return sorted(matches, key=lambda item: item["iteration"])
+
+
 def run_kepler_screen(paths):
     return run_kepler_screen_records([p.read_bytes() for p in paths])
 
@@ -96,10 +116,27 @@ def run_kepler_screen_records(records):
     results = []
     for data, target in zip(records, targets):
         kic = int(target["archive_id"])
-        for peak in target["periodic"]["peaks"]:
+        peaks = target["periodic"]["peaks"]
+        masked = target["periodic"].get("settings", {}).get("mask_width") == "2x duration"
+        recurrence = {}
+        if masked:
+            for earlier in peaks:
+                source = earlier["iteration"]
+                for later in post_mask_matches(earlier, peaks):
+                    pair = {"masked_iteration": source, "masked_period_days": earlier["period_days"],
+                            "later_iteration": later["iteration"], "later_period_days": later["period_days"],
+                            "relative_difference": later["difference_fraction"]}
+                    recurrence.setdefault(source, []).append(pair)
+                    recurrence.setdefault(later["iteration"], []).append(pair)
+        for peak in peaks:
             if passes(peak):
                 screen = screen_kepler(kic, peak, by_id[kic])
                 measured = tls_diagnostics(peak) if screen["outcome"] == "unvetted" else None
+                evidence = recurrence.get(peak["iteration"], []) if measured is not None else []
+                if evidence:
+                    screen["variability_flag"] = {"reason": "period_recurred_after_masking",
+                                                  "relative_tolerance": RECURRENCE_FRACTION,
+                                                  "matched_pass_pairs": evidence}
                 results.append({"kic": kic, "period_days": peak["period_days"],
                                 "epoch": peak["epoch"], "sde": peak["sde"],
                                 "iteration": peak["iteration"],

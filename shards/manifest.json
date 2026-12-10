@@ -165,6 +165,14 @@
           "stage3_passes": 0,
           "receipt_sha256": "f32d97b6789eeb9f130872659981858172a9bc51600868de04660c19d7741d18",
           "report": "docs/reports/PIPE-02/index.md"
+        },
+        "post_mask_recurrence": {
+          "flagged_peaks": 37,
+          "flagged_stars": 7,
+          "unflagged_unvetted_peaks": 9,
+          "stage3_passes": 0,
+          "report": "docs/reports/PIPE-02/recurrence/index.md",
+          "receipt_sha256": "62a8ca8c7a3658d4d4fc14ec93d6ba54d94ef8f46eaad251ecbb30ce2da04c69"
         }
       }
     },

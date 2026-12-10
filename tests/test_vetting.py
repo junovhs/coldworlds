@@ -43,3 +43,14 @@ def test_tls_diagnostics_do_not_turn_missing_data_into_even_or_odd_events():
     p["vetting"]["snr_per_transit"].pop()
     with pytest.raises(ValueError, match="aligned"):
         tls_diagnostics(p)
+
+
+def test_post_mask_period_recurrence_is_one_percent_and_forward_only():
+    from src.vetting import post_mask_matches
+
+    first = {"iteration": 1, "period_days": 40.0}
+    rows = [{"iteration": 2, "period_days": 40.4},
+            {"iteration": 0, "period_days": 40.0},
+            {"iteration": 3, "period_days": 39.5999},
+            {"iteration": 4, "period_days": 80.0}]
+    assert [r["iteration"] for r in post_mask_matches(first, rows)] == [2]
