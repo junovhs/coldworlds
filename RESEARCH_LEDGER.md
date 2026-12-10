@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-10T15:04:27Z — A known planet shows what a repeatable dip looks like
+- Measured 29 known-planet windows and nine unvetted windows. The control dimmed every time; the other signals were inconsistent. [Chart and receipts](docs/reports/P1-CAL-vetting/pixel-controls/index.md).
+
 ## 2026-12-10T14:05:37Z — Kepler’s images show why it’s hard to pin down these dips
 - Compared four Kepler event images with neighboring observations. Brightness also changed outside the dips; no source identified. [Images and receipts](docs/reports/P1-CAL-vetting/pixel-differences/index.md).
 

@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T14:05:37Z",
-  "valid_until": "2026-12-10T14:01:08Z",
+  "observed_at": "2026-12-10T15:04:27Z",
+  "valid_until": "2026-12-10T16:04:27Z",
   "state": "phase_1_readiness",
   "active_agents": 0,
   "metrics": {
@@ -53,6 +53,12 @@
     }
   ],
   "results": [
+    {
+      "title": "A known planet shows what a repeatable dip looks like",
+      "detail": "Kepler’s pictures dimmed at all 29 usable crossings of a known planet. Three less certain signals didn’t show the same consistency. Their dips were often smaller than changes outside the event, and none has cleared vetting.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-vetting/pixel-controls/index.md",
+      "at": "2026-12-10T15:04:27Z"
+    },
     {
       "title": "Kepler’s images show why it’s hard to pin down these dips",
       "detail": "We compared pictures during four possible events with pictures taken just before and after. The two halfway dips showed light loss in the brightest pixel, but the picture was changing outside the dips too. We can’t yet tell which star the signal came from.",
@@ -170,6 +176,11 @@
   ],
   "plots": [
     {
+      "title": "How steady is the dip?",
+      "src": "plots/p1-cal-pixel-controls.png",
+      "caption": "A known planet dimmed in every usable event image. Three unvetted signals had mixed results; the comparison does not classify them."
+    },
+    {
       "title": "Where did the light change?",
       "src": "plots/p1-cal-pixel-differences.png",
       "caption": "Four Kepler image comparisons show changes during a possible event alongside changes outside it. No source is confirmed."
@@ -258,8 +269,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "Kepler’s images show why it’s hard to pin down these dips",
-    "detail": "We compared pictures during four possible events with pictures taken just before and after. The two halfway dips showed light loss in the brightest pixel, but the picture was changing outside the dips too. We can’t yet tell which star the signal came from.",
+    "title": "A known planet shows what a repeatable dip looks like",
+    "detail": "Kepler’s pictures dimmed at all 29 usable crossings of a known planet. Three less certain signals didn’t show the same consistency. Their dips were often smaller than changes outside the event, and none has cleared vetting.",
     "started": "2026-12-10"
   },
   "bench": {
@@ -290,6 +301,8 @@
     "additional_fixed_ephemeris_profiles": 4,
     "individual_event_windows_checked": 6,
     "pixel_windows_measured": 4,
-    "pixel_difference_windows": 4
+    "pixel_difference_windows": 4,
+    "comparison_control_windows": 29,
+    "comparison_unvetted_windows": 9
   }
 }
