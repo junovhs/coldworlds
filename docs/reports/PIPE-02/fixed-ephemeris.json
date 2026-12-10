@@ -1,0 +1,521 @@
+{
+  "targets": [
+    {
+      "kic": 4813563,
+      "iteration": 0,
+      "period_days": 36.515175517767524,
+      "epoch_bkjd": 151.3040517904476,
+      "duration_days": 0.15392747392075024,
+      "receipt_sha256": "80e6891f865a176cf19880a3b4ae4f79c8f77eed406603ced95d8e74cefce667",
+      "versions": {
+        "astropy": "6.1.7",
+        "lightkurve": "2.6.0",
+        "wotan": "2.1.1"
+      },
+      "quarters": [
+        {
+          "source": "kepler/public/lightcurves/0048/004813563/kplr004813563-2009166043257_llc.fits",
+          "quarter": 1,
+          "cadences": 1624
+        },
+        {
+          "source": "kepler/public/lightcurves/0048/004813563/kplr004813563-2009259160929_llc.fits",
+          "quarter": 2,
+          "cadences": 4070
+        },
+        {
+          "source": "kepler/public/lightcurves/0048/004813563/kplr004813563-2009350155506_llc.fits",
+          "quarter": 3,
+          "cadences": 4134
+        },
+        {
+          "source": "kepler/public/lightcurves/0048/004813563/kplr004813563-2010078095331_llc.fits",
+          "quarter": 4,
+          "cadences": 4108
+        },
+        {
+          "source": "kepler/public/lightcurves/0048/004813563/kplr004813563-2010265121752_llc.fits",
+          "quarter": 6,
+          "cadences": 4272
+        },
+        {
+          "source": "kepler/public/lightcurves/0048/004813563/kplr004813563-2010355172524_llc.fits",
+          "quarter": 7,
+          "cadences": 4226
+        },
+        {
+          "source": "kepler/public/lightcurves/0048/004813563/kplr004813563-2011073133259_llc.fits",
+          "quarter": 8,
+          "cadences": 3106
+        },
+        {
+          "source": "kepler/public/lightcurves/0048/004813563/kplr004813563-2011271113734_llc.fits",
+          "quarter": 10,
+          "cadences": 4441
+        },
+        {
+          "source": "kepler/public/lightcurves/0048/004813563/kplr004813563-2012004120508_llc.fits",
+          "quarter": 11,
+          "cadences": 4473
+        },
+        {
+          "source": "kepler/public/lightcurves/0048/004813563/kplr004813563-2012088054726_llc.fits",
+          "quarter": 12,
+          "cadences": 3550
+        },
+        {
+          "source": "kepler/public/lightcurves/0048/004813563/kplr004813563-2012277125453_llc.fits",
+          "quarter": 14,
+          "cadences": 4269
+        },
+        {
+          "source": "kepler/public/lightcurves/0048/004813563/kplr004813563-2013011073258_llc.fits",
+          "quarter": 15,
+          "cadences": 4366
+        },
+        {
+          "source": "kepler/public/lightcurves/0048/004813563/kplr004813563-2013098041711_llc.fits",
+          "quarter": 16,
+          "cadences": 3534
+        }
+      ],
+      "unique_cadences": 50173,
+      "prior_tls_masks": 0,
+      "fixed_ephemeris_bls": {
+        "depth": {
+          "cadences": 225,
+          "depth_ppm": 650.0493566999887,
+          "formal_error_ppm": 16.20080044267746
+        },
+        "depth_odd": {
+          "cadences": 114,
+          "depth_ppm": 718.3971983831805,
+          "formal_error_ppm": 22.966006288834727
+        },
+        "depth_even": {
+          "cadences": 111,
+          "depth_ppm": 582.6495395199194,
+          "formal_error_ppm": 22.80652985864476
+        },
+        "depth_phased": {
+          "cadences": 213,
+          "depth_ppm": -52.79685520309663,
+          "formal_error_ppm": 16.39062676747533
+        }
+      },
+      "caveat": "Formal errors do not account for correlated noise. A phase-0.5 check does not rule out an eccentric binary. This is not a Stage 3 pass."
+    },
+    {
+      "kic": 12734905,
+      "iteration": 0,
+      "period_days": 325.3554633968126,
+      "epoch_bkjd": 256.13697431835465,
+      "duration_days": 0.8263331209309037,
+      "receipt_sha256": "4b2f9770a1c4195007aaaa0646e565313490d5e9ca4aef040f0dc70c5b9282fc",
+      "versions": {
+        "astropy": "6.1.7",
+        "lightkurve": "2.6.0",
+        "wotan": "2.1.1"
+      },
+      "quarters": [
+        {
+          "source": "kepler/public/lightcurves/0127/012734905/kplr012734905-2009166043257_llc.fits",
+          "quarter": 1,
+          "cadences": 1624
+        },
+        {
+          "source": "kepler/public/lightcurves/0127/012734905/kplr012734905-2009259160929_llc.fits",
+          "quarter": 2,
+          "cadences": 4070
+        },
+        {
+          "source": "kepler/public/lightcurves/0127/012734905/kplr012734905-2009350155506_llc.fits",
+          "quarter": 3,
+          "cadences": 4134
+        },
+        {
+          "source": "kepler/public/lightcurves/0127/012734905/kplr012734905-2010078095331_llc.fits",
+          "quarter": 4,
+          "cadences": 4108
+        },
+        {
+          "source": "kepler/public/lightcurves/0127/012734905/kplr012734905-2010174085026_llc.fits",
+          "quarter": 5,
+          "cadences": 4485
+        },
+        {
+          "source": "kepler/public/lightcurves/0127/012734905/kplr012734905-2010265121752_llc.fits",
+          "quarter": 6,
+          "cadences": 4272
+        },
+        {
+          "source": "kepler/public/lightcurves/0127/012734905/kplr012734905-2010355172524_llc.fits",
+          "quarter": 7,
+          "cadences": 4226
+        },
+        {
+          "source": "kepler/public/lightcurves/0127/012734905/kplr012734905-2011073133259_llc.fits",
+          "quarter": 8,
+          "cadences": 3106
+        },
+        {
+          "source": "kepler/public/lightcurves/0127/012734905/kplr012734905-2011177032512_llc.fits",
+          "quarter": 9,
+          "cadences": 4609
+        },
+        {
+          "source": "kepler/public/lightcurves/0127/012734905/kplr012734905-2011271113734_llc.fits",
+          "quarter": 10,
+          "cadences": 4441
+        },
+        {
+          "source": "kepler/public/lightcurves/0127/012734905/kplr012734905-2012004120508_llc.fits",
+          "quarter": 11,
+          "cadences": 4473
+        },
+        {
+          "source": "kepler/public/lightcurves/0127/012734905/kplr012734905-2012088054726_llc.fits",
+          "quarter": 12,
+          "cadences": 3550
+        },
+        {
+          "source": "kepler/public/lightcurves/0127/012734905/kplr012734905-2012179063303_llc.fits",
+          "quarter": 13,
+          "cadences": 4242
+        },
+        {
+          "source": "kepler/public/lightcurves/0127/012734905/kplr012734905-2012277125453_llc.fits",
+          "quarter": 14,
+          "cadences": 4271
+        },
+        {
+          "source": "kepler/public/lightcurves/0127/012734905/kplr012734905-2013011073258_llc.fits",
+          "quarter": 15,
+          "cadences": 4366
+        },
+        {
+          "source": "kepler/public/lightcurves/0127/012734905/kplr012734905-2013098041711_llc.fits",
+          "quarter": 16,
+          "cadences": 3534
+        },
+        {
+          "source": "kepler/public/lightcurves/0127/012734905/kplr012734905-2013131215648_llc.fits",
+          "quarter": 17,
+          "cadences": 1284
+        }
+      ],
+      "unique_cadences": 64795,
+      "prior_tls_masks": 0,
+      "fixed_ephemeris_bls": {
+        "depth": {
+          "cadences": 149,
+          "depth_ppm": 316.30033952978476,
+          "formal_error_ppm": 15.955515152404054
+        },
+        "depth_odd": {
+          "cadences": 79,
+          "depth_ppm": 264.05638684356967,
+          "formal_error_ppm": 21.54921126620789
+        },
+        "depth_even": {
+          "cadences": 70,
+          "depth_ppm": 379.5588260956384,
+          "formal_error_ppm": 23.70976640965632
+        },
+        "depth_phased": {
+          "cadences": 160,
+          "depth_ppm": -87.06495817389914,
+          "formal_error_ppm": 15.297100851880598
+        }
+      },
+      "caveat": "Formal errors do not account for correlated noise. A phase-0.5 check does not rule out an eccentric binary. This is not a Stage 3 pass."
+    },
+    {
+      "kic": 3117123,
+      "iteration": 0,
+      "period_days": 461.3166361706859,
+      "epoch_bkjd": 476.44224219160094,
+      "duration_days": 0.7774057434534078,
+      "receipt_sha256": "a10890900361d0f54b5a672a9d30d0b57bab4f695216103beb26992753cc3432",
+      "versions": {
+        "astropy": "6.1.7",
+        "lightkurve": "2.6.0",
+        "wotan": "2.1.1"
+      },
+      "quarters": [
+        {
+          "source": "kepler/public/lightcurves/0031/003117123/kplr003117123-2009166043257_llc.fits",
+          "quarter": 1,
+          "cadences": 1624
+        },
+        {
+          "source": "kepler/public/lightcurves/0031/003117123/kplr003117123-2009259160929_llc.fits",
+          "quarter": 2,
+          "cadences": 4070
+        },
+        {
+          "source": "kepler/public/lightcurves/0031/003117123/kplr003117123-2009350155506_llc.fits",
+          "quarter": 3,
+          "cadences": 4134
+        },
+        {
+          "source": "kepler/public/lightcurves/0031/003117123/kplr003117123-2010078095331_llc.fits",
+          "quarter": 4,
+          "cadences": 4108
+        },
+        {
+          "source": "kepler/public/lightcurves/0031/003117123/kplr003117123-2010174085026_llc.fits",
+          "quarter": 5,
+          "cadences": 4486
+        },
+        {
+          "source": "kepler/public/lightcurves/0031/003117123/kplr003117123-2010265121752_llc.fits",
+          "quarter": 6,
+          "cadences": 4272
+        },
+        {
+          "source": "kepler/public/lightcurves/0031/003117123/kplr003117123-2010355172524_llc.fits",
+          "quarter": 7,
+          "cadences": 4226
+        },
+        {
+          "source": "kepler/public/lightcurves/0031/003117123/kplr003117123-2011073133259_llc.fits",
+          "quarter": 8,
+          "cadences": 3106
+        },
+        {
+          "source": "kepler/public/lightcurves/0031/003117123/kplr003117123-2011177032512_llc.fits",
+          "quarter": 9,
+          "cadences": 4609
+        },
+        {
+          "source": "kepler/public/lightcurves/0031/003117123/kplr003117123-2011271113734_llc.fits",
+          "quarter": 10,
+          "cadences": 4441
+        },
+        {
+          "source": "kepler/public/lightcurves/0031/003117123/kplr003117123-2012004120508_llc.fits",
+          "quarter": 11,
+          "cadences": 4473
+        },
+        {
+          "source": "kepler/public/lightcurves/0031/003117123/kplr003117123-2012088054726_llc.fits",
+          "quarter": 12,
+          "cadences": 3550
+        },
+        {
+          "source": "kepler/public/lightcurves/0031/003117123/kplr003117123-2012179063303_llc.fits",
+          "quarter": 13,
+          "cadences": 4243
+        },
+        {
+          "source": "kepler/public/lightcurves/0031/003117123/kplr003117123-2012277125453_llc.fits",
+          "quarter": 14,
+          "cadences": 4269
+        },
+        {
+          "source": "kepler/public/lightcurves/0031/003117123/kplr003117123-2013011073258_llc.fits",
+          "quarter": 15,
+          "cadences": 4366
+        },
+        {
+          "source": "kepler/public/lightcurves/0031/003117123/kplr003117123-2013098041711_llc.fits",
+          "quarter": 16,
+          "cadences": 3534
+        },
+        {
+          "source": "kepler/public/lightcurves/0031/003117123/kplr003117123-2013131215648_llc.fits",
+          "quarter": 17,
+          "cadences": 1285
+        }
+      ],
+      "unique_cadences": 64796,
+      "prior_tls_masks": 0,
+      "fixed_ephemeris_bls": {
+        "depth": {
+          "cadences": 82,
+          "depth_ppm": 470.2723298807276,
+          "formal_error_ppm": 44.03589099004877
+        },
+        "depth_odd": {
+          "cadences": 17,
+          "depth_ppm": 816.2900134400796,
+          "formal_error_ppm": 94.8678527858468
+        },
+        "depth_even": {
+          "cadences": 65,
+          "depth_ppm": 375.3517649369709,
+          "formal_error_ppm": 49.704150443655074
+        },
+        "depth_phased": {
+          "cadences": 113,
+          "depth_ppm": 71.42357222400531,
+          "formal_error_ppm": 36.65582838873926
+        }
+      },
+      "caveat": "Formal errors do not account for correlated noise. A phase-0.5 check does not rule out an eccentric binary. This is not a Stage 3 pass."
+    },
+    {
+      "kic": 8331644,
+      "iteration": 3,
+      "period_days": 482.17476561981675,
+      "epoch_bkjd": 372.65519445193723,
+      "duration_days": 1.2551497541597303,
+      "receipt_sha256": "48af4f53dbe3acca5e02ff08889f820fc34a8dff9253f66d2dcf9113218dd50f",
+      "versions": {
+        "astropy": "6.1.7",
+        "lightkurve": "2.6.0",
+        "wotan": "2.1.1"
+      },
+      "quarters": [
+        {
+          "source": "kepler/public/lightcurves/0083/008331644/kplr008331644-2009131105131_llc.fits",
+          "quarter": 0,
+          "cadences": 469
+        },
+        {
+          "source": "kepler/public/lightcurves/0083/008331644/kplr008331644-2009166043257_llc.fits",
+          "quarter": 1,
+          "cadences": 1624
+        },
+        {
+          "source": "kepler/public/lightcurves/0083/008331644/kplr008331644-2009259160929_llc.fits",
+          "quarter": 2,
+          "cadences": 4070
+        },
+        {
+          "source": "kepler/public/lightcurves/0083/008331644/kplr008331644-2009350155506_llc.fits",
+          "quarter": 3,
+          "cadences": 4134
+        },
+        {
+          "source": "kepler/public/lightcurves/0083/008331644/kplr008331644-2010078095331_llc.fits",
+          "quarter": 4,
+          "cadences": 4108
+        },
+        {
+          "source": "kepler/public/lightcurves/0083/008331644/kplr008331644-2010174085026_llc.fits",
+          "quarter": 5,
+          "cadences": 4486
+        },
+        {
+          "source": "kepler/public/lightcurves/0083/008331644/kplr008331644-2010265121752_llc.fits",
+          "quarter": 6,
+          "cadences": 4272
+        },
+        {
+          "source": "kepler/public/lightcurves/0083/008331644/kplr008331644-2010355172524_llc.fits",
+          "quarter": 7,
+          "cadences": 4226
+        },
+        {
+          "source": "kepler/public/lightcurves/0083/008331644/kplr008331644-2011073133259_llc.fits",
+          "quarter": 8,
+          "cadences": 3106
+        },
+        {
+          "source": "kepler/public/lightcurves/0083/008331644/kplr008331644-2011177032512_llc.fits",
+          "quarter": 9,
+          "cadences": 4610
+        },
+        {
+          "source": "kepler/public/lightcurves/0083/008331644/kplr008331644-2011271113734_llc.fits",
+          "quarter": 10,
+          "cadences": 4442
+        },
+        {
+          "source": "kepler/public/lightcurves/0083/008331644/kplr008331644-2012004120508_llc.fits",
+          "quarter": 11,
+          "cadences": 4474
+        },
+        {
+          "source": "kepler/public/lightcurves/0083/008331644/kplr008331644-2012088054726_llc.fits",
+          "quarter": 12,
+          "cadences": 3550
+        },
+        {
+          "source": "kepler/public/lightcurves/0083/008331644/kplr008331644-2012179063303_llc.fits",
+          "quarter": 13,
+          "cadences": 4243
+        },
+        {
+          "source": "kepler/public/lightcurves/0083/008331644/kplr008331644-2012277125453_llc.fits",
+          "quarter": 14,
+          "cadences": 4269
+        },
+        {
+          "source": "kepler/public/lightcurves/0083/008331644/kplr008331644-2013011073258_llc.fits",
+          "quarter": 15,
+          "cadences": 4366
+        },
+        {
+          "source": "kepler/public/lightcurves/0083/008331644/kplr008331644-2013098041711_llc.fits",
+          "quarter": 16,
+          "cadences": 3534
+        },
+        {
+          "source": "kepler/public/lightcurves/0083/008331644/kplr008331644-2013131215648_llc.fits",
+          "quarter": 17,
+          "cadences": 1285
+        }
+      ],
+      "unique_cadences": 64843,
+      "prior_tls_masks": 3,
+      "fixed_ephemeris_bls": {
+        "depth": {
+          "cadences": 144,
+          "depth_ppm": 239.02433138456303,
+          "formal_error_ppm": 11.111175491119091
+        },
+        "depth_odd": {
+          "cadences": 62,
+          "depth_ppm": 249.1301796520018,
+          "formal_error_ppm": 18.631773386351895
+        },
+        "depth_even": {
+          "cadences": 82,
+          "depth_ppm": 233.45823054066184,
+          "formal_error_ppm": 13.831665128809538
+        },
+        "depth_phased": {
+          "cadences": 213,
+          "depth_ppm": 51.432892171243694,
+          "formal_error_ppm": 8.711817735408866
+        }
+      },
+      "caveat": "Formal errors do not account for correlated noise. A phase-0.5 check does not rule out an eccentric binary. This is not a Stage 3 pass."
+    }
+  ],
+  "known_control": {
+    "archive_match": {
+      "kepid": 4813563,
+      "kepoi_name": "K01959.01",
+      "kepler_name": "Kepler-1026 b",
+      "koi_period": 36.5157639,
+      "koi_dicco_msky": 0.08,
+      "koi_dicco_msky_err": 0.12,
+      "koi_dikco_msky": 0.21,
+      "koi_dikco_msky_err": 0.12,
+      "ra": 283.60526,
+      "dec": 39.997978
+    },
+    "archive_query": "select kepid,kepoi_name,kepler_name,koi_period,koi_dicco_msky,koi_dicco_msky_err,koi_dikco_msky,koi_dikco_msky_err,ra,dec from cumulative where kepid=4813563",
+    "gaia_dr4_cone_arcsec": 3,
+    "gaia_dr4_rows": [
+      {
+        "source_id": "2103502465633672320",
+        "ra": 283.6053060042136,
+        "dec": 39.99792185472871,
+        "parallax": 2.800575111004721,
+        "parallax_error": 0.009360422,
+        "pmra": 6.619783371689989,
+        "pmdec": -12.048734361156011,
+        "phot_g_mean_mag": 14.206054,
+        "ruwe": 0.9815915,
+        "sep_arcsec": 0.23864262142544018
+      }
+    ],
+    "stage": "known archive control only; no new FPP or NFPP"
+  },
+  "status": "diagnostic only; no full vetting"
+}
