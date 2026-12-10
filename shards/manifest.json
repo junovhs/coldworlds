@@ -136,5 +136,12 @@
     "receipt_sha256": "9c447cc8acf9880a1fe05cf914bc0e9e808c6b0f36636e51d445af59f51d167b",
     "scope": "Kepler readiness pilot only; no production shard or discovery credit"
   },
-  "plan": "AGENTS.md \u00a73; readiness gates docs/runs/README.md"
+  "plan": "AGENTS.md \u00a73; readiness gates docs/runs/README.md",
+  "negative_control_checkpoint": {
+    "at": "2026-12-10T05:02:10Z",
+    "stars_processed": 8,
+    "receipt": "docs/reports/READY-01/inverted-smoke-results.json",
+    "receipt_sha256": "fda63f8486d60341fea23118bc6ff85acd2c442a090d8ab89c7ad2ad8910ea7b",
+    "scope": "First-pass development negative controls; eight of the existing pilot hosts, not additional survey stars."
+  }
 }
