@@ -7,6 +7,8 @@ Gate: ≥ 18/20 (90%). Hard stop below 14/20 (70%).
 |---|---|---|---|---|---|
 | 1 | 2026-12-10 01:05 | `1241c7d` + PIPE-01 working tree | TLS 3 passes (30–1,000 d, SDE ≥ 7), Nuance dips SNR ≥ 7.1 per 30-min segment, period ±1% + ≥2 phase-matched windows | **17/20 (85%)** | KOI-351 f, Kepler-1593 b, TOI-1338 b |
 | 2 | 2026-12-10 01:31 | same + change above | TLS up to 6 passes, stop at first pass with SDE < 7 | **18/20 (90%)** | Kepler-1593 b, TOI-1338 b |
+| 3 | 2026-12-10 05:56 | `8b4068f` (READY-01), attempt-2 receipts rescored, no new search | SDE ≥ 12 (stop and match) + per-transit consistency rule (`src/transit_consistency.py`) | **14/20, void** | 14 periodic matches rejected: see note |
+| 4 | 2026-12-10 06:13 | `829777c` (READY-01), fresh blind search with current code | same as attempt 3, receipts now carry vetting fields | **18/20 (90%)** | Kepler-1593 b, TOI-1338 b |
 
 ## Attempt 1 diagnosis (written before attempt 2 ran)
 
@@ -22,3 +24,10 @@ Attempt 2 note: the first seal of attempt 2 (01:20 UTC) was missing two hosts fo
 Breakdown of the 18: 14 recovered as a repeating orbit (TLS SDE ≥ 7, period within 1%, ≥2 phase-matched windows), 2 as two separate dips at predicted times (NGTS-39 b, TOI-2134 c), and 2 as one dip where the data held only one transit (TOI-201 c, TOI-4600 c).
 
 **Settings are now locked for all Phase 1 shards** (v1 release candidate). Any change from here is a v2 and is proven on this bench as attempt 3+.
+
+
+Attempt 2 re-check (ISS-02, captain 03:50 UTC): the fixed scorer on the same sealed attempt-2 receipts, no new search, still gives 18/20.
+
+**Attempt 3 is void, but it was a look and is counted.** The consistency rule reads `vetting.snr_per_transit`, and the attempt-2 receipts predate OPS-02, which added vetting fields to receipts. Every periodic peak therefore looked like "no transits with data" and was rejected, including TOI-201 b at SDE 141. The 14 that remained were all recovered by the dip tests. Fix: `transit_consistency` now refuses a peak without vetting fields instead of failing it, and the bench is re-searched with current code as attempt 4 (receipts in `receipts-attempt-4/`). The rule was chosen on flipped pilot stars and pilot injections only (docs/reports/READY-01/consistency.md), not on this bench.
+
+**Attempt 4 (v1 release candidate 2).** A fresh blind search of all 16 hosts with the current code (sealed 06:12 UTC, `sealed.json` SHA-256 `4d049541…`, 0 failures), scored once. 18/20, the same two misses as attempt 2. All 14 periodic recoveries pass the consistency rule (weakest SDE 14.8, TOI-4600 b). The dip tests are unchanged and recover the other 4. The higher threshold cut TLS passes per host from 4.9 to 3.1 and mean wall time from 465 s to 386 s, measured with 8 extra workers running on the machine. Four scored looks so far (attempt 3 void).
