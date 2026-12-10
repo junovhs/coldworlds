@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T15:54:25Z",
-  "valid_until": "2026-12-10T17:54:25Z",
+  "observed_at": "2026-12-10T16:00:04Z",
+  "valid_until": "2026-12-10T17:00:04Z",
   "state": "phase_1_readiness",
   "active_agents": 0,
   "metrics": {
@@ -53,6 +53,12 @@
     }
   ],
   "results": [
+    {
+      "title": "The vetting pipeline separates a known planet from a false alarm",
+      "detail": "The automatic check recognized a known planet and rejected a known eclipsing binary. It made 32 report cards, including the three earlier leads. None of the new signals has cleared vetting.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/PIPE-02/index.md",
+      "at": "2026-12-10T16:00:04Z"
+    },
     {
       "title": "A known planet shows what a repeatable dip looks like",
       "detail": "Kepler’s pictures dimmed at all 29 usable crossings of a known planet. Three less certain signals didn’t show the same consistency. Their dips were often smaller than changes outside the event, and none has cleared vetting.",
@@ -176,6 +182,11 @@
   ],
   "plots": [
     {
+      "title": "How the first vetting check sorted 75 peaks",
+      "src": "plots/pipe02-pipeline-cards.png",
+      "caption": "The automatic check recognized a known planet, rejected known false positives and identified 46 peaks that still need vetting."
+    },
+    {
       "title": "How steady is the dip?",
       "src": "plots/p1-cal-pixel-controls.png",
       "caption": "A known planet dimmed in every usable event image. Three unvetted signals had mixed results; the comparison does not classify them."
@@ -269,8 +280,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "Checking how often the full search is fooled by noise",
-    "detail": "The 500-star calibration showed the search finds planted planets well: all 24 large ones on stars with enough data. Our earlier noise test only looked at the search's first pass, though. We're now running the whole search on records turned upside down, where any 'planet' it reports must be a false alarm. A 32-record trial is running first.",
+    "title": "The vetting pipeline separates a known planet from a false alarm",
+    "detail": "The automatic check recognized a known planet and rejected a known eclipsing binary. It made 32 report cards, including the three earlier leads. None of the new signals has cleared vetting.",
     "started": "2026-12-10"
   },
   "bench": {
@@ -290,7 +301,11 @@
     "planted_signals_completed": 34,
     "unmodified_records_flagged": 32,
     "unmodified_records_checked": 466,
-    "below_eight_distinct_quarters": 1
+    "below_eight_distinct_quarters": 1,
+    "planted_signals_found_with_eight_quarters": 30,
+    "planted_signals_checked_with_eight_quarters": 33,
+    "deep_signals_found_with_eight_quarters": 24,
+    "deep_signals_checked_with_eight_quarters": 24
   },
   "vetting_work": {
     "stars_initially_screened": 32,
@@ -303,6 +318,8 @@
     "pixel_windows_measured": 4,
     "pixel_difference_windows": 4,
     "comparison_control_windows": 29,
-    "comparison_unvetted_windows": 9
+    "comparison_unvetted_windows": 9,
+    "pipeline_cards": 32,
+    "pipeline_control_checks": 2
   }
 }

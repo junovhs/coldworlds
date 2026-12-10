@@ -1,0 +1,147 @@
+{
+  "generated_at": "2026-12-10T15:59:28.569974+00:00",
+  "tap": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+  "query": "select kepid,kepoi_name,kepler_name,koi_disposition,koi_period,koi_fpflag_ss from cumulative where kepid in (3003991,3097891,3117123,4358823,4451755,4650270,4813563,5179711,5456359,5535890,6545018,7464282,7950775,8277796,8331644,8442795,8686941,8742270,8937867,8958035,9159012,9664387,9774400,9965439,9970443,10033959,10267640,10274244,11187608,11548780,11566064,12734905)",
+  "catalogue_rows": [
+    {
+      "kepid": 8958035,
+      "kepoi_name": "K01391.01",
+      "kepler_name": null,
+      "koi_disposition": "FALSE POSITIVE",
+      "koi_period": 7.981187121,
+      "koi_fpflag_ss": 1
+    },
+    {
+      "kepid": 4813563,
+      "kepoi_name": "K01959.01",
+      "kepler_name": "Kepler-1026 b",
+      "koi_disposition": "CONFIRMED",
+      "koi_period": 36.5157639,
+      "koi_fpflag_ss": 0
+    },
+    {
+      "kepid": 11566064,
+      "kepoi_name": "K00353.01",
+      "kepler_name": null,
+      "koi_disposition": "CANDIDATE",
+      "koi_period": 152.1060435,
+      "koi_fpflag_ss": 0
+    },
+    {
+      "kepid": 11566064,
+      "kepoi_name": "K00353.02",
+      "kepler_name": "Kepler-1717 b",
+      "koi_disposition": "CONFIRMED",
+      "koi_period": 30.6528935,
+      "koi_fpflag_ss": 0
+    },
+    {
+      "kepid": 9965439,
+      "kepoi_name": "K00722.01",
+      "kepler_name": "Kepler-655 b",
+      "koi_disposition": "CONFIRMED",
+      "koi_period": 46.40626,
+      "koi_fpflag_ss": 0
+    },
+    {
+      "kepid": 5535890,
+      "kepoi_name": "K03865.01",
+      "kepler_name": null,
+      "koi_disposition": "FALSE POSITIVE",
+      "koi_period": 3.255189932,
+      "koi_fpflag_ss": 1
+    },
+    {
+      "kepid": 8742270,
+      "kepoi_name": "K05567.01",
+      "kepler_name": null,
+      "koi_disposition": "FALSE POSITIVE",
+      "koi_period": 397.3958488,
+      "koi_fpflag_ss": 1
+    },
+    {
+      "kepid": 3003991,
+      "kepoi_name": "K06099.01",
+      "kepler_name": null,
+      "koi_disposition": "FALSE POSITIVE",
+      "koi_period": 7.244778994,
+      "koi_fpflag_ss": 1
+    },
+    {
+      "kepid": 3003991,
+      "kepoi_name": "K06099.02",
+      "kepler_name": null,
+      "koi_disposition": "FALSE POSITIVE",
+      "koi_period": 110.1552727,
+      "koi_fpflag_ss": 0
+    },
+    {
+      "kepid": 9774400,
+      "kepoi_name": "K06212.01",
+      "kepler_name": null,
+      "koi_disposition": "FALSE POSITIVE",
+      "koi_period": 10.818248422,
+      "koi_fpflag_ss": 1
+    },
+    {
+      "kepid": 11566064,
+      "kepoi_name": "K00353.03",
+      "kepler_name": null,
+      "koi_disposition": "CANDIDATE",
+      "koi_period": 11.1619384,
+      "koi_fpflag_ss": 0
+    },
+    {
+      "kepid": 8442795,
+      "kepoi_name": "K07040.01",
+      "kepler_name": null,
+      "koi_disposition": "CANDIDATE",
+      "koi_period": 502.20642,
+      "koi_fpflag_ss": 0
+    },
+    {
+      "kepid": 10274244,
+      "kepoi_name": "K07303.01",
+      "kepler_name": null,
+      "koi_disposition": "FALSE POSITIVE",
+      "koi_period": 13.68369259,
+      "koi_fpflag_ss": 1
+    },
+    {
+      "kepid": 7950775,
+      "kepoi_name": "K06937.01",
+      "kepler_name": null,
+      "koi_disposition": "FALSE POSITIVE",
+      "koi_period": 8.966610607,
+      "koi_fpflag_ss": 1
+    },
+    {
+      "kepid": 6545018,
+      "kepoi_name": "K06729.01",
+      "kepler_name": null,
+      "koi_disposition": "FALSE POSITIVE",
+      "koi_period": 1.995728294,
+      "koi_fpflag_ss": 1
+    }
+  ],
+  "input_pool_sha256": "b5eb5c4c79e855ea0b0c7184273cdee7ed70afb96f90c117ffa9f6dd4c76869b",
+  "bundle_sha256": "22fab7e28669edd1fee2878e0bbc15ae8c9341f4d5f656fc478e5e1f765ece35",
+  "star_count": 32,
+  "peak_count": 75,
+  "stars_remaining_unvetted": 14,
+  "card_count": 32,
+  "ready_overlap": [
+    12734905,
+    3117123,
+    8331644
+  ],
+  "control_receipt_sha256": "9efc3e7f9172c920b2b5d295c4919a3645d7cdcba3e2be18201a4e7651787a86",
+  "counts_by_peak": {
+    "unvetted": 46,
+    "spacecraft_period_veto": 12,
+    "known_control_pass": 1,
+    "catalogued_signal": 3,
+    "known_false_positive": 13
+  },
+  "stage3_passes": 0
+}

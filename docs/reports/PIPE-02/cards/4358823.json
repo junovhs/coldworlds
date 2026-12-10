@@ -1,0 +1,73 @@
+{
+  "kic": 4358823,
+  "inputs": [
+    "P1-CAL"
+  ],
+  "stage3_pass": false,
+  "peaks": [
+    {
+      "kic": 4358823,
+      "period_days": 449.7559787914655,
+      "epoch": 260.64928922603355,
+      "sde": 14.574740147116774,
+      "iteration": 0,
+      "input_sha256": "f6d3bd988a1d128e90d090b3d9136635ce4a981f077141fef497c60a34419d34",
+      "tls_diagnostics": {
+        "duration_hours": 27.32,
+        "tls_odd_even_mismatch": 1.6250366,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 260.64928922603355,
+            "cadences": 48,
+            "depth_ppm": 2943.5,
+            "tls_snr": 36.6008857
+          },
+          {
+            "window": 2,
+            "epoch": 710.4052680174991,
+            "cadences": 52,
+            "depth_ppm": 2065.4,
+            "tls_snr": 26.7304165
+          },
+          {
+            "window": 3,
+            "epoch": 1160.1612468089645,
+            "cadences": 45,
+            "depth_ppm": 1877.5,
+            "tls_snr": 22.6039746
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "kic": 4358823,
+      "period_days": 371.2560319038908,
+      "epoch": 290.04307759796365,
+      "sde": 17.971237498504735,
+      "iteration": 1,
+      "input_sha256": "f6d3bd988a1d128e90d090b3d9136635ce4a981f077141fef497c60a34419d34",
+      "tls_diagnostics": null,
+      "outcome": "spacecraft_period_veto",
+      "stage": "period_veto",
+      "center_days": 372.5,
+      "fraction": 0.03,
+      "stage3": "not_applicable",
+      "stage3_pass": false,
+      "gaia_dr4_rows": [],
+      "pending": []
+    }
+  ]
+}
