@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-10T05:02:10Z — First flipped-light noise check
+- 7/8 flipped Kepler records crossed the starting cutoff. Extended the same test to the remaining 58 eligible pilot stars. [Paired chart and receipts](docs/reports/READY-01/noise-check.md).
+
 ## 2026-12-10T03:58:44Z — Kepler readiness pilot verified
 - Verified 96 completed searches; 61/66 unmodified stars exceeded SDE 7 and 53/96 ran six passes. This is not a false-alarm estimate. [Plot and per-pass receipt](docs/reports/P1-KEP-01/readiness-pilot.md).
 
