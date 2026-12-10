@@ -176,7 +176,18 @@
       "status": "pending",
       "receipt_sha256": null,
       "issue": "HOSTS-01",
-      "run_plan": "docs/runs/P1-HOSTS.md"
+      "run_plan": "docs/runs/P1-HOSTS.md",
+      "readiness": {
+        "catalogue_hosts": 3611,
+        "metadata_qualified_hosts": 3521,
+        "usable_cadences_verified": false,
+        "prior_search_overlap_resolved": false,
+        "target_snapshot": "shards/P1-HOSTS-targets.json",
+        "target_sha256": "2884db87aebf6520572251776e8099fe44b445e132dc43d21c7c21a400d72512",
+        "report": "docs/reports/P1-HOSTS-readiness/index.md",
+        "run_plan": "docs/runs/P1-HOSTS.md",
+        "pilot_authorized": false
+      }
     },
     {
       "id": "P1-TDUO",

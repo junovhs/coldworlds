@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T16:01:42Z",
-  "valid_until": "2026-12-10T19:01:42Z",
+  "observed_at": "2026-12-10T16:04:14Z",
+  "valid_until": "2026-12-10T17:04:14Z",
   "state": "phase_1_readiness",
   "active_agents": 0,
   "metrics": {
@@ -54,6 +54,12 @@
   ],
   "results": [
     {
+      "title": "Which Kepler stars are worth searching again?",
+      "detail": "We found 3,521 stars with known or possible planets and enough Kepler records to consider for a second look. Before searching, we need to check the usable data and whether another team already looked at the same stars.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-HOSTS-readiness/index.md",
+      "at": "2026-12-10T16:04:14Z"
+    },
+    {
       "title": "The vetting pipeline separates a known planet from a false alarm",
       "detail": "The automatic check recognized a known planet and rejected a known eclipsing binary. It made 32 report cards, including the three earlier leads. None of the new signals has cleared vetting.",
       "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/PIPE-02/index.md",
@@ -96,8 +102,8 @@
       "at": "2026-12-10T11:01:44Z"
     },
     {
-      "title": "The search found 30 of 34 practice planets",
-      "detail": "We planted artificial dips in real Kepler records to see what the search misses. It found 30 of 34 signals. Separately, 32 unmodified records need a closer look. None is a discovery.",
+      "title": "The search found 30 of 33 practice planets in well-observed stars",
+      "detail": "The search found 30 of 33 practice planets with at least eight observing quarters, or 30 of 34 across all test stars. The flagged real stars are leads, not discoveries.",
       "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL/index.md",
       "at": "2026-12-10T10:11:42Z"
     },
@@ -182,6 +188,11 @@
   ],
   "plots": [
     {
+      "title": "Some Kepler stars have much longer records",
+      "src": "plots/p1-hosts-readiness.png",
+      "caption": "Archive listings across 3,611 stars. Seventy-eight have fewer than eight quarters listed. This checks archive coverage, not usable light curves or planets."
+    },
+    {
       "title": "How the first vetting check sorted 75 peaks",
       "src": "plots/pipe02-pipeline-cards.png",
       "caption": "The automatic check recognized a known planet, rejected known false positives and identified 46 peaks that still need vetting."
@@ -217,7 +228,7 @@
       "caption": "A count of possible repeating patterns, not planets. After the first check, 46 patterns on 14 stars still need vetting."
     },
     {
-      "title": "The search found 30 of 34 practice planets",
+      "title": "The search found 30 of 33 practice planets in well-observed stars",
       "src": "plots/p1-cal-completeness.png",
       "caption": "Recovery by dip depth and orbit length. Blue is all completed trials; gold uses the eight-quarter minimum."
     },
@@ -280,8 +291,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "Checking how often the full search is fooled by noise",
-    "detail": "The search finds planted planets well. Now we're measuring false alarms properly: running the whole search on 256 upside-down records, where any 'planet' must be fake. Early result: the search's later passes do add a few. Next we'll test shuffled records too, because the hardest false alarms look like three dips spread over a year or more.",
+    "title": "Which Kepler stars are worth searching again?",
+    "detail": "We found 3,521 stars with known or possible planets and enough Kepler records to consider for a second look. Before searching, we need to check the usable data and whether another team already looked at the same stars.",
     "started": "2026-12-10"
   },
   "bench": {
@@ -321,5 +332,11 @@
     "comparison_unvetted_windows": 9,
     "pipeline_cards": 32,
     "pipeline_control_checks": 2
+  },
+  "hosts_readiness": {
+    "catalogue_hosts": 3611,
+    "metadata_qualified_hosts": 3521,
+    "usable_cadences_verified": false,
+    "prior_search_overlap_resolved": false
   }
 }
