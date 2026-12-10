@@ -36,4 +36,4 @@ Keep the at-most-1%/star reflected gate on 500 records: rejected as likely to fa
 
 ## Consequences
 
-The 500-record reflected run is cancelled. Instead: the full search on all 256 high-SDE reflected records (exact 320-record full-search result), then a scrambled null on fresh stars (CAL-03). curves_calibrated stays false until both nulls and PIPE-02 vetting give a surviving-false-alarm estimate per band. Rule changes still need a numbered bench attempt (DEC-14).
+The 500-record reflected run is cancelled. Instead: the full search on all 256 high-SDE reflected records (exact 320-record full-search result), then a scrambled null on fresh stars (CAL-04; scoring the 256 is CAL-03). curves_calibrated stays false until both nulls and PIPE-02 vetting give a surviving-false-alarm estimate per band. Rule changes still need a numbered bench attempt (DEC-14).
