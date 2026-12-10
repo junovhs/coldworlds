@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T21:07:13Z",
-  "valid_until": "2026-12-10T22:07:13Z",
+  "observed_at": "2026-12-10T22:01:37Z",
+  "valid_until": "2026-12-10T23:01:37Z",
   "state": "blocked",
   "active_agents": 0,
   "metrics": {
@@ -53,6 +53,12 @@
     }
   ],
   "results": [
+    {
+      "title": "One repeat check found a different rhythm",
+      "detail": "We compared the first search with its repeat. The strongest signal matched exactly for 254 stars, but shifted from 728 to 689 days for one. Another result is still missing, so the noise rate stays on hold.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-reflection-readiness/index.md",
+      "at": "2026-12-10T22:01:37Z"
+    },
     {
       "title": "Before trusting a check, make sure it tested the same dip",
       "detail": "We traced 15 follow-up measurements back to the exact searches they used. Seven matched the search records we’re vetting; eight used different inputs. None clears a signal as a candidate. The reflected-noise check is still on hold.",
@@ -218,6 +224,11 @@
   ],
   "plots": [
     {
+      "title": "A repeat search crossed the 700-day reporting line",
+      "src": "plots/p1-cal-reflected-scorer-coverage.png",
+      "caption": "The strongest interval changed in one of 255 comparisons. The other 254 matched exactly; this is not a false-alarm result."
+    },
+    {
       "title": "Which checks follow the original signal?",
       "src": "plots/pipe02-evidence-coverage.png",
       "caption": "Seven checked records trace to the sealed search. Eight use a different input. None is a calibrated vetting result."
@@ -346,8 +357,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "Before trusting a check, make sure it tested the same dip",
-    "detail": "We traced 15 follow-up measurements back to the exact searches they used. Seven matched the search records we’re vetting; eight used different inputs. None clears a signal as a candidate. The reflected-noise check is still on hold.",
+    "title": "One repeat check found a different rhythm",
+    "detail": "We compared the first search with its repeat. The strongest signal matched exactly for 254 stars, but shifted from 728 to 689 days for one. Another result is still missing, so the noise rate stays on hold.",
     "started": "2026-12-10"
   },
   "bench": {
@@ -376,7 +387,10 @@
     "reflected_full_receipts_verified": 255,
     "reflected_full_score_status": "blocked",
     "scramble_synthetic_checks_verified": 2,
-    "scramble_pilot_metadata_targets": 32
+    "scramble_pilot_metadata_targets": 32,
+    "reflection_first_pass_receipts_checked": 320,
+    "reflection_first_peaks_exact_replays": 254,
+    "reflection_first_peak_discrepancies": 1
   },
   "vetting_work": {
     "stars_initially_screened": 32,

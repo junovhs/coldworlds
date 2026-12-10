@@ -262,5 +262,15 @@
     "receipt": "docs/reports/PIPE-02/evidence/audit.json",
     "receipt_sha256": "e4cc559e73de0d8697b62d24e5946ea720bb1552a3e07ffb6a7706802b8161a4",
     "report": "docs/reports/PIPE-02/evidence/index.md"
+  },
+  "reflection_scoring_preflight": {
+    "first_pass_count": 320,
+    "exact_first_peak_replays": 254,
+    "first_peak_discrepancies": 1,
+    "missing_full_receipts": 1,
+    "score_released": false,
+    "receipt": "docs/reports/P1-CAL-reflection-readiness/preflight.json",
+    "receipt_sha256": "6a6f5f0e78e07bb57380dc2fd135d700e53326822722be65928bf65f2b743083",
+    "report": "docs/reports/P1-CAL-reflection-readiness/index.md"
   }
 }

@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-10T22:01:37Z — One repeat check found a different rhythm
+- Verified 320 first-pass receipts and 254 exact replays; one shifted 728→689 d, and one full receipt is missing. Withheld scoring. [Audit and plot](docs/reports/P1-CAL-reflection-readiness/index.md).
+
 ## 2026-12-10T21:07:13Z — Before trusting a check, make sure it tested the same dip
 - Verified 32 cards and 75 peaks against the seal: 7 of 15 selected diagnostic records link to that exact search; none is calibrated. [Figure and evidence](docs/reports/PIPE-02/evidence/index.md).
 
