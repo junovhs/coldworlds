@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-10T06:06:39Z — The old alarm still goes off after we flip the dips
+- Verified 58 more flipped runs: 62/66 crossed the old cutoff, versus 61/66 originals. No survey rate or recovery change. [Chart and paired receipts](docs/reports/READY-01/flipped-pilot-audit.md).
+
 ## 2026-12-10T05:02:10Z — First flipped-light noise check
 - 7/8 flipped Kepler records crossed the starting cutoff. Extended the same test to the remaining 58 eligible pilot stars. [Paired chart and receipts](docs/reports/READY-01/noise-check.md).
 

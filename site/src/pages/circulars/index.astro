@@ -12,7 +12,7 @@ const circs = status.circulars ?? [];
     <p class="measure">A circular is how ColdWorlds announces a result. We issue one only for something new that has passed vetting, and always with a predicted time anyone can check. Circulars are numbered and never edited. A mistake is corrected by a later circular that cites the first, and retractions are published here too.</p>
   </section>
   {circs.length === 0 ? (
-    <a class="empty lift wide" href="/circulars/format/"><span class="mono strong">NO CIRCULARS ISSUED YET</span><span>That is expected at this stage of the project. See what one will look like →</span></a>
+    <a class="empty frame shadow-k lift wide" href="/circulars/format/"><span class="mono strong">NO CIRCULARS ISSUED YET</span><span>That is expected at this stage of the project. <span class="link-ink">See what one will look like →</span></span></a>
   ) : (
     <ul class="list">{circs.map((c) => <li><span class="when">{c.number}</span><span><a href={c.href}>{c.title}</a> <span class="mono small">{c.issued}</span></span></li>)}</ul>
   )}

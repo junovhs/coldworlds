@@ -1,0 +1,90 @@
+---
+import sun from "../assets/engraving/sun.webp?url";
+---
+<figure class="hero-art">
+  <svg viewBox="0 0 360 278" role="img" aria-labelledby="hero-transit-title hero-transit-description">
+    <title id="hero-transit-title">A planet transits a Sun-like star</title>
+    <desc id="hero-transit-description">The planet crosses in front of the star. The light curve dips during the crossing and returns to its baseline as the planet moves away. The drawing exaggerates the depth and speed.</desc>
+    <defs>
+      <mask id="orbit-behind-sun">
+        <rect width="360" height="278" fill="white" />
+        <circle cx="180" cy="114" r="66" fill="black" />
+      </mask>
+    </defs>
+    <path class="orbit behind" d="M40 111 A140 35 0 0 1 320 111" mask="url(#orbit-behind-sun)" />
+    <image href={sun} x="58" y="-8" width="244" height="244" class="solar-print" />
+    <path class="orbit" d="M40 111 A140 35 0 0 0 320 111" />
+    <path class="spark" d="M40 52v16m-8-8h16 M304 44v10m-5-5h10 M322 155v12m-6-6h12" />
+    <circle class="planet" cx="0" cy="0" r="6.4" />
+    <text x="36" y="206">STAR BRIGHTNESS</text>
+    <text x="324" y="206" text-anchor="end">ONE ORBIT →</text>
+    <path class="chart-rule" d="M36 225H324 M180 217V263" />
+    <path class="light-curve" d="M36 225H154 C161 225 162 249 168 249 H192 C198 249 199 225 206 225 H324" />
+    <path class="chart-cursor" d="M36 217V263" />
+    <text x="180" y="275" text-anchor="middle">TRANSIT DIP</text>
+  </svg>
+  <figcaption>
+    <span>Illustration · dip exaggerated</span>
+    <label class="motion"><input type="checkbox" /> Pause animation</label>
+  </figcaption>
+</figure>
+
+<style>
+  .hero-art {
+    --cycle: 12s;
+    margin: 0;
+  }
+
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  text { fill: var(--muted); font: 11.5px var(--mono); letter-spacing: .07em; }
+  .solar-print { mix-blend-mode: multiply; mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); }
+  .orbit, .spark, .chart-rule, .light-curve, .chart-cursor { fill: none; stroke-linecap: round; }
+  .orbit { stroke: var(--ink); stroke-width: 1.1; }
+  .behind { stroke: var(--faint); stroke-dasharray: 3 4; }
+  .spark { stroke: var(--muted); opacity: .75; }
+  .planet {
+    fill: var(--ink);
+    stroke: var(--paper);
+    stroke-width: .9;
+    offset-path: path("M180 76 A140 35 0 0 0 40 111 A140 35 0 0 0 320 111 A140 35 0 0 0 180 76");
+    offset-distance: 50%;
+    animation: orbit var(--cycle) linear -4s infinite;
+  }
+  .chart-rule { stroke: var(--faint); stroke-width: .75; stroke-dasharray: 2 4; }
+  .light-curve { stroke: var(--ink); stroke-width: 1.55; }
+  .chart-cursor {
+    stroke: #ad2c22;
+    stroke-width: 1.4;
+    transform: translateX(144px);
+    animation: chart-sweep var(--cycle) linear -4s infinite;
+  }
+
+  @keyframes orbit {
+    0% { offset-distance: 0%; opacity: 0; }
+    8% { opacity: 0; }
+    11%, 89% { opacity: 1; }
+    92% { opacity: 0; }
+    100% { offset-distance: 100%; opacity: 0; }
+  }
+  @keyframes chart-sweep {
+    from { transform: translateX(0); }
+    to { transform: translateX(288px); }
+  }
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 3px 12px;
+    margin: 7px 10% 0;
+    color: var(--muted);
+    font: 12px/1.4 var(--mono);
+  }
+  .motion { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+  .motion input { margin: 0; accent-color: var(--ink); }
+  .hero-art:has(input:checked) :is(.planet, .chart-cursor) { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce), print {
+    .planet, .chart-cursor { animation: none; }
+    .motion { display: none; }
+  }
+</style>

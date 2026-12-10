@@ -11,6 +11,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.1",
     "@fontsource/courier-prime": "^5.3.1",
     "@fontsource/stix-two-text": "^5.3.1",
     "astro": "^7.4.4"

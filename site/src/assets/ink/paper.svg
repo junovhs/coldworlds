@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260">
+  <filter id="tooth" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".72 .91" numOctaves="3" seed="31" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 .24
+                           0 0 0 0 .17
+                           0 0 0 0 .10
+                           .58 0 0 0 -.228"/>
+  </filter>
+  <filter id="flecks" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".44 .58" numOctaves="2" seed="8" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 .24
+                           0 0 0 0 .17
+                           0 0 0 0 .10
+                           .95 0 0 0 -.59"/>
+  </filter>
+  <rect width="260" height="260" filter="url(#tooth)" opacity=".46"/>
+  <rect width="260" height="260" filter="url(#flecks)" opacity=".54"/>
+</svg>

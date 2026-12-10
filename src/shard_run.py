@@ -9,6 +9,8 @@
          un-injected stars (candidate/false-alarm pool for vetting).
 
 Receipts land in <out>/receipts/<kic>.json; raw FITS never touches disk.
+While running, <out>/progress.json says how far the run is (read by src/live_feed.py,
+which publishes it to the public site).
 """
 import argparse
 import json
@@ -75,6 +77,16 @@ def readiness(shard, out, runs_dir=Path("docs/runs")):
     return float(hours.group(1))
 
 
+def _progress(out, **fields):
+    """Atomically rewrite <out>/progress.json; the public live feed reads it."""
+    path = out / "progress.json"
+    data = json.loads(path.read_text()) if path.exists() else {}
+    data.update(fields, updated_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, indent=1))
+    tmp.replace(path)
+
+
 def run(shard_path, out, workers, limit=None):
     shard = json.loads(Path(shard_path).read_text())
     expected_hours = readiness(shard, out)
@@ -88,6 +100,11 @@ def run(shard_path, out, workers, limit=None):
     todo = todo[:limit] if limit else todo
     print(f"{shard['shard']}: {len(todo)} stars to search", flush=True)
     started, done, failed_n = time.time(), 0, 0
+    total = len(shard["targets"])
+    _progress(out, shard=shard["shard"], pid=os.getpid(), state="running",
+              started_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(started)),
+              stars_total=total, stars_before=sum((out / "receipts" / f"{t['archive_id']}.json").exists() for t in shard["targets"]),
+              stars_this_run=len(todo), done=0, failed=0)
 
     def halt(reason):
         (out / "HALT.json").write_text(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -113,6 +130,7 @@ def run(shard_path, out, workers, limit=None):
                         q.write(f"{a}\n")
                 print(f"FAILED {a}: {exc}", file=sys.stderr, flush=True)
             n = done + failed_n
+            _progress(out, done=done, failed=failed_n)
             if n >= TRIP_MIN_DONE and failed_n / n > TRIP_MAX_FAIL:
                 halt(f"failure rate {failed_n}/{n} > {TRIP_MAX_FAIL:.0%}")
                 break
@@ -121,6 +139,9 @@ def run(shard_path, out, workers, limit=None):
                 break
     finally:
         pool.shutdown(wait=True, cancel_futures=True)
+        halted = (out / "HALT.json").exists()
+        finished = not halted and done + failed_n == len(todo)
+        _progress(out, done=done, failed=failed_n, state="halted" if halted else "finished" if finished else "stopped")
     if (out / "HALT.json").exists():
         raise SystemExit(2)
 

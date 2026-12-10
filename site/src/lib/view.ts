@@ -64,21 +64,25 @@ export function stepStates(current: string | undefined): StepState[] {
   return STEPS.map((s, i) => (s.id === "PHASE2" && i !== at ? "later" : at < 0 ? "next" : i < at ? "done" : i === at ? "now" : "next"));
 }
 
-export function renderSteps(current: string | undefined, selected?: number): string {
+/** The pipeline row: every step, numbered 1..n, clickable to bring it into focus. */
+export function renderPipe(current: string | undefined, selected?: number): string {
   const states = stepStates(current);
   const sel = selected ?? Math.max(0, states.indexOf("now"));
-  let n = 0;
-  const buttons = STEPS.map((s, i) => {
+  return STEPS.map((s, i) => {
     const st = states[i];
-    if (st === "now" || st === "next") n += 1;
-    const mark = st === "done" ? "✓" : st === "now" ? "■" : st === "later" ? "⚑" : String(n);
     const arrow = i < STEPS.length - 1 ? `<span class="arrow" aria-hidden="true">→</span>` : "";
-    return `<li><button type="button" class="step ${st}" data-step="${i}" aria-pressed="${i === sel}"><span class="mark">${mark}</span>${esc(s.label)}</button>${arrow}</li>`;
+    return `<li><button type="button" class="step ${st}" data-step="${i}" aria-pressed="${i === sel}"><span class="n">${i + 1}</span>${esc(s.label)}${st === "done" ? `<span class="ok" aria-label="done">✓</span>` : ""}</button>${arrow}</li>`;
   }).join("");
-  const cur = STEPS[sel];
-  const tag = { done: "DONE", now: "NOW", next: "NEXT", later: "LATER" }[states[sel]];
-  return `<ol class="steps" aria-label="Phase 1 steps">${buttons}</ol>
-<div class="step-panel paper fx" aria-live="polite"><div><div class="kicker">${tag} · ${esc(cur.id)}</div><h3>${esc(cur.label)}</h3><p>${esc(cur.detail)}</p></div><div class="done-when"><div class="kicker">DONE WHEN</div><p>${esc(cur.done)}</p></div></div>`;
+}
+
+/** The step in focus: what it is, what "done" means, and its figure when it has one. */
+export function renderFocus(current: string | undefined, selected?: number, figures: Record<string, string> = {}): string {
+  const states = stepStates(current);
+  const sel = selected ?? Math.max(0, states.indexOf("now"));
+  const cur = STEPS[sel], st = states[sel];
+  const tag = { done: "DONE", now: "NOW", next: "NEXT", later: "LATER" }[st];
+  const fig = figures[cur.id];
+  return `<div class="focus-text"><div class="kicker"><span class="chip ${st === "now" ? "red" : "ink"}">${tag}</span> / ${String(sel + 1).padStart(2, "0")} — ${st === "now" ? "IN FOCUS" : "THE PLAN"}</div><h3>${esc(cur.label)}</h3><p>${esc(cur.detail)}</p><p class="done-when"><span class="kicker">DONE WHEN</span> ${esc(cur.done)}</p></div>${fig ? `<figure class="focus-fig">${fig}<figcaption>Schematic, not measured data.</figcaption></figure>` : ""}`;
 }
 
 // ---------- Counters, right-now box, gate ----------
@@ -94,14 +98,12 @@ export function renderCounters(st: Status, score: Score | null): string {
 }
 
 export function renderNow(st: Status): string {
-  const states = stepStates(st.phase1_step);
-  const at = states.indexOf("now");
-  const stepNo = STEPS.slice(1, at + 1).length;
+  const at = stepStates(st.phase1_step).indexOf("now");
   const started = st.now?.started ? new Date(st.now.started + "T00:00:00Z").toUTCString().slice(5, 16) : "—";
   return `<div class="kicker row"><span><i class="sq"></i>RIGHT NOW</span><span>updated <span data-ago="${esc(st.observed_at ?? "")}">${ago(st.observed_at)}</span><span class="cur">▌</span></span></div>
 <p class="now-title">${esc(st.now?.title ?? "Status not reported.")}</p>
 <p class="now-detail">${esc(st.now?.detail ?? "")}</p>
-<div class="now-meta"><div><div class="kicker">STARTED</div>${esc(started)}</div><div><div class="kicker">STEP</div>${at > 0 ? `${stepNo} of ${STEPS.length - 2}` : "—"} · <a href="#progress">the plan</a></div></div>`;
+<div class="now-meta"><div><div class="kicker">STARTED</div>${esc(started)}</div><div><div class="kicker">STEP</div>${at >= 0 ? `${at + 1} of ${STEPS.length}` : "—"} · <a href="#progress">the plan</a></div></div>`;
 }
 
 export function renderGate(st: Status, score: Score | null): string {
@@ -113,7 +115,7 @@ export function renderGate(st: Status, score: Score | null): string {
     [!!st.gate?.phase2_plan_approved, "A Phase 2 plan with a measured cost per star, approved", ""],
   ];
   const met = rows.filter((r) => r[0]).length;
-  return `<div class="kicker">PHASE 2 STARTS WHEN ALL FOUR HOLD · ${met} OF 4</div><ul class="gate">${rows
+  return `<div class="kicker">PHASE 2 STARTS WHEN ALL FOUR HOLD (${met} OF 4)</div><ul class="gate">${rows
     .map(([ok, t, v]) => `<li class="${ok ? "ok" : ""}"><span class="box" aria-label="${ok ? "met" : "not yet"}">${ok ? "✓" : ""}</span><span>${esc(t)}${v ? ` <span class="v">${esc(v)}</span>` : ""}</span></li>`)
     .join("")}</ul>`;
 }
@@ -197,4 +199,45 @@ export function renderLedgerList(entries: LedgerEntry[], limit: number): string 
 
 export function renderLedgerFull(entries: LedgerEntry[]): string {
   return entries.map((e) => `<article class="entry"><div class="when">${esc(fmtWhen(e.when))}</div><div><h2>${e.correction ? `<span class="tag">CORRECTION</span>` : ""}${esc(e.title)}</h2>${e.body.split("\n").filter(Boolean).map((l) => `<p>${inlineMd(l)}</p>`).join("")}</div></article>`).join("");
+}
+
+// ---------- Live run feed (/live.json, written by src/live_feed.py on Homebox) ----------
+export interface Live {
+  state: "idle" | "running" | "finished" | "stopped" | "halted" | "unknown";
+  checked_at?: string; run?: string; started_at?: string; updated_at?: string;
+  stars_total?: number; stars_searched?: number; failed?: number;
+  this_run?: { done: number; of: number }; rate_per_hour?: number; eta?: string;
+}
+
+/** The feed is checked every 2 min and refreshed at least every 30 min; older than this means Homebox has gone quiet. */
+export const LIVE_STALE_MIN = 45;
+
+function duration(ms: number): string {
+  const m = Math.max(1, Math.round(ms / 60000));
+  if (m < 60) return `${m} min`;
+  const h = Math.floor(m / 60), r = m % 60;
+  return h < 48 ? `${h} h${r ? ` ${r} min` : ""}` : `${Math.round(h / 24)} days`;
+}
+
+export function renderLive(live: Live | null, now = Date.now()): string {
+  if (!live || live.state === "unknown" || !live.checked_at) return "";
+  const head = (dot: string, text: string) =>
+    `<div class="kicker live-head"><span class="dot ${dot}"></span>${text}<span class="live-ago">checked <span data-ago="${esc(live.checked_at)}">${ago(live.checked_at, now)}</span></span></div>`;
+  if ((now - Date.parse(live.checked_at)) / 60000 > LIVE_STALE_MIN)
+    return head("off", "LIVE FEED") + `<p class="live-line">No signal from our computer since ${ago(live.checked_at, now)}. The numbers above are from the last record.</p>`;
+  const total = live.stars_total ?? 0, done = live.stars_searched ?? 0;
+  const pct = total ? Math.min(100, (done / total) * 100) : 0;
+  const what = esc(live.run ?? "unnamed run");
+  if (live.state === "idle") return head("idle", "LIVE") + `<p class="live-line">No search running on our computer right now.</p>`;
+  if (live.state === "running") {
+    const pace = live.rate_per_hour
+      ? `About ${Math.round(live.rate_per_hour)} stars an hour${live.eta ? `, about ${duration(Date.parse(live.eta) - now)} to go` : ""}.`
+      : "Measuring the pace…";
+    return head("on", `LIVE · SEARCHING NOW · ${what}`)
+      + `<p class="live-big"><b>${num(done.toLocaleString("en-US"), "src/live_feed.py → /live.json: receipts written so far")}</b> of ${total.toLocaleString("en-US")} stars searched</p>`
+      + `<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" aria-label="Stars searched"><i style="width:${pct.toFixed(1)}%"></i></div>`
+      + `<p class="live-line">${pace} Last star finished <span data-ago="${esc(live.updated_at ?? "")}">${ago(live.updated_at, now)}</span>.${live.failed ? ` ${live.failed} star${live.failed > 1 ? "s" : ""} could not be read so far.` : ""}</p>`;
+  }
+  const how = live.state === "finished" ? "finished" : live.state === "halted" ? "was paused by an automatic safety check" : "stopped";
+  return head("idle", "LIVE") + `<p class="live-line">No search running right now. The last one (${what}) ${how} <span data-ago="${esc(live.updated_at ?? "")}">${ago(live.updated_at, now)}</span>, at ${done.toLocaleString("en-US")} of ${total.toLocaleString("en-US")} stars.</p>`;
 }

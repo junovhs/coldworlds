@@ -1,8 +1,12 @@
-// Cloudflare Workers static-assets config for the public dashboard.
-// Used by scripts/deploy-site.sh, which copies it next to a git-archive export of docs/.
+// Cloudflare Worker config for the public site.
+// Used by scripts/deploy-site.sh, which copies it and site-worker.js next to a git-archive export of docs/.
+// Static files are served straight from docs/; only /live.json runs the Worker (the live run feed,
+// written to the LIVE namespace by src/live_feed.py on Homebox).
 {
   "name": "coldworlds",
+  "main": "site-worker.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./docs" },
+  "assets": { "directory": "./docs", "binding": "ASSETS", "run_worker_first": ["/live.json"] },
+  "kv_namespaces": [{ "binding": "LIVE", "id": "bc36e825864a4400bf09b540c00f44b4" }],
   "routes": [{ "pattern": "coldworlds.strangesystems.dev", "custom_domain": true }]
 }

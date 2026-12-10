@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { esc, inlineMd, parseLedger, renderGate, renderLedgerList, stepStates, STEPS } from "./view";
+import { esc, inlineMd, parseLedger, renderGate, renderLedgerList, renderLive, stepStates, STEPS } from "./view";
 
 const repo = new URL("../../../", import.meta.url);
 const ledgerMd = readFileSync(new URL("RESEARCH_LEDGER.md", repo), "utf-8");
@@ -38,5 +38,23 @@ describe("public site views", () => {
     expect(html).toContain('href="/plots/a.png"');
     expect(html).toContain('href="https://github.com/junovhs/coldworlds/blob/main/docs/reports/x.md"');
     expect(html).toContain("<code>&lt;x&gt;</code>");
+  });
+});
+
+describe("live run feed", () => {
+  const now = Date.parse("2026-12-10T12:00:00Z");
+  const base = { checked_at: "2026-12-10T11:59:00Z", run: "P1-CAL", stars_total: 500, stars_searched: 196, updated_at: "2026-12-10T11:58:00Z" };
+  it("shows progress only for a fresh running feed", () => {
+    const html = renderLive({ ...base, state: "running", rate_per_hour: 50, eta: "2026-12-10T18:04:48Z" }, now);
+    expect(html).toContain("SEARCHING NOW");
+    expect(html).toContain('aria-valuenow="196"');
+    expect(html).toContain("about 6 h 5 min to go");
+  });
+  it("says so plainly when idle or when the feed has gone quiet", () => {
+    expect(renderLive({ ...base, state: "idle" }, now)).toContain("No search running");
+    const stale = renderLive({ ...base, state: "running", checked_at: "2026-12-10T10:00:00Z" }, now);
+    expect(stale).toContain("No signal");
+    expect(stale).not.toContain("SEARCHING NOW");
+    expect(renderLive(null, now)).toBe("");
   });
 });
