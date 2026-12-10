@@ -136,6 +136,14 @@
           "signals_measured": 4,
           "receipt_sha256": "c3d31459c9bf5491a3403a6a0444698abc59fd19153a85c0d69eae186d32c151",
           "report": "docs/reports/P1-CAL-vetting/halfway-dips/index.md"
+        },
+        "individual_dips": {
+          "kic": 4358823,
+          "windows_checked": 6,
+          "photometry_windows_measured": 5,
+          "pixel_windows_measured": 4,
+          "receipt_sha256": "984e34e57a73a42fa1d3cc473ba4f3faf8ede229497bc37901d180de6c87a40a",
+          "report": "docs/reports/P1-CAL-vetting/individual-dips/index.md"
         }
       }
     },

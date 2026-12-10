@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T12:02:38Z",
-  "valid_until": "2026-12-10T13:02:38Z",
+  "observed_at": "2026-12-10T13:01:08Z",
+  "valid_until": "2026-12-10T14:01:08Z",
   "state": "phase_1_readiness",
   "active_agents": 0,
   "metrics": {
@@ -53,6 +53,12 @@
     }
   ],
   "results": [
+    {
+      "title": "The halfway dip didn\u2019t repeat consistently",
+      "detail": "We checked the same star one orbit at a time. It got dimmer halfway through two cycles, but slightly brighter in the third. That\u2019s why the dip we saw in the combined record isn\u2019t enough to call this an eclipse.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-vetting/individual-dips/index.md",
+      "at": "2026-12-10T13:01:08Z"
+    },
     {
       "title": "One Kepler signal has a second dip worth checking",
       "detail": "We measured halfway between the predicted dips for four long-period signals. One showed a second drop in brightness. Two stars eclipsing each other can make this pattern, but we need to check the individual dips and where the light is coming from.",
@@ -158,6 +164,11 @@
   ],
   "plots": [
     {
+      "title": "The halfway dip didn\u2019t repeat consistently",
+      "src": "plots/p1-cal-individual-dips.png",
+      "caption": "Primary and halfway depths shown separately by date. One primary window lacked enough data to measure; no signal passed full vetting."
+    },
+    {
       "title": "One Kepler signal has a second dip worth checking",
       "src": "plots/p1-cal-halfway-dips.png",
       "caption": "Halfway dip depth for four signals. One has a measurable dip in the stacked record. None has passed full vetting."
@@ -236,8 +247,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "One Kepler signal has a second dip worth checking",
-    "detail": "We measured halfway between the predicted dips for four long-period signals. One showed a second drop in brightness. Two stars eclipsing each other can make this pattern, but we need to check the individual dips and where the light is coming from.",
+    "title": "The halfway dip didn\u2019t repeat consistently",
+    "detail": "We checked the same star one orbit at a time. It got dimmer halfway through two cycles, but slightly brighter in the third. That\u2019s why the dip we saw in the combined record isn\u2019t enough to call this an eclipse.",
     "started": "2026-12-10"
   },
   "bench": {
@@ -265,6 +276,8 @@
     "stars_with_unvetted_peaks": 14,
     "archive_peaks_checked": 46,
     "archive_period_matches": 0,
-    "additional_fixed_ephemeris_profiles": 4
+    "additional_fixed_ephemeris_profiles": 4,
+    "individual_event_windows_checked": 6,
+    "pixel_windows_measured": 4
   }
 }

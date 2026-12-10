@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-10T13:01:08Z — The halfway dip didn’t repeat consistently
+- Checked 6 windows on one Kepler star. Two halfway windows dimmed; the third brightened. Pixel diagnostics covered 4/6 windows but did not locate the source. [Chart and receipts](docs/reports/P1-CAL-vetting/individual-dips/index.md).
+
 ## 2026-12-10T12:02:38Z — One Kepler signal has a second dip worth checking
 - No direct DR25 match for 46 peaks; measured halfway windows for four signals, with a second dip in one stacked profile. None cleared vetting. [Archive chart](docs/reports/P1-CAL-vetting/archive-history/index.md) · [Dip depths](docs/reports/P1-CAL-vetting/halfway-dips/index.md).
 
