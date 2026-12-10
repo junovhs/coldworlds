@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-10T20:05:49Z — 32 fresh stars for a second noise check
+- Froze 32 disjoint archive-qualified targets after known transit and binary exclusions; all span five year blocks. No light-curve search. [Coverage and evidence](docs/reports/P1-CAL-scramble-pilot-readiness/index.md).
+
 ## 2026-12-10T18:59:13Z — Shuffling the years broke the planted orbit, but left a convincing look-alike
 - Tested a deterministic scramble on one synthetic record: TLS moved from 400.04 to 345.01 d, with all 4,208 samples preserved. No real-data pilot. [Chart and receipt](docs/reports/P1-CAL-scramble-readiness/index.md).
 

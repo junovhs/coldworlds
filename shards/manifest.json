@@ -245,5 +245,12 @@
     "receipt_sha256": "6bcd1650eee8ecdf6d3c15a04447084db3cff171c43c3dfe77963d38c76e0f87",
     "readiness_pass": false,
     "scope": "Development-only speed and load re-pilot."
+  },
+  "scramble_pilot_readiness": {
+    "selected_metadata_stars": 32,
+    "launch_ready": false,
+    "manifest": "shards/P1-CAL-scramble-pilot-metadata.json",
+    "metadata_sha256": "1d873fa1301fb77d6cbe4d68940c4725e845cd89f35a1d6f305049b33c217d2a",
+    "report": "docs/reports/P1-CAL-scramble-pilot-readiness/index.md"
   }
 }
