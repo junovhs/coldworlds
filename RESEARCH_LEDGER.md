@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-10T17:57:43Z — The noise check is missing one result
+- Verified 255/256 reflected-search receipts; a crashed worker invalidates the completion marker. Fixed future completion checks; no final rate or restart. [Audit](docs/reports/P1-CAL-NULL-incident/index.md).
+
 ## 2026-12-10T16:59:20Z — Seven stars kept the same rhythm after we removed the dips
 - Flagged 37 peaks across seven stars after masking. Nine peaks had no recurrence flag; no signal cleared vetting. [Chart and cards](docs/reports/PIPE-02/recurrence/index.md).
 

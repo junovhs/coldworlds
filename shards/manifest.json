@@ -174,6 +174,14 @@
           "report": "docs/reports/PIPE-02/recurrence/index.md",
           "receipt_sha256": "62a8ca8c7a3658d4d4fc14ec93d6ba54d94ef8f46eaad251ecbb30ce2da04c69"
         }
+      },
+      "reflected_null_incident": {
+        "status": "blocked",
+        "verified_receipts": 255,
+        "expected_receipts": 256,
+        "missing_kic": 5552002,
+        "receipt_sha256": "b648d475103053c270ed1fbc31b5d980f17b06ceb90bb2c1e9a9df28ab23b9dd",
+        "report": "docs/reports/P1-CAL-NULL-incident/index.md"
       }
     },
     {

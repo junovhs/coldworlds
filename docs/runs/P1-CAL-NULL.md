@@ -69,3 +69,7 @@ Checked against receipts before acting:
 - **(a) Running, captain-approved tier B:** the full search on all 256 (`scripts/run_null_full256.sh`, output `docs/reports/P1-CAL-NULL/full256/`, `DONE` when finished). It starts automatically when the 32-record pilot ends and reuses the pilot's receipts. Measured runtime so far is about 300 s per record per worker, but records needing extra passes run longer. ETA about 3–4 h (multi-pass records take 10–15 min each). The tripwire is 6 h: if it isn't done by then, stop and write an incident. **Scoring is CAL-03:** score it with `src.transit_consistency.passes` over every peak, denominator 320.**
 - **(b) Not yet run:** the year-block scrambled null on 500 fresh stars (CAL-04): build, pilot on 32, then run. Report a rate with an exact interval, split by period band (30–100, 100–300, 300–700 d) and transit count.
 - **(c) Gate standard:** DEC-15.
+
+## CAL-03 incident: false completion marker
+
+The captain’s full256 launcher wrote DONE with 255 valid target receipts; KIC 5552002 is missing and logged `Segmentation fault (core dumped)`. The script ignored the xargs return status, which explains the false marker. The cause of the worker crash is unverified. Original artifacts are untouched. Hold the final 320-record score; captain must document the crash cause and approve any recovery before a rerun. [Verified incident](../reports/P1-CAL-NULL-incident/index.md).

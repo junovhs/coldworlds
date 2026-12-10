@@ -1,9 +1,9 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T16:59:20Z",
-  "valid_until": "2026-12-10T17:59:20Z",
-  "state": "phase_1_readiness",
+  "observed_at": "2026-12-10T17:57:43Z",
+  "valid_until": "2026-12-10T18:57:43Z",
+  "state": "blocked",
   "active_agents": 0,
   "metrics": {
     "stars_processed": 0,
@@ -53,6 +53,12 @@
     }
   ],
   "results": [
+    {
+      "title": "The noise check is missing one result",
+      "detail": "The run reported it was done, but one worker crashed. We verified 255 of the 256 expected results. The final false-alarm rate is on hold until we can account for the missing result.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-NULL-incident/index.md",
+      "at": "2026-12-10T17:57:43Z"
+    },
     {
       "title": "Seven stars kept the same rhythm after we removed the dips",
       "detail": "The search found the same short rhythm on seven stars after it removed the predicted dips. That points to repeating brightness changes rather than isolated crossings, but it is not a verdict. Nine other patterns did not trigger this check and still need vetting.",
@@ -194,6 +200,11 @@
   ],
   "plots": [
     {
+      "title": "One missing result blocks the final score",
+      "src": "plots/p1-cal-null-receipt-audit.png",
+      "caption": "Of 256 expected receipts, 255 verified. The missing result was not counted as a clear record."
+    },
+    {
       "title": "The same rhythm came back after masking",
       "src": "plots/pipe02-post-mask-recurrence.png",
       "caption": "Thirty-seven previously unexplained peaks repeated after masking. The flag is not a final verdict."
@@ -302,8 +313,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "Seven stars kept the same rhythm after we removed the dips",
-    "detail": "The search found the same short rhythm on seven stars after it removed the predicted dips. That points to repeating brightness changes rather than isolated crossings, but it is not a verdict. Nine other patterns did not trigger this check and still need vetting.",
+    "title": "The noise check is missing one result",
+    "detail": "The run reported it was done, but one worker crashed. We verified 255 of the 256 expected results. The final false-alarm rate is on hold until we can account for the missing result.",
     "started": "2026-12-10"
   },
   "bench": {
@@ -327,7 +338,10 @@
     "planted_signals_found_with_eight_quarters": 30,
     "planted_signals_checked_with_eight_quarters": 33,
     "deep_signals_found_with_eight_quarters": 24,
-    "deep_signals_checked_with_eight_quarters": 24
+    "deep_signals_checked_with_eight_quarters": 24,
+    "reflected_full_expected": 256,
+    "reflected_full_receipts_verified": 255,
+    "reflected_full_score_status": "blocked"
   },
   "vetting_work": {
     "stars_initially_screened": 32,
