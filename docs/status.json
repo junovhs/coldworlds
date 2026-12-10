@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T15:04:27Z",
-  "valid_until": "2026-12-10T16:04:27Z",
+  "observed_at": "2026-12-10T15:54:25Z",
+  "valid_until": "2026-12-10T17:54:25Z",
   "state": "phase_1_readiness",
   "active_agents": 0,
   "metrics": {
@@ -269,8 +269,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "A known planet shows what a repeatable dip looks like",
-    "detail": "Kepler’s pictures dimmed at all 29 usable crossings of a known planet. Three less certain signals didn’t show the same consistency. Their dips were often smaller than changes outside the event, and none has cleared vetting.",
+    "title": "Checking how often the full search is fooled by noise",
+    "detail": "The 500-star calibration showed the search finds planted planets well: all 24 large ones on stars with enough data. Our earlier noise test only looked at the search's first pass, though. We're now running the whole search on records turned upside down, where any 'planet' it reports must be a false alarm. A 32-record trial is running first.",
     "started": "2026-12-10"
   },
   "bench": {

@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-10T16:00:00Z — Captain review: calibration accepted, full-search noise check started
+- P1-CAL verified: the bundle SHA-256 matches, 500/500 records, 0 failed. Completeness is accepted, with stars of at least 8 quarters as the headline (30/33; 24/24 deep injections). **Correction to the 06:50Z captain entry:** the 2/320 noise figure covered the first TLS pass only, and 256/320 of those records reached SDE 12, so the full search would have searched them again; 2/320 is a lower bound. Full-search check filed as CAL-02, with a 32-record captain pilot running ([plan](docs/runs/P1-CAL-NULL.md)). New orders in AGENTS.md §0: PIPE-02 as code, P1-HOSTS readiness in parallel.
+
 ## 2026-12-10T15:04:27Z — A known planet shows what a repeatable dip looks like
 - Measured 29 known-planet windows and nine unvetted windows. The control dimmed every time; the other signals were inconsistent. [Chart and receipts](docs/reports/P1-CAL-vetting/pixel-controls/index.md).
 
