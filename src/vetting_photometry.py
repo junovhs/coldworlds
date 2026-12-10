@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 from astropy.timeseries import BoxLeastSquares
+from lightkurve import KeplerLightCurve
 from wotan import flatten
 
 from src.kepler_stream import read_quarter
@@ -36,7 +37,28 @@ def fixed_ephemeris_stats(t, flux, error, period, epoch, duration):
     return depths
 
 
-def inspect(path, iteration):
+def folded_profile(t, flux, error, period, epoch, duration):
+    """Package near-transit native cadences in days relative to the known midpoint."""
+    valid = np.isfinite(t) & np.isfinite(flux) & np.isfinite(error) & (error > 0)
+    lc = KeplerLightCurve(time=t[valid], time_format="bkjd", flux=flux[valid], flux_err=error[valid])
+    fold = lc.fold(period=period, epoch_time=epoch)
+    phase = np.asarray(fold.time.to_value("d"), dtype=float)
+    use = abs(phase) < 2 * duration
+    baseline = use & (abs(phase) >= duration)
+    inside = abs(phase) < 0.5 * duration
+    if np.count_nonzero(inside) < 3 or np.count_nonzero(baseline) < 3:
+        raise ValueError("Not enough cadences for a folded profile")
+    norm = np.median(fold.flux.value[baseline])
+    if not np.isfinite(norm) or norm <= 0:
+        raise ValueError("Invalid folded profile normalization")
+    return {"delta_days": phase[use].tolist(),
+            "relative_flux": (fold.flux.value[use] / norm).tolist(),
+            "formal_flux_error": (fold.flux_err.value[use] / norm).tolist(),
+            "in_transit_cadences": int(inside.sum()), "baseline_cadences": int(baseline.sum()),
+            "normalization": float(norm)}
+
+
+def inspect(path, iteration, *, include_fold=False):
     raw = path.read_bytes()
     r = json.loads(raw)
     if r["mission"] != "Kepler" or r["time_format"] != "bkjd":
@@ -79,17 +101,22 @@ def inspect(path, iteration):
             t, previous["period_days"], 2 * previous["duration_days"], previous["epoch"]
         )
     t, f, dy = t[retained], f[retained], dy[retained]
-    return {"kic": kic, "iteration": iteration, "period_days": period, "epoch_bkjd": epoch,
+    result = {"kic": kic, "iteration": iteration, "period_days": period, "epoch_bkjd": epoch,
             "duration_days": duration, "receipt_sha256": hashlib.sha256(raw).hexdigest(),
             "versions": {k: version(k) for k in ("astropy", "lightkurve", "wotan")},
             "quarters": quarters, "unique_cadences": len(t), "prior_tls_masks": len(prior),
             "fixed_ephemeris_bls": fixed_ephemeris_stats(t, f, dy, period, epoch, duration),
             "caveat": "Formal errors do not account for correlated noise. A phase-0.5 check does not rule out an eccentric binary. This is not a Stage 3 pass."}
 
+    if include_fold:
+        result["folded_profile"] = folded_profile(t, f, dy, period, epoch, duration)
+    return result
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("receipt", type=Path)
     parser.add_argument("--iteration", type=int, default=0)
+    parser.add_argument("--include-fold", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(inspect(args.receipt, args.iteration), indent=2, allow_nan=False))
+    print(json.dumps(inspect(args.receipt, args.iteration, include_fold=args.include_fold), indent=2, allow_nan=False))

@@ -1,0 +1,120 @@
+{
+  "status": "known_control_integration_smoke_only",
+  "kic": 4813563,
+  "fold_sha256": "c963bde2b9f80b02ed0f2ae45e0bc279ada5f02314ac8ae82d7edc0468ec185c",
+  "tpf": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2010355172524_lpd-targ.fits.gz",
+  "quarter": 7,
+  "aperture": [
+    [
+      535,
+      45
+    ],
+    [
+      536,
+      45
+    ],
+    [
+      534,
+      46
+    ],
+    [
+      535,
+      46
+    ],
+    [
+      536,
+      46
+    ],
+    [
+      535,
+      47
+    ]
+  ],
+  "band": "Kepler",
+  "exptime_days": 0.0204336,
+  "stellar_source": "MAST TIC; TRICERATOPS background uses Gaia DR3, not DR4",
+  "n_cadences": 906,
+  "circumstances": "One aperture, formal flux errors, no convergence study.",
+  "monte_carlo_draws": 10000,
+  "seed": 1026,
+  "fpp": 0.0002566763146032436,
+  "nfpp": 0.0,
+  "triceratops": "1.1.0",
+  "scenarios": [
+    {
+      "ID": 237192046,
+      "scenario": "TP",
+      "prob": 6.482196784619717e-08
+    },
+    {
+      "ID": 237192046,
+      "scenario": "EB",
+      "prob": 0.0
+    },
+    {
+      "ID": 237192046,
+      "scenario": "EBx2P",
+      "prob": 0.0
+    },
+    {
+      "ID": 237192046,
+      "scenario": "PTP",
+      "prob": 0.9056604992077815
+    },
+    {
+      "ID": 237192046,
+      "scenario": "PEB",
+      "prob": 0.0
+    },
+    {
+      "ID": 237192046,
+      "scenario": "PEBx2P",
+      "prob": 7.478542196138252e-199
+    },
+    {
+      "ID": 237192046,
+      "scenario": "STP",
+      "prob": 6.425953944847835e-11
+    },
+    {
+      "ID": 237192046,
+      "scenario": "SEB",
+      "prob": 3.412453017101868e-11
+    },
+    {
+      "ID": 237192046,
+      "scenario": "SEBx2P",
+      "prob": 5.766291659817112e-60
+    },
+    {
+      "ID": 237192046,
+      "scenario": "DTP",
+      "prob": 0.09408275965564748
+    },
+    {
+      "ID": 237192046,
+      "scenario": "DEB",
+      "prob": 1.6887985946046e-311
+    },
+    {
+      "ID": 237192046,
+      "scenario": "DEBx2P",
+      "prob": 4.8085644934379365e-203
+    },
+    {
+      "ID": 237192046,
+      "scenario": "BTP",
+      "prob": 9.232953136018745e-13
+    },
+    {
+      "ID": 237192046,
+      "scenario": "BEB",
+      "prob": 0.0002566762152314035
+    },
+    {
+      "ID": 237192046,
+      "scenario": "BEBx2P",
+      "prob": 7.159548175937109e-14
+    }
+  ]
+}

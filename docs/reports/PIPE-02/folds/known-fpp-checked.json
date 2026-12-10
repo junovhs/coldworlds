@@ -1,0 +1,122 @@
+{
+  "status": "known_control_integration_smoke_only",
+  "kic": 4813563,
+  "fold_sha256": "c963bde2b9f80b02ed0f2ae45e0bc279ada5f02314ac8ae82d7edc0468ec185c",
+  "tpf": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2010355172524_lpd-targ.fits.gz",
+  "quarter": 7,
+  "aperture": [
+    [
+      535,
+      45
+    ],
+    [
+      536,
+      45
+    ],
+    [
+      534,
+      46
+    ],
+    [
+      535,
+      46
+    ],
+    [
+      536,
+      46
+    ],
+    [
+      535,
+      47
+    ]
+  ],
+  "band": "Kepler",
+  "exptime_days": 0.0204336,
+  "stellar_source": "MAST TIC; TRICERATOPS background uses Gaia DR3, not DR4",
+  "matched_tic": 237192046,
+  "tic_offset_arcsec": 0.03756675141840188,
+  "n_cadences": 906,
+  "circumstances": "One aperture, formal flux errors, no convergence study.",
+  "monte_carlo_draws": 10000,
+  "seed": 1026,
+  "fpp": 7.401490700031932e-05,
+  "nfpp": 0.0,
+  "triceratops": "1.1.0",
+  "scenarios": [
+    {
+      "ID": 237192046,
+      "scenario": "TP",
+      "prob": 6.40461201774091e-08
+    },
+    {
+      "ID": 237192046,
+      "scenario": "EB",
+      "prob": 0.0
+    },
+    {
+      "ID": 237192046,
+      "scenario": "EBx2P",
+      "prob": 0.0
+    },
+    {
+      "ID": 237192046,
+      "scenario": "PTP",
+      "prob": 0.8948207390096496
+    },
+    {
+      "ID": 237192046,
+      "scenario": "PEB",
+      "prob": 0.0
+    },
+    {
+      "ID": 237192046,
+      "scenario": "PEBx2P",
+      "prob": 7.389032270389408e-199
+    },
+    {
+      "ID": 237192046,
+      "scenario": "STP",
+      "prob": 6.349042342909447e-11
+    },
+    {
+      "ID": 237192046,
+      "scenario": "SEB",
+      "prob": 3.3716097072466486e-11
+    },
+    {
+      "ID": 237192046,
+      "scenario": "SEBx2P",
+      "prob": 5.697275489983513e-60
+    },
+    {
+      "ID": 237192046,
+      "scenario": "DTP",
+      "prob": 0.10510518203722984
+    },
+    {
+      "ID": 237192046,
+      "scenario": "DEB",
+      "prob": 2.1346222275337e-311
+    },
+    {
+      "ID": 237192046,
+      "scenario": "DEBx2P",
+      "prob": 1.2849585544411476e-205
+    },
+    {
+      "ID": 237192046,
+      "scenario": "BTP",
+      "prob": 2.870756442016295e-18
+    },
+    {
+      "ID": 237192046,
+      "scenario": "BEB",
+      "prob": 7.401480982574218e-05
+    },
+    {
+      "ID": 237192046,
+      "scenario": "BEBx2P",
+      "prob": 4.379687906753689e-38
+    }
+  ]
+}
