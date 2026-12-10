@@ -37,7 +37,33 @@ def window_centroids(t, col, row, epoch, duration):
     return {"cadences": counts, "status": "descriptive_only", **axes}
 
 
-def inspect(path, iteration, *, include_halfway=False):
+def difference_stamp(t, flux, aperture, epoch, duration):
+    """Summarize local out-minus-in Kepler pixel stamps (not a PRF fit)."""
+    phase = (t - epoch) / duration
+    # Use the same events and bracketing windows as the moment diagnostic.
+    masks = (abs(phase) < 0.5, (phase <= -1) & (phase > -2),
+             (phase >= 1) & (phase < 2))
+    counts = [int(mask.sum()) for mask in masks]
+    if min(counts) < 3:
+        return {"status": "insufficient_local_coverage", "cadences": counts}
+    stacks = []
+    for mask in masks:
+        pixels = flux[mask]
+        n = np.isfinite(pixels).sum(axis=0)
+        stacks.append(np.divide(np.nansum(pixels, axis=0), n,
+                                out=np.full(n.shape, np.nan), where=n >= 3))
+    inside, before, after = stacks
+    baseline = 0.5 * (before + after)
+    def pixels(a):
+        return [[float(x) if np.isfinite(x) else None for x in row] for row in a]
+    return {"status": "descriptive_only", "cadences": counts,
+            "baseline_electrons_per_s": pixels(baseline),
+            "difference_electrons_per_s": pixels(baseline - inside),
+            "baseline_drift_electrons_per_s": pixels(after - before),
+            "pipeline_aperture": np.asarray(aperture, bool).tolist()}
+
+
+def inspect(path, iteration, *, include_halfway=False, include_difference=False):
     raw = path.read_bytes()
     r = json.loads(raw)
     if r["mission"] != "Kepler" or r["time_format"] != "bkjd":
@@ -72,6 +98,11 @@ def inspect(path, iteration, *, include_halfway=False):
             for kind, epoch in relevant:
                 results.append({"kind": kind, "epoch_bkjd": epoch, "quarter": int(tpf.quarter), "source": key,
                                 **window_centroids(t, np.asarray(col), np.asarray(row), epoch, duration)})
+                if include_difference:
+                    results[-1]["difference_image"] = {
+                        "column_zero": int(tpf.column), "row_zero": int(tpf.row),
+                        **difference_stamp(t, tpf.flux.value, tpf.pipeline_mask, epoch, duration)}
+
     return {"kic": kic, "iteration": iteration, "period_days": peak["period_days"],
             "receipt_sha256": hashlib.sha256(raw).hexdigest(), "expected_covered_epochs": epochs,
             "lightkurve": version("lightkurve"), "requested_windows": [{"kind":k,"epoch_bkjd":e} for k,e in windows], "observations": results,
@@ -83,5 +114,7 @@ if __name__ == "__main__":
     parser.add_argument("receipt", type=Path)
     parser.add_argument("--iteration", type=int, default=0)
     parser.add_argument("--include-halfway", action="store_true")
+    parser.add_argument("--include-difference", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(inspect(args.receipt, args.iteration, include_halfway=args.include_halfway), indent=2, allow_nan=False))
+    print(json.dumps(inspect(args.receipt, args.iteration, include_halfway=args.include_halfway,
+                             include_difference=args.include_difference), indent=2, allow_nan=False))
