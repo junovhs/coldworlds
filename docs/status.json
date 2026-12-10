@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T06:50:52Z",
-  "valid_until": "2026-12-10T07:50:52Z",
+  "observed_at": "2026-12-10T07:05:17Z",
+  "valid_until": "2026-12-10T08:05:17Z",
   "state": "phase_1_readiness",
   "active_agents": 0,
   "metrics": {
@@ -43,6 +43,12 @@
     }
   ],
   "results": [
+    {
+      "title": "The search ran faster, but strained the computer",
+      "detail": "All 32 stars finished. Mean worker time fell to 335 seconds; peak system load reached 41.32, above the limit of 24.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/READY-01/repilot32-audit/index.md",
+      "at": "2026-12-10T07:05:17Z"
+    },
     {
       "title": "310 false alarms down to 2",
       "detail": "On 320 flipped records the filter had never seen, the old cutoff was fooled 310 times and the new rule twice, about 0.6% per star.",
@@ -86,7 +92,7 @@
       "at": "2026-12-10T01:31:00Z"
     },
     {
-      "title": "Why two glimpses don’t settle an orbit",
+      "title": "Why two glimpses don\u2019t settle an orbit",
       "detail": "Both search methods ran together on 35,850 measurements from one TESS star. Only two of the six predicted dips had nearby observations. This was a development test, not a benchmark recovery. See the chart, methods and receipts.",
       "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/PIPE-01/tess-combined-public.md",
       "at": "2026-12-10T00:00:00Z"
@@ -99,6 +105,11 @@
     }
   ],
   "plots": [
+    {
+      "title": "Computer load during the 32-star re-pilot",
+      "src": "plots/ready01-repilot-load.png",
+      "caption": "The measured load crossed the readiness line of 24."
+    },
     {
       "title": "Noise makes one or two dips. Planets make every dip.",
       "src": "plots/ready01-consistency.png",
@@ -134,12 +145,13 @@
   "development": {
     "stars_processed": 96,
     "scope": "Kepler readiness pilot only",
-    "negative_control_stars_processed": 386
+    "negative_control_stars_processed": 386,
+    "speed_repilot_stars_processed": 32
   },
   "phase1_step": "P1-READY",
   "now": {
-    "title": "Timing the improved search on 32 stars.",
-    "detail": "The new noise filter held up on 320 fresh flipped records: the old cutoff was fooled 310 times, the new rule twice. We're now measuring how fast the improved search runs before planning the 500-star calibration set.",
+    "title": "Getting the faster search ready for a bigger test",
+    "detail": "All 32 stars finished, and each search took about half as long on average as in the earlier practice run. The computer still worked harder than our limit allows. We\u2019re checking that before starting the 500-star calibration.",
     "started": "2026-12-10"
   },
   "bench": {

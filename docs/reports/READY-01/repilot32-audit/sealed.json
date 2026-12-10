@@ -1,0 +1,191 @@
+{
+ "shard": "READY-01-REPILOT32",
+ "shard_sha256": "e5ce95ecd51646949456161c26d8b9f6af4158bb0314da31fb226dfa77cf60f2",
+ "sealed_at": "2026-12-10T07:03:59Z",
+ "stars_total": 32,
+ "stars_processed": 32,
+ "quarantined": [],
+ "injections": {
+  "n": 4,
+  "recovered": 3,
+  "results": [
+   {
+    "period_days": 193.5826772340135,
+    "radius_earth": 2.0090653495111,
+    "depth_approx": 0.0003391084608261545,
+    "transits_observed": 7,
+    "recovered_by": null
+   },
+   {
+    "period_days": 196.37043604182563,
+    "radius_earth": 10.79422013935423,
+    "depth_approx": 0.009788880811912521,
+    "transits_observed": 7,
+    "recovered_by": "periodic"
+   },
+   {
+    "period_days": 43.82076663859162,
+    "radius_earth": 14.363768331918351,
+    "depth_approx": 0.01733354062553468,
+    "transits_observed": 30,
+    "recovered_by": "periodic"
+   },
+   {
+    "period_days": 70.18469303093524,
+    "radius_earth": 7.803897460325651,
+    "depth_approx": 0.005116507410542312,
+    "transits_observed": 18,
+    "recovered_by": "periodic"
+   }
+  ]
+ },
+ "sde_pool_uninjected": {
+  "n_peaks": 12,
+  "n_stars": 9,
+  "peaks": [
+   {
+    "archive_id": 8558932,
+    "iteration": 0,
+    "period_days": 539.640264678171,
+    "epoch": 397.6636350037941,
+    "sde": 21.012421003203976,
+    "depth": 0.9987190048616855,
+    "windows_with_data": 1
+   },
+   {
+    "archive_id": 10665247,
+    "iteration": 0,
+    "period_days": 371.34831783769727,
+    "epoch": 259.0973607683824,
+    "sde": 18.395244405462595,
+    "depth": 0.9992239739276587,
+    "windows_with_data": 2
+   },
+   {
+    "archive_id": 4358823,
+    "iteration": 1,
+    "period_days": 371.2560319038908,
+    "epoch": 290.04307759796365,
+    "sde": 17.971237498504735,
+    "depth": 0.9977352323661886,
+    "windows_with_data": 4
+   },
+   {
+    "archive_id": 4358823,
+    "iteration": 0,
+    "period_days": 449.7559787914655,
+    "epoch": 260.64928922603355,
+    "sde": 14.574740147116774,
+    "depth": 0.9973536911351204,
+    "windows_with_data": 3
+   },
+   {
+    "archive_id": 8674868,
+    "iteration": 0,
+    "period_days": 493.3828853151533,
+    "epoch": 600.4209865232194,
+    "sde": 13.549078673749916,
+    "depth": 0.9995386453138956,
+    "windows_with_data": 3
+   },
+   {
+    "archive_id": 8558932,
+    "iteration": 1,
+    "period_days": 443.15621698369756,
+    "epoch": 231.5005801158297,
+    "sde": 13.011682813517513,
+    "depth": 0.9995009470625731,
+    "windows_with_data": 3
+   },
+   {
+    "archive_id": 4916754,
+    "iteration": 0,
+    "period_days": 716.6288065206024,
+    "epoch": 468.55260420997445,
+    "sde": 12.735646582189956,
+    "depth": 0.999523874231428,
+    "windows_with_data": 2
+   },
+   {
+    "archive_id": 4078223,
+    "iteration": 0,
+    "period_days": 501.00106823475426,
+    "epoch": 434.50492416746965,
+    "sde": 12.676093722435736,
+    "depth": 0.9994144695988152,
+    "windows_with_data": 2
+   },
+   {
+    "archive_id": 8607443,
+    "iteration": 0,
+    "period_days": 702.6377063369712,
+    "epoch": 634.0010568967575,
+    "sde": 12.47663399393619,
+    "depth": 0.9986546206865692,
+    "windows_with_data": 1
+   },
+   {
+    "archive_id": 11175626,
+    "iteration": 0,
+    "period_days": 676.2415677185652,
+    "epoch": 567.7385219853447,
+    "sde": 12.36784845313732,
+    "depth": 0.999604322687376,
+    "windows_with_data": 2
+   },
+   {
+    "archive_id": 6390261,
+    "iteration": 0,
+    "period_days": 527.3856685406712,
+    "epoch": 532.8300931577724,
+    "sde": 12.315831301068737,
+    "depth": 0.9997840145574521,
+    "windows_with_data": 3
+   },
+   {
+    "archive_id": 8558932,
+    "iteration": 2,
+    "period_days": 674.2975249384957,
+    "epoch": 802.9554439884265,
+    "sde": 12.171312562939654,
+    "depth": 0.9994662241391796,
+    "windows_with_data": 1
+   }
+  ]
+ },
+ "receipts": {
+  "10140662.json": "b571d5f598d92ae7613715d1a495c0b6bf9d1d9578dacd191dbe26ff343cc6a8",
+  "10384744.json": "602afe9cde484cc8488aed66db43c0601bf5e13b5d5dddc0b61055dd24ec8120",
+  "10665247.json": "e2178920c93f035955d318494ba788337d195d3d270134e3a121600ffd544206",
+  "11081845.json": "c502f32b2abf05344707e2b805c2aef256d821c11a7a33a2ed7c2bc2ed23405a",
+  "11175626.json": "d26b5fa189f2cd5db12f0beecc140e358b0c8fa4095b1618c5febb4af5ed183f",
+  "1719974.json": "a912a4e646b979c05c8995f1b8b584fd1b696d9770e8e176ed145c7f326d33fd",
+  "2019912.json": "f530f81bd5f5349ca7f8617637b74b33d0bdb0fe20752fb2ddbec907a2c6d1a0",
+  "2834414.json": "4184750ab0f56440823a24f7a675dd3267905dbe1c9555bd2352576a69f9e8e5",
+  "3953970.json": "80c666d79250c9aa02a3bdf2c31367875093a73cfb24ceb7cc21bd7a7adee1bf",
+  "4078223.json": "5553b31aee019633984ec4a6603629f5696221ff19666149b125dd00b9aa3200",
+  "4174643.json": "93a3c794df9755e35eb8987a1a9b9bd658e85bbc7367e2f8b427bb2ef9ff567d",
+  "4358823.json": "f6d3bd988a1d128e90d090b3d9136635ce4a981f077141fef497c60a34419d34",
+  "4481377.json": "de28c2e7a6221418dbdb97a973070121ab71ce0a7d5a308110af96afbe7bc5f5",
+  "4916754.json": "eea471c14063820d9131333b56ff9d87e70c2ad966203cf237145b33773c7eff",
+  "5191975.json": "04c5a7e7f31df1fe9b530c6cd96b13f612411c3066bb84e4ff667b5b3b30134c",
+  "5288230.json": "9c7f87e6907b8f29cfc4973be072150ee3e02fda3041b5536328f3cb398cfebf",
+  "5787977.json": "e23fcd6d7523b6304ca93b16aedb9a6463ab09f6fcc2e1a53a4f26ea75b466d3",
+  "5821875.json": "b187311adf04d0a85047db5345871b456f723fd0b72f5dd4480aef6543beae46",
+  "5871790.json": "03d2ab2cbcadf9a7fb97df0ca754bca66164c4cf70aa32e761d45ba4ed04b7b3",
+  "5906690.json": "1e1f08fc24c8438caeb8009cda347da842f2552ecfbc3d562fc728d74679c0e3",
+  "6390261.json": "6df20a5460f5d308ea372b382f74cc3033854ee87a8c7ea464997b4595a5c3c3",
+  "7190871.json": "8c85e5c28649ef0016e8a4d3ee411dfb77132beb05f244f3a05f742f532f8df8",
+  "7283087.json": "567e7610ffc93f6fb84857fa5ee2c86b6d88ac347410c8538ae8da55a45e74d5",
+  "8086589.json": "582cdfc6db318a37eb781212d235687940366e9584a58d60b08be978f6446dfb",
+  "8221960.json": "cc2f988e1f13a103f2953cc7d995f3860777b7038edafe199a1e79ed74395a84",
+  "8395626.json": "c951ff3776c489b146e2f780ea32c58fb6a279e2df8b63997d6bbf61759fe9a4",
+  "8558932.json": "47cb98398edc9df9dac7e65f5de38ebdf9ec9f22ba53a4d7eb54897d4edda366",
+  "8607443.json": "138d680d6709f5213741092ca056c3a639cc2ece6f3ec0d2509a28a187ee61cc",
+  "8674868.json": "c4d01cf590b152935deb512c5af2b9dfd5b286305b7f32a53b508d6d92cbb4f0",
+  "8747047.json": "01ff6b0caa441d574963666ad1ca0a667ff695f7c8af2102a2cf29b38025890f",
+  "9329389.json": "14cff15e8c4ccb3edbcd6e593b4dc69c5815885b91c77124a5a0f31041e05a6c",
+  "9775280.json": "9f5c6f62b6d5a9a5117401fb500aa6a3a09b5c3a020afcca8ac090cbc8c87339"
+ },
+ "bundle_sha256": "c957733e7dfb0e7c0c505a3721f5cf7f94ca83962a299ddddab8caf355e61e02"
+}

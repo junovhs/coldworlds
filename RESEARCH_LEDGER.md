@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-10T07:05:17Z — Faster Kepler searches; computer load still over the line
+- Verified 32/32, 335 s mean worker time, 1/28 plain stars passed DEC-14, and peak load 41.32 vs 24 allowed. P1-CAL not cleared. [Chart and sealed receipts](docs/reports/READY-01/repilot32-audit/index.md).
+
 ## 2026-12-10T06:50Z — Noise rule confirmed on 320 fresh stars (captain)
 - Frozen DEC-14 rule on 320 flipped records outside the pilot and P1-CAL: 2 passed (KIC 10844478, 7635313), against 310 crossing SDE 7. That's about 0.6% per star, with a 95% upper bound of 2.0%. Not retuned. The 32-star speed re-pilot is running. Separately, the rule's 8 passes in the unmodified pilot include confirmed Kepler-1026 b, a known EB, three 372 d artefacts and three signals in no Kepler catalogue (unvetted) ([pilot-survivors.md](docs/reports/READY-01/pilot-survivors.md)).
 
