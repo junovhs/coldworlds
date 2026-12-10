@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-10T18:59:13Z — Shuffling the years broke the planted orbit, but left a convincing look-alike
+- Tested a deterministic scramble on one synthetic record: TLS moved from 400.04 to 345.01 d, with all 4,208 samples preserved. No real-data pilot. [Chart and receipt](docs/reports/P1-CAL-scramble-readiness/index.md).
+
 ## 2026-12-10T17:57:43Z — The noise check is missing one result
 - Verified 255/256 reflected-search receipts; a crashed worker invalidates the completion marker. Fixed future completion checks; no final rate or restart. [Audit](docs/reports/P1-CAL-NULL-incident/index.md).
 

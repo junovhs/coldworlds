@@ -182,6 +182,13 @@
         "missing_kic": 5552002,
         "receipt_sha256": "b648d475103053c270ed1fbc31b5d980f17b06ceb90bb2c1e9a9df28ab23b9dd",
         "report": "docs/reports/P1-CAL-NULL-incident/index.md"
+      },
+      "scramble_synthetic_readiness": {
+        "synthetic_cases": 1,
+        "regression_tests": 2,
+        "real_pilot_started": false,
+        "report": "docs/reports/P1-CAL-scramble-readiness/index.md",
+        "receipt_sha256": "6c8b228b7087538d23a9a3b9ee011dca89232efd023919eb5ae779842c847b04"
       }
     },
     {

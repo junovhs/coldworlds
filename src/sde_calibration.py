@@ -1,4 +1,4 @@
-"""Measure TLS scores on flux-inverted Kepler light curves.
+"""Measure TLS scores on transformed Kepler light curves.
 
 Default is the first pass only (READY-01). --full runs the release multi-pass search
 (same stop rule as control_bench.periodic_search) for the P1-CAL-NULL check."""
@@ -15,14 +15,47 @@ def invert_flux(flux):
     return 2 * np.median(flux) - flux
 
 
-def measure(archive_id, full=False):
+KEPLER_YEAR_DAYS = 372.53
+
+
+def scramble_years(archive_id, quarters):
+    """Permute occupied Kepler years and leave intra-quarter samples intact."""
+    import numpy as np
+
+    if not quarters:
+        raise ValueError("No quarters")
+    years = sorted({q // 4 for q, _, _ in quarters})
+    if len(years) < 2:
+        raise ValueError("Year scrambling requires at least two occupied blocks")
+    rng = np.random.Generator(np.random.PCG64(archive_id))
+    while True:
+        destinations = rng.permutation(years).tolist()
+        if all(old != new for old, new in zip(years, destinations)):
+            break
+    permutation = dict(zip(years, destinations))
+    shifted = []
+    for q, times, flux in quarters:
+        times, flux = np.asarray(times, float), np.asarray(flux, float)
+        if (times.ndim != 1 or times.shape != flux.shape or not times.size or
+                not np.isfinite(times).all() or not np.isfinite(flux).all() or
+                np.any(np.diff(times) <= 0)):
+            raise ValueError("Each quarter segment must have aligned, ordered finite samples")
+        old = q // 4
+        new = permutation[old]
+        shifted.append((q + 4 * (new-old), times+(new-old)*KEPLER_YEAR_DAYS, flux))
+    return shifted, permutation
+
+
+def measure(archive_id, full=False, transform="reflect"):
     import numpy as np
     from wotan import flatten
     from src.blind_search import read_manifest_target
     from src.control_bench import TLS_BIN_DAYS, TLS_ITERATIONS, _bin, periodic_search
 
+    if transform not in ("reflect", "scramble_years"):
+        raise ValueError("Unknown transform")
     started = time.monotonic()
-    parts = []
+    parts, quarters = [], []
     for key, lc in read_manifest_target("Kepler", archive_id, {}):
         if int(lc.meta["TARGETID"]) != archive_id:
             raise ValueError(f"Target ID mismatch: {key}")
@@ -37,19 +70,38 @@ def measure(archive_id, full=False):
         f = flatten(t, f, method="biweight", window_length=3.0, break_tolerance=0.5)
         good = np.isfinite(f) & (f > 0)
         parts.append((t[good], f[good]))
+        if transform == "scramble_years" and np.count_nonzero(good) >= 30:
+            quarters.append((int(lc.meta["QUARTER"]), t[good], f[good]))
     if len(parts) < 8:
         raise ValueError(f"Only {len(parts)} usable products; require at least 8")
+    metadata = {}
+    if transform == "scramble_years":
+        n_quarters = len({q for q, _, _ in quarters})
+        if n_quarters < 8:
+            raise ValueError(f"Only {n_quarters} distinct usable quarters; require at least 8")
+        shifted, permutation = scramble_years(archive_id, quarters)
+        parts = [(t, f) for _, t, f in shifted]
+        metadata = {"distinct_quarters": n_quarters, "year_blocks": len(permutation),
+                    "year_block_old_to_new": permutation, "year_length_days": KEPLER_YEAR_DAYS,
+                    "rng_seed": archive_id, "rng_algorithm": "PCG64"}
     t = np.concatenate([p[0] for p in parts])
     f = np.concatenate([p[1] for p in parts])
     order = np.argsort(t)
     t, ix = np.unique(t[order], return_index=True)
-    inv = invert_flux(f[order][ix])
-    if not np.all(inv > 0):
-        raise ValueError("Reflection produced nonpositive normalized flux")
-    result = periodic_search(t, inv, max_passes=TLS_ITERATIONS if full else 1)
+    if transform == "scramble_years":
+        if len(t) != len(f):
+            raise ValueError("Year shift creates duplicate timestamps; do not drop cadences")
+        transformed = f[order][ix]
+        label = "season_preserving_year_block_derangement"
+    else:
+        transformed = invert_flux(f[order][ix])
+        label = "reflect_flattened_flux_about_median"
+    if not np.all(transformed > 0):
+        raise ValueError("Transform produced nonpositive normalized flux")
+    result = periodic_search(t, transformed, max_passes=TLS_ITERATIONS if full else 1)
     if not result["peaks"] or result["peaks"][0]["sde"] is None:
         raise ValueError("No finite TLS score")
-    return {"archive_id": archive_id, "transform": "reflect_flattened_flux_about_median",
+    return {"archive_id": archive_id, "transform": label, **metadata,
             "search": "full" if full else "first_pass",
             "segments": len(parts), "periodic": result, "runtime_s": round(time.monotonic()-started, 1)}
 
@@ -59,8 +111,10 @@ def main():
     parser.add_argument("archive_id", type=int)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--full", action="store_true", help="run every pass of the release search")
+    parser.add_argument("--transform", choices=["reflect", "scramble_years"], default="reflect",
+                        help="Scrambling requires a separately vetted, frozen target list")
     args = parser.parse_args()
-    result = measure(args.archive_id, full=args.full)
+    result = measure(args.archive_id, full=args.full, transform=args.transform)
     tmp = args.out.with_suffix(".tmp")
     tmp.write_text(json.dumps(result, allow_nan=False, indent=2) + "\n")
     tmp.replace(args.out)

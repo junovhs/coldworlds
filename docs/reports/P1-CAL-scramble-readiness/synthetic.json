@@ -1,0 +1,25 @@
+{
+  "synthetic_only": true,
+  "planted_period_days": 400,
+  "version_tls": "2.3.0",
+  "permutation": {
+    "0": 3,
+    "1": 2,
+    "2": 1,
+    "3": 0
+  },
+  "runs": [
+    {
+      "label": "Original synthetic record",
+      "best_period_days": 400.0362933391404,
+      "sde": 23.51308743262122,
+      "cadences": 4208
+    },
+    {
+      "label": "After reordering the four years",
+      "best_period_days": 345.01322244487153,
+      "sde": 21.526687728670954,
+      "cadences": 4208
+    }
+  ]
+}

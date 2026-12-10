@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T17:57:43Z",
-  "valid_until": "2026-12-10T18:57:43Z",
+  "observed_at": "2026-12-10T18:59:13Z",
+  "valid_until": "2026-12-10T19:59:13Z",
   "state": "blocked",
   "active_agents": 0,
   "metrics": {
@@ -53,6 +53,12 @@
     }
   ],
   "results": [
+    {
+      "title": "Shuffling the years broke the planted orbit, but left a convincing look-alike",
+      "detail": "In a practice record, rearranging the years moved the strongest signal from 400 to 345 days. That shows why we need to measure false alarms in shuffled data, not assume they disappear. The separate reflected-noise check is still on hold.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-scramble-readiness/index.md",
+      "at": "2026-12-10T18:59:13Z"
+    },
     {
       "title": "The noise check is missing one result",
       "detail": "The run reported it was done, but one worker crashed. We verified 255 of the 256 expected results. The final false-alarm rate is on hold until we can account for the missing result.",
@@ -200,6 +206,11 @@
   ],
   "plots": [
     {
+      "title": "A different rhythm emerged after shuffling",
+      "src": "plots/p1-cal-scramble-synthetic.png",
+      "caption": "In a synthetic test, the strongest peak shifted from 400 to 345 days. This is not a real-data false-alarm rate."
+    },
+    {
       "title": "One missing result blocks the final score",
       "src": "plots/p1-cal-null-receipt-audit.png",
       "caption": "Of 256 expected receipts, 255 verified. The missing result was not counted as a clear record."
@@ -313,8 +324,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "The noise check is missing one result",
-    "detail": "The run reported it was done, but one worker crashed. We verified 255 of the 256 expected results. The final false-alarm rate is on hold until we can account for the missing result.",
+    "title": "Shuffling the years broke the planted orbit, but left a convincing look-alike",
+    "detail": "In a practice record, rearranging the years moved the strongest signal from 400 to 345 days. That shows why we need to measure false alarms in shuffled data, not assume they disappear. The separate reflected-noise check is still on hold.",
     "started": "2026-12-10"
   },
   "bench": {
@@ -341,7 +352,8 @@
     "deep_signals_checked_with_eight_quarters": 24,
     "reflected_full_expected": 256,
     "reflected_full_receipts_verified": 255,
-    "reflected_full_score_status": "blocked"
+    "reflected_full_score_status": "blocked",
+    "scramble_synthetic_checks_verified": 2
   },
   "vetting_work": {
     "stars_initially_screened": 32,
