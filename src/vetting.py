@@ -1,0 +1,98 @@
+"""First PIPE-02 screen for Kepler; passing it is not Stage 3 vetting."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from datetime import datetime, timezone
+from math import isfinite
+from pathlib import Path
+
+from src.control_targets import TAP, tap
+from src.transit_consistency import passes
+
+# Captain's PIPE-02 bands. Do not screen TESS against Kepler's orbit.
+KEPLER_YEAR_DAYS = 372.5
+ARTIFACT_FRACTION = 0.03
+PERIOD_FRACTION = 0.01
+EB_HARMONICS = (1/3, 1/2, 1, 2, 3)
+
+
+def screen_kepler(archive_id, peak, catalog_rows):
+    """Compare one DEC-14 peak with KOI rows already fetched for this star."""
+    period = float(peak["period_days"])
+    if not isfinite(period) or period <= 0:
+        raise ValueError("Invalid period")
+    if not passes(peak):
+        raise ValueError("Peak must pass DEC-14 before vetting")
+    matches = []
+    for row in catalog_rows:
+        if int(row["kepid"]) != archive_id:
+            raise ValueError("Catalogue row for another target")
+        if row["koi_period"] is None:
+            continue
+        p = float(row["koi_period"])
+        if not isfinite(p) or p <= 0:
+            continue
+        disposition = row["koi_disposition"]
+        ratios = EB_HARMONICS if disposition == "FALSE POSITIVE" else (1,)
+        for ratio in ratios:
+            if abs(period / (p * ratio) - 1) <= PERIOD_FRACTION:
+                matches.append({**row, "period_ratio": ratio})
+                break
+    if matches:
+        dispositions = {r["koi_disposition"] for r in matches}
+        if "FALSE POSITIVE" in dispositions and len(dispositions) > 1:
+            verdict = "catalogue_conflict"
+        elif "FALSE POSITIVE" in dispositions:
+            verdict = "known_false_positive"
+        else:
+            verdict = "catalogued_signal"
+        return {"outcome": verdict, "stage": "KOI_crossmatch", "matches": matches}
+    for alias in (KEPLER_YEAR_DAYS, KEPLER_YEAR_DAYS / 2):
+        if abs(period / alias - 1) <= ARTIFACT_FRACTION:
+            return {"outcome": "spacecraft_period_veto", "stage": "period_veto",
+                    "center_days": alias, "fraction": ARTIFACT_FRACTION}
+    return {"outcome": "unvetted", "stage": "initial_screen",
+            "pending": ["odd/even and secondary eclipse", "shape and duration", "centroid", "FPP and NFPP"]}
+
+
+def run_kepler_screen(paths):
+    records = [(p, p.read_bytes()) for p in paths]
+    targets = [json.loads(data) for _, data in records]
+    if any(t["mission"] != "Kepler" for t in targets):
+        raise ValueError("This screen supports only Kepler receipts")
+    ids = sorted({int(t["archive_id"]) for t in targets})
+    if not ids:
+        raise ValueError("No receipts")
+    query = ("select kepid,kepoi_name,kepler_name,koi_disposition,koi_period,koi_fpflag_ss "
+             "from cumulative where kepid in (" + ",".join(map(str, ids)) + ")")
+    rows = tap(query)
+    if not isinstance(rows, list):
+        raise ValueError("Catalogue response is not a row list")
+    if any(int(r["kepid"]) not in ids for r in rows):
+        raise ValueError("Catalogue returned an unexpected target")
+    by_id = {i: [r for r in rows if int(r["kepid"]) == i] for i in ids}
+    results = []
+    for (_, data), target in zip(records, targets):
+        kic = int(target["archive_id"])
+        for peak in target["periodic"]["peaks"]:
+            if passes(peak):
+                results.append({"kic": kic, "period_days": peak["period_days"],
+                                "epoch": peak["epoch"], "sde": peak["sde"],
+                                "iteration": peak["iteration"],
+                                "input_sha256": hashlib.sha256(data).hexdigest(),
+                                **screen_kepler(kic, peak, by_id[kic])})
+    return {"generated_at": datetime.now(timezone.utc).isoformat(), "tap": TAP,
+            "query": query, "catalogue_rows": rows, "screens": results}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("receipts", type=Path, nargs="+")
+    args = parser.parse_args()
+    print(json.dumps(run_kepler_screen(args.receipts), indent=2, allow_nan=False))
+
+
+if __name__ == "__main__":
+    main()
