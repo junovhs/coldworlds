@@ -1,0 +1,60 @@
+{
+ "checked_at": "2026-12-10T07:03:59Z",
+ "pilot_stars": 32,
+ "go": true,
+ "criteria": {
+  "failures <= 2%": {
+   "pass": true,
+   "value": "0/32 missing"
+  },
+  "every receipt complete, vetting fields saved, no truth leak": {
+   "pass": true,
+   "value": "ok"
+  },
+  "big-injection recovery >= 80%": {
+   "pass": true,
+   "value": "100% of 3"
+  },
+  "DEC-14 vetting pool <= 30% of plain stars": {
+   "pass": true,
+   "value": "4% of 28"
+  }
+ },
+ "measured": {
+  "mean_runtime_s_per_star_under_load": 335,
+  "workers": 16,
+  "projected_full_shard_hours": 14.5,
+  "projected_bundle_mb": 12.0
+ },
+ "injections": [
+  {
+   "id": 7283087,
+   "depth_ppm": 17334,
+   "period": 43.8,
+   "observed": 30,
+   "by": "periodic"
+  },
+  {
+   "id": 5191975,
+   "depth_ppm": 339,
+   "period": 193.6,
+   "observed": 7,
+   "by": null
+  },
+  {
+   "id": 8221960,
+   "depth_ppm": 5117,
+   "period": 70.2,
+   "observed": 18,
+   "by": "periodic"
+  },
+  {
+   "id": 5787977,
+   "depth_ppm": 9789,
+   "period": 196.4,
+   "observed": 7,
+   "by": "periodic"
+  }
+ ],
+ "failed": {}
+}

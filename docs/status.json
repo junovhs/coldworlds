@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T06:50:52Z",
-  "valid_until": "2026-12-10T07:50:52Z",
+  "observed_at": "2026-12-10T07:05:24Z",
+  "valid_until": "2026-12-10T08:05:24Z",
   "state": "phase_1_readiness",
   "active_agents": 0,
   "metrics": {
@@ -37,12 +37,23 @@
       "detail": "A literature check showed 10,000 random Kepler stars would give about 1 new planet candidate. Phase 1 now targets Kepler planet hosts and TESS stars seen years apart, after fixing the detector threshold and calibrating on 500 stars."
     },
     {
-      "title": "Measure how often noise fools the search",
+      "title": "500-star calibration run",
       "state": "active",
+      "detail": "Started 07:05 UTC, about 2.7 hours. Measures how many planted planets we find and how often noise gets through."
+    },
+    {
+      "title": "Measure how often noise fools the search",
+      "state": "complete",
       "detail": "Confirmed on 320 fresh flipped records: 2 passed the new rule, against 310 with the old cutoff (about 0.6% per star)."
     }
   ],
   "results": [
+    {
+      "title": "Twice as fast, and 4% instead of 92%",
+      "detail": "With the new noise rule, a 32-star trial took 335 seconds per star (down from 673), and only 1 of 28 ordinary stars was flagged for a closer look (down from 92%). All 3 planted planets were found.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/READY-01/repilot32/pilot-check.json",
+      "at": "2026-12-10T07:05:24Z"
+    },
     {
       "title": "310 false alarms down to 2",
       "detail": "On 320 flipped records the filter had never seen, the old cutoff was fooled 310 times and the new rule twice, about 0.6% per star.",
@@ -136,10 +147,10 @@
     "scope": "Kepler readiness pilot only",
     "negative_control_stars_processed": 386
   },
-  "phase1_step": "P1-READY",
+  "phase1_step": "P1-CAL",
   "now": {
-    "title": "Timing the improved search on 32 stars.",
-    "detail": "The new noise filter held up on 320 fresh flipped records: the old cutoff was fooled 310 times, the new rule twice. We're now measuring how fast the improved search runs before planning the 500-star calibration set.",
+    "title": "Searching 500 Kepler stars to calibrate the improved search.",
+    "detail": "The search is now twice as fast and far harder to fool. On a 32-star trial, only 1 of 28 ordinary stars produced a signal worth a closer look, compared with nearly all of them before. This 500-star run measures how many real planets we catch and how often noise slips through. It should finish in about three hours.",
     "started": "2026-12-10"
   },
   "bench": {

@@ -1,5 +1,12 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-10T07:05Z — Instrument fixed; 500-star calibration started (captain)
+- 32-star re-pilot with DEC-14: **go**. 335 s per star at 16 workers (was 673), 0/32 failures, big injections 3/3, vetting pool 1/28 plain stars (4%, was 92%). Threads: about 1.1 cores per worker. The high load average (peak 41) is idle runnable threads, not oversubscription. [pilot-check](docs/reports/READY-01/repilot32/pilot-check.json). READY-01 is done. Captain ruling on the Dot's 07:05 flag: the load ≤ 24 criterion is waived on direct evidence (1.1 cores per worker, CPU about 12% idle, 335 s per star measured under that load); a cheaper thread fix stays open as OPS-10.
+- P1-CAL started at 07:05 UTC (tier B, captain-approved, [run plan](docs/runs/P1-CAL.md)): 500 stars, 34 with planted signals, 468 newly searched, measured ETA 2.7 h.
+
+## 2026-12-10T07:05:17Z — Faster Kepler searches; computer load still over the line
+- Verified 32/32, 335 s mean worker time, 1/28 plain stars passed DEC-14, and peak load 41.32 vs 24 allowed. P1-CAL not cleared. [Chart and sealed receipts](docs/reports/READY-01/repilot32-audit/index.md).
+
 ## 2026-12-10T06:50Z — Noise rule confirmed on 320 fresh stars (captain)
 - Frozen DEC-14 rule on 320 flipped records outside the pilot and P1-CAL: 2 passed (KIC 10844478, 7635313), against 310 crossing SDE 7. That's about 0.6% per star, with a 95% upper bound of 2.0%. Not retuned. The 32-star speed re-pilot is running. Separately, the rule's 8 passes in the unmodified pilot include confirmed Kepler-1026 b, a known EB, three 372 d artefacts and three signals in no Kepler catalogue (unvetted) ([pilot-survivors.md](docs/reports/READY-01/pilot-survivors.md)).
 

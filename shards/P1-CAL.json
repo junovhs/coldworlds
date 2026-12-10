@@ -1,0 +1,2019 @@
+{
+ "shard": "P1-CAL",
+ "seed": "coldworlds-p1-kepler-v1",
+ "query": "select kepid from keplerstellar where st_delivname = 'q1_q17_dr25_stellar' and teff between 4000 and 6500 and logg >= 4.0 and kepmag <= 15 and dataspan >= 1000",
+ "eligible": 65267,
+ "held_out_control_hosts": [
+  3832474,
+  5881813,
+  6541920,
+  7303287,
+  8459663,
+  10027323,
+  10028792,
+  11442793
+ ],
+ "note": "P1-CAL (AGENTS.md \u00a73 step 2): the 96-star pilot, the 32-star READY-01 re-pilot, and the next 372 P1-KEP-01 targets not in those sets or the flipped confirmation set. Same deterministic injection plan.",
+ "targets": [
+  {
+   "mission": "Kepler",
+   "archive_id": 2285835
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3097891
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3117123
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3120742
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3230640
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3337693
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3449994
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3455841
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3534584
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3553321
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3838956
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3863928
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4245790
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4650270
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4677674
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4813563
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4859338
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5079371
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5083239
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5255285
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5353395
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5427524
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5535635
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5683718
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5685194
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5820888
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5858804
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5893398
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5905048
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5952853
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6138727
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6302902
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6312639
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6665116
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6780263
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6803785
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6875460
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6935874
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7387045
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7420600
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7596944
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7629033
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7679090
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7698301
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7702221
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7748789
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7902363
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7906892
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8171848
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8232306
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8235260
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8241468
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8331644
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8490244
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8543546
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8565716
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8702424
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8753961
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8878085
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8974977
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9028487
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9159012
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9291754
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9300181
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9406659
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9410349
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9449447
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9489186
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9550035
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9652261
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9716176
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9872273
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9892560
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10054396
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10071059
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10135493
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10274244
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10294613
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10394581
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10666592
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10718791
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10803099
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10914096
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10972639
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11046434
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11081036
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11100527
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11129596
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11494709
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11496000
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11516160
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11808347
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 12070394
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 12317131
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 12353043
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 12734905
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5906690
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6390261
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5821875
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11175626
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8747047
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4078223
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 2019912
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9775280
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 2834414
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10140662
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4358823
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 1719974
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5871790
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3953970
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4174643
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7190871
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9329389
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5288230
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8607443
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4481377
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10384744
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4916754
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8086589
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8558932
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10665247
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11081845
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8674868
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8395626
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7283087
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5191975
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8221960
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5787977
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3962622
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8742270
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9450529
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5737016
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8673409
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5299313
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10017240
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6372065
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10904751
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6545018
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6938264
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6265589
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10877632
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9664387
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5793093
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10122162
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 12507748
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5087491
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4048215
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7595906
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6936106
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6526178
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7976968
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11457640
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10157371
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9994397
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8095835
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8483140
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5126229
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10322400
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5209632
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9245879
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5951649
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10005151
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9508665
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9612139
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8358012
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10647165
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8331290
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8017288
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6286616
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6102172
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10336951
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7770347
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10083606
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6793486
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9514520
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9274511
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10267640
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6312207
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10284751
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8145619
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6204748
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8946140
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6130523
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10209239
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10658097
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 2161515
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9300201
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4730739
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7848750
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6231950
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11407841
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4857969
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11465107
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5369565
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7053113
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6502217
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10975761
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6865812
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8937867
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5459498
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11496398
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9636997
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9075048
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10388223
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6268520
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6388405
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7377586
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8376593
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7950775
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9884725
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8616931
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4648759
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8009932
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 2572179
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5553372
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11571396
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5440787
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10002147
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6050088
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3339702
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 2298839
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7764267
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7522292
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9573765
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7974626
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10271799
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10873293
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9958437
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8381503
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 12357155
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5629691
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 2142244
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 2855882
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8759825
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10033959
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4465188
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6781245
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6284108
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4633982
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5174872
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8686941
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8358701
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10812693
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10287723
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11465869
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11766769
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9094336
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6104307
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9300189
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11241091
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10079723
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9764678
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5529842
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11122057
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9305231
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8748103
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5192095
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11463448
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10422217
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3428300
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7871708
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7351502
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5965012
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9941675
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 12784289
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8182091
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7697428
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10922036
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9163565
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3657406
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6139945
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9070728
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6066629
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8128365
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10321405
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10797961
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6118690
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9887623
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8573299
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4451755
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6878459
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11550481
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10092547
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3626263
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 2156965
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10337454
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9226387
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9820758
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10809602
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10198744
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8277796
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5794459
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10644818
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 12105795
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10121816
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9970443
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10528194
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3648967
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3122230
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7340381
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6610661
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10662670
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4861588
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6209179
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3641494
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8895232
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7668232
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 12403938
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7623344
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11349360
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5535890
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7514709
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3963716
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5087390
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4274707
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5440398
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7335531
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4578999
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10412073
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7778344
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9824105
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4859118
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 12268835
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4345548
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5899037
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9639282
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10669277
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8473965
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6381778
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 12202906
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 12011738
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10750227
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7542121
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7749008
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9162005
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3627478
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10663892
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6390413
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9473032
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5616967
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5960988
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5255093
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7038004
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11548780
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11187608
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8172697
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9162048
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7960440
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9080537
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 12019041
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 12056038
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3547473
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 2694536
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5456359
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7037975
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6448651
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5439384
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3241995
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7270574
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8733530
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4843168
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7387226
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7799405
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7464282
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9821265
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 12021035
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9084209
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6860182
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7884154
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7286257
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 2159713
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6272017
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 2017224
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8916411
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6847008
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3343828
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6307430
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5171053
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8753251
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4843669
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9080010
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11606407
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 1872012
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3559067
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 12554704
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6116532
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11308566
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6847094
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 2573349
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11460350
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10360614
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5602489
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4859390
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7382696
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5179711
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5125727
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4827748
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5109804
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5353406
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9719343
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10264008
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11869052
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5563614
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5042028
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10470152
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9965439
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10323734
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10751420
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6862999
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11068968
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9632577
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9715319
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 12056196
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3971430
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4147702
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9779293
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5131573
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8394926
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5881968
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3963297
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8414708
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8198114
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4382257
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5769252
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10778965
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5859181
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 12645046
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3627428
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8782004
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6213523
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4571421
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8618268
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9656802
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9153626
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5946568
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4366204
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8564082
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7287324
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3852133
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8555244
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9907486
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8868663
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10214654
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3325865
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 2284829
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 12109060
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8825564
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9101051
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5950746
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10156908
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8958035
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11566064
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8087101
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11038129
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7941512
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5648479
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8758385
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6780359
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9774400
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6634563
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5034393
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10055782
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10602994
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9019366
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11444764
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11030249
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11610496
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7123542
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9529969
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9966801
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8093336
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11341459
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6188437
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8343713
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5475380
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3003991
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4375495
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10462374
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7685195
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 2012821
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11018874
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8166835
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9514048
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4861455
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 12115393
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3953014
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8840914
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8604466
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6698653
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7771904
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9700622
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8442795
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7956574
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5541644
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5023534
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7747883
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10845650
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6449713
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 12012662
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10027973
+  }
+ ]
+}

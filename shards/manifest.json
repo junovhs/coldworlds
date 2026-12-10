@@ -143,5 +143,13 @@
     "receipt": "docs/reports/READY-01/flipped-pilot-audit.json",
     "receipt_sha256": "d57823879863f074930bb37a6d5815c51b99bc03559e9fc7168d35e90a44f9d5",
     "scope": "First-pass development stress test; 66 existing pilot hosts, not additional survey stars."
+  },
+  "speed_repilot_checkpoint": {
+    "at": "2026-12-10T07:05:17Z",
+    "stars_processed": 32,
+    "receipt": "docs/reports/READY-01/repilot32-audit/verification.json",
+    "receipt_sha256": "6bcd1650eee8ecdf6d3c15a04447084db3cff171c43c3dfe77963d38c76e0f87",
+    "readiness_pass": false,
+    "scope": "Development-only speed and load re-pilot."
   }
 }
