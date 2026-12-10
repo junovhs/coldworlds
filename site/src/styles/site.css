@@ -60,6 +60,20 @@ code { font-family: var(--mono); font-size: 0.85em; background: #ece8dc; padding
 .now-meta > div { padding: 8px 10px 0 0; } .now-meta > div + div { padding-left: 10px; border-left: 1px solid var(--rule); }
 .now-meta .kicker { font-size: 11.5px; color: var(--faint); }
 @keyframes blink { 50% { opacity: 0; } } .cur { animation: blink 1.1s steps(1) infinite; }
+/* live run feed, inside the Right now box */
+.live:empty { display: none; }
+.live { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--ink); }
+.live-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 12px; letter-spacing: 0.08em; }
+.live-ago { margin-left: auto; letter-spacing: 0; white-space: nowrap; color: var(--faint); }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; border: 1px solid var(--ink); }
+.dot.on { background: #16a34a; border-color: #16a34a; animation: pulse 2s ease-in-out infinite; }
+.dot.idle { background: transparent; } .dot.off { background: var(--rule); border-color: var(--rule); }
+@keyframes pulse { 50% { opacity: 0.35; } }
+.live-big { margin: 8px 0 6px; font-size: 16px; } .live-big b { font-size: 22px; font-family: var(--mono); }
+.meter { height: 10px; border: 1px solid var(--ink); background: repeating-linear-gradient(90deg, transparent 0 9px, var(--rule) 9px 10px); }
+.meter i { display: block; height: 100%; background: var(--ink); transition: width 0.6s ease; }
+.live-line { margin: 8px 0 0; font-size: 14.5px; line-height: 1.5; color: #333; }
+@media (prefers-reduced-motion: reduce) { .dot.on, .meter i { animation: none; transition: none; } }
 @media (prefers-reduced-motion: reduce) { .cur { animation: none; } html { scroll-behavior: auto; } }
 
 /* counters */

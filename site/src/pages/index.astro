@@ -18,7 +18,10 @@ const description = "ColdWorlds searches seventeen years of public Kepler, K2 an
       <p class="lede">Most planets we know circle their stars in days. Planets like Jupiter take years, so a telescope catches them rarely, if at all. We search seventeen years of public telescope records for those rare moments, and we do it in the open, so you can follow along.</p>
       <p class="note" id="announce-note"><b>No new planets announced yet.</b> When we announce one, it will be <a href="/circulars/">here</a>, with a date you can check.</p>
     </div>
-    <aside class="now paper fx" aria-label="Right now" id="now" set:html={renderNow(status)} />
+    <aside class="now paper fx" aria-label="Right now">
+      <div id="now" set:html={renderNow(status)} />
+      <div id="live" class="live" aria-live="polite"></div>
+    </aside>
   </section>
 
   <div class="counters" id="counters" set:html={renderCounters(status, score)} />

@@ -1,0 +1,11 @@
+# Publishes what Homebox is searching right now to the public site's live feed (src/live_feed.py).
+# Install: cp scripts/systemd/coldworlds-live.* ~/.config/systemd/user/ && systemctl --user enable --now coldworlds-live.timer
+[Unit]
+Description=Publish ColdWorlds live run progress to the public site
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/juno/coldworlds
+Environment=PYTHONPATH=/home/juno/coldworlds
+ExecStart=/usr/bin/python3 -m src.live_feed publish
+Nice=10

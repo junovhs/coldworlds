@@ -1,9 +1,10 @@
 // Browser side: re-reads the project's records after load and every few minutes, so an
 // open page never drifts from origin/main. Same views as the build (lib/view.ts).
-import type { BenchPlanet, Score, Status } from "../lib/view";
-import { RAW, ago, parseLedger, renderCounters, renderGate, renderGrid, renderLedgerFull, renderLedgerList, renderNow, renderSteps } from "../lib/view";
+import type { BenchPlanet, Live, Score, Status } from "../lib/view";
+import { RAW, ago, parseLedger, renderCounters, renderGate, renderGrid, renderLedgerFull, renderLedgerList, renderLive, renderNow, renderSteps } from "../lib/view";
 
 const REFRESH_MS = 3 * 60 * 1000;
+const LIVE_MS = 30 * 1000;   // the feed itself changes at most every 2 minutes
 
 async function getText(urls: string[]): Promise<string | null> {
   for (const url of urls) {
@@ -55,8 +56,20 @@ export function boot() {
     const md = await getText([`${RAW}/RESEARCH_LEDGER.md`]);
     if (md) set("ledger", renderLedgerList(parseLedger(md), 5));
   }
+  // What Homebox is searching right now: served by the site's Worker from Cloudflare KV.
+  async function refreshLive() {
+    const live = await getJson<Live>(["/live.json"]);
+    const el = document.getElementById("live");
+    if (!el) return;
+    const html = renderLive(live);
+    if (el.innerHTML !== html) el.innerHTML = html;
+    el.hidden = !html;
+  }
   refresh();
+  refreshLive();
   setInterval(() => { if (!document.hidden) refresh(); }, REFRESH_MS);
+  setInterval(() => { if (!document.hidden) refreshLive(); }, LIVE_MS);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshLive(); });
   setInterval(tickAgo, 30_000);
 }
 

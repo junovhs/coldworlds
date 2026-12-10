@@ -198,3 +198,44 @@ export function renderLedgerList(entries: LedgerEntry[], limit: number): string 
 export function renderLedgerFull(entries: LedgerEntry[]): string {
   return entries.map((e) => `<article class="entry"><div class="when">${esc(fmtWhen(e.when))}</div><div><h2>${e.correction ? `<span class="tag">CORRECTION</span>` : ""}${esc(e.title)}</h2>${e.body.split("\n").filter(Boolean).map((l) => `<p>${inlineMd(l)}</p>`).join("")}</div></article>`).join("");
 }
+
+// ---------- Live run feed (/live.json, written by src/live_feed.py on Homebox) ----------
+export interface Live {
+  state: "idle" | "running" | "finished" | "stopped" | "halted" | "unknown";
+  checked_at?: string; run?: string; started_at?: string; updated_at?: string;
+  stars_total?: number; stars_searched?: number; failed?: number;
+  this_run?: { done: number; of: number }; rate_per_hour?: number; eta?: string;
+}
+
+/** The feed is checked every 2 min and refreshed at least every 30 min; older than this means Homebox has gone quiet. */
+export const LIVE_STALE_MIN = 45;
+
+function duration(ms: number): string {
+  const m = Math.max(1, Math.round(ms / 60000));
+  if (m < 60) return `${m} min`;
+  const h = Math.floor(m / 60), r = m % 60;
+  return h < 48 ? `${h} h${r ? ` ${r} min` : ""}` : `${Math.round(h / 24)} days`;
+}
+
+export function renderLive(live: Live | null, now = Date.now()): string {
+  if (!live || live.state === "unknown" || !live.checked_at) return "";
+  const head = (dot: string, text: string) =>
+    `<div class="kicker live-head"><span class="dot ${dot}"></span>${text}<span class="live-ago">checked <span data-ago="${esc(live.checked_at)}">${ago(live.checked_at, now)}</span></span></div>`;
+  if ((now - Date.parse(live.checked_at)) / 60000 > LIVE_STALE_MIN)
+    return head("off", "LIVE FEED") + `<p class="live-line">No signal from our computer since ${ago(live.checked_at, now)}. The numbers above are from the last record.</p>`;
+  const total = live.stars_total ?? 0, done = live.stars_searched ?? 0;
+  const pct = total ? Math.min(100, (done / total) * 100) : 0;
+  const what = esc(live.run ?? "unnamed run");
+  if (live.state === "idle") return head("idle", "LIVE") + `<p class="live-line">No search running on our computer right now.</p>`;
+  if (live.state === "running") {
+    const pace = live.rate_per_hour
+      ? `About ${Math.round(live.rate_per_hour)} stars an hour${live.eta ? `, about ${duration(Date.parse(live.eta) - now)} to go` : ""}.`
+      : "Measuring the pace…";
+    return head("on", `LIVE · SEARCHING NOW · ${what}`)
+      + `<p class="live-big"><b>${num(done.toLocaleString("en-US"), "src/live_feed.py → /live.json: receipts written so far")}</b> of ${total.toLocaleString("en-US")} stars searched</p>`
+      + `<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" aria-label="Stars searched"><i style="width:${pct.toFixed(1)}%"></i></div>`
+      + `<p class="live-line">${pace} Last star finished <span data-ago="${esc(live.updated_at ?? "")}">${ago(live.updated_at, now)}</span>.${live.failed ? ` ${live.failed} star${live.failed > 1 ? "s" : ""} could not be read so far.` : ""}</p>`;
+  }
+  const how = live.state === "finished" ? "finished" : live.state === "halted" ? "was paused by an automatic safety check" : "stopped";
+  return head("idle", "LIVE") + `<p class="live-line">No search running right now. The last one (${what}) ${how} <span data-ago="${esc(live.updated_at ?? "")}">${ago(live.updated_at, now)}</span>, at ${done.toLocaleString("en-US")} of ${total.toLocaleString("en-US")} stars.</p>`;
+}
