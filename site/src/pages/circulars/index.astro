@@ -1,0 +1,29 @@
+---
+import Layout from "../../components/Layout.astro";
+import { loadAll } from "../../lib/data";
+import { fmtWhen } from "../../lib/view";
+const { status } = loadAll();
+const circs = status.circulars ?? [];
+---
+<Layout title="Circulars · ColdWorlds" description="ColdWorlds announcements. Issued only for new, vetted results with a checkable prediction." current="circulars" modified={fmtWhen(status.observed_at ?? "")}>
+  <section class="page-head">
+    <div class="kicker">ANNOUNCEMENTS</div>
+    <h1 class="h-page">Circulars</h1>
+    <p class="measure">A circular is how ColdWorlds announces a result. We issue one only for something new that has passed vetting, and always with a predicted time anyone can check. Circulars are numbered and never edited. A mistake is corrected by a later circular that cites the first, and retractions are published here too.</p>
+  </section>
+  {circs.length === 0 ? (
+    <a class="empty lift wide" href="/circulars/format/"><span class="mono strong">NO CIRCULARS ISSUED YET</span><span>That is expected at this stage of the project. See what one will look like →</span></a>
+  ) : (
+    <ul class="list">{circs.map((c) => <li><span class="when">{c.number}</span><span><a href={c.href}>{c.title}</a> <span class="mono small">{c.issued}</span></span></li>)}</ul>
+  )}
+  <section class="block">
+    <div class="kicker">WHAT EVERY CIRCULAR CONTAINS</div>
+    <ol class="contains">
+      <li><b>A plain-language summary</b> for readers and reporters.</li>
+      <li><b>A prediction:</b> the window when the next transit should happen, published before it opens.</li>
+      <li><b>What it is not:</b> the checks it has not yet passed.</li>
+      <li><b>The verbatim circular,</b> frozen at issue, with its SHA-256 printed so any edit would show.</li>
+      <li><b>Receipts:</b> the data, the search seal and the vetting report.</li>
+    </ol>
+  </section>
+</Layout>

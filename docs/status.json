@@ -62,7 +62,7 @@
       "at": "2026-12-10T01:31:00Z"
     },
     {
-      "title": "Why two glimpses don\u2019t settle an orbit",
+      "title": "Why two glimpses don’t settle an orbit",
       "detail": "Both search methods ran together on 35,850 measurements from one TESS star. Only two of the six predicted dips had nearby observations. This was a development test, not a benchmark recovery. See the chart, methods and receipts.",
       "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/PIPE-01/tess-combined-public.md",
       "at": "2026-12-10T00:00:00Z"
@@ -95,5 +95,21 @@
   "development": {
     "stars_processed": 96,
     "scope": "Kepler readiness pilot only"
-  }
+  },
+  "phase1_step": "P1-READY",
+  "now": {
+    "title": "Setting the detection bar from real noise.",
+    "detail": "Our starting bar was crossed by 61 of 66 test stars with nothing planted in them. We are testing new bars on copies of the data with every dip flipped into a bump, so anything still flagged must be noise.",
+    "started": "2026-12-10"
+  },
+  "bench": {
+    "score": "reports/P1-CTRL-01/score-attempt-2.json",
+    "attempts": 2,
+    "scored": "2026-12-10"
+  },
+  "gate": {
+    "curves_calibrated": false,
+    "phase2_plan_approved": false
+  },
+  "circulars": []
 }

@@ -48,3 +48,16 @@ def test_manifests_and_status_valid():
     retired = [s for s in manifest["shards"] if s["id"].startswith(("P1-KEP-", "P1-TESS-S"))]
     assert retired and all(s["status"] == "cancelled" for s in retired)
     assert "predictions" in preds
+
+
+def test_status_carries_what_the_public_site_reads():
+    """The site renders these fields; a missing or dangling one would show stale or blank text (SITE-03)."""
+    status = json.loads((ROOT / "docs/status.json").read_text(encoding="utf-8"))
+    assert status["phase1_step"] in {"P1-CTRL", "P1-READY", "P1-CAL", "P1-VET", "P1-HOSTS", "P1-TDUO", "PHASE2"}
+    assert status["now"]["title"] and status["now"]["detail"]
+    score_path = ROOT / "docs" / status["bench"]["score"]
+    score = json.loads(score_path.read_text(encoding="utf-8"))
+    assert score["total"] == 20 and len(score["controls"]) == 20
+    assert status["bench"]["attempts"] >= 1
+    assert set(status["gate"]) == {"curves_calibrated", "phase2_plan_approved"}
+    assert isinstance(status["circulars"], list)

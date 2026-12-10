@@ -1,0 +1,18 @@
+---
+import Layout from "../../components/Layout.astro";
+import { loadAll } from "../../lib/data";
+import { fmtWhen, renderLedgerFull } from "../../lib/view";
+const { status, ledger } = loadAll();
+---
+<Layout title="Lab notebook · ColdWorlds" description="Every ColdWorlds research entry, newest first. Progress notes, not announcements." current="notebook" modified={fmtWhen(status.observed_at ?? "")}>
+  <section class="page-head">
+    <div class="kicker">LAB NOTEBOOK · {ledger.length} ENTRIES</div>
+    <h1 class="h-page">Every entry, newest first</h1>
+    <p class="measure">This is the project's working record. Entries are progress, not announcements. Corrections are added as new entries and marked; nothing is deleted.</p>
+  </section>
+  <div class="ledger-full" id="ledger-full" set:html={renderLedgerFull(ledger)} />
+  <script>
+    import { bootNotebook } from "../../scripts/live";
+    bootNotebook();
+  </script>
+</Layout>
