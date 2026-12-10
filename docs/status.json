@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T10:02:50Z",
-  "valid_until": "2026-12-10T11:02:50Z",
+  "observed_at": "2026-12-10T10:11:42Z",
+  "valid_until": "2026-12-10T11:11:42Z",
   "state": "phase_1_readiness",
   "active_agents": 0,
   "metrics": {
@@ -37,9 +37,9 @@
       "detail": "A literature check showed 10,000 random Kepler stars would give about 1 new planet candidate. Phase 1 now targets Kepler planet hosts and TESS stars seen years apart, after fixing the detector threshold and calibrating on 500 stars."
     },
     {
-      "title": "500-star calibration run",
-      "state": "active",
-      "detail": "Adding practice planets to real Kepler records to measure how many the search finds. Signals in unmodified records will be checked separately; they are not all false alarms."
+      "title": "Calibration searches finished",
+      "state": "complete",
+      "detail": "The practice-planet results are public. The full-search false-alarm check is still open."
     },
     {
       "title": "Measure how often noise fools the search",
@@ -48,6 +48,12 @@
     }
   ],
   "results": [
+    {
+      "title": "The search found 30 of 34 practice planets",
+      "detail": "We planted artificial dips in real Kepler records to see what the search misses. It found 30 of 34 signals. Separately, 32 unmodified records need a closer look. None is a discovery.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL/index.md",
+      "at": "2026-12-10T10:11:42Z"
+    },
     {
       "title": "The years Kepler wasn\u2019t looking",
       "detail": "We\u2019ve checked 479 of 500 brightness records. A new side-by-side chart shows why a record spanning years can still miss most chances to see a planet cross its star.",
@@ -129,6 +135,16 @@
   ],
   "plots": [
     {
+      "title": "The search found 30 of 34 practice planets",
+      "src": "plots/p1-cal-completeness.png",
+      "caption": "Recovery by dip depth and orbit length. Blue is all completed trials; gold uses the eight-quarter minimum."
+    },
+    {
+      "title": "How often noise fooled the first search pass",
+      "src": "plots/p1-cal-first-pass-noise.png",
+      "caption": "First-pass noise check on 320 independent records; not a false-alarm estimate for the full search."
+    },
+    {
       "title": "The years Kepler wasn\u2019t looking",
       "src": "plots/p1-cal-1000-gaps.png",
       "caption": "Usable brightness measurements for two Kepler stars. The lower record has four observing quarters; the upper record has all eighteen. Blank intervals can hide planetary transits."
@@ -182,8 +198,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "Measuring how many practice planets the search finds",
-    "detail": "We\u2019ve checked 479 of the 500 brightness records so far. The search is still running, and the results are not ready yet. Compare years of Kepler observations in the lab notebook.",
+    "title": "The search found 30 of 34 practice planets",
+    "detail": "We planted artificial dips in real Kepler records to see what the search misses. It found 30 of 34 signals. Separately, 32 unmodified records need a closer look. None is a discovery. We still need to test how often the full search is fooled by noise.",
     "started": "2026-12-10"
   },
   "bench": {
@@ -197,10 +213,12 @@
   },
   "circulars": [],
   "calibration_work": {
-    "unsealed_receipts_verified": 479,
-    "new_searches": 447,
-    "reused": 32,
-    "below_eight_distinct_quarters": 1,
-    "below_eight_with_planted_signal": 1
+    "completed_records": 500,
+    "target_records": 500,
+    "planted_signals_found": 30,
+    "planted_signals_completed": 34,
+    "unmodified_records_flagged": 32,
+    "unmodified_records_checked": 466,
+    "below_eight_distinct_quarters": 1
   }
 }

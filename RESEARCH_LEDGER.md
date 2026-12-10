@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-10T10:11:42Z — The search found 30 of 34 practice planets
+- Verified 500 sealed records: 30/34 (88.2%) planted signals recovered, 32/466 (6.9%) unmodified records flagged for triage. Full-search false alarms remain uncalibrated. [Charts and receipts](docs/reports/P1-CAL/index.md).
+
 ## 2026-12-10T10:02:50Z — The years Kepler wasn’t looking
 - Verified 479 of 500 unsealed records. A chart compares four observing quarters with eighteen; one record remains below the eight-quarter minimum. [Chart and coverage audit](docs/reports/P1-CAL-checkpoints/1000-coverage-gaps.md).
 

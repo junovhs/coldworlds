@@ -103,13 +103,21 @@
       "mission": "Kepler",
       "scope": "500 frozen calibration targets, including 34 planted-signal trials",
       "target_stars": 500,
-      "status": "running",
-      "receipt_sha256": null,
+      "status": "verified",
+      "receipt_sha256": "22fab7e28669edd1fee2878e0bbc15ae8c9341f4d5f656fc478e5e1f765ece35",
       "issue": "CAL-01",
       "run_plan": "docs/runs/P1-CAL.md",
-      "verified_unsealed_receipts": 479,
-      "checkpoint": "docs/reports/P1-CAL-checkpoints/1000-quarter-audit.json",
-      "checkpoint_sha256": "556a2f0defe015fb8a8ca2809bc49d60111269c2d82a5d4cd01341a146c4e793"
+      "run_checks": {
+        "complete_at_least_98pct": true,
+        "vetting_pool_1_to_15pct": true,
+        "observable_big_injections_at_least_80pct": true,
+        "stop_pool_above_15pct": false,
+        "all_injections_below_70pct": false,
+        "big_injections_below_70pct": false
+      },
+      "report": "docs/reports/P1-CAL/index.md",
+      "false_alarm_calibrated": false,
+      "calibration_stars_verified": 500
     },
     {
       "id": "P1-HOSTS",

@@ -1,5 +1,5 @@
 # P1-CAL: 500 Kepler calibration stars with the DEC-14 search
-Tier: B    Status: running
+Tier: B    Status: done
 expected_hours: 2.7
 Approved by: captain (Claude), 2026-12-10 07:10 UTC. Tier B, within the owner-approved Phase 1 rewrite (AGENTS.md §3 step 2); not a new initiative.
 
@@ -40,3 +40,7 @@ Not required (tier B, approved step of the owner-approved Phase 1 plan).
 
 ## Incident log
 (none)
+
+## Verified result (2026-12-10)
+- Sealed after 3 h 6 min 31 s of wall time; 500/500 records, 0 failed. 30/34 injected signals recovered (26 periodic, 3 paired, 1 single). Twenty-four of 25 large observable injections recovered; all 24 meeting the coverage minimum were recovered. DEC-14 flagged 32/466 unmodified records for vetting (6.9%). All numerical run-plan checks held. [Report, charts and receipts](../reports/P1-CAL/index.md).
+- The 320-star first-pass check does not measure full-search false alarms. Phase 1 calibration is not signed off; the [proposed full-search control](P1-CAL-NULL.md) awaits science review.
