@@ -1,7 +1,10 @@
 // Browser side: re-reads the project's records after load and every few minutes, so an
 // open page never drifts from origin/main. Same views as the build (lib/view.ts).
 import type { BenchPlanet, Live, Score, Status } from "../lib/view";
-import { RAW, ago, parseLedger, renderCounters, renderGate, renderGrid, renderLedgerFull, renderLedgerList, renderLive, renderNow, renderSteps } from "../lib/view";
+import detectionBar from "../assets/detection-bar.svg?raw";
+
+const FIGURES = { "P1-READY": detectionBar };
+import { RAW, ago, parseLedger, renderCounters, renderGate, renderGrid, renderLedgerFull, renderLedgerList, renderFocus, renderLive, renderNow, renderPipe } from "../lib/view";
 
 const REFRESH_MS = 3 * 60 * 1000;
 const LIVE_MS = 30 * 1000;   // the feed itself changes at most every 2 minutes
@@ -27,11 +30,12 @@ let current: string | undefined;
 let selected: number | undefined;
 
 function wireSteps() {
-  document.getElementById("steps")?.addEventListener("click", (ev) => {
+  document.getElementById("pipe")?.addEventListener("click", (ev) => {
     const btn = (ev.target as HTMLElement).closest<HTMLButtonElement>("button[data-step]");
     if (!btn) return;
     selected = Number(btn.dataset.step);
-    set("steps", renderSteps(current, selected));
+    set("pipe", renderPipe(current, selected));
+    set("focus", renderFocus(current, selected, FIGURES));
     document.querySelector<HTMLButtonElement>(`button[data-step="${selected}"]`)?.focus();
   });
 }
@@ -50,7 +54,7 @@ export function boot() {
       set("now", renderNow(st));
       set("counters", renderCounters(st, score));
       set("gate", renderGate(st, score));
-      if (selected === undefined) set("steps", renderSteps(current));
+      if (selected === undefined) { set("pipe", renderPipe(current)); set("focus", renderFocus(current, undefined, FIGURES)); }
       if (score) set("grid", renderGrid(score, build.bench));
     }
     const md = await getText([`${RAW}/RESEARCH_LEDGER.md`]);

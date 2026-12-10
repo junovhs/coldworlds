@@ -64,21 +64,25 @@ export function stepStates(current: string | undefined): StepState[] {
   return STEPS.map((s, i) => (s.id === "PHASE2" && i !== at ? "later" : at < 0 ? "next" : i < at ? "done" : i === at ? "now" : "next"));
 }
 
-export function renderSteps(current: string | undefined, selected?: number): string {
+/** The pipeline row: every step, numbered 1..n, clickable to bring it into focus. */
+export function renderPipe(current: string | undefined, selected?: number): string {
   const states = stepStates(current);
   const sel = selected ?? Math.max(0, states.indexOf("now"));
-  let n = 0;
-  const buttons = STEPS.map((s, i) => {
+  return STEPS.map((s, i) => {
     const st = states[i];
-    if (st === "now" || st === "next") n += 1;
-    const mark = st === "done" ? "✓" : st === "now" ? "■" : st === "later" ? "⚑" : String(n);
     const arrow = i < STEPS.length - 1 ? `<span class="arrow" aria-hidden="true">→</span>` : "";
-    return `<li><button type="button" class="step ${st}" data-step="${i}" aria-pressed="${i === sel}"><span class="mark">${mark}</span>${esc(s.label)}</button>${arrow}</li>`;
+    return `<li><button type="button" class="step ${st}" data-step="${i}" aria-pressed="${i === sel}"><span class="n">${i + 1}</span>${esc(s.label)}${st === "done" ? `<span class="ok" aria-label="done">✓</span>` : ""}</button>${arrow}</li>`;
   }).join("");
-  const cur = STEPS[sel];
-  const tag = { done: "DONE", now: "NOW", next: "NEXT", later: "LATER" }[states[sel]];
-  return `<ol class="steps" aria-label="Phase 1 steps">${buttons}</ol>
-<div class="step-panel paper fx" aria-live="polite"><div><div class="kicker">${tag} · ${esc(cur.id)}</div><h3>${esc(cur.label)}</h3><p>${esc(cur.detail)}</p></div><div class="done-when"><div class="kicker">DONE WHEN</div><p>${esc(cur.done)}</p></div></div>`;
+}
+
+/** The step in focus: what it is, what "done" means, and its figure when it has one. */
+export function renderFocus(current: string | undefined, selected?: number, figures: Record<string, string> = {}): string {
+  const states = stepStates(current);
+  const sel = selected ?? Math.max(0, states.indexOf("now"));
+  const cur = STEPS[sel], st = states[sel];
+  const tag = { done: "DONE", now: "NOW", next: "NEXT", later: "LATER" }[st];
+  const fig = figures[cur.id];
+  return `<div class="focus-text"><div class="kicker"><span class="chip ${st === "now" ? "red" : "ink"}">${tag}</span> / ${String(sel + 1).padStart(2, "0")} — ${st === "now" ? "IN FOCUS" : "THE PLAN"}</div><h3>${esc(cur.label)}</h3><p>${esc(cur.detail)}</p><p class="done-when"><span class="kicker">DONE WHEN</span> ${esc(cur.done)}</p></div>${fig ? `<figure class="focus-fig">${fig}<figcaption>Schematic, not measured data.</figcaption></figure>` : ""}`;
 }
 
 // ---------- Counters, right-now box, gate ----------
@@ -94,14 +98,12 @@ export function renderCounters(st: Status, score: Score | null): string {
 }
 
 export function renderNow(st: Status): string {
-  const states = stepStates(st.phase1_step);
-  const at = states.indexOf("now");
-  const stepNo = STEPS.slice(1, at + 1).length;
+  const at = stepStates(st.phase1_step).indexOf("now");
   const started = st.now?.started ? new Date(st.now.started + "T00:00:00Z").toUTCString().slice(5, 16) : "—";
   return `<div class="kicker row"><span><i class="sq"></i>RIGHT NOW</span><span>updated <span data-ago="${esc(st.observed_at ?? "")}">${ago(st.observed_at)}</span><span class="cur">▌</span></span></div>
 <p class="now-title">${esc(st.now?.title ?? "Status not reported.")}</p>
 <p class="now-detail">${esc(st.now?.detail ?? "")}</p>
-<div class="now-meta"><div><div class="kicker">STARTED</div>${esc(started)}</div><div><div class="kicker">STEP</div>${at > 0 ? `${stepNo} of ${STEPS.length - 2}` : "—"} · <a href="#progress">the plan</a></div></div>`;
+<div class="now-meta"><div><div class="kicker">STARTED</div>${esc(started)}</div><div><div class="kicker">STEP</div>${at >= 0 ? `${at + 1} of ${STEPS.length}` : "—"} · <a href="#progress">the plan</a></div></div>`;
 }
 
 export function renderGate(st: Status, score: Score | null): string {
@@ -113,7 +115,7 @@ export function renderGate(st: Status, score: Score | null): string {
     [!!st.gate?.phase2_plan_approved, "A Phase 2 plan with a measured cost per star, approved", ""],
   ];
   const met = rows.filter((r) => r[0]).length;
-  return `<div class="kicker">PHASE 2 STARTS WHEN ALL FOUR HOLD · ${met} OF 4</div><ul class="gate">${rows
+  return `<div class="kicker">PHASE 2 STARTS WHEN ALL FOUR HOLD (${met} OF 4)</div><ul class="gate">${rows
     .map(([ok, t, v]) => `<li class="${ok ? "ok" : ""}"><span class="box" aria-label="${ok ? "met" : "not yet"}">${ok ? "✓" : ""}</span><span>${esc(t)}${v ? ` <span class="v">${esc(v)}</span>` : ""}</span></li>`)
     .join("")}</ul>`;
 }

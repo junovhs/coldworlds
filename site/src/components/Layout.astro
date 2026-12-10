@@ -1,4 +1,5 @@
 ---
+import "@fontsource-variable/fraunces/opsz.css";
 import "@fontsource/stix-two-text/400.css";
 import "@fontsource/stix-two-text/400-italic.css";
 import "@fontsource/stix-two-text/600.css";
@@ -8,8 +9,8 @@ import "@fontsource/courier-prime/700.css";
 import "../styles/site.css";
 import { REPO } from "../lib/view";
 
-interface Props { title: string; description: string; current?: "home" | "circulars" | "notebook"; modified?: string; footnote?: string }
-const { title, description, current = "home", modified, footnote } = Astro.props;
+interface Props { title: string; description: string; current?: "home" | "circulars" | "notebook"; modified?: string; footnote?: string; receipt?: { text: string; href: string } }
+const { title, description, current = "home", modified, footnote, receipt } = Astro.props;
 const planet = `<svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="3.6"/><ellipse cx="8" cy="8" rx="7.2" ry="2.4" transform="rotate(-20 8 8)"/></svg>`;
 ---
 <!doctype html>
@@ -17,7 +18,7 @@ const planet = `<svg width="22" height="22" viewBox="0 0 16 16" fill="none" stro
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f6f4ee" />
+  <meta name="theme-color" content="#f2ecdf" />
   <title>{title}</title>
   <meta name="description" content={description} />
   <meta property="og:title" content={title} />
@@ -28,7 +29,10 @@ const planet = `<svg width="22" height="22" viewBox="0 0 16 16" fill="none" stro
   <a class="skip" href="#main">Skip to content</a>
   <div class="wrap">
     <header class="site-head">
-      <a class="brand" href="/"><Fragment set:html={planet} />ColdWorlds</a>
+      <div class="brand-row">
+        <a class="brand" href="/"><Fragment set:html={planet} />ColdWorlds</a>
+        <span class="tagline">A public search for<br />long-period exoplanets</span>
+      </div>
       <nav aria-label="Site">
         <a href="/#how">How it works</a>
         <a href="/#progress">Progress</a>
@@ -36,16 +40,18 @@ const planet = `<svg width="22" height="22" viewBox="0 0 16 16" fill="none" stro
         <a href="/notebook/" aria-current={current === "notebook" ? "page" : undefined}>Lab notebook</a>
         <a href={REPO}>Data</a>
       </nav>
+      <span class="ink-line" aria-hidden="true"></span>
     </header>
     <main id="main">
       <slot />
     </main>
     <footer class="site-foot">
+      <span class="ink-line" aria-hidden="true"></span>
       <div>
         {footnote ?? "Every number on this site comes from a file in the project; hover one to see which. Nothing here is typed by hand."}<br />
         Run in public by one person and two AI agents · <a href={REPO}>source and data</a> · <a href="/status.json">status.json</a>{modified && <> · records updated {modified}</>}
       </div>
-      <div class="badge" aria-label="Receipts verified">RECEIPTS<span>SHA-256 ✓</span></div>
+      {receipt && <a class="stamp" href={receipt.href} title="SHA-256 seal of the blind test's search results, checked before the answers were opened"><span>SEALED</span>{receipt.text}</a>}
     </footer>
   </div>
 </body>
