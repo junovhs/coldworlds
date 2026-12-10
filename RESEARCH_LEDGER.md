@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-10T06:50Z — Noise rule confirmed on 320 fresh stars (captain)
+- Frozen DEC-14 rule on 320 flipped records outside the pilot and P1-CAL: 2 passed (KIC 10844478, 7635313), against 310 crossing SDE 7. That's about 0.6% per star, with a 95% upper bound of 2.0%. Not retuned. The 32-star speed re-pilot is running. Separately, the rule's 8 passes in the unmodified pilot include confirmed Kepler-1026 b, a known EB, three 372 d artefacts and three signals in no Kepler catalogue (unvetted) ([pilot-survivors.md](docs/reports/READY-01/pilot-survivors.md)).
+
 ## 2026-12-10T06:14Z — A noise filter that keeps the planets (captain)
 - No SDE cutoff alone separates noise from planets (flipped noise reached SDE 43). Adding a per-transit consistency rule (SDE ≥ 12 and ≥ 3 transits that each carry their share of the signal, `src/transit_consistency.py`) passed 0/66 flipped records and kept 23/26 found pilot injections; the 3 lost have only two transits. [Report](docs/reports/READY-01/consistency.md).
 - Bench attempt 4 (a fresh blind search with the rule): **18/20**, the same misses as attempt 2. Attempt 3 was a void look (old receipts lacked per-transit fields) and is logged. TLS passes per host fell from 4.9 to 3.1. A confirmation run of 320 fresh flipped stars with the rule frozen is under way. [Attempts](docs/reports/P1-CTRL-01/attempts.md).

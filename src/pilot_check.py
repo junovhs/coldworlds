@@ -14,12 +14,13 @@ MAX_FAIL_FRAC = 0.02          # failures after the built-in retry
 MIN_SEGMENTS = 8              # Kepler quarters per star (pool requires >= 1000 d span)
 MIN_CADENCES = 20000
 MIN_BIG_INJ_RECOVERY = 0.80   # injections with depth >= 1000 ppm (about >= 3.5 Earth radii on a Sun-like star)
-MAX_SDE_POOL_FRAC = 0.30      # non-injected stars with first-pass SDE >= 7; above this, vetting load is unmanageable
+MAX_SDE_POOL_FRAC = 0.30      # non-injected stars with any peak passing DEC-14 (SDE + per-transit consistency); above this, vetting load is unmanageable
 VETTING_KEYS = {"snr", "odd_even_mismatch", "transit_depths", "distinct_transit_count"}
 
 
 def check(shard_path, out, full_shard_path, workers):
-    from src.control_bench import TLS_SDE_MIN, score_control
+    from src.control_bench import score_control
+    from src.transit_consistency import passes
 
     pilot = [t["archive_id"] for t in json.loads(Path(shard_path).read_text())["targets"]]
     full_n = len(json.loads(Path(full_shard_path).read_text())["targets"])
@@ -48,18 +49,18 @@ def check(shard_path, out, full_shard_path, workers):
             inj.append({"id": a, "depth_ppm": round(tr["depth_approx"] * 1e6), "period": round(tr["period_days"], 1),
                         "observed": s["transits_observed"], "by": s["recovered_by"]})
         else:
-            first_sde.append(peaks[0]["sde"] if peaks and peaks[0]["sde"] is not None else 0.0)
+            first_sde.append(any(passes(p) for p in peaks))  # into the vetting pool under DEC-14
     missing = [a for a in pilot if a not in recs]
     big = [i for i in inj if i["depth_ppm"] >= 1000 and i["observed"] >= 1]
     big_rec = sum(i["by"] is not None for i in big) / len(big) if big else 0.0
-    pool_frac = sum(s >= TLS_SDE_MIN for s in first_sde) / len(first_sde) if first_sde else 1.0
+    pool_frac = sum(first_sde) / len(first_sde) if first_sde else 1.0
     mean_rt = sum(runtimes) / len(runtimes) if runtimes else 0
     hours_full = full_n * mean_rt / workers / 3600
     crit = {
         f"failures <= {MAX_FAIL_FRAC:.0%}": (len(missing) / len(pilot) <= MAX_FAIL_FRAC, f"{len(missing)}/{len(pilot)} missing"),
         "every receipt complete, vetting fields saved, no truth leak": (not problems, problems[:5] or "ok"),
         f"big-injection recovery >= {MIN_BIG_INJ_RECOVERY:.0%}": (big_rec >= MIN_BIG_INJ_RECOVERY, f"{big_rec:.0%} of {len(big)}"),
-        f"SDE>=7 pool <= {MAX_SDE_POOL_FRAC:.0%} of plain stars": (pool_frac <= MAX_SDE_POOL_FRAC, f"{pool_frac:.0%} of {len(first_sde)}"),
+        f"DEC-14 vetting pool <= {MAX_SDE_POOL_FRAC:.0%} of plain stars": (pool_frac <= MAX_SDE_POOL_FRAC, f"{pool_frac:.0%} of {len(first_sde)}"),
     }
     report = {"checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "pilot_stars": len(pilot),
               "go": all(ok for ok, _ in crit.values()),

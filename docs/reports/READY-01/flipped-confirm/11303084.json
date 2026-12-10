@@ -1,0 +1,86 @@
+{
+  "archive_id": 11303084,
+  "transform": "reflect_flattened_flux_about_median",
+  "segments": 17,
+  "periodic": {
+    "cadences": 64795,
+    "settings": {
+      "iterations": 1,
+      "stop_below_sde": 12.0,
+      "period_days": [
+        30,
+        1000
+      ],
+      "n_transits_min": 2,
+      "bin_days": 0.0208333,
+      "wotan": {
+        "method": "biweight",
+        "window_length": 3.0,
+        "break_tolerance": 0.5
+      },
+      "mask_width": "2x duration"
+    },
+    "versions": {
+      "wotan": "2.1.1",
+      "transitleastsquares": "2.3.0",
+      "lightkurve": "2.6.0"
+    },
+    "peaks": [
+      {
+        "iteration": 0,
+        "period_days": 665.0898221995026,
+        "epoch": 219.6136225847099,
+        "duration_days": 0.13982326858832309,
+        "depth": 0.9987532448703128,
+        "sde": 21.057463194499537,
+        "windows": [
+          {
+            "epoch": 219.6136225847099,
+            "cadences": 6
+          },
+          {
+            "epoch": 884.7034447842125,
+            "cadences": 6
+          },
+          {
+            "epoch": 1549.793266983715,
+            "cadences": 7
+          }
+        ],
+        "vetting": {
+          "snr": 25.0272052,
+          "FAP": 8e-05,
+          "odd_even_mismatch": 0.73442,
+          "transit_count": 3.0,
+          "distinct_transit_count": 3.0,
+          "empty_transit_count": 0.0,
+          "rp_rs": 0.0317539,
+          "snr_pink_per_transit": [
+            -0.1055612,
+            36.8968473,
+            18.4470357
+          ],
+          "depth_mean_odd": [
+            0.9981237,
+            0.001368
+          ],
+          "depth_mean_even": [
+            0.9994974,
+            0.0005024
+          ],
+          "transit_depths": [
+            1.0000054,
+            0.9981237,
+            0.9990619
+          ],
+          "snr_per_transit": [
+            -0.080622,
+            28.1798506,
+            15.2177137
+          ]
+        }
+      }
+    ]
+  },
+  "runtime_s": 102.9
+}

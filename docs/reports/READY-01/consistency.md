@@ -6,9 +6,13 @@ What separates them is how the signal is spread. A real planet dims its star eve
 
 ![Search score against the number of dips that carry their share of the signal](../../plots/ready01-consistency.png)
 
+## Confirmed on 320 stars it had never seen
+
+With the rule frozen (commit `829777c`), we flipped 320 fresh Kepler records (P1-KEP-01 targets from 500 on, outside the pilot and the calibration set). **310 of 320 crossed the old cutoff. 2 of 320 passed the new rule**: KIC 10844478 (527 d) and KIC 7635313 (493 d), each with exactly three transits. That's a false-alarm rate of about 0.6% per star. With only 2 events the 95% upper bound is 2.0%, so the ≤ 1% target is met on the central estimate but not yet proven at 95%. P1-CAL's larger sample will tighten it. The rule was not retuned after this run. [Receipts](flipped-confirm/).
+
 ## What this does and doesn't show
 
-- **It's a tuned result, not a validated one.** The rule was chosen looking at these same 66 noise records and 26 injections. Zero of 66 caps the false-alarm rate at about 4.4% per star (95% confidence), not the 1% target. Confirming it needs a fresh flipped sample of about 300 stars (zero passing would cap it near 1%). At about 100 s per star on 16 workers that's roughly 30 minutes, a tier-A run.
+- **The first 66 were tuning data.** The rule was chosen looking at these same 66 noise records and 26 injections, which is why the 320-star run above was the real test.
 - **Two-transit signals are out of reach of this rule by design.** The three planted planets it loses (periods 574–591 d) each had exactly two transits. Noise lives in the same place (the column at 2 on the chart). These go to the two-dip route (P1-TDUO style pair matching plus vetting), not the periodic rule.
 - **On the 66 unflipped pilot stars**, 8 have a peak that passes. Three of them sit near 370 d, the Kepler spacecraft's orbital period (372.5 d), a known source of artefacts. A period veto there belongs in the cheap vetting filters (PIPE-02). The other five (including KIC 10274244 at 41.1 d, SDE 67) are unvetted and may be known objects. None is a candidate until vetted.
 - **Runtime.** The search stops at the first pass below threshold. At SDE 12 the pilot stars would have run 1.8 TLS passes on average instead of 4.9, which should cut the 673 s per star measured under load to roughly 350–400 s. That still has to be measured on a re-pilot.

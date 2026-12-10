@@ -1,0 +1,86 @@
+{
+  "archive_id": 9467416,
+  "transform": "reflect_flattened_flux_about_median",
+  "segments": 17,
+  "periodic": {
+    "cadences": 64797,
+    "settings": {
+      "iterations": 1,
+      "stop_below_sde": 12.0,
+      "period_days": [
+        30,
+        1000
+      ],
+      "n_transits_min": 2,
+      "bin_days": 0.0208333,
+      "wotan": {
+        "method": "biweight",
+        "window_length": 3.0,
+        "break_tolerance": 0.5
+      },
+      "mask_width": "2x duration"
+    },
+    "versions": {
+      "wotan": "2.1.1",
+      "transitleastsquares": "2.3.0",
+      "lightkurve": "2.6.0"
+    },
+    "peaks": [
+      {
+        "iteration": 0,
+        "period_days": 425.82589670440535,
+        "epoch": 438.664589596379,
+        "duration_days": 0.18610476601502343,
+        "depth": 0.9982451630563274,
+        "sde": 15.543499482505537,
+        "windows": [
+          {
+            "epoch": 438.664589596379,
+            "cadences": 9
+          },
+          {
+            "epoch": 864.4904863007844,
+            "cadences": 9
+          },
+          {
+            "epoch": 1290.3163830051897,
+            "cadences": 0
+          }
+        ],
+        "vetting": {
+          "snr": 22.4166458,
+          "FAP": 8e-05,
+          "odd_even_mismatch": 0.2711934,
+          "transit_count": 3.0,
+          "distinct_transit_count": 2.0,
+          "empty_transit_count": 1.0,
+          "rp_rs": 0.0376726,
+          "snr_pink_per_transit": [
+            21.0704151,
+            12.8200788,
+            0.0
+          ],
+          "depth_mean_odd": [
+            0.9986152,
+            0.0012559
+          ],
+          "depth_mean_even": [
+            0.9977241,
+            0.0020302
+          ],
+          "transit_depths": [
+            0.9977241,
+            0.9986152,
+            null
+          ],
+          "snr_per_transit": [
+            19.7097366,
+            11.9921878,
+            0.0
+          ]
+        }
+      }
+    ]
+  },
+  "runtime_s": 119.3
+}

@@ -1,0 +1,147 @@
+{
+ "shard": "READY-01-REPILOT32",
+ "seed": "coldworlds-p1-kepler-v1",
+ "query": "select kepid from keplerstellar where st_delivname = 'q1_q17_dr25_stellar' and teff between 4000 and 6500 and logg >= 4.0 and kepmag <= 15 and dataspan >= 1000",
+ "eligible": 65267,
+ "held_out_control_hosts": [
+  3832474,
+  5881813,
+  6541920,
+  7303287,
+  8459663,
+  10027323,
+  10028792,
+  11442793
+ ],
+ "note": "32-star re-pilot for READY-01 (a): the first 28 plain and first 4 injected P1-KEP-01 targets[:500] not in the 96-star pilot or the flipped confirmation set. Same deterministic injection plan as P1-KEP-01.",
+ "targets": [
+  {
+   "mission": "Kepler",
+   "archive_id": 5906690
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 6390261
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5821875
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11175626
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8747047
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4078223
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 2019912
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9775280
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 2834414
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10140662
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4358823
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 1719974
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5871790
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 3953970
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4174643
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7190871
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 9329389
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5288230
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8607443
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4481377
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10384744
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 4916754
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8086589
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8558932
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 10665247
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 11081845
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8674868
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8395626
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 7283087
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5191975
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 8221960
+  },
+  {
+   "mission": "Kepler",
+   "archive_id": 5787977
+  }
+ ]
+}

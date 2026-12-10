@@ -1,0 +1,86 @@
+{
+  "archive_id": 10290403,
+  "transform": "reflect_flattened_flux_about_median",
+  "segments": 14,
+  "periodic": {
+    "cadences": 51732,
+    "settings": {
+      "iterations": 1,
+      "stop_below_sde": 12.0,
+      "period_days": [
+        30,
+        1000
+      ],
+      "n_transits_min": 2,
+      "bin_days": 0.0208333,
+      "wotan": {
+        "method": "biweight",
+        "window_length": 3.0,
+        "break_tolerance": 0.5
+      },
+      "mask_width": "2x duration"
+    },
+    "versions": {
+      "wotan": "2.1.1",
+      "transitleastsquares": "2.3.0",
+      "lightkurve": "2.6.0"
+    },
+    "peaks": [
+      {
+        "iteration": 0,
+        "period_days": 483.157828107361,
+        "epoch": 380.763348103941,
+        "duration_days": 0.16918615157041214,
+        "depth": 0.9945273823505825,
+        "sde": 33.97260236648882,
+        "windows": [
+          {
+            "epoch": 380.763348103941,
+            "cadences": 8
+          },
+          {
+            "epoch": 863.921176211302,
+            "cadences": 8
+          },
+          {
+            "epoch": 1347.079004318663,
+            "cadences": 8
+          }
+        ],
+        "vetting": {
+          "snr": 40.6144391,
+          "FAP": 8e-05,
+          "odd_even_mismatch": 1.4596977,
+          "transit_count": 3.0,
+          "distinct_transit_count": 3.0,
+          "empty_transit_count": 0.0,
+          "rp_rs": 0.066528,
+          "snr_pink_per_transit": [
+            32.3455377,
+            0.9813106,
+            53.2577584
+          ],
+          "depth_mean_odd": [
+            0.9998947,
+            8.58e-05
+          ],
+          "depth_mean_even": [
+            0.9954079,
+            0.002988
+          ],
+          "transit_depths": [
+            0.9965297,
+            0.9998947,
+            0.9942861
+          ],
+          "snr_per_transit": [
+            26.2793594,
+            0.7972727,
+            43.26964
+          ]
+        }
+      }
+    ]
+  },
+  "runtime_s": 84.6
+}

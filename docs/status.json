@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T06:14:59Z",
-  "valid_until": "2026-12-10T07:14:59Z",
+  "observed_at": "2026-12-10T06:50:52Z",
+  "valid_until": "2026-12-10T07:50:52Z",
   "state": "phase_1_readiness",
   "active_agents": 0,
   "metrics": {
@@ -39,10 +39,16 @@
     {
       "title": "Measure how often noise fools the search",
       "state": "active",
-      "detail": "A rule asking for at least three dips that each carry their share of the signal rejected all 66 flipped noise records. Confirming it on 320 fresh flipped records."
+      "detail": "Confirmed on 320 fresh flipped records: 2 passed the new rule, against 310 with the old cutoff (about 0.6% per star)."
     }
   ],
   "results": [
+    {
+      "title": "310 false alarms down to 2",
+      "detail": "On 320 flipped records the filter had never seen, the old cutoff was fooled 310 times and the new rule twice, about 0.6% per star.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/READY-01/consistency.md",
+      "at": "2026-12-10T06:50:52Z"
+    },
     {
       "title": "Noise makes one or two dips. Planets make every dip.",
       "detail": "Asking for at least three dips that each carry their share of the signal rejected all 66 flipped noise records, kept 23 of 26 planted planets, and still found 18 of 20 known planets blind.",
@@ -128,12 +134,12 @@
   "development": {
     "stars_processed": 96,
     "scope": "Kepler readiness pilot only",
-    "negative_control_stars_processed": 66
+    "negative_control_stars_processed": 386
   },
   "phase1_step": "P1-READY",
   "now": {
-    "title": "Checking a new noise filter on 320 stars it has never seen.",
-    "detail": "Real planets dim their star at every pass, while noise usually rests on one or two events. A rule that asks for at least three dips that each carry their share rejected all 66 flipped noise records and still found 18 of 20 known planets in the blind test. We're now confirming it on 320 fresh flipped records before we use it on new stars.",
+    "title": "Timing the improved search on 32 stars.",
+    "detail": "The new noise filter held up on 320 fresh flipped records: the old cutoff was fooled 310 times, the new rule twice. We're now measuring how fast the improved search runs before planning the 500-star calibration set.",
     "started": "2026-12-10"
   },
   "bench": {
