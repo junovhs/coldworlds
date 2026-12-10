@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T06:06:39Z",
-  "valid_until": "2026-12-10T07:06:39Z",
+  "observed_at": "2026-12-10T06:14:59Z",
+  "valid_until": "2026-12-10T07:14:59Z",
   "state": "phase_1_readiness",
   "active_agents": 0,
   "metrics": {
@@ -29,7 +29,7 @@
     {
       "title": "Blind test on 20 known planets",
       "state": "complete",
-      "detail": "18/20 recovered on the second scored attempt (14 full orbits, 4 by dip tests). Settings locked for Phase 1. Misses: a circumbinary planet and a 3.2-Earth-radius planet."
+      "detail": "18/20 recovered, now with the stricter noise filter (attempt 4 of 4 looks, one void). 14 full orbits, 4 by dip tests. Misses: a circumbinary planet and a 3.2-Earth-radius planet."
     },
     {
       "title": "Phase 1 rewritten: fewer stars, better-chosen ones",
@@ -39,10 +39,16 @@
     {
       "title": "Measure how often noise fools the search",
       "state": "active",
-      "detail": "Completed the 96-star readiness pilot. Testing the cutoff on brightness records with dips flipped into bumps."
+      "detail": "A rule asking for at least three dips that each carry their share of the signal rejected all 66 flipped noise records. Confirming it on 320 fresh flipped records."
     }
   ],
   "results": [
+    {
+      "title": "Noise makes one or two dips. Planets make every dip.",
+      "detail": "Asking for at least three dips that each carry their share of the signal rejected all 66 flipped noise records, kept 23 of 26 planted planets, and still found 18 of 20 known planets blind.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/READY-01/consistency.md",
+      "at": "2026-12-10T06:14:59Z"
+    },
     {
       "title": "The old alarm still goes off after we flip the dips",
       "detail": "62 of 66 flipped records crossed the old cutoff. This is a stress test, not a survey false-alarm rate.",
@@ -74,7 +80,7 @@
       "at": "2026-12-10T01:31:00Z"
     },
     {
-      "title": "Why two glimpses don\u2019t settle an orbit",
+      "title": "Why two glimpses don’t settle an orbit",
       "detail": "Both search methods ran together on 35,850 measurements from one TESS star. Only two of the six predicted dips had nearby observations. This was a development test, not a benchmark recovery. See the chart, methods and receipts.",
       "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/PIPE-01/tess-combined-public.md",
       "at": "2026-12-10T00:00:00Z"
@@ -87,6 +93,11 @@
     }
   ],
   "plots": [
+    {
+      "title": "Noise makes one or two dips. Planets make every dip.",
+      "src": "plots/ready01-consistency.png",
+      "caption": "Red crosses are flipped records (pure noise); blue dots are planted planets. The shaded area is the new rule: no noise falls inside it."
+    },
     {
       "title": "The old alarm still goes off after we flip the dips",
       "src": "plots/ready01-flipped-pilot-audit.png",
@@ -121,13 +132,13 @@
   },
   "phase1_step": "P1-READY",
   "now": {
-    "title": "Checking whether the same dip repeats",
-    "detail": "Even after dips were flipped into bumps, 62 of 66 records still triggered the old alarm. We're testing whether asking for several convincing dips helps tell planets apart from misleading patterns.",
+    "title": "Checking a new noise filter on 320 stars it has never seen.",
+    "detail": "Real planets dim their star at every pass, while noise usually rests on one or two events. A rule that asks for at least three dips that each carry their share rejected all 66 flipped noise records and still found 18 of 20 known planets in the blind test. We're now confirming it on 320 fresh flipped records before we use it on new stars.",
     "started": "2026-12-10"
   },
   "bench": {
-    "score": "reports/P1-CTRL-01/score-attempt-2.json",
-    "attempts": 2,
+    "score": "reports/P1-CTRL-01/score-attempt-4.json",
+    "attempts": 4,
     "scored": "2026-12-10"
   },
   "gate": {
