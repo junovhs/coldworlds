@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-10T02:02:47Z — First Kepler survey checkpoint
+- Verified 34 of 2,500 completed star searches (0 with planted signals) from matching success logs and per-star receipts. P1-KEP-01 remains running; no recovery or false-alarm rate is claimed. [Coverage chart and receipt](docs/reports/P1-KEP-01/first-shard-progress.md).
+
 ## 2026-12-10 — Blind control bench: 18/20 recovered (captain review)
 - P1-CTRL-01 is done. The ID-only search on 16 hosts was sealed and then scored: attempt 1 got 17/20, attempt 2 got 18/20 (90%) after raising the TLS pass limit for crowded multi-planet systems. Misses: TOI-1338 b (circumbinary) and Kepler-1593 b (3.2 R⊕). See [report](docs/reports/P1-CTRL-01/index.md) and [attempt log](docs/reports/P1-CTRL-01/attempts.md).
 - The search code (previously untracked in the PIPE-01 worktree) is now on main. Kepler shard lists are built (4 × 2,500 stars from 65,267 eligible DR25 dwarfs, with the controls held out). P1-KEP-01 has started with 5% injected planets. Settings are locked for Phase 1.

@@ -1,0 +1,251 @@
+{
+  "shard": "P1-KEP-01",
+  "inspected_at": "2026-12-10T02:02:47Z",
+  "run_code": "a4f3263a58138da2d4a8fa7189b586f558efe6b0",
+  "shard_list_sha256": "ab819ea2c6557b4abe9d521e8db493bd9cfac9e75d5f3e77a886ec32e8232e6c",
+  "status": "partial_not_sealed",
+  "stars_processed": 34,
+  "stars_total": 2500,
+  "injected_hosts": 0,
+  "failed_targets": [],
+  "rows": [
+    {
+      "kic": 4813563,
+      "receipt_sha256": "8aeab2378f4775fdd4fa666da3076730d57276c3761bfd25e103ffd9bc3e7f04",
+      "usable_cadences": 50173,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 5685194,
+      "receipt_sha256": "0e5b985398a4c7114f1ad060b1d406813ddc6b39a553570b09fce441135497bc",
+      "usable_cadences": 50173,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 5079371,
+      "receipt_sha256": "54d4a6ff8c2796e56e11817b879b29bdc3da5a7583306ed46f8ea00709c9e1e1",
+      "usable_cadences": 50642,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 10718791,
+      "receipt_sha256": "c5bc6cfe89cda4bf0a3b7c6dd4035be181191124b7e81bcd40da40e2bda89aa7",
+      "usable_cadences": 51502,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 11046434,
+      "receipt_sha256": "fe6079998d1c9a87805f8ef4d0ac2cd0dd31bee603aa7edc011b3b35dbadea0d",
+      "usable_cadences": 51733,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 11100527,
+      "receipt_sha256": "0dee1db613ee1c843d87b78afc5a4762445cfe056415c520181821b2e24be1b0",
+      "usable_cadences": 51733,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 3863928,
+      "receipt_sha256": "d5c8a73aa728c7ccaf9a825be8298f5a3bdb30be8849597a7a7695275492524c",
+      "usable_cadences": 51817,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 3097891,
+      "receipt_sha256": "4994dd0a77e67a2f312a3d9f70312159d2a71f2e4352e77c33acfa7993aaa0ae",
+      "usable_cadences": 54966,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 10071059,
+      "receipt_sha256": "efc0cbfacc87e68346b936be6dd1fb3b2624e376be5cb6c1e78bc5258cd3134d",
+      "usable_cadences": 64791,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 9449447,
+      "receipt_sha256": "8b8b780d4d0c36cb9a359ef44de4dead249e69e5fc841106aac71708724a5c92",
+      "usable_cadences": 64792,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 9028487,
+      "receipt_sha256": "ca0a1aab59cfa5c4f8fba9488b670400cfef055d02ae137889d85d3030a59f51",
+      "usable_cadences": 64793,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 9716176,
+      "receipt_sha256": "e4b7683e0e89ffa352c93b5247c67d3454a27976c763b0c826e0b12f1449500b",
+      "usable_cadences": 64793,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 5353395,
+      "receipt_sha256": "46fad4c68c6634980cc9548442d289f7d1f6b56a7e45347ede4ebdbc56db7450",
+      "usable_cadences": 64794,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 6665116,
+      "receipt_sha256": "1d493d68714989e16e3c170f9e93c903e9715a6ba5443a686ea7b1255a1c11a9",
+      "usable_cadences": 64794,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 8753961,
+      "receipt_sha256": "11002064b790ea08064dfbceba5051d6c80c450deba5101de961db6246e9d24f",
+      "usable_cadences": 64794,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 12734905,
+      "receipt_sha256": "f412d21ddd24274ba534132a4820b43dced2d302f2c22d800e31f36a05c9313b",
+      "usable_cadences": 64795,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 7387045,
+      "receipt_sha256": "0587f1ffa4ece96f3f32879fe7468bf2f839650fe9c66d333c02875c55d6af3f",
+      "usable_cadences": 64796,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 7629033,
+      "receipt_sha256": "1dd931174ebaadb911601c6a67eb46878bc96aba7be0e10130e662cf2e4820cb",
+      "usable_cadences": 64796,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 7698301,
+      "receipt_sha256": "47eeff9286d3f9dd06ff8696f816cd0b3d72c5da66d064a743fb170b8e066670",
+      "usable_cadences": 64796,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 5893398,
+      "receipt_sha256": "3c01c49f0a865dad41cb078a47b7d5de6e1069a2c1c57ffacb9ccc2520a610c4",
+      "usable_cadences": 64797,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 8974977,
+      "receipt_sha256": "5f4f47ec67172e63b8570e6bfc1ac9ac36c9e22d7eff363332da163487cec352",
+      "usable_cadences": 64797,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 9489186,
+      "receipt_sha256": "063c9ce148c97b9476a9a625408604f02e7bc6ec121f966e80de3bdec9215487",
+      "usable_cadences": 64797,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 9892560,
+      "receipt_sha256": "fcc619f0cd67d136ae6bb5fd2e17d01e268f2058494682f770d8af141e0037f0",
+      "usable_cadences": 64797,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 3838956,
+      "receipt_sha256": "88267835a89ff66e215fc8d96924f78dbcd388ce8d7a45a16586da0a70b10619",
+      "usable_cadences": 64799,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 7420600,
+      "receipt_sha256": "2c9e0fdd54d125a077552bdebc22800e88445f3c8a5c98632bd841431e38ceb3",
+      "usable_cadences": 65261,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 10054396,
+      "receipt_sha256": "d9ddb4635403c1fbdd04fb715f3c86da175f5d6c7a21392e92851f4add9bb06e",
+      "usable_cadences": 65261,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 8565716,
+      "receipt_sha256": "0d6a3549da1c43ba078b20e82a37294a66de080def349a62942b10dfb661d9f9",
+      "usable_cadences": 65262,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 3337693,
+      "receipt_sha256": "6c6f35c7b4386d53f7ee759ec8ba27e8244e074efbfec586e030c82dbcc15696",
+      "usable_cadences": 65263,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 7679090,
+      "receipt_sha256": "5997c34ba1d4504265714aa00bc2f165183e42d28338e505a0e7a079bd002099",
+      "usable_cadences": 65263,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 8235260,
+      "receipt_sha256": "f258e28513922005dbff0c68cd9ec499e461429b6399cf63df2175f2fad56669",
+      "usable_cadences": 65263,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 7906892,
+      "receipt_sha256": "733eed1efe9e672a3d50e8395f2cf6405c570bc633d6c3aa4342ca165e224703",
+      "usable_cadences": 65265,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 4859338,
+      "receipt_sha256": "57119106f8a8ad0bf0014cd176b1bed7458a58ca426c8e777aaa4c8f7fa7bbd6",
+      "usable_cadences": 65266,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 5952853,
+      "receipt_sha256": "ee34b274ba8ebd58fec9741bde97f26e9599fd57e55808c6b136617e70904877",
+      "usable_cadences": 65266,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    },
+    {
+      "kic": 9550035,
+      "receipt_sha256": "196993a5bcd774019efecb3048e0e393438209c9478790f726df216aec261287",
+      "usable_cadences": 65266,
+      "injected": false,
+      "segments_with_dip_errors": 0
+    }
+  ]
+}
