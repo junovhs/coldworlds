@@ -54,7 +54,7 @@ Every 60 minutes, execute these 6 steps in order:
 The original "10,000 Kepler stars + 5 TESS sectors" plan is retired ([why](docs/reports/STRATEGY-01/yield-review.md)). Steps, in order:
 
 1. **P1-READY: fix the instrument (tier A tasks, no long runs).**
-   - (a) One thread per worker: verify a 16-worker pilot keeps load ≤ the core count, and measure per-star time again.
+   - (a) One thread per worker: verify a 16-worker pilot keeps load ≤ the core count, and measure per-star time again. This is a secondary fix (about 20%). Most per-star time comes from extra TLS passes driven by the uncalibrated threshold (step b).
    - (b) Calibrate the TLS SDE threshold on real data: the pilot's plain stars plus time-inverted light curves of the calibration stars (inversion keeps the noise but turns real dips into bumps). Choose the threshold for a false-alarm rate of ≤1% of stars per pass.
    - (c) Rescore the bench with the new threshold as attempt 3. Expect 18/20 to hold, since the weakest periodic match had SDE 14.8.
 2. **P1-CAL: 500 Kepler calibration stars** (the 96 pilot stars plus the next 404 stars of `shards/P1-KEP-01.json`, 5% injected; list to be frozen as `shards/P1-CAL.json`). Publish completeness (injection recovery against depth and period) and false-alarm curves.
