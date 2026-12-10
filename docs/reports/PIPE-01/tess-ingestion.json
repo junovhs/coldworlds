@@ -1,0 +1,27 @@
+{
+  "tic": 309792357,
+  "tess_sectors": [
+    {
+      "sector": 1,
+      "key": "tess/public/tid/s0001/0000/0003/0979/2357/tess2018206045859-s0001-0000000309792357-0120-s_lc.fits",
+      "cadences": 16705,
+      "start_btjd": 1325.2954633076786,
+      "end_btjd": 1353.17638392948
+    },
+    {
+      "sector": 4,
+      "key": "tess/public/tid/s0004/0000/0003/0979/2357/tess2018292075959-s0004-0000000309792357-0124-s_lc.fits",
+      "cadences": 14691,
+      "start_btjd": 1410.9033603795356,
+      "end_btjd": 1436.4256526227523
+    },
+    {
+      "sector": 5,
+      "key": "tess/public/tid/s0005/0000/0003/0979/2357/tess2018319095959-s0005-0000000309792357-0125-s_lc.fits",
+      "cadences": 16999,
+      "start_btjd": 1438.2492583232247,
+      "end_btjd": 1463.6547172514556
+    }
+  ],
+  "kepler_regression_cadences": 469
+}

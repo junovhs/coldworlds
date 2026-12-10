@@ -1,0 +1,121 @@
+{
+  "benchmark_sha256": "f8d4d0d92e675c0d2aeccc907587cbdc01d774dfd3e589853631775d3713ffd0",
+  "targets": [
+    {
+      "mission": "Kepler",
+      "archive_id": 3832474,
+      "control_rows": [
+        3
+      ]
+    },
+    {
+      "mission": "Kepler",
+      "archive_id": 5881813,
+      "control_rows": [
+        8
+      ]
+    },
+    {
+      "mission": "Kepler",
+      "archive_id": 6541920,
+      "control_rows": [
+        6
+      ]
+    },
+    {
+      "mission": "Kepler",
+      "archive_id": 7303287,
+      "control_rows": [
+        4
+      ]
+    },
+    {
+      "mission": "Kepler",
+      "archive_id": 8459663,
+      "control_rows": [
+        2
+      ]
+    },
+    {
+      "mission": "Kepler",
+      "archive_id": 10027323,
+      "control_rows": [
+        9
+      ]
+    },
+    {
+      "mission": "Kepler",
+      "archive_id": 10028792,
+      "control_rows": [
+        1,
+        7
+      ]
+    },
+    {
+      "mission": "Kepler",
+      "archive_id": 11442793,
+      "control_rows": [
+        0,
+        5
+      ]
+    },
+    {
+      "mission": "TESS",
+      "archive_id": 75878355,
+      "control_rows": [
+        13
+      ]
+    },
+    {
+      "mission": "TESS",
+      "archive_id": 157698565,
+      "control_rows": [
+        16
+      ]
+    },
+    {
+      "mission": "TESS",
+      "archive_id": 232608943,
+      "control_rows": [
+        11,
+        15
+      ]
+    },
+    {
+      "mission": "TESS",
+      "archive_id": 260128333,
+      "control_rows": [
+        14
+      ]
+    },
+    {
+      "mission": "TESS",
+      "archive_id": 306263608,
+      "control_rows": [
+        19
+      ]
+    },
+    {
+      "mission": "TESS",
+      "archive_id": 309792357,
+      "control_rows": [
+        12
+      ]
+    },
+    {
+      "mission": "TESS",
+      "archive_id": 350618622,
+      "control_rows": [
+        10,
+        18
+      ]
+    },
+    {
+      "mission": "TESS",
+      "archive_id": 453147896,
+      "control_rows": [
+        17
+      ]
+    }
+  ]
+}

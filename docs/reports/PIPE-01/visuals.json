@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Three TESS observing spans for TIC 309792357",
+    "caption": "Each bar connects the first and last quality-filtered cadence in one sector; gaps within sectors are not shown.",
+    "type": "observation",
+    "src": "docs/reports/PIPE-01/tess-sector-spans.png",
+    "source": "docs/reports/PIPE-01/tess-ingestion.json",
+    "report": "docs/reports/PIPE-01/tess-ingestion.md"
+  },
+  {
+    "title": "Where the telescope was watching",
+    "caption": "A trial model predicts several dips. Crosses mark predictions with no usable measurement near the midpoint. This is not a planet recovery.",
+    "type": "analysis",
+    "src": "docs/reports/PIPE-01/tess-periodic-window.png",
+    "source": "docs/reports/PIPE-01/tess-periodic-smoke.json",
+    "report": "docs/reports/PIPE-01/tess-periodic-smoke.md"
+  }
+]

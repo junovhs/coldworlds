@@ -1,9 +1,9 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-09T05:18:00Z",
-  "valid_until": "2026-12-10T05:18:00Z",
-  "state": "phase_0_ready",
+  "observed_at": "2026-12-10T00:00:00Z",
+  "valid_until": "2026-12-11T00:00:00Z",
+  "state": "phase_1_development",
   "active_agents": 0,
   "metrics": {
     "stars_processed": 0,
@@ -26,17 +26,34 @@
       "detail": "Initialized repo, hourly Dot runbook, live Gaia DR4 TAP client, frozen 20-star long-period control bench, and AWS Open Data S3 streaming verifier."
     },
     {
-      "title": "Phase 1: Week-1 Proof of Concept (10k Kepler + 5 TESS sectors)",
-      "state": "queued",
-      "detail": "Ready for the hourly Dot to dispatch P1-CTRL-01. Hard gate: >=90% control recovery, calibrated injection-recovery curve, >=10 vetted candidates with predicted next-transit dates."
+      "title": "Preparing the blind test on 20 known planets",
+      "state": "active",
+      "detail": "Matched all 20 planets to telescope records. Both search methods have run together on one TESS star. Next: finish pairing isolated dips and run the full test on Homebox. No score yet."
     }
   ],
   "results": [
+    {
+      "title": "Why two glimpses don\u2019t settle an orbit",
+      "detail": "Both search methods ran together on 35,850 measurements from one TESS star. Only two of the six predicted dips had nearby observations. This was a development test, not a benchmark recovery. See the chart, methods and receipts.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/PIPE-01/tess-combined-public.md",
+      "at": "2026-12-10T00:00:00Z"
+    },
     {
       "title": "Phase 0 initialized: live Gaia DR4 + 20-planet frozen control bench",
       "detail": "Verified 120 live gaiadr4.* TAP tables, NASA Exoplanet Archive (6,476 planets), <1s AWS Open Data S3 streaming for Kepler & TESS, and froze 20 known long-period cold-planet controls (20/20 Gaia DR4 matched).",
       "href": "https://github.com/junovhs/coldworlds/blob/main/controls/benchmark_v1.json",
       "at": "2026-12-09T05:21:00Z"
+    }
+  ],
+  "development": {
+    "stars_processed": 1,
+    "method": "complete two-pass TESS development run, not benchmark or survey count"
+  },
+  "plots": [
+    {
+      "title": "Two chances to check a repeating signal",
+      "src": "plots/pipe01-tess-observing-gaps.png",
+      "caption": "The practice search predicted six dips, but TESS had usable measurements near only two. That does not verify an orbit."
     }
   ]
 }

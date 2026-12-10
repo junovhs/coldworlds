@@ -1,0 +1,44 @@
+{
+  "kic": 8873090,
+  "objects": [
+    "kepler/public/lightcurves/0088/008873090/kplr008873090-2009131105131_llc.fits",
+    "kepler/public/lightcurves/0088/008873090/kplr008873090-2009166043257_llc.fits",
+    "kepler/public/lightcurves/0088/008873090/kplr008873090-2009259160929_llc.fits",
+    "kepler/public/lightcurves/0088/008873090/kplr008873090-2009350155506_llc.fits",
+    "kepler/public/lightcurves/0088/008873090/kplr008873090-2010078095331_llc.fits",
+    "kepler/public/lightcurves/0088/008873090/kplr008873090-2010174085026_llc.fits",
+    "kepler/public/lightcurves/0088/008873090/kplr008873090-2010265121752_llc.fits",
+    "kepler/public/lightcurves/0088/008873090/kplr008873090-2010355172524_llc.fits",
+    "kepler/public/lightcurves/0088/008873090/kplr008873090-2011073133259_llc.fits",
+    "kepler/public/lightcurves/0088/008873090/kplr008873090-2011177032512_llc.fits",
+    "kepler/public/lightcurves/0088/008873090/kplr008873090-2011271113734_llc.fits",
+    "kepler/public/lightcurves/0088/008873090/kplr008873090-2012004120508_llc.fits",
+    "kepler/public/lightcurves/0088/008873090/kplr008873090-2012088054726_llc.fits",
+    "kepler/public/lightcurves/0088/008873090/kplr008873090-2012179063303_llc.fits",
+    "kepler/public/lightcurves/0088/008873090/kplr008873090-2012277125453_llc.fits",
+    "kepler/public/lightcurves/0088/008873090/kplr008873090-2013011073258_llc.fits",
+    "kepler/public/lightcurves/0088/008873090/kplr008873090-2013098041711_llc.fits",
+    "kepler/public/lightcurves/0088/008873090/kplr008873090-2013131215648_llc.fits"
+  ],
+  "cadences": 65261,
+  "settings": {
+    "window_days": 3.0,
+    "gap_days": 0.5,
+    "period_days": [
+      30,
+      700
+    ],
+    "min_transits": 2
+  },
+  "versions": {
+    "lightkurve": "2.6.0",
+    "wotan": "2.1.1",
+    "transitleastsquares": "2.3.0"
+  },
+  "best_peak": {
+    "period_days": 558.4272406500083,
+    "epoch_bkjd": 442.5377459862986,
+    "duration_days": 0.1752708887023293,
+    "sde": 16.248305488971635
+  }
+}
