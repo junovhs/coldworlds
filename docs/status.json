@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T13:01:08Z",
+  "observed_at": "2026-12-10T14:05:37Z",
   "valid_until": "2026-12-10T14:01:08Z",
   "state": "phase_1_readiness",
   "active_agents": 0,
@@ -48,14 +48,20 @@
     },
     {
       "title": "Narrowing down the Kepler signals",
-      "detail": "We checked what Kepler previously flagged on the same 14 stars. Its archive listed 16 events, but none had the same repeating interval as the signals we\u2019re checking. That doesn\u2019t mean the remaining patterns are planets.",
+      "detail": "We checked what Kepler previously flagged on the same 14 stars. Its archive listed 16 events, but none had the same repeating interval as the signals we’re checking. That doesn’t mean the remaining patterns are planets.",
       "state": "active"
     }
   ],
   "results": [
     {
-      "title": "The halfway dip didn\u2019t repeat consistently",
-      "detail": "We checked the same star one orbit at a time. It got dimmer halfway through two cycles, but slightly brighter in the third. That\u2019s why the dip we saw in the combined record isn\u2019t enough to call this an eclipse.",
+      "title": "Kepler’s images show why it’s hard to pin down these dips",
+      "detail": "We compared pictures during four possible events with pictures taken just before and after. The two halfway dips showed light loss in the brightest pixel, but the picture was changing outside the dips too. We can’t yet tell which star the signal came from.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-vetting/pixel-differences/index.md",
+      "at": "2026-12-10T14:05:37Z"
+    },
+    {
+      "title": "The halfway dip didn’t repeat consistently",
+      "detail": "We checked the same star one orbit at a time. It got dimmer halfway through two cycles, but slightly brighter in the third. That’s why the dip we saw in the combined record isn’t enough to call this an eclipse.",
       "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-vetting/individual-dips/index.md",
       "at": "2026-12-10T13:01:08Z"
     },
@@ -66,14 +72,14 @@
       "at": "2026-12-10T12:02:38Z"
     },
     {
-      "title": "The 46 patterns don\u2019t match Kepler\u2019s archived events",
-      "detail": "We checked what Kepler previously flagged on the same 14 stars. Its archive listed 16 events, but none had the same repeating interval as the signals we\u2019re checking. That doesn\u2019t mean the remaining patterns are planets.",
+      "title": "The 46 patterns don’t match Kepler’s archived events",
+      "detail": "We checked what Kepler previously flagged on the same 14 stars. Its archive listed 16 events, but none had the same repeating interval as the signals we’re checking. That doesn’t mean the remaining patterns are planets.",
       "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-vetting/archive-history/index.md",
       "at": "2026-12-10T12:01:41Z"
     },
     {
       "title": "The first check leaves 14 stars to examine",
-      "detail": "We compared the possible repeating dips on 32 stars with known signals and the spacecraft\u2019s own repeating patterns. 18 stars had nothing left after that first check. The other 14 still need vetting.",
+      "detail": "We compared the possible repeating dips on 32 stars with known signals and the spacecraft’s own repeating patterns. 18 stars had nothing left after that first check. The other 14 still need vetting.",
       "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-vetting/index.md",
       "at": "2026-12-10T11:01:44Z"
     },
@@ -84,14 +90,14 @@
       "at": "2026-12-10T10:11:42Z"
     },
     {
-      "title": "The years Kepler wasn\u2019t looking",
-      "detail": "We\u2019ve checked 479 of 500 brightness records. A new side-by-side chart shows why a record spanning years can still miss most chances to see a planet cross its star.",
+      "title": "The years Kepler wasn’t looking",
+      "detail": "We’ve checked 479 of 500 brightness records. A new side-by-side chart shows why a record spanning years can still miss most chances to see a planet cross its star.",
       "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-checkpoints/1000-coverage-gaps.md",
       "at": "2026-12-10T10:02:50Z"
     },
     {
-      "title": "Years apart doesn\u2019t mean years of coverage",
-      "detail": "We checked 309 of the 500 star records. One practice planet is in a record with only four observing quarters, half the minimum. We\u2019ll show how that gap affects the final score.",
+      "title": "Years apart doesn’t mean years of coverage",
+      "detail": "We checked 309 of the 500 star records. One practice planet is in a record with only four observing quarters, half the minimum. We’ll show how that gap affects the final score.",
       "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-checkpoints/0900-quarter-audit.md",
       "at": "2026-12-10T08:58:54Z"
     },
@@ -150,7 +156,7 @@
       "at": "2026-12-10T01:31:00Z"
     },
     {
-      "title": "Why two glimpses don\u2019t settle an orbit",
+      "title": "Why two glimpses don’t settle an orbit",
       "detail": "Both search methods ran together on 35,850 measurements from one TESS star. Only two of the six predicted dips had nearby observations. This was a development test, not a benchmark recovery. See the chart, methods and receipts.",
       "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/PIPE-01/tess-combined-public.md",
       "at": "2026-12-10T00:00:00Z"
@@ -164,7 +170,12 @@
   ],
   "plots": [
     {
-      "title": "The halfway dip didn\u2019t repeat consistently",
+      "title": "Where did the light change?",
+      "src": "plots/p1-cal-pixel-differences.png",
+      "caption": "Four Kepler image comparisons show changes during a possible event alongside changes outside it. No source is confirmed."
+    },
+    {
+      "title": "The halfway dip didn’t repeat consistently",
       "src": "plots/p1-cal-individual-dips.png",
       "caption": "Primary and halfway depths shown separately by date. One primary window lacked enough data to measure; no signal passed full vetting."
     },
@@ -174,7 +185,7 @@
       "caption": "Halfway dip depth for four signals. One has a measurable dip in the stacked record. None has passed full vetting."
     },
     {
-      "title": "The 46 patterns don\u2019t match Kepler\u2019s archived events",
+      "title": "The 46 patterns don’t match Kepler’s archived events",
       "src": "plots/p1-cal-archive-history.png",
       "caption": "Each row is one Kepler star. Crosses are previously listed periods; dots are unvetted search peaks. The audit found no direct matches."
     },
@@ -194,12 +205,12 @@
       "caption": "First-pass noise check on 320 independent records; not a false-alarm estimate for the full search."
     },
     {
-      "title": "The years Kepler wasn\u2019t looking",
+      "title": "The years Kepler wasn’t looking",
       "src": "plots/p1-cal-1000-gaps.png",
       "caption": "Usable brightness measurements for two Kepler stars. The lower record has four observing quarters; the upper record has all eighteen. Blank intervals can hide planetary transits."
     },
     {
-      "title": "Years apart doesn\u2019t mean years of coverage",
+      "title": "Years apart doesn’t mean years of coverage",
       "src": "plots/p1-cal-0900-quarters.png",
       "caption": "Distinct Kepler observing quarters with usable data. One record falls below eight quarters and contains a practice planet. This chart measures coverage, not recovered planets."
     },
@@ -247,8 +258,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "The halfway dip didn\u2019t repeat consistently",
-    "detail": "We checked the same star one orbit at a time. It got dimmer halfway through two cycles, but slightly brighter in the third. That\u2019s why the dip we saw in the combined record isn\u2019t enough to call this an eclipse.",
+    "title": "Kepler’s images show why it’s hard to pin down these dips",
+    "detail": "We compared pictures during four possible events with pictures taken just before and after. The two halfway dips showed light loss in the brightest pixel, but the picture was changing outside the dips too. We can’t yet tell which star the signal came from.",
     "started": "2026-12-10"
   },
   "bench": {
@@ -278,6 +289,7 @@
     "archive_period_matches": 0,
     "additional_fixed_ephemeris_profiles": 4,
     "individual_event_windows_checked": 6,
-    "pixel_windows_measured": 4
+    "pixel_windows_measured": 4,
+    "pixel_difference_windows": 4
   }
 }

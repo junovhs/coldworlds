@@ -144,6 +144,13 @@
           "pixel_windows_measured": 4,
           "receipt_sha256": "984e34e57a73a42fa1d3cc473ba4f3faf8ede229497bc37901d180de6c87a40a",
           "report": "docs/reports/P1-CAL-vetting/individual-dips/index.md"
+        },
+        "pixel_differences": {
+          "kic": 4358823,
+          "windows_with_both_references": 4,
+          "localization_calibrated": false,
+          "receipt_sha256": "704fe9d15fea041c2844a20a95ac674014b9e80105ec8983873b7aa9cd35c75b",
+          "report": "docs/reports/P1-CAL-vetting/pixel-differences/index.md"
         }
       }
     },
@@ -175,7 +182,7 @@
     "receipt_sha256": "9c447cc8acf9880a1fe05cf914bc0e9e808c6b0f36636e51d445af59f51d167b",
     "scope": "Kepler readiness pilot only; no production shard or discovery credit"
   },
-  "plan": "AGENTS.md \u00a73; readiness gates docs/runs/README.md",
+  "plan": "AGENTS.md §3; readiness gates docs/runs/README.md",
   "negative_control_checkpoint": {
     "at": "2026-12-10T06:06:39Z",
     "stars_processed": 66,

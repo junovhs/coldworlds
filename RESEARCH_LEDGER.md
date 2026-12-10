@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-10T14:05:37Z — Kepler’s images show why it’s hard to pin down these dips
+- Compared four Kepler event images with neighboring observations. Brightness also changed outside the dips; no source identified. [Images and receipts](docs/reports/P1-CAL-vetting/pixel-differences/index.md).
+
 ## 2026-12-10T13:01:08Z — The halfway dip didn’t repeat consistently
 - Checked 6 windows on one Kepler star. Two halfway windows dimmed; the third brightened. Pixel diagnostics covered 4/6 windows but did not locate the source. [Chart and receipts](docs/reports/P1-CAL-vetting/individual-dips/index.md).
 
