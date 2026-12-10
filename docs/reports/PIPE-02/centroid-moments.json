@@ -1,0 +1,1010 @@
+[
+  {
+    "kic": 4813563,
+    "iteration": 0,
+    "period_days": 36.515175517767524,
+    "receipt_sha256": "80e6891f865a176cf19880a3b4ae4f79c8f77eed406603ced95d8e74cefce667",
+    "expected_covered_epochs": [
+      151.3040517904476,
+      187.81922730821512,
+      224.33440282598264,
+      260.8495783437502,
+      297.36475386151767,
+      333.8799293792852,
+      370.39510489705276,
+      406.91028041482025,
+      552.9709824858903,
+      589.4861580036579,
+      626.0013335214254,
+      662.5165090391929,
+      699.0316845569605,
+      735.546860074728,
+      772.0620355924955,
+      918.1227376635657,
+      954.6379131813331,
+      991.1530886991006,
+      1027.6682642168682,
+      1064.1834397346356,
+      1100.6986152524032,
+      1137.2137907701708,
+      1173.7289662879384,
+      1283.2744928412408,
+      1319.7896683590084,
+      1356.304843876776,
+      1392.8200193945434,
+      1429.335194912311,
+      1465.8503704300786,
+      1502.365545947846,
+      1538.8807214656135
+    ],
+    "lightkurve": "2.6.0",
+    "observations": [
+      {
+        "epoch_bkjd": 151.3040517904476,
+        "quarter": 1,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2009166043257_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 8,
+          "before": 7,
+          "after": 7
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 531.7055877405717,
+          "comparison_pixel": 531.7055686088407,
+          "shift_pixel": 1.9131730937260727e-05,
+          "comparison_scatter_pixel": 0.0008081274819830877
+        },
+        "row": {
+          "inside_pixel": 40.78445200683523,
+          "comparison_pixel": 40.78425427854285,
+          "shift_pixel": 0.0001977282923775192,
+          "comparison_scatter_pixel": 0.0013761583039491175
+        }
+      },
+      {
+        "epoch_bkjd": 187.81922730821512,
+        "quarter": 2,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2009259160929_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 8,
+          "before": 7,
+          "after": 6
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 531.3510453363228,
+          "comparison_pixel": 531.350881350152,
+          "shift_pixel": 0.00016398617083268618,
+          "comparison_scatter_pixel": 0.00012804447103746013
+        },
+        "row": {
+          "inside_pixel": 45.7766326709518,
+          "comparison_pixel": 45.77731571644523,
+          "shift_pixel": -0.0006830454934316776,
+          "comparison_scatter_pixel": 0.0009199692283874533
+        }
+      },
+      {
+        "epoch_bkjd": 224.33440282598264,
+        "quarter": 2,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2009259160929_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 8,
+          "before": 7,
+          "after": 7
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 531.3718653011264,
+          "comparison_pixel": 531.3721888938658,
+          "shift_pixel": -0.0003235927393916427,
+          "comparison_scatter_pixel": 0.0004454295444858773
+        },
+        "row": {
+          "inside_pixel": 45.62779818253689,
+          "comparison_pixel": 45.62798607661584,
+          "shift_pixel": -0.00018789407894814758,
+          "comparison_scatter_pixel": 0.002318395956575168
+        }
+      },
+      {
+        "epoch_bkjd": 260.8495783437502,
+        "quarter": 3,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2009350155506_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 8,
+          "before": 8,
+          "after": 7
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 535.1407223791624,
+          "comparison_pixel": 535.1406475915686,
+          "shift_pixel": 7.478759380319389e-05,
+          "comparison_scatter_pixel": 0.0005657091165122361
+        },
+        "row": {
+          "inside_pixel": 45.80541266192708,
+          "comparison_pixel": 45.805497596138736,
+          "shift_pixel": -8.493421165667314e-05,
+          "comparison_scatter_pixel": 0.00018559380241028566
+        }
+      },
+      {
+        "epoch_bkjd": 297.36475386151767,
+        "quarter": 3,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2009350155506_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 8,
+          "before": 8,
+          "after": 7
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 535.1354471620391,
+          "comparison_pixel": 535.135517619452,
+          "shift_pixel": -7.045741290312435e-05,
+          "comparison_scatter_pixel": 0.0001488589460824917
+        },
+        "row": {
+          "inside_pixel": 45.79499277496029,
+          "comparison_pixel": 45.794669401793264,
+          "shift_pixel": 0.00032337316702779617,
+          "comparison_scatter_pixel": 0.0004774738917315844
+        }
+      },
+      {
+        "epoch_bkjd": 333.8799293792852,
+        "quarter": 3,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2009350155506_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 7,
+          "before": 8,
+          "after": 7
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 535.1215914221875,
+          "comparison_pixel": 535.1216045538404,
+          "shift_pixel": -1.3131652849551756e-05,
+          "comparison_scatter_pixel": 0.00012066174140604485
+        },
+        "row": {
+          "inside_pixel": 45.866966870546975,
+          "comparison_pixel": 45.86684886288994,
+          "shift_pixel": 0.00011800765703640081,
+          "comparison_scatter_pixel": 0.0006571255083820962
+        }
+      },
+      {
+        "epoch_bkjd": 370.39510489705276,
+        "quarter": 4,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2010078095331_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 7,
+          "before": 8,
+          "after": 7
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 535.5420819046601,
+          "comparison_pixel": 535.5421046940004,
+          "shift_pixel": -2.2789340277995507e-05,
+          "comparison_scatter_pixel": 0.00039759111356647283
+        },
+        "row": {
+          "inside_pixel": 42.161059164160186,
+          "comparison_pixel": 42.16102780226644,
+          "shift_pixel": 3.1361893746861824e-05,
+          "comparison_scatter_pixel": 0.00038207862247930226
+        }
+      },
+      {
+        "epoch_bkjd": 406.91028041482025,
+        "quarter": 4,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2010078095331_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 7,
+          "before": 8,
+          "after": 7
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 535.540724435544,
+          "comparison_pixel": 535.5407345177427,
+          "shift_pixel": -1.0082198741656612e-05,
+          "comparison_scatter_pixel": 0.0001752703169531237
+        },
+        "row": {
+          "inside_pixel": 42.23236930569179,
+          "comparison_pixel": 42.23217222501083,
+          "shift_pixel": 0.0001970806809623582,
+          "comparison_scatter_pixel": 0.0006367293790566371
+        }
+      },
+      {
+        "epoch_bkjd": 552.9709824858903,
+        "quarter": 6,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2010265121752_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 7,
+          "before": 8,
+          "after": 7
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 531.3817086994535,
+          "comparison_pixel": 531.3817397542625,
+          "shift_pixel": -3.105480902831914e-05,
+          "comparison_scatter_pixel": 0.0001483864076932647
+        },
+        "row": {
+          "inside_pixel": 46.0,
+          "comparison_pixel": 46.0,
+          "shift_pixel": 0.0,
+          "comparison_scatter_pixel": 2.4782099050352727e-06
+        }
+      },
+      {
+        "epoch_bkjd": 589.4861580036579,
+        "quarter": 6,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2010265121752_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 8,
+          "before": 8,
+          "after": 7
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 531.36669816159,
+          "comparison_pixel": 531.3666820247204,
+          "shift_pixel": 1.6136869589900016e-05,
+          "comparison_scatter_pixel": 0.00017002100255207025
+        },
+        "row": {
+          "inside_pixel": 46.0,
+          "comparison_pixel": 46.0,
+          "shift_pixel": 0.0,
+          "comparison_scatter_pixel": 0.0
+        }
+      },
+      {
+        "epoch_bkjd": 626.0013335214254,
+        "quarter": 6,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2010265121752_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 8,
+          "before": 8,
+          "after": 7
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 531.3671312056922,
+          "comparison_pixel": 531.3671575417518,
+          "shift_pixel": -2.633605959090346e-05,
+          "comparison_scatter_pixel": 0.00020651482133904797
+        },
+        "row": {
+          "inside_pixel": 46.000000633690306,
+          "comparison_pixel": 46.0,
+          "shift_pixel": 6.336903055625953e-07,
+          "comparison_scatter_pixel": 1.8802679295181595e-06
+        }
+      },
+      {
+        "epoch_bkjd": 662.5165090391929,
+        "quarter": 7,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2010355172524_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 7,
+          "before": 8,
+          "after": 7
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 535.1414782848245,
+          "comparison_pixel": 535.1413016089527,
+          "shift_pixel": 0.00017667587178493704,
+          "comparison_scatter_pixel": 0.00014982949533602134
+        },
+        "row": {
+          "inside_pixel": 45.77918751831126,
+          "comparison_pixel": 45.77919084264483,
+          "shift_pixel": -3.324333569310056e-06,
+          "comparison_scatter_pixel": 0.00016301730990225417
+        }
+      },
+      {
+        "epoch_bkjd": 699.0316845569605,
+        "quarter": 7,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2010355172524_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 6,
+          "before": 8,
+          "after": 8
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 535.1278710547251,
+          "comparison_pixel": 535.1278841962385,
+          "shift_pixel": -1.3141513363734703e-05,
+          "comparison_scatter_pixel": 0.00017752896270864225
+        },
+        "row": {
+          "inside_pixel": 45.84183688321985,
+          "comparison_pixel": 45.841598433024046,
+          "shift_pixel": 0.00023845019580193139,
+          "comparison_scatter_pixel": 0.0004897833390978
+        }
+      },
+      {
+        "epoch_bkjd": 735.546860074728,
+        "quarter": 8,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2011073133259_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 7,
+          "before": 2,
+          "after": 8
+        },
+        "status": "insufficient_local_coverage"
+      },
+      {
+        "epoch_bkjd": 772.0620355924955,
+        "quarter": 8,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2011073133259_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 7,
+          "before": 7,
+          "after": 8
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 535.540783199151,
+          "comparison_pixel": 535.5406586046122,
+          "shift_pixel": 0.00012459453876090265,
+          "comparison_scatter_pixel": 0.00016909612121147332
+        },
+        "row": {
+          "inside_pixel": 42.20862302211787,
+          "comparison_pixel": 42.20878582291801,
+          "shift_pixel": -0.00016280080014041687,
+          "comparison_scatter_pixel": 0.00048203253386599554
+        }
+      },
+      {
+        "epoch_bkjd": 918.1227376635657,
+        "quarter": 10,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2011271113734_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 7,
+          "before": 6,
+          "after": 7
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 531.3823637605684,
+          "comparison_pixel": 531.3823125454536,
+          "shift_pixel": 5.1215114808655926e-05,
+          "comparison_scatter_pixel": 0.00021471935327387298
+        },
+        "row": {
+          "inside_pixel": 46.0,
+          "comparison_pixel": 46.0,
+          "shift_pixel": 0.0,
+          "comparison_scatter_pixel": 0.0
+        }
+      },
+      {
+        "epoch_bkjd": 954.6379131813331,
+        "quarter": 10,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2011271113734_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 7,
+          "before": 8,
+          "after": 6
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 531.3705658290635,
+          "comparison_pixel": 531.370495886682,
+          "shift_pixel": 6.994238151492027e-05,
+          "comparison_scatter_pixel": 0.00013837769039328623
+        },
+        "row": {
+          "inside_pixel": 46.0,
+          "comparison_pixel": 46.0,
+          "shift_pixel": 0.0,
+          "comparison_scatter_pixel": 2.77526821857715e-06
+        }
+      },
+      {
+        "epoch_bkjd": 991.1530886991006,
+        "quarter": 10,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2011271113734_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 7,
+          "before": 8,
+          "after": 7
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 531.3659646299201,
+          "comparison_pixel": 531.366043117581,
+          "shift_pixel": -7.848766085771786e-05,
+          "comparison_scatter_pixel": 0.00020431921770495398
+        },
+        "row": {
+          "inside_pixel": 46.0,
+          "comparison_pixel": 46.0,
+          "shift_pixel": 0.0,
+          "comparison_scatter_pixel": 1.804168604728382e-06
+        }
+      },
+      {
+        "epoch_bkjd": 1027.6682642168682,
+        "quarter": 11,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2012004120508_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 7,
+          "before": 8,
+          "after": 8
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 535.1031947318858,
+          "comparison_pixel": 535.1032548695864,
+          "shift_pixel": -6.013770064328128e-05,
+          "comparison_scatter_pixel": 0.0001537788512786281
+        },
+        "row": {
+          "inside_pixel": 45.74179692364316,
+          "comparison_pixel": 45.7418463946252,
+          "shift_pixel": -4.947098204155509e-05,
+          "comparison_scatter_pixel": 0.00012449743766369445
+        }
+      },
+      {
+        "epoch_bkjd": 1064.1834397346356,
+        "quarter": 11,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2012004120508_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 6,
+          "before": 0,
+          "after": 8
+        },
+        "status": "insufficient_local_coverage"
+      },
+      {
+        "epoch_bkjd": 1100.6986152524032,
+        "quarter": 12,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2012088054726_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 7,
+          "before": 7,
+          "after": 8
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 535.610591506961,
+          "comparison_pixel": 535.610432016603,
+          "shift_pixel": 0.0001594903579871243,
+          "comparison_scatter_pixel": 0.000252518059411621
+        },
+        "row": {
+          "inside_pixel": 42.12877753953695,
+          "comparison_pixel": 42.1290509904691,
+          "shift_pixel": -0.00027345093215558336,
+          "comparison_scatter_pixel": 0.0005246611200160799
+        }
+      },
+      {
+        "epoch_bkjd": 1137.2137907701708,
+        "quarter": 12,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2012088054726_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 7,
+          "before": 7,
+          "after": 8
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 535.615226744582,
+          "comparison_pixel": 535.6151639078018,
+          "shift_pixel": 6.283678010277072e-05,
+          "comparison_scatter_pixel": 0.0002168284005527599
+        },
+        "row": {
+          "inside_pixel": 42.17435303771466,
+          "comparison_pixel": 42.17446952526547,
+          "shift_pixel": -0.00011648755081239415,
+          "comparison_scatter_pixel": 0.0006505519778991739
+        }
+      },
+      {
+        "epoch_bkjd": 1173.7289662879384,
+        "quarter": 12,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2012088054726_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 7,
+          "before": 7,
+          "after": 8
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 535.6100368190691,
+          "comparison_pixel": 535.6099844013889,
+          "shift_pixel": 5.241768019459414e-05,
+          "comparison_scatter_pixel": 0.00012182637667697704
+        },
+        "row": {
+          "inside_pixel": 42.248722702361825,
+          "comparison_pixel": 42.248908395613455,
+          "shift_pixel": -0.0001856932516304255,
+          "comparison_scatter_pixel": 0.0005916057885815331
+        }
+      },
+      {
+        "epoch_bkjd": 1283.2744928412408,
+        "quarter": 14,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2012277125453_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 7,
+          "before": 8,
+          "after": 8
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 531.3358149555509,
+          "comparison_pixel": 531.3358675640258,
+          "shift_pixel": -5.260847490262677e-05,
+          "comparison_scatter_pixel": 0.00027175009986021934
+        },
+        "row": {
+          "inside_pixel": 45.93097526518093,
+          "comparison_pixel": 45.93077250441452,
+          "shift_pixel": 0.0002027607664132347,
+          "comparison_scatter_pixel": 0.0010124030268608942
+        }
+      },
+      {
+        "epoch_bkjd": 1319.7896683590084,
+        "quarter": 14,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2012277125453_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 7,
+          "before": 8,
+          "after": 7
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 531.3378680121837,
+          "comparison_pixel": 531.3378399969229,
+          "shift_pixel": 2.8015260795655195e-05,
+          "comparison_scatter_pixel": 0.0002445444836482624
+        },
+        "row": {
+          "inside_pixel": 45.80912748832636,
+          "comparison_pixel": 45.80988402989065,
+          "shift_pixel": -0.0007565415642858397,
+          "comparison_scatter_pixel": 0.0011812567172619598
+        }
+      },
+      {
+        "epoch_bkjd": 1356.304843876776,
+        "quarter": 14,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2012277125453_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 6,
+          "before": 8,
+          "after": 8
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 531.3444655923864,
+          "comparison_pixel": 531.3444475445067,
+          "shift_pixel": 1.8047879734695016e-05,
+          "comparison_scatter_pixel": 0.000272835851532101
+        },
+        "row": {
+          "inside_pixel": 45.652750382752615,
+          "comparison_pixel": 45.652651994468684,
+          "shift_pixel": 9.838828393071708e-05,
+          "comparison_scatter_pixel": 0.0012947651453663874
+        }
+      },
+      {
+        "epoch_bkjd": 1392.8200193945434,
+        "quarter": 15,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2013011073258_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 7,
+          "before": 7,
+          "after": 8
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 535.1481307208682,
+          "comparison_pixel": 535.1482293763065,
+          "shift_pixel": -9.865543836440338e-05,
+          "comparison_scatter_pixel": 0.0001839412309023063
+        },
+        "row": {
+          "inside_pixel": 45.767295969235896,
+          "comparison_pixel": 45.76729412163452,
+          "shift_pixel": 1.847601375004615e-06,
+          "comparison_scatter_pixel": 0.00027460836159006575
+        }
+      },
+      {
+        "epoch_bkjd": 1429.335194912311,
+        "quarter": 15,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2013011073258_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 8,
+          "before": 7,
+          "after": 8
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 535.1271018113148,
+          "comparison_pixel": 535.1270459815445,
+          "shift_pixel": 5.582977030371694e-05,
+          "comparison_scatter_pixel": 0.0003878315814597353
+        },
+        "row": {
+          "inside_pixel": 45.81667999288884,
+          "comparison_pixel": 45.81688496689496,
+          "shift_pixel": -0.00020497400612384808,
+          "comparison_scatter_pixel": 0.000905161173879035
+        }
+      },
+      {
+        "epoch_bkjd": 1465.8503704300786,
+        "quarter": 15,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2013011073258_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 8,
+          "before": 7,
+          "after": 8
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 535.1251818568055,
+          "comparison_pixel": 535.12514279256,
+          "shift_pixel": 3.906424547039933e-05,
+          "comparison_scatter_pixel": 0.00023351514162194074
+        },
+        "row": {
+          "inside_pixel": 45.88719519489078,
+          "comparison_pixel": 45.88749670820123,
+          "shift_pixel": -0.00030151331045402685,
+          "comparison_scatter_pixel": 0.0007209764430545171
+        }
+      },
+      {
+        "epoch_bkjd": 1502.365545947846,
+        "quarter": 16,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2013098041711_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 8,
+          "before": 7,
+          "after": 8
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 535.622302794723,
+          "comparison_pixel": 535.6224154851012,
+          "shift_pixel": -0.00011269037815964111,
+          "comparison_scatter_pixel": 0.00021112136722288376
+        },
+        "row": {
+          "inside_pixel": 42.11659186062501,
+          "comparison_pixel": 42.116927226905474,
+          "shift_pixel": -0.0003353662804670421,
+          "comparison_scatter_pixel": 0.0012920609013242351
+        }
+      },
+      {
+        "epoch_bkjd": 1538.8807214656135,
+        "quarter": 16,
+        "source": "kepler/public/target_pixel_files/0048/004813563/kplr004813563-2013098041711_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 8,
+          "before": 7,
+          "after": 8
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 535.6224277145172,
+          "comparison_pixel": 535.6225303955007,
+          "shift_pixel": -0.00010268098344567989,
+          "comparison_scatter_pixel": 0.00014185376951878642
+        },
+        "row": {
+          "inside_pixel": 42.24432162247385,
+          "comparison_pixel": 42.24445301422732,
+          "shift_pixel": -0.00013139175347021137,
+          "comparison_scatter_pixel": 0.000996736271836302
+        }
+      }
+    ],
+    "status": "not_a_stage3_centroid_verdict"
+  },
+  {
+    "kic": 12734905,
+    "iteration": 0,
+    "period_days": 325.3554633968126,
+    "receipt_sha256": "4b2f9770a1c4195007aaaa0646e565313490d5e9ca4aef040f0dc70c5b9282fc",
+    "expected_covered_epochs": [
+      256.13697431835465,
+      581.4924377151672,
+      906.8479011119798,
+      1232.2033645087922,
+      1557.558827905605
+    ],
+    "lightkurve": "2.6.0",
+    "observations": [
+      {
+        "epoch_bkjd": 256.13697431835465,
+        "quarter": 2,
+        "source": "kepler/public/target_pixel_files/0127/012734905/kplr012734905-2009259160929_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 11,
+          "before": 40,
+          "after": 40
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 679.3951525651646,
+          "comparison_pixel": 679.3951723588788,
+          "shift_pixel": -1.9793714159277442e-05,
+          "comparison_scatter_pixel": 0.0006182120887264793
+        },
+        "row": {
+          "inside_pixel": 148.22171606955126,
+          "comparison_pixel": 148.22215986833857,
+          "shift_pixel": -0.0004437987873018301,
+          "comparison_scatter_pixel": 0.0018350599309297868
+        }
+      },
+      {
+        "epoch_bkjd": 581.4924377151672,
+        "quarter": 6,
+        "source": "kepler/public/target_pixel_files/0127/012734905/kplr012734905-2010265121752_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 39,
+          "before": 41,
+          "after": 41
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 679.3333702396814,
+          "comparison_pixel": 679.3334682388602,
+          "shift_pixel": -9.79991788199186e-05,
+          "comparison_scatter_pixel": 0.0013814865066212822
+        },
+        "row": {
+          "inside_pixel": 148.21499132186307,
+          "comparison_pixel": 148.21483981089202,
+          "shift_pixel": 0.00015151097105103872,
+          "comparison_scatter_pixel": 0.0028863982466564735
+        }
+      },
+      {
+        "epoch_bkjd": 906.8479011119798,
+        "quarter": 10,
+        "source": "kepler/public/target_pixel_files/0127/012734905/kplr012734905-2011271113734_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 21,
+          "before": 0,
+          "after": 40
+        },
+        "status": "insufficient_local_coverage"
+      },
+      {
+        "epoch_bkjd": 1232.2033645087922,
+        "quarter": 13,
+        "source": "kepler/public/target_pixel_files/0127/012734905/kplr012734905-2012179063303_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 40,
+          "before": 41,
+          "after": 40
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 682.8783800744748,
+          "comparison_pixel": 682.8792255155009,
+          "shift_pixel": -0.0008454410261720113,
+          "comparison_scatter_pixel": 0.0015484240039117581
+        },
+        "row": {
+          "inside_pixel": 146.2920593168754,
+          "comparison_pixel": 146.29183307631797,
+          "shift_pixel": 0.00022624055742426208,
+          "comparison_scatter_pixel": 0.0012894317396778252
+        }
+      },
+      {
+        "epoch_bkjd": 1557.558827905605,
+        "quarter": 16,
+        "source": "kepler/public/target_pixel_files/0127/012734905/kplr012734905-2013098041711_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 39,
+          "before": 40,
+          "after": 0
+        },
+        "status": "insufficient_local_coverage"
+      }
+    ],
+    "status": "not_a_stage3_centroid_verdict"
+  },
+  {
+    "kic": 3117123,
+    "iteration": 0,
+    "period_days": 461.3166361706859,
+    "receipt_sha256": "a10890900361d0f54b5a672a9d30d0b57bab4f695216103beb26992753cc3432",
+    "expected_covered_epochs": [
+      476.44224219160094,
+      937.7588783622869,
+      1399.0755145329726
+    ],
+    "lightkurve": "2.6.0",
+    "observations": [
+      {
+        "epoch_bkjd": 476.44224219160094,
+        "quarter": 5,
+        "source": "kepler/public/target_pixel_files/0031/003117123/kplr003117123-2010174085026_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 27,
+          "before": 6,
+          "after": 37
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 1048.4702107593178,
+          "comparison_pixel": 1048.4654870825898,
+          "shift_pixel": 0.004723676727962811,
+          "comparison_scatter_pixel": 0.0004940763759421689
+        },
+        "row": {
+          "inside_pixel": 986.7201536134538,
+          "comparison_pixel": 986.7168750038351,
+          "shift_pixel": 0.0032786096187464864,
+          "comparison_scatter_pixel": 0.00040139587189662833
+        }
+      },
+      {
+        "epoch_bkjd": 937.7588783622869,
+        "quarter": 10,
+        "source": "kepler/public/target_pixel_files/0031/003117123/kplr003117123-2011271113734_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 17,
+          "before": 37,
+          "after": 38
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 1043.6603280098236,
+          "comparison_pixel": 1043.6652200134806,
+          "shift_pixel": -0.004892003657005262,
+          "comparison_scatter_pixel": 0.001291010284127978
+        },
+        "row": {
+          "inside_pixel": 987.9385011567748,
+          "comparison_pixel": 987.9468475592081,
+          "shift_pixel": -0.008346402433289768,
+          "comparison_scatter_pixel": 0.0007922808148828377
+        }
+      },
+      {
+        "epoch_bkjd": 1399.0755145329726,
+        "quarter": 15,
+        "source": "kepler/public/target_pixel_files/0031/003117123/kplr003117123-2013011073258_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 38,
+          "before": 37,
+          "after": 38
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 1044.0627179733751,
+          "comparison_pixel": 1044.0629413868269,
+          "shift_pixel": -0.00022341345174936578,
+          "comparison_scatter_pixel": 0.0004295037903438808
+        },
+        "row": {
+          "inside_pixel": 981.7881434416701,
+          "comparison_pixel": 981.7878380180013,
+          "shift_pixel": 0.0003054236688058154,
+          "comparison_scatter_pixel": 0.0015327049485600998
+        }
+      }
+    ],
+    "status": "not_a_stage3_centroid_verdict"
+  },
+  {
+    "kic": 8331644,
+    "iteration": 3,
+    "period_days": 482.17476561981675,
+    "receipt_sha256": "48af4f53dbe3acca5e02ff08889f820fc34a8dff9253f66d2dcf9113218dd50f",
+    "expected_covered_epochs": [
+      372.65519445193723,
+      854.8299600717539,
+      1337.0047256915707
+    ],
+    "lightkurve": "2.6.0",
+    "observations": [
+      {
+        "epoch_bkjd": 372.65519445193723,
+        "quarter": 4,
+        "source": "kepler/public/target_pixel_files/0083/008331644/kplr008331644-2010078095331_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 61,
+          "before": 59,
+          "after": 62
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 105.69355683725317,
+          "comparison_pixel": 105.69216674455966,
+          "shift_pixel": 0.0013900926935122015,
+          "comparison_scatter_pixel": 0.0020547336475064126
+        },
+        "row": {
+          "inside_pixel": 388.99946883189915,
+          "comparison_pixel": 388.997993374395,
+          "shift_pixel": 0.001475457504170663,
+          "comparison_scatter_pixel": 0.007047032057771742
+        }
+      },
+      {
+        "epoch_bkjd": 854.8299600717539,
+        "quarter": 9,
+        "source": "kepler/public/target_pixel_files/0083/008331644/kplr008331644-2011177032512_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 62,
+          "before": 62,
+          "after": 61
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 102.70178065253606,
+          "comparison_pixel": 102.70121392679633,
+          "shift_pixel": 0.0005667257397306003,
+          "comparison_scatter_pixel": 0.00142322881103737
+        },
+        "row": {
+          "inside_pixel": 391.72882085546064,
+          "comparison_pixel": 391.7296234650587,
+          "shift_pixel": -0.0008026095980540049,
+          "comparison_scatter_pixel": 0.0015232665913699427
+        }
+      },
+      {
+        "epoch_bkjd": 1337.0047256915707,
+        "quarter": 14,
+        "source": "kepler/public/target_pixel_files/0083/008331644/kplr008331644-2012277125453_lpd-targ.fits.gz",
+        "cadences": {
+          "inside": 22,
+          "before": 61,
+          "after": 61
+        },
+        "status": "descriptive_only",
+        "column": {
+          "inside_pixel": 101.49832692315155,
+          "comparison_pixel": 101.48563271193143,
+          "shift_pixel": 0.012694211220122043,
+          "comparison_scatter_pixel": 0.0035930587049122975
+        },
+        "row": {
+          "inside_pixel": 383.2475901735594,
+          "comparison_pixel": 383.2402587982052,
+          "shift_pixel": 0.007331375354169722,
+          "comparison_scatter_pixel": 0.006169280064042371
+        }
+      }
+    ],
+    "status": "not_a_stage3_centroid_verdict"
+  }
+]
