@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T11:01:44Z",
-  "valid_until": "2026-12-10T12:01:44Z",
+  "observed_at": "2026-12-10T12:02:38Z",
+  "valid_until": "2026-12-10T13:02:38Z",
   "state": "phase_1_readiness",
   "active_agents": 0,
   "metrics": {
@@ -48,11 +48,23 @@
     },
     {
       "title": "Narrowing down the Kepler signals",
-      "detail": "We compared the possible repeating dips on 32 stars with known signals and the spacecraft\u2019s own repeating patterns. 18 stars had nothing left after that first check. The other 14 still need vetting.",
+      "detail": "We checked what Kepler previously flagged on the same 14 stars. Its archive listed 16 events, but none had the same repeating interval as the signals we\u2019re checking. That doesn\u2019t mean the remaining patterns are planets.",
       "state": "active"
     }
   ],
   "results": [
+    {
+      "title": "One Kepler signal has a second dip worth checking",
+      "detail": "We measured halfway between the predicted dips for four long-period signals. One showed a second drop in brightness. Two stars eclipsing each other can make this pattern, but we need to check the individual dips and where the light is coming from.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-vetting/halfway-dips/index.md",
+      "at": "2026-12-10T12:02:38Z"
+    },
+    {
+      "title": "The 46 patterns don\u2019t match Kepler\u2019s archived events",
+      "detail": "We checked what Kepler previously flagged on the same 14 stars. Its archive listed 16 events, but none had the same repeating interval as the signals we\u2019re checking. That doesn\u2019t mean the remaining patterns are planets.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-vetting/archive-history/index.md",
+      "at": "2026-12-10T12:01:41Z"
+    },
     {
       "title": "The first check leaves 14 stars to examine",
       "detail": "We compared the possible repeating dips on 32 stars with known signals and the spacecraft\u2019s own repeating patterns. 18 stars had nothing left after that first check. The other 14 still need vetting.",
@@ -146,6 +158,16 @@
   ],
   "plots": [
     {
+      "title": "One Kepler signal has a second dip worth checking",
+      "src": "plots/p1-cal-halfway-dips.png",
+      "caption": "Halfway dip depth for four signals. One has a measurable dip in the stacked record. None has passed full vetting."
+    },
+    {
+      "title": "The 46 patterns don\u2019t match Kepler\u2019s archived events",
+      "src": "plots/p1-cal-archive-history.png",
+      "caption": "Each row is one Kepler star. Crosses are previously listed periods; dots are unvetted search peaks. The audit found no direct matches."
+    },
+    {
       "title": "The first check leaves 14 stars to examine",
       "src": "plots/p1-cal-initial-vetting.png",
       "caption": "A count of possible repeating patterns, not planets. After the first check, 46 patterns on 14 stars still need vetting."
@@ -214,8 +236,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "The first check leaves 14 stars to examine",
-    "detail": "We compared the possible repeating dips on 32 stars with known signals and the spacecraft\u2019s own repeating patterns. 18 stars had nothing left after that first check. The other 14 still need vetting. In parallel, we\u2019re preparing a test of how often the full search mistakes noise for a planet.",
+    "title": "One Kepler signal has a second dip worth checking",
+    "detail": "We measured halfway between the predicted dips for four long-period signals. One showed a second drop in brightness. Two stars eclipsing each other can make this pattern, but we need to check the individual dips and where the light is coming from.",
     "started": "2026-12-10"
   },
   "bench": {
@@ -240,6 +262,9 @@
   "vetting_work": {
     "stars_initially_screened": 32,
     "peaks_screened": 75,
-    "stars_with_unvetted_peaks": 14
+    "stars_with_unvetted_peaks": 14,
+    "archive_peaks_checked": 46,
+    "archive_period_matches": 0,
+    "additional_fixed_ephemeris_profiles": 4
   }
 }

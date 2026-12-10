@@ -1,0 +1,476 @@
+{
+  "input_initial_screen_sha256": "010de135868c05c85609517ec956d9b22fb97c0d4b22bdc154e8893200afebae",
+  "tap": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+  "table": "q1_q17_dr25_tce",
+  "tested_stars": [
+    3003991,
+    3117123,
+    4358823,
+    4451755,
+    5179711,
+    5456359,
+    5535890,
+    6545018,
+    7950775,
+    8331644,
+    8958035,
+    9664387,
+    11548780,
+    12734905
+  ],
+  "annotations": [
+    {
+      "kic": 3003991,
+      "period_days": 36.22405704226312,
+      "iteration": 0,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 3003991,
+      "period_days": 36.22405704226312,
+      "iteration": 1,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 3003991,
+      "period_days": 36.22405704226312,
+      "iteration": 2,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 3003991,
+      "period_days": 36.22405704226312,
+      "iteration": 3,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 3003991,
+      "period_days": 36.22405704226312,
+      "iteration": 4,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 3003991,
+      "period_days": 36.22405704226312,
+      "iteration": 5,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 3117123,
+      "period_days": 461.3166361706859,
+      "iteration": 0,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 4358823,
+      "period_days": 449.7559787914655,
+      "iteration": 0,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 4451755,
+      "period_days": 36.23234465322347,
+      "iteration": 0,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 4451755,
+      "period_days": 32.608133641052824,
+      "iteration": 1,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 4451755,
+      "period_days": 32.6063346006182,
+      "iteration": 2,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 4451755,
+      "period_days": 32.608133641052824,
+      "iteration": 3,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 4451755,
+      "period_days": 32.6063346006182,
+      "iteration": 4,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 4451755,
+      "period_days": 32.608133641052824,
+      "iteration": 5,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 5179711,
+      "period_days": 399.31886229212824,
+      "iteration": 0,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 5456359,
+      "period_days": 37.301219606365386,
+      "iteration": 0,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 5456359,
+      "period_days": 37.301219606365386,
+      "iteration": 1,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 5456359,
+      "period_days": 37.29694728966204,
+      "iteration": 2,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 5456359,
+      "period_days": 37.301219606365386,
+      "iteration": 3,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 5456359,
+      "period_days": 37.30335600941279,
+      "iteration": 4,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 5535890,
+      "period_days": 460.02635241117235,
+      "iteration": 1,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 6545018,
+      "period_days": 31.93216892866293,
+      "iteration": 0,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 6545018,
+      "period_days": 31.93216892866293,
+      "iteration": 1,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 6545018,
+      "period_days": 31.93216892866293,
+      "iteration": 2,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 6545018,
+      "period_days": 31.93216892866293,
+      "iteration": 3,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 6545018,
+      "period_days": 31.93216892866293,
+      "iteration": 4,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 6545018,
+      "period_days": 31.93216892866293,
+      "iteration": 5,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 7950775,
+      "period_days": 35.867188904681846,
+      "iteration": 0,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 7950775,
+      "period_days": 35.867188904681846,
+      "iteration": 1,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 7950775,
+      "period_days": 35.867188904681846,
+      "iteration": 2,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 7950775,
+      "period_days": 35.86691254351539,
+      "iteration": 3,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 7950775,
+      "period_days": 35.86691254351539,
+      "iteration": 4,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 7950775,
+      "period_days": 35.86691254351539,
+      "iteration": 5,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 8331644,
+      "period_days": 482.17476561981675,
+      "iteration": 3,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 8958035,
+      "period_days": 31.925179682874727,
+      "iteration": 0,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 8958035,
+      "period_days": 31.925179682874727,
+      "iteration": 1,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 8958035,
+      "period_days": 31.925179682874727,
+      "iteration": 2,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 8958035,
+      "period_days": 31.925179682874727,
+      "iteration": 3,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 9664387,
+      "period_days": 30.23812823365133,
+      "iteration": 0,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 9664387,
+      "period_days": 30.8197746346792,
+      "iteration": 1,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 9664387,
+      "period_days": 30.23812823365133,
+      "iteration": 2,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 9664387,
+      "period_days": 30.23812823365133,
+      "iteration": 3,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 9664387,
+      "period_days": 30.23812823365133,
+      "iteration": 4,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 9664387,
+      "period_days": 30.23812823365133,
+      "iteration": 5,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 11548780,
+      "period_days": 331.2218201213608,
+      "iteration": 1,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    },
+    {
+      "kic": 12734905,
+      "period_days": 325.3554633968126,
+      "iteration": 0,
+      "ephemeris_matches": [],
+      "period_only_matches": []
+    }
+  ],
+  "query": "select kepid,tce_plnt_num,tce_period,tce_time0bk,tce_duration,tce_max_mult_ev from q1_q17_dr25_tce where kepid in (3003991,3117123,4358823,4451755,5179711,5456359,5535890,6545018,7950775,8331644,8958035,9664387,11548780,12734905)",
+  "archive_rows": [
+    {
+      "kepid": 3003991,
+      "tce_plnt_num": 1,
+      "tce_period": 7.24478,
+      "tce_time0bk": 131.86,
+      "tce_duration": 3.41,
+      "tce_max_mult_ev": 6137
+    },
+    {
+      "kepid": 3003991,
+      "tce_plnt_num": 2,
+      "tce_period": 3.62238,
+      "tce_time0bk": 131.859,
+      "tce_duration": 3.28,
+      "tce_max_mult_ev": 333.8
+    },
+    {
+      "kepid": 4451755,
+      "tce_plnt_num": 1,
+      "tce_period": 3.623,
+      "tce_time0bk": 134.512,
+      "tce_duration": 17.86,
+      "tce_max_mult_ev": 11.41
+    },
+    {
+      "kepid": 4451755,
+      "tce_plnt_num": 2,
+      "tce_period": 175.169,
+      "tce_time0bk": 192.584,
+      "tce_duration": 10.79,
+      "tce_max_mult_ev": 10.11
+    },
+    {
+      "kepid": 5456359,
+      "tce_plnt_num": 1,
+      "tce_period": 7.45891,
+      "tce_time0bk": 138.218,
+      "tce_duration": 22.78,
+      "tce_max_mult_ev": 10.61
+    },
+    {
+      "kepid": 5456359,
+      "tce_plnt_num": 2,
+      "tce_period": 7.46203,
+      "tce_time0bk": 133.5,
+      "tce_duration": 16.06,
+      "tce_max_mult_ev": 8.044
+    },
+    {
+      "kepid": 5535890,
+      "tce_plnt_num": 1,
+      "tce_period": 3.25519,
+      "tce_time0bk": 134.599,
+      "tce_duration": 3.568,
+      "tce_max_mult_ev": 27.81
+    },
+    {
+      "kepid": 5535890,
+      "tce_plnt_num": 2,
+      "tce_period": 3.25521,
+      "tce_time0bk": 132.964,
+      "tce_duration": 2.916,
+      "tce_max_mult_ev": 10.58
+    },
+    {
+      "kepid": 6545018,
+      "tce_plnt_num": 1,
+      "tce_period": 1.99571,
+      "tce_time0bk": 132.846,
+      "tce_duration": 3.5,
+      "tce_max_mult_ev": 29100.0
+    },
+    {
+      "kepid": 6545018,
+      "tce_plnt_num": 2,
+      "tce_period": 4.98938,
+      "tce_time0bk": 132.594,
+      "tce_duration": 15,
+      "tce_max_mult_ev": 1404
+    },
+    {
+      "kepid": 6545018,
+      "tce_plnt_num": 3,
+      "tce_period": 4.98938,
+      "tce_time0bk": 133.595,
+      "tce_duration": 15,
+      "tce_max_mult_ev": 1192
+    },
+    {
+      "kepid": 7950775,
+      "tce_plnt_num": 1,
+      "tce_period": 8.96661,
+      "tce_time0bk": 138.575,
+      "tce_duration": 4.032,
+      "tce_max_mult_ev": 5815
+    },
+    {
+      "kepid": 7950775,
+      "tce_plnt_num": 2,
+      "tce_period": 8.96661,
+      "tce_time0bk": 132.908,
+      "tce_duration": 4.302,
+      "tce_max_mult_ev": 2503
+    },
+    {
+      "kepid": 8958035,
+      "tce_plnt_num": 1,
+      "tce_period": 7.98119,
+      "tce_time0bk": 133.802,
+      "tce_duration": 1.803,
+      "tce_max_mult_ev": 481.5
+    },
+    {
+      "kepid": 9664387,
+      "tce_plnt_num": 1,
+      "tce_period": 0.581494,
+      "tce_time0bk": 131.781,
+      "tce_duration": 0.5322,
+      "tce_max_mult_ev": 43.31
+    },
+    {
+      "kepid": 9664387,
+      "tce_plnt_num": 2,
+      "tce_period": 0.581502,
+      "tce_time0bk": 132.061,
+      "tce_duration": 1.5,
+      "tce_max_mult_ev": 72.9
+    }
+  ]
+}

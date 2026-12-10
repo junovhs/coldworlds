@@ -123,7 +123,20 @@
         "peaks_screened": 75,
         "stars_with_unvetted_peaks": 14,
         "receipt_sha256": "010de135868c05c85609517ec956d9b22fb97c0d4b22bdc154e8893200afebae",
-        "report": "docs/reports/P1-CAL-vetting/index.md"
+        "report": "docs/reports/P1-CAL-vetting/index.md",
+        "dr25_crosscheck": {
+          "stars": 14,
+          "peaks": 46,
+          "events_returned": 16,
+          "direct_matches": 0,
+          "receipt_sha256": "ef86284bb9b40c5a735c0c0d169d237db914bb11bb8994a851c54eb4fefd26bb",
+          "report": "docs/reports/P1-CAL-vetting/archive-history/index.md"
+        },
+        "halfway_dips": {
+          "signals_measured": 4,
+          "receipt_sha256": "c3d31459c9bf5491a3403a6a0444698abc59fd19153a85c0d69eae186d32c151",
+          "report": "docs/reports/P1-CAL-vetting/halfway-dips/index.md"
+        }
       }
     },
     {

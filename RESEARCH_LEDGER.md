@@ -1,7 +1,7 @@
 # ColdWorlds Research Ledger
 
-## 2026-12-10T11:01:44Z — The first check leaves 14 stars to examine
-- Checked 75 peaks across 32 stars against the archive and spacecraft-period veto; 46 peaks on 14 stars remain unvetted. [Chart and per-peak receipts](docs/reports/P1-CAL-vetting/index.md).
+## 2026-12-10T12:02:38Z — One Kepler signal has a second dip worth checking
+- No direct DR25 match for 46 peaks; measured halfway windows for four signals, with a second dip in one stacked profile. None cleared vetting. [Archive chart](docs/reports/P1-CAL-vetting/archive-history/index.md) · [Dip depths](docs/reports/P1-CAL-vetting/halfway-dips/index.md).
 
 ## 2026-12-10T10:11:42Z — The search found 30 of 34 practice planets
 - Verified 500 sealed records: 30/34 (88.2%) planted signals recovered, 32/466 (6.9%) unmodified records flagged for triage. Full-search false alarms remain uncalibrated. [Charts and receipts](docs/reports/P1-CAL/index.md).
