@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T16:00:04Z",
-  "valid_until": "2026-12-10T17:00:04Z",
+  "observed_at": "2026-12-10T16:01:42Z",
+  "valid_until": "2026-12-10T19:01:42Z",
   "state": "phase_1_readiness",
   "active_agents": 0,
   "metrics": {
@@ -280,8 +280,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "The vetting pipeline separates a known planet from a false alarm",
-    "detail": "The automatic check recognized a known planet and rejected a known eclipsing binary. It made 32 report cards, including the three earlier leads. None of the new signals has cleared vetting.",
+    "title": "Checking how often the full search is fooled by noise",
+    "detail": "The search finds planted planets well. Now we're measuring false alarms properly: running the whole search on 256 upside-down records, where any 'planet' must be fake. Early result: the search's later passes do add a few. Next we'll test shuffled records too, because the hardest false alarms look like three dips spread over a year or more.",
     "started": "2026-12-10"
   },
   "bench": {
