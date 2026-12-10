@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T10:11:42Z",
-  "valid_until": "2026-12-10T11:11:42Z",
+  "observed_at": "2026-12-10T11:01:44Z",
+  "valid_until": "2026-12-10T12:01:44Z",
   "state": "phase_1_readiness",
   "active_agents": 0,
   "metrics": {
@@ -45,9 +45,20 @@
       "title": "Measure how often noise fools the search",
       "state": "complete",
       "detail": "Confirmed on 320 fresh flipped records: 2 passed the new rule, against 310 with the old cutoff (about 0.6% per star)."
+    },
+    {
+      "title": "Narrowing down the Kepler signals",
+      "detail": "We compared the possible repeating dips on 32 stars with known signals and the spacecraft\u2019s own repeating patterns. 18 stars had nothing left after that first check. The other 14 still need vetting.",
+      "state": "active"
     }
   ],
   "results": [
+    {
+      "title": "The first check leaves 14 stars to examine",
+      "detail": "We compared the possible repeating dips on 32 stars with known signals and the spacecraft\u2019s own repeating patterns. 18 stars had nothing left after that first check. The other 14 still need vetting.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-vetting/index.md",
+      "at": "2026-12-10T11:01:44Z"
+    },
     {
       "title": "The search found 30 of 34 practice planets",
       "detail": "We planted artificial dips in real Kepler records to see what the search misses. It found 30 of 34 signals. Separately, 32 unmodified records need a closer look. None is a discovery.",
@@ -135,6 +146,11 @@
   ],
   "plots": [
     {
+      "title": "The first check leaves 14 stars to examine",
+      "src": "plots/p1-cal-initial-vetting.png",
+      "caption": "A count of possible repeating patterns, not planets. After the first check, 46 patterns on 14 stars still need vetting."
+    },
+    {
       "title": "The search found 30 of 34 practice planets",
       "src": "plots/p1-cal-completeness.png",
       "caption": "Recovery by dip depth and orbit length. Blue is all completed trials; gold uses the eight-quarter minimum."
@@ -198,8 +214,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "The search found 30 of 34 practice planets",
-    "detail": "We planted artificial dips in real Kepler records to see what the search misses. It found 30 of 34 signals. Separately, 32 unmodified records need a closer look. None is a discovery. We still need to test how often the full search is fooled by noise.",
+    "title": "The first check leaves 14 stars to examine",
+    "detail": "We compared the possible repeating dips on 32 stars with known signals and the spacecraft\u2019s own repeating patterns. 18 stars had nothing left after that first check. The other 14 still need vetting. In parallel, we\u2019re preparing a test of how often the full search mistakes noise for a planet.",
     "started": "2026-12-10"
   },
   "bench": {
@@ -220,5 +236,10 @@
     "unmodified_records_flagged": 32,
     "unmodified_records_checked": 466,
     "below_eight_distinct_quarters": 1
+  },
+  "vetting_work": {
+    "stars_initially_screened": 32,
+    "peaks_screened": 75,
+    "stars_with_unvetted_peaks": 14
   }
 }
