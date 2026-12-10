@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-10T08:58:54Z — Years apart doesn’t mean years of coverage
+- Verified 309 unsealed calibration receipts. Distinct Kepler quarters confirmed that one planted-signal record (Q2/6/10/14) falls below eight. No recovery result yet. [Chart and target audit](docs/reports/P1-CAL-checkpoints/0900-quarter-audit.md).
+
 ## 2026-12-10T08:04:33Z — A coverage check caught short records during calibration
 - Verified 170 unsealed receipts (138 new, 32 reused); 1 fall below eight archived quarterly products. No calibration result yet. [Chart and receipt audit](docs/reports/P1-CAL-checkpoints/0800-coverage-audit.md).
 

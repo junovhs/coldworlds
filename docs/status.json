@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T08:04:33Z",
-  "valid_until": "2026-12-10T09:04:33Z",
+  "observed_at": "2026-12-10T08:58:54Z",
+  "valid_until": "2026-12-10T09:58:54Z",
   "state": "phase_1_readiness",
   "active_agents": 0,
   "metrics": {
@@ -39,7 +39,7 @@
     {
       "title": "500-star calibration run",
       "state": "active",
-      "detail": "Started 07:05 UTC, about 2.7 hours. Measures how many planted planets we find and how often noise gets through."
+      "detail": "Adding practice planets to real Kepler records to measure how many the search finds. Signals in unmodified records will be checked separately; they are not all false alarms."
     },
     {
       "title": "Measure how often noise fools the search",
@@ -48,6 +48,12 @@
     }
   ],
   "results": [
+    {
+      "title": "Years apart doesn\u2019t mean years of coverage",
+      "detail": "We checked 309 of the 500 star records. One practice planet is in a record with only four observing quarters, half the minimum. We\u2019ll show how that gap affects the final score.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-checkpoints/0900-quarter-audit.md",
+      "at": "2026-12-10T08:58:54Z"
+    },
     {
       "title": "A coverage check caught short records during calibration",
       "detail": "Checked 170 records so far. 1 cannot meet the minimum of eight observing quarters. Calibration is still running.",
@@ -117,6 +123,11 @@
   ],
   "plots": [
     {
+      "title": "Years apart doesn\u2019t mean years of coverage",
+      "src": "plots/p1-cal-0900-quarters.png",
+      "caption": "Distinct Kepler observing quarters with usable data. One record falls below eight quarters and contains a practice planet. This chart measures coverage, not recovered planets."
+    },
+    {
       "title": "A coverage check caught short records during calibration",
       "src": "plots/p1-cal-0800-coverage.png",
       "caption": "Orange bars flag stars with too few archived light-curve products."
@@ -160,8 +171,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "Checking how well the search works on 500 Kepler stars",
-    "detail": "We're adding practice planets to some brightness records to see what the search misses. A coverage check found a few stars with too few observing seasons; we'll account for those before drawing conclusions.",
+    "title": "Measuring how many practice planets the search finds",
+    "detail": "We've checked 309 of the 500 star records. One practice planet has too little observing coverage for the eight-quarter minimum. We'll show the results with and without that record.",
     "started": "2026-12-10"
   },
   "bench": {
@@ -175,9 +186,10 @@
   },
   "circulars": [],
   "calibration_work": {
-    "unsealed_receipts_verified": 170,
-    "new_searches": 138,
+    "unsealed_receipts_verified": 309,
+    "new_searches": 277,
     "reused": 32,
-    "below_eight_archive_products": 1
+    "below_eight_distinct_quarters": 1,
+    "below_eight_with_planted_signal": 1
   }
 }
