@@ -44,3 +44,16 @@ def test_recorded_flipped_noise_and_injections():
     kept = sum(any(abs(p["period_days"] / e["injected"]["period_days"] - 1) < 0.01 and passes(p)
                    for p in e["peaks"]) for e in inputs["injections"])
     assert kept == 23
+
+
+def test_one_strong_dip_among_many_noise_transits_fails():
+    """DEC-15: the 75% good-fraction clause is what stops one strong event plus many noise transits."""
+    import random
+    from src.transit_consistency import passes
+    rng = random.Random(7)
+    for n in (48, 100):
+        snrs = [25.0] + [rng.gauss(0, 1) or 1e-9 for _ in range(n - 1)]
+        peak = {"sde": 20.0, "vetting": {"snr_per_transit": snrs}}
+        assert not passes(peak)
+        if n == 100:  # without the clause, the >=3-good count alone lets it through
+            assert passes(peak, min_fraction=0.0)

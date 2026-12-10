@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-10T16:30:00Z — Science review reshapes the noise check; the real problem sits at 300–500 days
+- Claude Science advised against the 500-record reflected run (likely an uninformative fail; ≤1% per star isn't survey-grade) and asked for a scrambled null. Checked against receipts: the suspected rule weakness doesn't apply (the 75% clause blocks it; now tested). 14/466 real stars are unexplained: 7 variability signals at 30–37 d and 7 long-period 3-transit signals, the same zone as both reflected passes. Extra passes do add false alarms (1 of 7 pilot records so far). The full search on all 256 high-SDE reflected records is running; the scrambled null is CAL-03. Gate standard: DEC-15. [Plan](docs/runs/P1-CAL-NULL.md).
+
 ## 2026-12-10T16:00:00Z — Captain review: calibration accepted, full-search noise check started
 - P1-CAL verified: the bundle SHA-256 matches, 500/500 records, 0 failed. Completeness is accepted, with stars of at least 8 quarters as the headline (30/33; 24/24 deep injections). **Correction to the 06:50Z captain entry:** the 2/320 noise figure covered the first TLS pass only, and 256/320 of those records reached SDE 12, so the full search would have searched them again; 2/320 is a lower bound. Full-search check filed as CAL-02, with a 32-record captain pilot running ([plan](docs/runs/P1-CAL-NULL.md)). New orders in AGENTS.md §0: PIPE-02 as code, P1-HOSTS readiness in parallel.
 

@@ -1,5 +1,5 @@
 # P1-CAL-NULL: verify false alarms for the full search
-Tier: B (provisional until a measured pilot)    Status: awaiting-science-review
+Tier: B    Status: revised after science review (2026-12-10 16:20 UTC). The 500-record reflected run is CANCELLED; see "Captain verification and revised plan".
 
 ## Purpose and value (1)
 The 500-star calibration measures recovery of planted transits and the workload from unmodified records. Unmodified stars can contain astrophysical signals, so their DEC-14 pass rate is not a false-alarm rate. The independent reflected control ran only one TLS pass. This proposed follow-up asks whether the frozen search still controls noise when the actual iterative stopping rule and masks are applied.
@@ -47,5 +47,25 @@ The goal is to close the "calibrated false-alarm rate" requirement before moving
 ## Captain pilot (tier A, reused records)
 Started at 15:53 UTC from the main checkout at f5a3a10: `scripts/run_null_pilot.sh`, 16 workers. It runs the full search (`src.sde_calibration --full`) on 32 records drawn with seed 20261210 from the 256 confirmation records whose first pass reached SDE 12 ([list](../reports/P1-CAL-NULL/pilot32-targets.txt)). These records were seen before, at the first pass only, so the pilot measures seconds per star and how many extra passing peaks the later passes add. It is not the fresh rate. Results: pending.
 
-## Science review answer
-Pending; no launch.
+## Science review answer (Claude Science, pasted by the owner 2026-12-10, summarized by the captain)
+- **Don't run the 500 reflected records as written.** It would probably fail: if the full-search rate only equals 2/320, P(≤1 in 500) is 18%. And a pass wouldn't license the survey, because 1% means about 1,000 false flags per 100,000 stars.
+- **Correction:** 2/320 is not a lower bound on the full-search rate. Its 95% lower limit is 0.11%.
+- **Reflection is useful but not sufficient.** Kepler DR25 (Thompson 2018) needed both inversion and scrambling. Scrambling reproduces the long-period excess beyond 200 d. Reorder whole year-blocks, keeping each quarter in its season, and don't detrend across the joins. Mask or exclude known planets and EBs. Treat 30–100 d with caution, since short periods can survive scrambling (Burke 2019). Stars with only 8 quarters have just two year-blocks and scramble weakly. Quiet stars are a diagnostic, not a null.
+- **≤1% per star is the wrong bar.** Set it on false alarms **surviving all vetting**, per survey, split by period and transit count, with a separate bar for vetting workload. Survey-grade rates need about 3,000 null records for ≤0.1% (17 h) or about 30,000 for ≤0.01%.
+- **The 256-record idea is sound.** It gives the exact full-search result for all 320 (keep 320 as the denominator).
+- **Cheapest test:** vet the 32 real-star passes. More than about 15 unexplained would mean reflection misses most of the problem.
+- **Suspected rule weakness:** "≥3 transits above half the equal share" might pass one strong dip plus many noise transits.
+- **Plan:** vet the 32, finish the 256, fix the rule if needed, then spend the 3 hours on 500 fresh **year-block scrambled** stars, reporting a rate and interval.
+
+## Captain verification and revised plan (2026-12-10 16:20 UTC)
+Checked against receipts before acting:
+1. **Rule weakness: does not apply to our rule.** The toy omitted DEC-14's second clause: at least 75% of transits with data must be good, with the equal share measured in quadrature (RMS). Simulating one 25σ dip plus N(0,1) noise transits gives 0.0% passes at n = 4, 8, 12, 16, 24, 48 and 100 (4,000 trials each). The "≥3 good" clause alone does fail, at 46% for n = 48 and 100% for n = 100, so the 75% clause is load-bearing and must never be dropped. The two reflected first-pass passes have 3 transits each, all strong (KIC 10844478 at 527 d: SNR 29.7/21.3/27.0; KIC 7635313 at 493 d: 10.5/6.4/5.7). No rule change.
+2. **The real-star pool has 14/466 unexplained (3.0%)** after the Dot's catalogue and spacecraft-period screen ([initial-screen.json](../reports/P1-CAL-vetting/initial-screen.json)). That is close to Science's threshold of about 15. They form two groups:
+   - **7 stars at 30–37 d where the same period returns on every pass with rising SDE** (3003991, 4451755, 5456359, 6545018, 7950775, 8958035, 9664387). Masking doesn't remove them: continuous variability, not transits. This needs a cheap vetting filter (PIPE-02).
+   - **7 stars at 325–482 d with 3 transits and SDE 12–15** (3117123, 4358823, 5179711, 5535890, 8331644, 11548780, 12734905). This is the same zone as both reflected passes. It is the real false-alarm problem, and where scrambling is needed.
+3. **Extra passes add false alarms (pilot, partial).** After 7/32 records, KIC 4945026 passes on its second pass (309 d, SDE 13.5), while its first pass did not.
+
+**Revised plan.**
+- **(a) Running, captain-approved tier B:** the full search on all 256 (`scripts/run_null_full256.sh`, output `docs/reports/P1-CAL-NULL/full256/`, `DONE` when finished). It starts automatically when the 32-record pilot ends and reuses the pilot's receipts. Measured runtime so far is about 300 s per record per worker, but records needing extra passes run longer. ETA about 3–4 h (multi-pass records take 10–15 min each). The tripwire is 6 h: if it isn't done by then, stop and write an incident. **Score it with `src.transit_consistency.passes` over every peak, denominator 320.**
+- **(b) Not yet run:** the year-block scrambled null on 500 fresh stars (CAL-03): build, pilot on 32, then run. Report a rate with an exact interval, split by period band (30–100, 100–300, 300–700 d) and transit count.
+- **(c) Gate standard:** DEC-15.
