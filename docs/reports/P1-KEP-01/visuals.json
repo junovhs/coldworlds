@@ -1,9 +1,9 @@
 [
   {
-    "src": "docs/plots/p1-kep-01-coverage-2026-12-10T0200Z.png",
-    "report": "docs/reports/P1-KEP-01/first-shard-progress.md",
-    "title": "How much data went into each Kepler search?",
-    "caption": "Usable brightness measurements for each completed search; not a recovery score.",
+    "src": "docs/plots/ready01-pilot-cutoff.png",
+    "report": "docs/reports/P1-KEP-01/readiness-pilot.md",
+    "title": "When nearly every star trips the alarm",
+    "caption": "61 of 66 unmodified Kepler stars crossed the starting cutoff.",
     "type": "analysis"
   }
 ]

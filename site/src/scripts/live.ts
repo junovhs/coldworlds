@@ -1,0 +1,70 @@
+// Browser side: re-reads the project's records after load and every few minutes, so an
+// open page never drifts from origin/main. Same views as the build (lib/view.ts).
+import type { BenchPlanet, Score, Status } from "../lib/view";
+import { RAW, ago, parseLedger, renderCounters, renderGate, renderGrid, renderLedgerFull, renderLedgerList, renderNow, renderSteps } from "../lib/view";
+
+const REFRESH_MS = 3 * 60 * 1000;
+
+async function getText(urls: string[]): Promise<string | null> {
+  for (const url of urls) {
+    try {
+      const res = await fetch(`${url}?t=${Date.now()}`, { cache: "no-store" });
+      if (res.ok) return await res.text();
+    } catch { /* try the next source */ }
+  }
+  return null;
+}
+const getJson = async <T>(urls: string[]) => { const t = await getText(urls); try { return t ? (JSON.parse(t) as T) : null; } catch { return null; } };
+
+const set = (id: string, html: string) => { const el = document.getElementById(id); if (el && el.innerHTML !== html) el.innerHTML = html; };
+
+function tickAgo() {
+  document.querySelectorAll<HTMLElement>("[data-ago]").forEach((el) => { el.textContent = ago(el.dataset.ago); });
+}
+
+let current: string | undefined;
+let selected: number | undefined;
+
+function wireSteps() {
+  document.getElementById("steps")?.addEventListener("click", (ev) => {
+    const btn = (ev.target as HTMLElement).closest<HTMLButtonElement>("button[data-step]");
+    if (!btn) return;
+    selected = Number(btn.dataset.step);
+    set("steps", renderSteps(current, selected));
+    document.querySelector<HTMLButtonElement>(`button[data-step="${selected}"]`)?.focus();
+  });
+}
+
+export function boot() {
+  const build = JSON.parse(document.getElementById("build-data")?.textContent ?? "{}") as { bench: BenchPlanet[]; scorePath: string | null };
+  wireSteps();
+  async function refresh() {
+    // GitHub main first (the newest commit), then the copy this deploy shipped.
+    const st = await getJson<Status>([`${RAW}/docs/status.json`, "/status.json"]);
+    // A feed missing the site's fields (an older commit) never overwrites what the build rendered.
+    if (st && st.phase1_step && st.now && st.bench) {
+      current = st.phase1_step;
+      const scorePath = st.bench?.score ?? build.scorePath;
+      const score = scorePath ? await getJson<Score>([`${RAW}/docs/${scorePath}`, `/${scorePath}`]) : null;
+      set("now", renderNow(st));
+      set("counters", renderCounters(st, score));
+      set("gate", renderGate(st, score));
+      if (selected === undefined) set("steps", renderSteps(current));
+      if (score) set("grid", renderGrid(score, build.bench));
+    }
+    const md = await getText([`${RAW}/RESEARCH_LEDGER.md`]);
+    if (md) set("ledger", renderLedgerList(parseLedger(md), 5));
+  }
+  refresh();
+  setInterval(() => { if (!document.hidden) refresh(); }, REFRESH_MS);
+  setInterval(tickAgo, 30_000);
+}
+
+export function bootNotebook() {
+  async function refresh() {
+    const md = await getText([`${RAW}/RESEARCH_LEDGER.md`]);
+    if (md) set("ledger-full", renderLedgerFull(parseLedger(md)));
+  }
+  refresh();
+  setInterval(() => { if (!document.hidden) refresh(); }, REFRESH_MS);
+}

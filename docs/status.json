@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T03:00:00Z",
-  "valid_until": "2026-12-11T03:00:00Z",
+  "observed_at": "2026-12-10T03:58:44Z",
+  "valid_until": "2026-12-10T04:58:44Z",
   "state": "phase_1_readiness",
   "active_agents": 0,
   "metrics": {
@@ -35,9 +35,20 @@
       "title": "Phase 1 rewritten: fewer stars, better-chosen ones",
       "state": "active",
       "detail": "A literature check showed 10,000 random Kepler stars would give about 1 new planet candidate. Phase 1 now targets Kepler planet hosts and TESS stars seen years apart, after fixing the detector threshold and calibrating on 500 stars."
+    },
+    {
+      "title": "Measure how often noise fools the search",
+      "state": "active",
+      "detail": "Completed the 96-star readiness pilot. Testing the cutoff on brightness records with dips flipped into bumps."
     }
   ],
   "results": [
+    {
+      "title": "When nearly every star trips the alarm",
+      "detail": "The readiness pilot searched 96 stars. The starting cutoff flagged 61 of 66 stars without planted signals. A flag is not a discovery or a measured false alarm.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-KEP-01/readiness-pilot.md",
+      "at": "2026-12-10T03:58:44Z"
+    },
     {
       "title": "Why we stopped before a 4-day run",
       "detail": "Most long-period planets in random Kepler stars are already found (164 known candidates in our 10,000-star list). We redirected to where new ones are likely, and set rules so no long run starts without passing a readiness check.",
@@ -65,6 +76,11 @@
   ],
   "plots": [
     {
+      "title": "When nearly every star trips the alarm",
+      "src": "plots/ready01-pilot-cutoff.png",
+      "caption": "61 of 66 unmodified Kepler stars crossed the starting cutoff."
+    },
+    {
       "title": "Blind test scorecard",
       "src": "plots/p1-ctrl-01-scorecard.png",
       "caption": "Each bar is a known planet: how many of its transits the telescopes caught, colored by whether the blind search found it."
@@ -75,5 +91,25 @@
       "caption": "The practice search predicted six dips, but TESS had usable measurements near only two. That does not verify an orbit."
     }
   ],
-  "control_recovery_pct": 90.0
+  "control_recovery_pct": 90.0,
+  "development": {
+    "stars_processed": 96,
+    "scope": "Kepler readiness pilot only"
+  },
+  "phase1_step": "P1-READY",
+  "now": {
+    "title": "Setting the detection bar from real noise.",
+    "detail": "Our starting bar was crossed by 61 of 66 test stars with nothing planted in them. We are testing new bars on copies of the data with every dip flipped into a bump, so anything still flagged must be noise.",
+    "started": "2026-12-10"
+  },
+  "bench": {
+    "score": "reports/P1-CTRL-01/score-attempt-2.json",
+    "attempts": 2,
+    "scored": "2026-12-10"
+  },
+  "gate": {
+    "curves_calibrated": false,
+    "phase2_plan_approved": false
+  },
+  "circulars": []
 }
