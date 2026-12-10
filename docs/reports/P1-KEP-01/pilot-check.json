@@ -1,0 +1,244 @@
+{
+ "checked_at": "2026-12-10T03:27:43Z",
+ "pilot_stars": 96,
+ "go": false,
+ "criteria": {
+  "failures <= 2%": {
+   "pass": true,
+   "value": "0/96 missing"
+  },
+  "every receipt complete, vetting fields saved, no truth leak": {
+   "pass": false,
+   "value": [
+    "8878085: 4 segments, 17052 cadences"
+   ]
+  },
+  "big-injection recovery >= 80%": {
+   "pass": true,
+   "value": "95% of 22"
+  },
+  "SDE>=7 pool <= 30% of plain stars": {
+   "pass": false,
+   "value": "92% of 66"
+  }
+ },
+ "measured": {
+  "mean_runtime_s_per_star_under_load": 673,
+  "workers": 16,
+  "projected_full_shard_hours": 29.2,
+  "projected_bundle_mb": 14.0
+ },
+ "injections": [
+  {
+   "id": 5858804,
+   "depth_ppm": 657,
+   "period": 46.8,
+   "observed": 25,
+   "by": "periodic"
+  },
+  {
+   "id": 10294613,
+   "depth_ppm": 4563,
+   "period": 181.6,
+   "observed": 7,
+   "by": "periodic"
+  },
+  {
+   "id": 11494709,
+   "depth_ppm": 639,
+   "period": 97.5,
+   "observed": 12,
+   "by": "periodic"
+  },
+  {
+   "id": 9406659,
+   "depth_ppm": 748,
+   "period": 147.5,
+   "observed": 10,
+   "by": "periodic"
+  },
+  {
+   "id": 7748789,
+   "depth_ppm": 16024,
+   "period": 49.6,
+   "observed": 25,
+   "by": "periodic"
+  },
+  {
+   "id": 5683718,
+   "depth_ppm": 1086,
+   "period": 67.7,
+   "observed": 13,
+   "by": "periodic"
+  },
+  {
+   "id": 10803099,
+   "depth_ppm": 8684,
+   "period": 78.1,
+   "observed": 17,
+   "by": "periodic"
+  },
+  {
+   "id": 6138727,
+   "depth_ppm": 837,
+   "period": 235.5,
+   "observed": 6,
+   "by": "periodic"
+  },
+  {
+   "id": 2285835,
+   "depth_ppm": 6410,
+   "period": 564.7,
+   "observed": 3,
+   "by": "periodic"
+  },
+  {
+   "id": 6312639,
+   "depth_ppm": 8983,
+   "period": 290.9,
+   "observed": 4,
+   "by": "periodic"
+  },
+  {
+   "id": 6875460,
+   "depth_ppm": 9363,
+   "period": 574.3,
+   "observed": 2,
+   "by": "periodic"
+  },
+  {
+   "id": 8543546,
+   "depth_ppm": 8318,
+   "period": 176.3,
+   "observed": 7,
+   "by": "periodic"
+  },
+  {
+   "id": 9410349,
+   "depth_ppm": 3314,
+   "period": 116.5,
+   "observed": 11,
+   "by": "periodic"
+  },
+  {
+   "id": 5427524,
+   "depth_ppm": 5360,
+   "period": 645.8,
+   "observed": 1,
+   "by": "single_dip"
+  },
+  {
+   "id": 8878085,
+   "depth_ppm": 1090,
+   "period": 256.1,
+   "observed": 1,
+   "by": null
+  },
+  {
+   "id": 12353043,
+   "depth_ppm": 5318,
+   "period": 591.1,
+   "observed": 2,
+   "by": "periodic"
+  },
+  {
+   "id": 6302902,
+   "depth_ppm": 1785,
+   "period": 309.6,
+   "observed": 4,
+   "by": "periodic"
+  },
+  {
+   "id": 10666592,
+   "depth_ppm": 12149,
+   "period": 36.9,
+   "observed": 37,
+   "by": "periodic"
+  },
+  {
+   "id": 3120742,
+   "depth_ppm": 803,
+   "period": 553.7,
+   "observed": 2,
+   "by": null
+  },
+  {
+   "id": 8171848,
+   "depth_ppm": 9781,
+   "period": 81.1,
+   "observed": 9,
+   "by": "periodic"
+  },
+  {
+   "id": 7596944,
+   "depth_ppm": 2899,
+   "period": 587.2,
+   "observed": 2,
+   "by": "periodic"
+  },
+  {
+   "id": 7902363,
+   "depth_ppm": 378,
+   "period": 400.6,
+   "observed": 3,
+   "by": null
+  },
+  {
+   "id": 11496000,
+   "depth_ppm": 11685,
+   "period": 336.3,
+   "observed": 4,
+   "by": "periodic"
+  },
+  {
+   "id": 11808347,
+   "depth_ppm": 17461,
+   "period": 71.2,
+   "observed": 18,
+   "by": "periodic"
+  },
+  {
+   "id": 3449994,
+   "depth_ppm": 12211,
+   "period": 495.7,
+   "observed": 3,
+   "by": "periodic"
+  },
+  {
+   "id": 9872273,
+   "depth_ppm": 12027,
+   "period": 246.4,
+   "observed": 6,
+   "by": "periodic"
+  },
+  {
+   "id": 8241468,
+   "depth_ppm": 787,
+   "period": 210.2,
+   "observed": 7,
+   "by": "periodic"
+  },
+  {
+   "id": 3553321,
+   "depth_ppm": 5206,
+   "period": 37.1,
+   "observed": 28,
+   "by": "periodic"
+  },
+  {
+   "id": 8232306,
+   "depth_ppm": 2056,
+   "period": 483.1,
+   "observed": 3,
+   "by": "periodic"
+  },
+  {
+   "id": 10914096,
+   "depth_ppm": 384,
+   "period": 227.2,
+   "observed": 6,
+   "by": "periodic"
+  }
+ ],
+ "failed": {}
+}
