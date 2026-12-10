@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T22:01:37Z",
-  "valid_until": "2026-12-10T23:01:37Z",
+  "observed_at": "2026-12-10T22:59:16Z",
+  "valid_until": "2026-12-10T23:59:16Z",
   "state": "blocked",
   "active_agents": 0,
   "metrics": {
@@ -43,8 +43,8 @@
     },
     {
       "title": "Measure how often noise fools the search",
-      "state": "complete",
-      "detail": "Confirmed on 320 fresh flipped records: 2 passed the new rule, against 310 with the old cutoff (about 0.6% per star)."
+      "state": "active",
+      "detail": "The first-pass test and the repeat searches are separate. A crash and one changed interval still need review. The final rate must include signals that survive vetting."
     },
     {
       "title": "Narrowing down the Kepler signals",
@@ -53,6 +53,12 @@
     }
   ],
   "results": [
+    {
+      "title": "What the original search saved about nine unexplained signals",
+      "detail": "All nine have saved estimates of how long the dips lasted and whether alternating dips were equally deep. That gives us a place to start checking what caused them. None has been vetted, and the false-alarm rate is still on hold.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/PIPE-02/receipt-inventory/index.md",
+      "at": "2026-12-10T22:59:16Z"
+    },
     {
       "title": "One repeat check found a different rhythm",
       "detail": "We compared the first search with its repeat. The strongest signal matched exactly for 254 stars, but shifted from 728 to 689 days for one. Another result is still missing, so the noise rate stays on hold.",
@@ -224,6 +230,11 @@
   ],
   "plots": [
     {
+      "title": "Nine signals to check next",
+      "src": "plots/pipe02-receipt-inventory.png",
+      "caption": "How long the original search estimated each dip lasted, plotted against the time between dips. These estimates do not identify what caused the dips."
+    },
+    {
       "title": "A repeat search crossed the 700-day reporting line",
       "src": "plots/p1-cal-reflected-scorer-coverage.png",
       "caption": "The strongest interval changed in one of 255 comparisons. The other 254 matched exactly; this is not a false-alarm result."
@@ -357,8 +368,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "One repeat check found a different rhythm",
-    "detail": "We compared the first search with its repeat. The strongest signal matched exactly for 254 stars, but shifted from 728 to 689 days for one. Another result is still missing, so the noise rate stays on hold.",
+    "title": "What the original search saved about nine unexplained signals",
+    "detail": "All nine have saved estimates of how long the dips lasted and whether alternating dips were equally deep. That gives us a place to start checking what caused them. None has been vetted, and the false-alarm rate is still on hold.",
     "started": "2026-12-10"
   },
   "bench": {
@@ -413,7 +424,9 @@
     "evidence_peaks_verified": 75,
     "diagnostics_provenance_checked": 15,
     "sealed_diagnostics": 7,
-    "calibrated_diagnostics": 0
+    "calibrated_diagnostics": 0,
+    "unflagged_peaks_with_raw_alternating_depths": 9,
+    "unflagged_peaks_with_raw_duration_and_radius_ratio": 9
   },
   "hosts_readiness": {
     "catalogue_hosts": 3611,

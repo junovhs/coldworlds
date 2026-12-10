@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-10T22:59:16Z — What the original search saved about nine unexplained signals
+- Verified that 9/9 unflagged, unresolved peaks have raw TLS alternating-depth, duration and radius-ratio estimates in sealed receipts. No new fits or vetting passes. [Chart and evidence](docs/reports/PIPE-02/receipt-inventory/index.md).
+
 ## 2026-12-10T22:01:37Z — One repeat check found a different rhythm
 - Verified 320 first-pass receipts and 254 exact replays; one shifted 728→689 d, and one full receipt is missing. Withheld scoring. [Audit and plot](docs/reports/P1-CAL-reflection-readiness/index.md).
 
