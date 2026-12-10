@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-10T03:50Z — Bench scorer hardened; 18/20 re-verified (captain)
+- Fixed three scorer holes from the Dot's audit (ISS-02): two dips at one transit no longer count as paired dips, receipts outside the seal are refused, and the seal must match the search manifest. Re-scoring the sealed attempt-2 receipts gives 18/20 again, so the published result stands. No new search was run; metrics are unchanged.
+
 ## 2026-12-10T03:00Z — Correction to the 02:02 checkpoint
 - The 34 P1-KEP-01 receipts in the 02:02 entry came from the run that the captain stopped at 02:06. They were discarded because they lacked the TLS vetting fields, and P1-KEP-01 itself was cancelled by the Phase 1 rewrite below. `stars_processed` returns to 0; the checkpoint files stay as a record.
 

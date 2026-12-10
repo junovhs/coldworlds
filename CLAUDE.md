@@ -17,7 +17,7 @@ The owner should never be the one to catch a gap. Before you report that you're 
 1. **Issues:** walk every open Ishoo issue (`ishoo_find status:open`). Each one is in the right plan, has a correct title and body, and has its dependencies set. Close or shelve issues that are done, superseded or obsolete, with a comment saying why. File every real piece of work mentioned this session, including items only in the captain queue or chat. Work fixed for good belongs in the issue, not just the queue.
 2. **Decisions:** every lasting choice settled this session has a `docs/decisions/DEC-n.md` (via `ishoo_note decision`), linked to its enforcing test or rule where one exists. Superseded decisions are marked superseded.
 3. **Canonical docs:** README map, AGENTS.md §0 and §3, CLAUDE.md, `docs/rules/`, `docs/runs/README.md`, the ledger and `status.json` all match reality, and nothing claims something you haven't verified.
-4. **Main is clean:** everything landed and pushed, CI green, no stray untracked files of yours. Anything left on purpose is named in the handover.
+4. **Main is clean:** everything landed and pushed, no stray untracked files of yours. Run the CI command yourself (`PYTHONPATH=. pytest -q`; plain `unittest` skips the pytest-style tests), and check `gh run list -L 3` is green after your last push. CI went red unnoticed for 9 pushes on 2026-12-10. Anything left on purpose is named in the handover.
 5. **Handover:** `ishoo_note handover` with verified state and the single next recommendation. Then a paste-ready message for the Dot if its orders changed.
 
 ## Captain rules
