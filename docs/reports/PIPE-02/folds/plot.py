@@ -10,9 +10,10 @@ import numpy as np
 from scipy.stats import binned_statistic
 
 root = Path(__file__).parent
-fig, axes = plt.subplots(1, 2, figsize=(11.8, 5), facecolor="#111a26")
-for ax, kic, title in zip(axes, (4813563, 8331644),
-                          ("Kepler-1026 b · confirmed", "KIC 8331644 · unvetted")):
+fig, axes = plt.subplots(2, 2, figsize=(11.8, 8.3), facecolor="#111a26")
+for ax, kic, title in zip(axes.flat, (4813563, 12734905, 3117123, 8331644),
+                          ("Kepler-1026 b · confirmed", "KIC 12734905 · unvetted",
+                           "KIC 3117123 · unvetted", "KIC 8331644 · unvetted")):
     d = json.loads((root / f"{kic}.json").read_bytes())
     profile = d["folded_profile"]
     t, y = np.asarray(profile["delta_days"]) * 24, (np.asarray(profile["relative_flux"]) - 1) * 1e6
@@ -30,8 +31,9 @@ for ax, kic, title in zip(axes, (4813563, 8331644),
         spine.set_color("#354657")
     y_min, y_max = np.percentile(y, [1, 99])
     ax.set_ylim(y_min, y_max)
-axes[0].set_ylabel("Brightness change (parts per million)", color="#e5ecf3")
+for ax in axes[:, 0]:
+    ax.set_ylabel("Brightness change (parts per million)", color="#e5ecf3")
 fig.text(.08,.94,"Stacking the dips to check their shape",color="white",size=19,weight="bold")
 fig.text(.08,.05,"Gray: native measurements (axes show middle 98%). Gold: bin medians. Blue: predicted dip window.",color="#bacbda",size=10)
-fig.subplots_adjust(top=.79,bottom=.17,left=.10,right=.97,wspace=.24)
+fig.subplots_adjust(top=.86,bottom=.13,left=.10,right=.97,wspace=.24,hspace=.55)
 fig.savefig(sys.argv[1],dpi=150)

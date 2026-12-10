@@ -1,14 +1,14 @@
 # Stack the dips to see their shape
 
-When we line up each predicted dip by its midpoint, the brightness changes become easier to compare. Here we show one confirmed planet and one unvetted signal. The unvetted signal is not a candidate: dips of similar shape can come from eclipsing stars, blended light or other causes.
+When we line up each predicted dip by its midpoint, the brightness changes become easier to compare. Here we show one confirmed planet and all three unvetted signals from the pilot. The three are not candidates: dips of similar shape can come from eclipsing stars, blended light or other causes.
 
-![Phase-folded Kepler measurements for the known control and an unvetted signal.](../../../plots/pipe02-fold-shape.png)
+![Phase-folded Kepler measurements for the known control and three unvetted signals.](../../../plots/pipe02-fold-shape.png)
 
 ## Technical details
 
-- Inputs: the respective [Kepler-1026 b profile and receipt](4813563.json) and [KIC 8331644 profile and receipt](8331644.json), derived by streaming the same Kepler long-cadence files listed in each original search receipt. Period, midpoint and duration were fixed by the original search; there was no new fit. For the second star, earlier TLS events were masked before folding.
+- Inputs: the respective [Kepler-1026 b profile and receipt](4813563.json) and the profiles and receipts for [KIC 12734905](12734905.json), [KIC 3117123](3117123.json), and [KIC 8331644](8331644.json), derived by streaming the same Kepler long-cadence files listed in each original search receipt. Period, midpoint and duration were fixed by the original search; there was no new fit. For KIC 8331644, earlier TLS events were masked before folding.
 - Lightkurve stacked native measurements by time from predicted midpoint, and the flux was normalized to the out-of-transit median. No interpolation or rebinning was applied to the saved profiles. The gold markers show medians in 30 display-only bins. See [plot code](plot.py).
-- Inside the predicted dip there were 225 cadences for the known control and 144 for the unvetted signal. Those are individual brightness measurements, not separate transits. Formal errors do not account for time-correlated noise.
+- Inside the predicted dip there were 225 cadences for the known control and 149, 82 and 144 for the signals in order of KIC ID. Those are individual brightness measurements, not separate transits. Formal errors do not account for time-correlated noise.
 
 ### Does the known planet get through the probability check?
 
