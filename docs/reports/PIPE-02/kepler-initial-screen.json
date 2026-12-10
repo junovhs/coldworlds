@@ -1,0 +1,272 @@
+{
+  "generated_at": "2026-12-10T07:03:41.304483+00:00",
+  "tap": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+  "query": "select kepid,kepoi_name,kepler_name,koi_disposition,koi_period,koi_fpflag_ss from cumulative where kepid in (3097891,3117123,4650270,4813563,8331644,9159012,10274244,12734905)",
+  "catalogue_rows": [
+    {
+      "kepid": 4813563,
+      "kepoi_name": "K01959.01",
+      "kepler_name": "Kepler-1026 b",
+      "koi_disposition": "CONFIRMED",
+      "koi_period": 36.5157639,
+      "koi_fpflag_ss": 0
+    },
+    {
+      "kepid": 10274244,
+      "kepoi_name": "K07303.01",
+      "kepler_name": null,
+      "koi_disposition": "FALSE POSITIVE",
+      "koi_period": 13.68369259,
+      "koi_fpflag_ss": 1
+    }
+  ],
+  "screens": [
+    {
+      "kic": 4813563,
+      "period_days": 36.515175517767524,
+      "epoch": 151.3040517904476,
+      "sde": 22.08190552121618,
+      "iteration": 0,
+      "input_sha256": "80e6891f865a176cf19880a3b4ae4f79c8f77eed406603ced95d8e74cefce667",
+      "outcome": "catalogued_signal",
+      "stage": "KOI_crossmatch",
+      "matches": [
+        {
+          "kepid": 4813563,
+          "kepoi_name": "K01959.01",
+          "kepler_name": "Kepler-1026 b",
+          "koi_disposition": "CONFIRMED",
+          "koi_period": 36.5157639,
+          "koi_fpflag_ss": 0,
+          "period_ratio": 1
+        }
+      ]
+    },
+    {
+      "kic": 10274244,
+      "period_days": 41.050752409505435,
+      "epoch": 121.53144990394713,
+      "sde": 66.79795316112569,
+      "iteration": 0,
+      "input_sha256": "830935545d52639f73bcf70d9a418b53448db0310cc06dab6bc973056c047825",
+      "outcome": "known_false_positive",
+      "stage": "KOI_crossmatch",
+      "matches": [
+        {
+          "kepid": 10274244,
+          "kepoi_name": "K07303.01",
+          "kepler_name": null,
+          "koi_disposition": "FALSE POSITIVE",
+          "koi_period": 13.68369259,
+          "koi_fpflag_ss": 1,
+          "period_ratio": 3
+        }
+      ]
+    },
+    {
+      "kic": 10274244,
+      "period_days": 41.050752409505435,
+      "epoch": 135.21681562170068,
+      "sde": 90.57203542239542,
+      "iteration": 1,
+      "input_sha256": "830935545d52639f73bcf70d9a418b53448db0310cc06dab6bc973056c047825",
+      "outcome": "known_false_positive",
+      "stage": "KOI_crossmatch",
+      "matches": [
+        {
+          "kepid": 10274244,
+          "kepoi_name": "K07303.01",
+          "kepler_name": null,
+          "koi_disposition": "FALSE POSITIVE",
+          "koi_period": 13.68369259,
+          "koi_fpflag_ss": 1,
+          "period_ratio": 3
+        }
+      ]
+    },
+    {
+      "kic": 10274244,
+      "period_days": 41.050752409505435,
+      "epoch": 148.90281553322404,
+      "sde": 183.55808771919797,
+      "iteration": 2,
+      "input_sha256": "830935545d52639f73bcf70d9a418b53448db0310cc06dab6bc973056c047825",
+      "outcome": "known_false_positive",
+      "stage": "KOI_crossmatch",
+      "matches": [
+        {
+          "kepid": 10274244,
+          "kepoi_name": "K07303.01",
+          "kepler_name": null,
+          "koi_disposition": "FALSE POSITIVE",
+          "koi_period": 13.68369259,
+          "koi_fpflag_ss": 1,
+          "period_ratio": 3
+        }
+      ]
+    },
+    {
+      "kic": 10274244,
+      "period_days": 41.050752409505435,
+      "epoch": 155.13289353479064,
+      "sde": 55.35751171641857,
+      "iteration": 3,
+      "input_sha256": "830935545d52639f73bcf70d9a418b53448db0310cc06dab6bc973056c047825",
+      "outcome": "known_false_positive",
+      "stage": "KOI_crossmatch",
+      "matches": [
+        {
+          "kepid": 10274244,
+          "kepoi_name": "K07303.01",
+          "kepler_name": null,
+          "koi_disposition": "FALSE POSITIVE",
+          "koi_period": 13.68369259,
+          "koi_fpflag_ss": 1,
+          "period_ratio": 3
+        }
+      ]
+    },
+    {
+      "kic": 10274244,
+      "period_days": 41.050752409505435,
+      "epoch": 127.76212974644642,
+      "sde": 69.43812873176599,
+      "iteration": 4,
+      "input_sha256": "830935545d52639f73bcf70d9a418b53448db0310cc06dab6bc973056c047825",
+      "outcome": "known_false_positive",
+      "stage": "KOI_crossmatch",
+      "matches": [
+        {
+          "kepid": 10274244,
+          "kepoi_name": "K07303.01",
+          "kepler_name": null,
+          "koi_disposition": "FALSE POSITIVE",
+          "koi_period": 13.68369259,
+          "koi_fpflag_ss": 1,
+          "period_ratio": 3
+        }
+      ]
+    },
+    {
+      "kic": 10274244,
+      "period_days": 41.050752409505435,
+      "epoch": 141.44729610215825,
+      "sde": 91.42956227702224,
+      "iteration": 5,
+      "input_sha256": "830935545d52639f73bcf70d9a418b53448db0310cc06dab6bc973056c047825",
+      "outcome": "known_false_positive",
+      "stage": "KOI_crossmatch",
+      "matches": [
+        {
+          "kepid": 10274244,
+          "kepoi_name": "K07303.01",
+          "kepler_name": null,
+          "koi_disposition": "FALSE POSITIVE",
+          "koi_period": 13.68369259,
+          "koi_fpflag_ss": 1,
+          "period_ratio": 3
+        }
+      ]
+    },
+    {
+      "kic": 3097891,
+      "period_days": 372.0473658667469,
+      "epoch": 661.2841848042417,
+      "sde": 20.152902286640323,
+      "iteration": 0,
+      "input_sha256": "2b6919c7361009e7ffdf3eb4ae38dd73fdca04dedfa0aad49e124920171d0890",
+      "outcome": "spacecraft_period_veto",
+      "stage": "period_veto",
+      "center_days": 372.5,
+      "fraction": 0.03
+    },
+    {
+      "kic": 3097891,
+      "period_days": 336.29763474356264,
+      "epoch": 633.7326106380344,
+      "sde": 12.460533705295544,
+      "iteration": 3,
+      "input_sha256": "2b6919c7361009e7ffdf3eb4ae38dd73fdca04dedfa0aad49e124920171d0890",
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "odd/even and secondary eclipse",
+        "shape and duration",
+        "centroid",
+        "FPP and NFPP"
+      ]
+    },
+    {
+      "kic": 4650270,
+      "period_days": 370.85300453971155,
+      "epoch": 132.06437522413364,
+      "sde": 12.63010102807346,
+      "iteration": 2,
+      "input_sha256": "a046b3c93cdcd02ded529a74ff1c9341a6a3f4269a546e91f462bbe473409e7d",
+      "outcome": "spacecraft_period_veto",
+      "stage": "period_veto",
+      "center_days": 372.5,
+      "fraction": 0.03
+    },
+    {
+      "kic": 9159012,
+      "period_days": 370.56574640536576,
+      "epoch": 475.3039953210944,
+      "sde": 15.59458816799251,
+      "iteration": 1,
+      "input_sha256": "1797227e998d018224b5ba332b74b8a84ad71b22bbfcc00a7b69bc975200ffa9",
+      "outcome": "spacecraft_period_veto",
+      "stage": "period_veto",
+      "center_days": 372.5,
+      "fraction": 0.03
+    },
+    {
+      "kic": 12734905,
+      "period_days": 325.3554633968126,
+      "epoch": 256.13697431835465,
+      "sde": 15.117520997327135,
+      "iteration": 0,
+      "input_sha256": "4b2f9770a1c4195007aaaa0646e565313490d5e9ca4aef040f0dc70c5b9282fc",
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "odd/even and secondary eclipse",
+        "shape and duration",
+        "centroid",
+        "FPP and NFPP"
+      ]
+    },
+    {
+      "kic": 3117123,
+      "period_days": 461.3166361706859,
+      "epoch": 476.44224219160094,
+      "sde": 15.447208168778047,
+      "iteration": 0,
+      "input_sha256": "a10890900361d0f54b5a672a9d30d0b57bab4f695216103beb26992753cc3432",
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "odd/even and secondary eclipse",
+        "shape and duration",
+        "centroid",
+        "FPP and NFPP"
+      ]
+    },
+    {
+      "kic": 8331644,
+      "period_days": 482.17476561981675,
+      "epoch": 372.65519445193723,
+      "sde": 12.025048610658438,
+      "iteration": 3,
+      "input_sha256": "48af4f53dbe3acca5e02ff08889f820fc34a8dff9253f66d2dcf9113218dd50f",
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "odd/even and secondary eclipse",
+        "shape and duration",
+        "centroid",
+        "FPP and NFPP"
+      ]
+    }
+  ]
+}
