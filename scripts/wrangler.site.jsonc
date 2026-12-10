@@ -1,0 +1,8 @@
+// Cloudflare Workers static-assets config for the public dashboard.
+// Used by scripts/deploy-site.sh, which copies it next to a git-archive export of docs/.
+{
+  "name": "coldworlds",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./docs" },
+  "routes": [{ "pattern": "coldworlds.strangesystems.dev", "custom_domain": true }]
+}
