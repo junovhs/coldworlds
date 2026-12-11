@@ -83,6 +83,7 @@ def preflight(first_list, first_dir, full_list, full_dir, *, sizes=(320, 256)):
             differences.append({
                 "kic": n, "earlier": {x: a[x] for x in ("period_days", "sde")},
                 "iteration_one": {x: b[x] for x in ("period_days", "sde")},
+                "changes_routing": (a["sde"] >= MIN_SDE) != (b["sde"] >= MIN_SDE),
                 "same_segment_count": first[n]["segments"] == r["segments"],
                 "same_cadence_count": first[n]["periodic"]["cadences"] == r["periodic"]["cadences"],
                 "earlier_sha256": first_hash[f"{n}.json"], "full_sha256": full_hash[f"{n}.json"],
@@ -116,7 +117,11 @@ def exact(stars, denominator):
 
 def score(first_list, first_dir, full_list, full_dir, *, sizes=(320, 256)):
     checked, first, full = preflight(first_list, first_dir, full_list, full_dir, sizes=sizes)
-    if checked["missing_full_ids"] or checked["failed_logs"] or checked["first_peak_differences"]:
+    # Captain ruling (OPS-13, 2026-12-11): the full receipt is what gets scored, so a first-peak difference only
+    # matters if it could have changed routing (one side above SDE 12, the other below). Other differences
+    # are published in the audit as a reproducibility caveat, not a block.
+    if (checked["missing_full_ids"] or checked["failed_logs"]
+            or any(d["changes_routing"] for d in checked["first_peak_differences"])):
         raise ValueError("Reflected result not releasable: incomplete, failed, or unreconciled receipts")
     marker = full_dir / "DONE"
     if not marker.is_file() or (full_dir / "HALT.json").exists():

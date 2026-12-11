@@ -1,0 +1,237 @@
+{
+  "archive_id": 8781264,
+  "transform": "season_preserving_year_block_derangement",
+  "distinct_quarters": 17,
+  "year_blocks": 5,
+  "year_block_old_to_new": {
+    "0": 2,
+    "1": 0,
+    "2": 1,
+    "3": 4,
+    "4": 3
+  },
+  "year_length_days": 372.53,
+  "rng_seed": 8781264,
+  "rng_algorithm": "PCG64",
+  "search": "full",
+  "segments": 17,
+  "periodic": {
+    "cadences": 64799,
+    "settings": {
+      "iterations": 6,
+      "stop_below_sde": 12.0,
+      "period_days": [
+        30,
+        1000
+      ],
+      "n_transits_min": 2,
+      "bin_days": 0.0208333,
+      "wotan": {
+        "method": "biweight",
+        "window_length": 3.0,
+        "break_tolerance": 0.5
+      },
+      "mask_width": "2x duration"
+    },
+    "versions": {
+      "wotan": "2.1.1",
+      "transitleastsquares": "2.3.0",
+      "lightkurve": "2.6.0"
+    },
+    "peaks": [
+      {
+        "iteration": 0,
+        "period_days": 552.7669209255655,
+        "epoch": 374.0162173026632,
+        "duration_days": 0.576071603506245,
+        "depth": 0.9997076046541157,
+        "sde": 14.113611013612845,
+        "windows": [
+          {
+            "epoch": 374.0162173026632,
+            "cadences": 28
+          },
+          {
+            "epoch": 926.7831382282287,
+            "cadences": 4
+          },
+          {
+            "epoch": 1479.5500591537943,
+            "cadences": 28
+          }
+        ],
+        "vetting": {
+          "snr": 7.1339298,
+          "FAP": 8e-05,
+          "odd_even_mismatch": 3.8696912,
+          "transit_count": 3.0,
+          "distinct_transit_count": 3.0,
+          "empty_transit_count": 0.0,
+          "rp_rs": 0.0153777,
+          "snr_pink_per_transit": [
+            6.1266961,
+            -1.7235089,
+            4.7862769
+          ],
+          "depth_mean_odd": [
+            1.000082,
+            5.8e-05
+          ],
+          "depth_mean_even": [
+            0.9997405,
+            3.03e-05
+          ],
+          "transit_depths": [
+            0.9997087,
+            1.000082,
+            0.9997724
+          ],
+          "snr_per_transit": [
+            5.9981781,
+            -0.6377604,
+            4.6858766
+          ]
+        }
+      },
+      {
+        "iteration": 1,
+        "period_days": 127.98651103947842,
+        "epoch": 4.156725420196359,
+        "duration_days": 0.12673575277137392,
+        "depth": 0.9998221360213801,
+        "sde": 7.99199813656497,
+        "windows": [
+          {
+            "epoch": 4.156725420196359,
+            "cadences": 6
+          },
+          {
+            "epoch": 132.14323645967477,
+            "cadences": 6
+          },
+          {
+            "epoch": 260.1297474991532,
+            "cadences": 6
+          },
+          {
+            "epoch": 388.11625853863166,
+            "cadences": 6
+          },
+          {
+            "epoch": 516.10276957811,
+            "cadences": 6
+          },
+          {
+            "epoch": 644.0892806175884,
+            "cadences": 6
+          },
+          {
+            "epoch": 772.0757916570669,
+            "cadences": 0
+          },
+          {
+            "epoch": 900.0623026965453,
+            "cadences": 6
+          },
+          {
+            "epoch": 1028.0488137360237,
+            "cadences": 7
+          },
+          {
+            "epoch": 1156.0353247755022,
+            "cadences": 6
+          },
+          {
+            "epoch": 1284.0218358149805,
+            "cadences": 0
+          },
+          {
+            "epoch": 1412.008346854459,
+            "cadences": 0
+          },
+          {
+            "epoch": 1539.9948578939375,
+            "cadences": 6
+          },
+          {
+            "epoch": 1667.9813689334158,
+            "cadences": 0
+          },
+          {
+            "epoch": 1795.9678799728943,
+            "cadences": 6
+          }
+        ],
+        "vetting": {
+          "snr": 4.5771952,
+          "FAP": 0.0013605,
+          "odd_even_mismatch": 0.1170556,
+          "transit_count": 15.0,
+          "distinct_transit_count": 11.0,
+          "empty_transit_count": 4.0,
+          "rp_rs": 0.0119936,
+          "snr_pink_per_transit": [
+            2.738597,
+            3.1007326,
+            1.6532879,
+            0.4450532,
+            1.0341486,
+            1.9890919,
+            0.0,
+            2.9916197,
+            -1.014909,
+            0.2919327,
+            0.0,
+            0.0,
+            4.7614895,
+            0.0,
+            0.9830473
+          ],
+          "depth_mean_odd": [
+            0.9998496,
+            3.7e-05
+          ],
+          "depth_mean_even": [
+            0.9998619,
+            6.82e-05
+          ],
+          "transit_depths": [
+            0.9997664,
+            0.9997355,
+            0.999859,
+            0.999962,
+            0.9999118,
+            0.9998303,
+            null,
+            0.9997448,
+            1.0000866,
+            0.9999751,
+            null,
+            null,
+            0.9995939,
+            null,
+            0.9999161
+          ],
+          "snr_per_transit": [
+            2.2274983,
+            2.5220493,
+            1.3447382,
+            0.3619938,
+            0.8411476,
+            1.6178718,
+            0.0,
+            2.4332999,
+            -0.8916404,
+            0.2374499,
+            0.0,
+            0.0,
+            3.8728626,
+            0.0,
+            0.7995832
+          ]
+        }
+      }
+    ]
+  },
+  "runtime_s": 278.5
+}

@@ -64,6 +64,20 @@ def test_missing_receipt_or_shifted_first_peak_never_gets_a_score(tmp_path):
     assert finalize(args[3], args[2], 0)
     result = preflight(*args, sizes=(3, 2))[0]
     assert result["first_peak_differences"][0]["kic"] == 1
+    assert result["first_peak_differences"][0]["changes_routing"] is False
+    out = score(*args, sizes=(3, 2))  # a period shift that keeps routing is reported, not blocking
+    assert out["audit"]["first_peak_differences"][0]["kic"] == 1
+
+
+def test_first_peak_difference_that_changes_routing_never_gets_a_score(tmp_path):
+    args = cohort(tmp_path)
+    r = args[3] / "1.json"
+    obj = json.loads(r.read_bytes())
+    obj["periodic"]["peaks"][0]["sde"] = 11.
+    obj["periodic"]["peaks"] = obj["periodic"]["peaks"][:1]
+    r.write_text(json.dumps(obj))
+    assert finalize(args[3], args[2], 0)
+    assert preflight(*args, sizes=(3, 2))[0]["first_peak_differences"][0]["changes_routing"] is True
     with pytest.raises(ValueError, match="not releasable"):
         score(*args, sizes=(3, 2))
 

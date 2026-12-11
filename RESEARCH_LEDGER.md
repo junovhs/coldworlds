@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-11T03:28:13Z — Noise fools the search on about 8% of stars, only at 300–600 days (captain)
+- Re-ran the one crashed record (KIC 5552002), sealed 256/256, scored the reflected null over all 320: 25 stars pass DEC-14 at search stage (7.8%, 95% 5.1–11.3%), all 308–572 d, none below 300 d. About half sit near the Kepler year. Scramble pilot: 3/32, sealed clean. Before vetting; the gate number is what survives vetting (DEC-15). [Report](docs/reports/P1-CAL-NULL/index.md).
+
 ## 2026-12-11T03:06:01Z — Practice planets had alternating-dip gaps too
 - Replayed 34 sealed planted recovery records. Of five long-period periodic matches, three had one observed window in one set of alternating dips. No new vetting verdict. [Chart and receipt](docs/reports/PIPE-02/injection-coverage/index.md).
 

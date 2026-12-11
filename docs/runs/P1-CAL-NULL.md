@@ -73,3 +73,10 @@ Checked against receipts before acting:
 ## CAL-03 incident: false completion marker
 
 The captain’s full256 launcher wrote DONE with 255 valid target receipts; KIC 5552002 is missing and logged `Segmentation fault (core dumped)`. The script ignored the xargs return status, which explains the false marker. The cause of the worker crash is unverified. Original artifacts are untouched. Hold the final 320-record score; captain must document the crash cause and approve any recovery before a rerun. [Verified incident](../reports/P1-CAL-NULL-incident/index.md).
+
+## Captain update 2026-12-11 03:30 UTC (OPS-13, CAL-03, CAL-04)
+
+- **Recovery:** KIC 5552002 re-run alone (`full256-recovery/`), first attempt clean. Combined set sealed 256/256 in `full256-sealed/`; `full256/` untouched. Cause of the original segfault: unknown (no core, no stack); treated as transient.
+- **Reflected null (full search, denominator 320): 25 stars pass (7.8%, 95% 5.1–11.3%), all at 308–572 d.** 0/320 below 300 d. About half are within 10% of the Kepler year. [Report](../reports/P1-CAL-NULL/index.md).
+- **Scramble pilot (32 fresh stars): 3/32 pass**, sealed clean, median 166 s per star. The pilot passes; **the captain signs off the 500-fresh-star scrambled run (tier B, ≈2 h on 16 workers)** once its target list is frozen by the CAL-06 method.
+- Next under DEC-15: the gate number is false alarms that **survive vetting**. Run the 26 + 3 passing null peaks through the PIPE-02 pipeline and count survivors per band.

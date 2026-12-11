@@ -1,9 +1,9 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-11T03:06:01Z",
-  "valid_until": "2026-12-11T04:06:01Z",
-  "state": "blocked",
+  "observed_at": "2026-12-11T03:28:13Z",
+  "valid_until": "2026-12-11T05:28:13Z",
+  "state": "running",
   "active_agents": 0,
   "metrics": {
     "stars_processed": 0,
@@ -401,8 +401,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "Three practice planets had the same kind of gap",
-    "detail": "Of five long-interval practice signals we previously found, three had only one window with data in one set of alternating dips. Those give us examples for checking what sparse observations can tell us. None is a new planet, and no vetting decision changed.",
+    "title": "Measured: how often pure noise fools the search",
+    "detail": "We searched 320 star light curves turned upside down, where any 'planet' must be fake. 25 of them (about 8%) produced a convincing-looking signal, and every one had an orbit of 300 to 600 days. None appeared at shorter periods. Next we measure how many of these fakes our vetting checks catch, and repeat the test on 500 fresh stars with shuffled years.",
     "started": "2026-12-11"
   },
   "bench": {

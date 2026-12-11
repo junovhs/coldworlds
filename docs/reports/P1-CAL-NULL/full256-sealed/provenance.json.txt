@@ -1,0 +1,15 @@
+{
+  "schema": "coldworlds.full256-recovery-provenance.v1",
+  "original_run": "docs/reports/P1-CAL-NULL/full256",
+  "original_done_sha256": "d117fa006ba9208500b2930ce69cbde436c647afa917cb7396a9bc9111a46dd2",
+  "recovered": {
+    "kic": 5552002,
+    "from": "docs/reports/P1-CAL-NULL/full256-recovery",
+    "receipt_sha256": "7cd1138720861475ae8e73a92a68554cda9fea586046a2606becb6648f9fdc9f",
+    "attempts": [
+      "attempt 1 exit 0 2026-12-11T03:23:35Z"
+    ],
+    "git_sha": "89589145248cc1953e9ff2bb6c728b9fa7d59b65"
+  },
+  "copied_unchanged": 255
+}
