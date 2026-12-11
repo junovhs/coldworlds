@@ -1,0 +1,240 @@
+{
+  "schema": "coldworlds.reflected-pilot-timing.v1",
+  "target_list_sha256": "0b87b147963eaaf37de6dccfd9a58004229f3c1b7223e2cc5e37c91f92e82047",
+  "pilot_receipt_sha256": {
+    "10056945.json": "f822459f0b74340fb8097928e3c79132e926f15156064a57a8b41667e846c75a",
+    "10185762.json": "999a41d7043c682f6e54ff3a6708b98582925a6085ef847496cbf4697cab16f7",
+    "10389767.json": "e5bd24660c348c4b33d408648407f5441495db82ddbfda4221bba6a38f6fa4b3",
+    "10600618.json": "fa153b8da3fa4277b0e1b634256eb11d92f57e4a220d175b76cc9e0b54bacb4b",
+    "11032780.json": "2c7b5f3d0461b95409b46b6a724f962dd4e067baeca4eae9bafc765a1a6c65ff",
+    "11904071.json": "0aa5f50d4928c5f010284b24706c2ab0bf40fc89618b36d97c2975581af2f666",
+    "11904669.json": "9f542a8029396d63862969240d48f7170af6e3197f291b2828bdb2decf8bf138",
+    "3963173.json": "b8b9233d75242c34abbbc5445e6b0f71df4f0d7cf010df0a3a062c60f9cc28b3",
+    "4172405.json": "2bfbaa96ff17f45f5302706f1f1b2760cfb5af4bf1c1ba0f0c183ab0574d758b",
+    "4945026.json": "41638fd897bb35d6c82e2d709d88c7cf33d3dedb7b5ab790fc7387df5f198f2b",
+    "5198377.json": "d86400926e8cb8f114aa79fa34a919ee3c31757cae572f5b0c8c1804e56f3806",
+    "5288584.json": "981921dabb2b3b1d03d48daf4e8208da6ce8e5521f9a6048d5bc3deede58421a",
+    "5547140.json": "f778ed365eb4dd096566ae038fb199334982aa5a51eb36c28b40f654765dffb6",
+    "6447983.json": "ae5ae258c8d25f026069d84358cbddb3ff0385ae7b70c4771a7f0e43f62cae66",
+    "6500675.json": "c47eca2b01f527b0c672847265954853fe625358dee4eeed728bf7eff0f90ce5",
+    "6631978.json": "8b603f28fe4c3aac46a0419b0a40d348a0ba48b48c4b48d806a88c8e69f1e595",
+    "7046203.json": "d6c7d3ecdc65f0aacdb761381319c8e442f16cf59334880c2638fbfa7924c341",
+    "7335638.json": "6be41e4cb7bdf1c50e9602e378f0eb5c88081d9abb005faa8af86a31a35d4f52",
+    "7797697.json": "3c046962eacd2bbe8100cb7c7ce413327986c8b74a84ac5330c573c0e22ca50b",
+    "8038837.json": "302a635c0c24b36b83000e50b8b7a6c1c0739cdef7764679ffe2098c6e1f0f1d",
+    "8110630.json": "b5bf0246d7a276a534fe5a1197206c06fd891f7a3fa7fa51e38091dde29e99ac",
+    "8112431.json": "16bfbea557a665cb87a8c79837274da9f45e0b1cca229defacfce69a6a3519e7",
+    "8229529.json": "5118f454c11561a54e888538f27b032ec5bfd9e724e6416c946bf94cb0c67e52",
+    "8295985.json": "8403858e08f9a05d903fd0f87efe14deb9a4c0ef8748903d46c4cb73ba8df243",
+    "8526865.json": "3ad945298e411fdd5cb1078caa18422312b576131baa8096c516a31e81bac81a",
+    "8689822.json": "643c4bee8ecad10b7cf2d6138d71d27e903772bcbbbd496f1176dcdab537a0c4",
+    "8958474.json": "48ebd3d04a3cabfb8e25b4b7865ab0cf5902dce659ced272956d68eca3144d25",
+    "9268776.json": "a713dcbde00ae59ee908746356db056d5eb1fe3855103f1fc9c19564da891136",
+    "9534124.json": "7794792ea3f51939a9a2b1a50db64f7bba998e01a8ffa82e0011a0fbfae26f72",
+    "9663954.json": "a854ae5d20838a12ed88e552d8d2f065cff6b6d853c40b5ae5ff7cc78f545845",
+    "9723093.json": "d603bdea480fb56587c937598eca94dc4d4c23f75f2fee30d292972df1a03778",
+    "9820618.json": "703f9d2d623d482b1ad1fc414dfe7fcba6fd96fd3b31e362a7a7ee825d337b0f"
+  },
+  "checked_pilot_receipts": 32,
+  "identical_full_run_copies": 32,
+  "median_worker_seconds": 401.05,
+  "by_pass_count": [
+    {
+      "passes": 2,
+      "stars": 3,
+      "min_seconds": 155.4,
+      "median_seconds": 194.2,
+      "max_seconds": 215.6
+    },
+    {
+      "passes": 3,
+      "stars": 9,
+      "min_seconds": 249.4,
+      "median_seconds": 309.0,
+      "max_seconds": 339.6
+    },
+    {
+      "passes": 4,
+      "stars": 5,
+      "min_seconds": 324.3,
+      "median_seconds": 381.2,
+      "max_seconds": 455.5
+    },
+    {
+      "passes": 5,
+      "stars": 6,
+      "min_seconds": 335.3,
+      "median_seconds": 515.25,
+      "max_seconds": 557.2
+    },
+    {
+      "passes": 6,
+      "stars": 9,
+      "min_seconds": 524.1,
+      "median_seconds": 568.2,
+      "max_seconds": 672.4
+    }
+  ],
+  "points": [
+    {
+      "kic": 3963173,
+      "passes": 4,
+      "worker_seconds": 324.3
+    },
+    {
+      "kic": 4172405,
+      "passes": 2,
+      "worker_seconds": 155.4
+    },
+    {
+      "kic": 4945026,
+      "passes": 3,
+      "worker_seconds": 316.1
+    },
+    {
+      "kic": 5198377,
+      "passes": 3,
+      "worker_seconds": 267.7
+    },
+    {
+      "kic": 5288584,
+      "passes": 6,
+      "worker_seconds": 569.9
+    },
+    {
+      "kic": 5547140,
+      "passes": 6,
+      "worker_seconds": 584.9
+    },
+    {
+      "kic": 6447983,
+      "passes": 5,
+      "worker_seconds": 545.5
+    },
+    {
+      "kic": 6500675,
+      "passes": 6,
+      "worker_seconds": 555.5
+    },
+    {
+      "kic": 6631978,
+      "passes": 2,
+      "worker_seconds": 194.2
+    },
+    {
+      "kic": 7046203,
+      "passes": 3,
+      "worker_seconds": 309.0
+    },
+    {
+      "kic": 7335638,
+      "passes": 5,
+      "worker_seconds": 526.6
+    },
+    {
+      "kic": 7797697,
+      "passes": 4,
+      "worker_seconds": 455.5
+    },
+    {
+      "kic": 8038837,
+      "passes": 6,
+      "worker_seconds": 656.0
+    },
+    {
+      "kic": 8110630,
+      "passes": 3,
+      "worker_seconds": 314.8
+    },
+    {
+      "kic": 8112431,
+      "passes": 6,
+      "worker_seconds": 672.4
+    },
+    {
+      "kic": 8229529,
+      "passes": 5,
+      "worker_seconds": 503.9
+    },
+    {
+      "kic": 8295985,
+      "passes": 4,
+      "worker_seconds": 381.2
+    },
+    {
+      "kic": 8526865,
+      "passes": 3,
+      "worker_seconds": 339.6
+    },
+    {
+      "kic": 8689822,
+      "passes": 3,
+      "worker_seconds": 312.0
+    },
+    {
+      "kic": 8958474,
+      "passes": 4,
+      "worker_seconds": 420.9
+    },
+    {
+      "kic": 9268776,
+      "passes": 5,
+      "worker_seconds": 557.2
+    },
+    {
+      "kic": 9534124,
+      "passes": 6,
+      "worker_seconds": 568.2
+    },
+    {
+      "kic": 9663954,
+      "passes": 6,
+      "worker_seconds": 524.1
+    },
+    {
+      "kic": 9723093,
+      "passes": 5,
+      "worker_seconds": 436.9
+    },
+    {
+      "kic": 9820618,
+      "passes": 6,
+      "worker_seconds": 540.8
+    },
+    {
+      "kic": 10056945,
+      "passes": 6,
+      "worker_seconds": 549.4
+    },
+    {
+      "kic": 10185762,
+      "passes": 4,
+      "worker_seconds": 370.6
+    },
+    {
+      "kic": 10389767,
+      "passes": 3,
+      "worker_seconds": 306.2
+    },
+    {
+      "kic": 10600618,
+      "passes": 2,
+      "worker_seconds": 215.6
+    },
+    {
+      "kic": 11032780,
+      "passes": 3,
+      "worker_seconds": 302.5
+    },
+    {
+      "kic": 11904071,
+      "passes": 3,
+      "worker_seconds": 249.4
+    },
+    {
+      "kic": 11904669,
+      "passes": 5,
+      "worker_seconds": 335.3
+    }
+  ]
+}

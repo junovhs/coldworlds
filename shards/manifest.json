@@ -290,5 +290,13 @@
     "receipt_sha256": "762ce784366de6fdd984f54e4b4d3416af35798c7057e0859cae1a0f75597b38",
     "report": "docs/reports/PIPE-02/alternating-coverage/index.md",
     "review": "docs/runs/P1-VET.md"
+  },
+  "reflected_pilot_timing": {
+    "receipts_checked": 32,
+    "identical_full_run_copies": 32,
+    "median_worker_seconds": 401.05,
+    "receipt": "docs/reports/P1-CAL-reflected-pilot-timing/timing.json",
+    "receipt_sha256": "71df8cb5e8725f52f3c549d2aaec06c083f8100fc33fb21b6dcaff6e3f43e8c4",
+    "report": "docs/reports/P1-CAL-reflected-pilot-timing/index.md"
   }
 }

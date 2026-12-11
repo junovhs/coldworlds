@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-11T01:59:37Z — Repeated searches took longer in the reflected pilot
+- Verified all 32 pilot receipts and their copies; median worker times were 194.2 s for two passes and 568.2 s for six. No false-alarm score or runtime projection. [Chart and timings](docs/reports/P1-CAL-reflected-pilot-timing/index.md).
+
 ## 2026-12-11T00:57:05Z — Four slow signals have sparse coverage for alternating dips
 - Four of seven long-interval peaks have only one window with data in one parity. No new measurements or vetting passes. [Figure](docs/reports/PIPE-02/alternating-coverage/index.md) · [Science question](docs/runs/P1-VET.md).
 

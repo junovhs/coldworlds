@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-11T00:57:05Z",
-  "valid_until": "2026-12-11T01:57:05Z",
+  "observed_at": "2026-12-11T01:59:37Z",
+  "valid_until": "2026-12-11T02:59:37Z",
   "state": "blocked",
   "active_agents": 0,
   "metrics": {
@@ -53,6 +53,12 @@
     }
   ],
   "results": [
+    {
+      "title": "A closer look takes time",
+      "detail": "We checked how long workers spent on 32 stars from the earlier noise test. The median rose from 3.2 minutes for two searches of the same record to 9.5 for six. This helps plan the next test; the false-alarm result is still on hold.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-reflected-pilot-timing/index.md",
+      "at": "2026-12-11T01:59:37Z"
+    },
     {
       "title": "For four signals, Kepler caught only one of every other kind of dip",
       "detail": "An eclipsing pair of stars can make alternating dips of different depths. For four of the seven slowest patterns we’re checking, one set of alternating dips had just one window with data. That limits what we can tell from the comparison. No signal cleared vetting.",
@@ -236,6 +242,11 @@
   ],
   "plots": [
     {
+      "title": "Repeated searches took longer",
+      "src": "plots/p1-cal-reflected-pilot-timing.png",
+      "caption": "Each dot is a star in the earlier 32-record flipped-brightness pilot; the black lines show median worker time. These selected records do not predict the next pilot’s runtime."
+    },
+    {
       "title": "How many alternating dips could Kepler see?",
       "src": "plots/pipe02-alternating-coverage.png",
       "caption": "Each bar is one long-interval signal. For four of seven, one set of alternating dips has data in just one predicted window. A window with data isn’t a confirmed dip."
@@ -379,8 +390,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "For four signals, Kepler caught only one of every other kind of dip",
-    "detail": "An eclipsing pair of stars can make alternating dips of different depths. For four of the seven slowest patterns we’re checking, one set of alternating dips had just one window with data. That limits what we can tell from the comparison. No signal cleared vetting.",
+    "title": "A closer look takes time",
+    "detail": "We checked how long workers spent on 32 stars from the earlier noise test. The median rose from 3.2 minutes for two searches of the same record to 9.5 for six. This helps plan the next test; the false-alarm result is still on hold.",
     "started": "2026-12-11"
   },
   "bench": {
@@ -412,7 +423,9 @@
     "scramble_pilot_metadata_targets": 32,
     "reflection_first_pass_receipts_checked": 320,
     "reflection_first_peaks_exact_replays": 254,
-    "reflection_first_peak_discrepancies": 1
+    "reflection_first_peak_discrepancies": 1,
+    "reflected_pilot_timings_verified": 32,
+    "reflected_pilot_median_worker_seconds": 401.05
   },
   "vetting_work": {
     "stars_initially_screened": 32,
