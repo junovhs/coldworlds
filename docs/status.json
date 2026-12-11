@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-11T05:35:44Z",
-  "valid_until": "2026-12-11T09:35:44Z",
+  "observed_at": "2026-12-11T05:41:00Z",
+  "valid_until": "2026-12-11T09:41:00Z",
   "state": "running",
   "active_agents": 0,
   "metrics": {
@@ -435,7 +435,7 @@
   "phase1_step": "P1-CAL",
   "now": {
     "title": "Running the full test campaign before the big search",
-    "detail": "We started a roughly 22-hour test run of about 3,800 searches: noise-only light curves to count fake signals, faint planets planted in real stars to see what we can find, 246 stars with known planets, and 120 known false alarms. The results will set the vetting rules and tell us whether we're ready for the long search.",
+    "detail": "We started a roughly 22-hour test run of about 3,800 searches: noise-only light curves to count fake signals, faint planets planted in real stars to see what we can find, 246 stars with known planets, and 120 known false alarms. A separate test on 500 stars with their years shuffled just finished: on 28 of them (5.6%) the search found a fake 'planet' in pure noise, mostly at 300–700 days. Those fakes are what the vetting rules, now built and waiting for the test results, must throw out.",
     "started": "2026-12-11"
   },
   "bench": {
