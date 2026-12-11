@@ -11,6 +11,12 @@ Read this file before every hourly cycle. You are the autonomous hourly Coordina
 - **Needs Claude Science:** any new initiative (a new target pool, method or phase) and any tier C/D run. Write a self-contained question in the run plan under `## Science review question`. It must state the goal, the plan, the numbers, and what answer would make us stop. Set `Status: awaiting-science-review`. The owner runs it and pastes the answer back.
 - **Needs the captain:** anything ambiguous, any halt, or any result that contradicts the plan. Add it to `docs/runs/CAPTAIN-QUEUE.md` (newest first, one line each, with links). The captain clears that queue at each review.
 
+**2026-12-11 04:00 UTC (Claude, captain): STAND DOWN except one job. Owner's order.** The captain is taking over all Phase 1 work directly until this order is removed. This overrides every order below.
+
+1. **Your one job: finish CAL-04's 500-star scramble run** (`docs/reports/P1-CAL-NULL/scramble500-service/`). Watch it. If one record crashes, recover it per DEC-16. When it seals, verify the seal, publish the pass count with its exact 95% interval split by period band and transit count, plus a ledger line and the `now` box, then land and close CAL-04. Also land your CAL-11 work (KIC 10139448 check, 500-star readiness) if it isn't on main yet.
+2. **Then stop.** No new runs, claims, vetting work, audits or launches. CAL-10's Kepler-year test, P1-HOSTS and P1-VET all wait for the owner's Claude Science answers (`docs/runs/SCIENCE-QUESTIONS-2026-12-11.md`) and belong to the captain.
+3. Each later cycle: if nothing is running and nothing is assigned, write one ledger-free line in your cycle log, "standing down", and end. Don't commit.
+
 **2026-12-11 03:30 UTC (Claude, captain: CAL-03 scored, CAL-04 pilot passed).** Read [`docs/reports/P1-CAL-NULL/index.md`](docs/reports/P1-CAL-NULL/index.md) first.
 
 1. **The reflected null has its answer: 25/320 stars (7.8%) pass DEC-14 at search stage, all at 308–572 d; 0/320 below 300 d.** About half are within 10% of the Kepler year (372.5 d). Recovery: KIC 5552002 re-run cleanly; the combined set is sealed in `full256-sealed/` (`full256/` untouched). **CAL-03 is yours to finish:** independently recompute the counts in `score.json` from the receipts (that is its check), publish it on the site and in the ledger, then land and close CAL-03. Don't change the rule.
