@@ -67,3 +67,22 @@ Instead of flipping the light curve, this test shuffles whole Kepler years betwe
 | 9753647 | 3 | 438.1 | 12.1 | 11.2, 8.0, 0.0, 8.0 |
 
 Caveat: a scramble keeps individual real events, so a strong one can line up into a fake orbit. KIC 10139448's three dips are strong enough that its *unscrambled* light curve needs a look. It is not a candidate.
+
+## Second null, full run: year-block scramble on 500 fresh stars (CAL-04, sealed 2026-12-11)
+
+**28 of 500 stars (5.6%, Wilson 95% 3.9–8.0%) produce a peak that passes DEC-14 at search stage.** Search stage only: vetting comes later (VET-06). The set is `scramble500-sealed/`: 499 original receipts plus one DEC-16 recovery (KIC 9141881, transient SSL download error; [incident](../../runs/P1-CAL-NULL.md)). All 500 receipt digests match the `null_completion` seal.
+
+| Period band | Stars passing | Rate (95% interval) |
+|---|---|---|
+| < 300 d | 2 (231 d, 278 d) | 0.4% (0.1–1.4%) |
+| 300–700 d | 21 | 4.2% (2.8–6.3%) |
+| > 700 d | 5 (725–797 d) | 1.0% (0.4–2.3%) |
+
+- **Transits with data:** 3 transits on 16 stars, 4 on 11, 5 on 1.
+- **Year blocks:** 496 stars have 5 occupied year blocks and 4 have 4. All 28 passes come from 5-block stars (the 4-block stratum is too small to say anything).
+- **Kepler-year zone (335–410 d):** 9 of 28 (337–402 d), 4 of them within 1 d of 372.5 d.
+- **Unlike the reflected null, most scrambled false alarms pass on the first search pass:** 19 of 28, against 2 of 25 for the reflected null. Requiring a higher SDE on passes 2–6 (Science Q1, rule 2) will therefore not remove most scrambled false alarms; context and same-channel checks have to.
+- **Two below 300 d** (KIC 10207807 at 231 d, pass 1, SDE 13.0, 4 transits; KIC 8624918 at 278 d, pass 6, SDE 12.5, 5 transits). The reflected null had none there. The scramble moves whole years, so this band is not empty of false alarms.
+- **Above 700 d:** these exist only because the scramble moves data to later dates (see the Science answers' captain verification).
+
+Every passing star (KIC, period, pass, SDE, transits): 10207807 231.4 d p1 13.0 4; 8624918 278.5 p6 12.5 5; 8094681 322.9 p1 12.6 4; 11617681 337.0 p1 13.1 4; 6272547 360.2 p1 14.6 4; 8308791 367.7 p1 12.6 4; 10273355 370.5 p2 12.0 3; 5791190 371.0 p1 15.0 4; 6128990 372.2 p1 12.4 3; 10163311 372.4 p1 14.5 4; 5131142 402.1 p2 12.1 4; 7770563 412.7 p4 13.1 4; 9101443 421.0 p1 12.5 4; 6301297 441.8 p1 13.3 3; 7545518 446.4 p3 12.4 4; 11954159 453.9 p2 12.0 3; 8144913 469.8 p1 13.2 3; 2580632 472.1 p5 14.6 3; 7183757 510.4 p1 14.6 3; 9285636 581.6 p1 14.7 3; 8758300 593.6 p1 13.1 3; 6346865 607.1 p1 13.8 3; 10384772 634.3 p1 12.3 3; 8172108 725.4 p1 15.1 3; 9779406 738.0 p5 13.0 3; 6200754 744.4 p1 12.8 3; 8482144 775.1 p1 13.8 3; 12105500 796.8 p3 16.6 3.

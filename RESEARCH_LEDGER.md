@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-11T05:50:00Z — Shuffled-years noise fools the search on 5.6% of stars (captain)
+- The 500-star year-shuffled null is sealed (500/500, one record re-run after a download error). 28 stars pass at search stage: 2 below 300 d, 21 at 300–700 d, 5 above 700 d. Most pass on the first search pass, so vetting must rely on per-event context and same-channel checks. [Report](docs/reports/P1-CAL-NULL/index.md).
+
 ## 2026-12-11T05:35:44Z — Readiness test campaign started (captain)
 - Claude Science answered our three questions; readiness is now a measured checklist (DEC-17). CAL-V started 05:34 UTC: 1,200 reflected and 1,000 shuffled noise curves, 1,200 faint planted planets (target SNR 5–30), 246 known-planet hosts and 120 false-positive hosts; smoke stage 8/8, ETA about 22 h. [Plan](docs/runs/CAL-V.md) · [Answers](docs/runs/SCIENCE-ANSWERS-2026-12-11.md).
 
