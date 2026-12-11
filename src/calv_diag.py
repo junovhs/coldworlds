@@ -10,7 +10,9 @@ modes the Staging criterion 2 can't tell apart:
 
 Measured SNR is the root sum of squares of TLS's per-transit SNRs (transits with data) of the planted-period
 peak. Bins are by target SNR and by measured SNR. DEC-14 is read, never changed.
-Usage: python -m src.calv_diag <run_dir> [out.json]
+With --mes <file> (src.calv_mes output) each row also gets the duration-scale SNR, completeness is binned by it,
+and `criterion2_mes` reports recovery at MES >= 10 with >= 3 transits (DEC-18; R2's SNR is MES, not target SNR).
+Usage: python -m src.calv_diag <run_dir> [out.json] [--mes mes.json]
 """
 import json
 import math
@@ -60,21 +62,42 @@ def _table(rows, key):
     return out
 
 
-def diagnose(run_dir):
+MES_CRITERION = 10.0   # DEC-18
+
+
+def diagnose(run_dir, mes=None):
     rows = []
     for p in sorted((Path(run_dir) / "inject").glob("*.json")):
         r = json.loads(p.read_text())
         if r.get("status") == "ok" and (row := classify(r)):
+            if mes is not None:
+                m = mes.get(str(row["kic"]))
+                row["mes"] = m["mes"] if m else None
+                row["beta"] = m["beta"] if m else None
             rows.append(row)
     ge10 = [r for r in rows if r["target_snr"] >= 10]
     k = sum(r["outcome"] == "recovered" for r in ge10)
     return {"n": len(rows), "criterion2": {"n": len(ge10), "recovered": k, "wilson95": wilson(k, len(ge10))},
             "by_target_snr": _table(rows, "target_snr"), "by_measured_snr": _table(rows, "measured_snr"),
-            "rows": rows}
+            **(_mes_tables(rows) if mes is not None else {}), "rows": rows}
+
+
+def _mes_tables(rows):
+    have = [r for r in rows if r.get("mes") is not None]
+    ge = [r for r in have if r["mes"] >= MES_CRITERION]
+    k = sum(r["outcome"] == "recovered" for r in ge)
+    return {"criterion2_mes": {"mes_min": MES_CRITERION, "n": len(ge), "recovered": k, "wilson95": wilson(k, len(ge)),
+                               "rows_with_mes": len(have), "rows_without_mes": len(rows) - len(have)},
+            "by_mes": _table(have, "mes")}
 
 
 def main(argv):
-    out = diagnose(argv[0])
+    mes = None
+    if "--mes" in argv:
+        i = argv.index("--mes")
+        mes = json.loads(Path(argv[i + 1]).read_text())
+        argv = argv[:i] + argv[i + 2:]
+    out = diagnose(argv[0], mes)
     text = json.dumps(out, indent=1)
     if len(argv) > 1:
         Path(argv[1]).write_text(text + "\n")

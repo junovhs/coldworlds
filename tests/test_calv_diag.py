@@ -27,3 +27,19 @@ def test_found_below_cut_is_told_apart_from_lost_and_recovered(tmp_path):
     row1 = next(r for r in out["rows"] if r["kic"] == 1)
     assert abs(row1["measured_snr"] - 12.0) < 1e-9
     assert out["by_measured_snr"]["10-15"]["below_cut"] == 1
+
+
+def test_mes_criterion_counts_only_injections_at_or_above_mes_10(tmp_path):
+    d = tmp_path / "inject"
+    d.mkdir()
+    cases = [inj(1, 18.0, [pk(55.0, 9.0, [1.0] * 4)]),                       # lost, but red noise: MES 4
+             inj(2, 12.0, [pk(200.0, 30.0, [9.0] * 4)]),                    # recovered at MES 11
+             inj(3, 15.0, [pk(55.0, 9.0, [1.0] * 4)])]                      # no MES measured yet
+    for c in cases:
+        (d / f"{c['archive_id']}.json").write_text(json.dumps(c))
+    mes = {"1": {"mes": 4.0, "beta": 3.0}, "2": {"mes": 11.0, "beta": 1.1}}
+    out = diagnose(tmp_path, mes)
+    assert out["criterion2"]["recovered"] == 1 and out["criterion2"]["n"] == 3
+    c = out["criterion2_mes"]
+    assert (c["n"], c["recovered"], c["rows_without_mes"]) == (1, 1, 1)
+    assert "criterion2_mes" not in diagnose(tmp_path)
