@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-11T03:39:32Z",
-  "valid_until": "2026-12-11T04:39:32Z",
+  "observed_at": "2026-12-11T03:42:08Z",
+  "valid_until": "2026-12-11T04:42:08Z",
   "state": "running",
   "active_agents": 0,
   "metrics": {
@@ -53,6 +53,18 @@
     }
   ],
   "results": [
+    {
+      "title": "The 500-star test is running",
+      "detail": "We’ve started searching 500 fresh Kepler records after shuffling whole years of observations. That tests how often unrelated dips line up like a planet. In the earlier noise tests, the first checks ruled out four of 29 flagged patterns; 25 still need follow-up.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-scramble500-readiness/index.md",
+      "at": "2026-12-11T03:42:08Z"
+    },
+    {
+      "title": "The first checks ruled out four of 29 noise signals",
+      "detail": "Twenty-five patterns remain unresolved, so we don’t yet know how many will survive vetting. A new check flags dips that bunch up in Kepler’s observing year but doesn’t reject them.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/CAL-10/index.md",
+      "at": "2026-12-11T03:42:08Z"
+    },
     {
       "title": "Noise mimicked planets on long orbits",
       "detail": "We flipped the recorded brightness of 320 Kepler stars to turn real dips into bumps. The search still flagged 25 stars, all with apparent cycles measured in hundreds of days. Those are search flags, not planets. Next we check which ones make it through vetting.",
@@ -254,6 +266,16 @@
   ],
   "plots": [
     {
+      "title": "Kepler’s original observations, before shuffling",
+      "src": "plots/p1-cal-original-windows.png",
+      "caption": "The three apparent dips in the shuffled pilot are not three matching eclipses in the original measurements. One window lacks data at the predicted center."
+    },
+    {
+      "title": "Which noise signals made it past the first checks?",
+      "src": "plots/cal10-null-vetting.png",
+      "caption": "Four search flags were removed by the existing spacecraft-period check. Twenty-five remain pending; no final survival rate is known."
+    },
+    {
       "title": "Noise mimicked planets on long orbits",
       "src": "plots/p1-cal-null-independent-check.png",
       "caption": "All 26 search flags had apparent periods of 309–572 days. Fourteen had periods within 10% of Kepler’s year. No vetting-survival rate yet."
@@ -412,8 +434,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "Noise mimicked planets on long orbits",
-    "detail": "We flipped the recorded brightness of 320 Kepler stars to turn real dips into bumps. The search still flagged 25 stars, all with apparent cycles measured in hundreds of days. Those are search flags, not planets. Next we check which ones make it through vetting.",
+    "title": "The 500-star test is running",
+    "detail": "We’ve started searching 500 fresh Kepler records after shuffling whole years of observations. That tests how often unrelated dips line up like a planet. In the earlier noise tests, the first checks ruled out four of 29 flagged patterns; 25 still need follow-up.",
     "started": "2026-12-11"
   },
   "bench": {
@@ -453,7 +475,10 @@
     "reflected_full_search_flagged_peaks": 26,
     "reflected_full_vetting_survivors": null,
     "scramble_pilot_completed": 32,
-    "scramble_pilot_search_flagged_stars": 3
+    "scramble_pilot_search_flagged_stars": 3,
+    "scramble500_status": "running",
+    "scramble500_targets": 500,
+    "scramble500_started_at": "2026-12-11T03:41:19Z"
   },
   "vetting_work": {
     "stars_initially_screened": 32,
@@ -483,7 +508,14 @@
     "long_period_peaks_with_one_window_on_either_parity": 4,
     "planted_records_checked_for_coverage": 34,
     "long_period_planted_periodic_references": 5,
-    "long_period_planted_references_with_sparse_parity": 3
+    "long_period_planted_references_with_sparse_parity": 3,
+    "null_peaks_screened": 29,
+    "null_peaks_screened_out": 4,
+    "null_peaks_pending": 25,
+    "null_peaks_stage3_cleared": 0,
+    "null_kepler_year_diagnostic_flags": 15,
+    "planted_periodic_refs_flagged_by_kepler_year": 0,
+    "planted_periodic_refs_checked_for_kepler_year": 26
   },
   "hosts_readiness": {
     "catalogue_hosts": 3611,

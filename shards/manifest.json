@@ -176,12 +176,14 @@
         }
       },
       "reflected_null_incident": {
-        "status": "blocked",
-        "verified_receipts": 255,
+        "status": "recovered",
+        "verified_receipts": 256,
         "expected_receipts": 256,
         "missing_kic": 5552002,
         "receipt_sha256": "b648d475103053c270ed1fbc31b5d980f17b06ceb90bb2c1e9a9df28ab23b9dd",
-        "report": "docs/reports/P1-CAL-NULL-incident/index.md"
+        "report": "docs/reports/P1-CAL-NULL-incident/index.md",
+        "recovered_kic": 5552002,
+        "recovery_report": "docs/reports/P1-CAL-NULL/index.md"
       },
       "scramble_synthetic_readiness": {
         "synthetic_cases": 1,
@@ -221,6 +223,22 @@
       "receipt_sha256": null,
       "issue": "TDUO-01",
       "run_plan": "docs/runs/P1-TDUO.md"
+    },
+    {
+      "id": "P1-CAL-SCRAMBLE500",
+      "mission": "Kepler",
+      "scope": "Fresh year-block shuffled calibration (not a planet survey)",
+      "target_stars": 500,
+      "status": "running",
+      "receipt_sha256": null,
+      "issue": "CAL-04",
+      "run_plan": "docs/runs/P1-CAL-SCRAMBLE500.md",
+      "started_at": "2026-12-11T03:41:19Z",
+      "target_list": "shards/P1-CAL-scramble500-targets.txt",
+      "target_list_sha256": "2c6104bce8e6cfb16af2f6f000190689417aaa12a938257e4344797220f8d9e1",
+      "metadata": "shards/P1-CAL-scramble500-metadata.json",
+      "metadata_sha256": "415ad5534bf502e18c0972dffc4c3e8186cad3f93e388f2fd26523a65bf578f3",
+      "report": "docs/reports/P1-CAL-scramble500-readiness/index.md"
     }
   ],
   "development_checkpoint": {
@@ -316,5 +334,21 @@
     "receipt": "docs/reports/P1-CAL-NULL/independent/check.json",
     "receipt_sha256": "b4f6605b812f2ebb99053829216060b45884bd2389c56e5b9f9f45039970371f",
     "report": "docs/reports/P1-CAL-NULL/independent/index.md"
+  },
+  "null_vetting_checkpoint": {
+    "peaks": 29,
+    "screened_out": 4,
+    "pending": 25,
+    "stage3_cleared": 0,
+    "post_vetting_rate_measured": false,
+    "kepler_year_flags": {
+      "reflect": 13,
+      "scramble": 2,
+      "planted_periodic": 0
+    },
+    "kepler_year_is_veto": false,
+    "receipt": "docs/reports/CAL-10/receipt.json",
+    "receipt_sha256": "bee6b94091aa89dc582f86dc20f07ceb2eaa40bb11831d2fe985aa886007cc35",
+    "report": "docs/reports/CAL-10/index.md"
   }
 }

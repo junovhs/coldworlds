@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from src.reflected_independent_check import audit
+from src.reflected_independent_check import audit, rates_match
 
 
 def test_independent_tally_matches_sealed_recovered_reflected_cohort():
@@ -15,3 +15,10 @@ def test_independent_tally_matches_sealed_recovered_reflected_cohort():
     assert [(x["transits_with_data"], x["stars_with_a_pass"]) for x in r["nonempty_strata"]] == [
         (3, 11), (4, 13), (5, 1),
     ]
+
+
+def test_comparison_tolerates_interval_solver_rounding_not_counts_or_real_differences():
+    a = {"stars_with_a_pass": 1, "exact_95pct_interval": [.01, .08]}
+    assert rates_match(a, a | {"exact_95pct_interval": [.010000000001, .08]})
+    assert not rates_match(a, a | {"exact_95pct_interval": [.011, .08]})
+    assert not rates_match(a, a | {"stars_with_a_pass": 2})

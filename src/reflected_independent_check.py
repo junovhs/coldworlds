@@ -46,6 +46,15 @@ def tally(first, reruns):
                 passing_peaks=peaks)
 
 
+def rates_match(actual, reference):
+    key = "exact_95pct_interval"
+    return ({k: v for k, v in actual.items() if k != key}
+            == {k: v for k, v in reference.items() if k != key}
+            and len(actual[key]) == len(reference[key]) == 2
+            and all(math.isclose(a, b, rel_tol=0, abs_tol=1e-10)
+                    for a, b in zip(actual[key], reference[key])))
+
+
 def audit(root):
     base = root / "docs/reports"
     a, b = base / "READY-01", base / "P1-CAL-NULL"
@@ -64,7 +73,14 @@ def audit(root):
     actual = tally(first, reruns)
     captain_raw = (b / "score.json").read_bytes()
     captain = json.loads(captain_raw)
-    if any(value != captain[key] for key, value in actual.items()):
+    bands = actual["period_bands"]
+    strata = actual["nonempty_strata"]
+    if (actual["passing_peaks"] != captain["passing_peaks"]
+            or not rates_match(actual["all_stars"], captain["all_stars"])
+            or bands.keys() != captain["period_bands"].keys()
+            or not all(rates_match(v, captain["period_bands"][k]) for k, v in bands.items())
+            or len(strata) != len(captain["nonempty_strata"])
+            or not all(rates_match(a, b) for a, b in zip(strata, captain["nonempty_strata"]))):
         raise ValueError("Independent tally differs from the captain's score")
     peaks = actual["passing_peaks"]
     return dict(schema="coldworlds.reflected-independent-check.v1", **actual,

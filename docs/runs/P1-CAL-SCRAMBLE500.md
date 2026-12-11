@@ -1,7 +1,7 @@
 # P1-CAL-SCRAMBLE500: measure false flags after shuffling whole Kepler years
 
 Tier: B
-Status: approved
+Status: running (started 2026-12-11 03:41:19 UTC)
 expected_hours: 2.9514 (pilot's observed 680 s × 500/32 ÷ 3600; holds measured effective throughput fixed, not a promised completion time)
 Approved by: captain, 2026-12-11 03:30 UTC (AGENTS.md §0)
 

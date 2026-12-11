@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-11T03:42:08Z — Four noise flags removed; the 500-star check is running
+- CAL-10 screened 29 peaks: 4 rejected, 25 pending. The Kepler-year phase flag is diagnostic only. CAL-04 launched 500 frozen fresh records at 03:41 UTC after examining the original pilot windows. [Vetting](docs/reports/CAL-10/index.md) · [Launch inputs and light curve](docs/reports/P1-CAL-scramble500-readiness/index.md).
+
 ## 2026-12-11T03:39:32Z — Noise mimicked planets on long orbits
 - Independent CAL-03 replay reproduced 25/320 stars (26 peaks), all at 309–572 d, before vetting. Included the recovered receipt; gate stays open. [Chart and reproducible check](docs/reports/P1-CAL-NULL/independent/index.md).
 
