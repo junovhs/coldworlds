@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-11T08:55:00Z — Missed faint planets explained: red noise, not a broken search (captain)
+- At 482 receipts, planted planets at target SNR ≥ 10 were recovered 52/83 (63%), below the pause bar of 70%. Rebuilding 18 of them showed why: the missed ones sit on stars whose noise is red on transit timescales (factor 1.4–4.2 over white), so their duration-scale SNR (MES) is 2–12; the recovered ones have near-white noise (factor about 1.1) and MES 8.6–17. Completeness for R2 is now measured against MES (DEC-18), and the pause verdict reports both yardsticks (CAL-20, CAL-21). The novelty catalogue gained the 2,876-star Kepler EB catalogue, and chance coincidences no longer count as "known" (GATE-09). Filed CAL-22: R2 needs ≥ 2,000 injections and CAL-V has 1,200.
+
 ## 2026-12-11T06:12:00Z — Computer crash; the test campaign resumed with nothing lost (captain)
 - Homebox rebooted at 06:06 UTC with 84 of 3,766 jobs done (all intact). Relaunched at 06:08 with unchanged search code; finished jobs are skipped, and the 25% pause now lands about 11:40 UTC. Original start markers are kept with the incident. [Incident](docs/runs/CAL-V.md#incident-log)
 

@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-11T06:12:00Z",
-  "valid_until": "2026-12-11T12:00:00Z",
+  "observed_at": "2026-12-11T08:55:00Z",
+  "valid_until": "2026-12-11T14:00:00Z",
   "state": "running",
   "active_agents": 0,
   "metrics": {
@@ -434,8 +434,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "Test campaign running again after a computer restart",
-    "detail": "About 3,800 test searches are running: noise-only light curves to count fake signals, faint planets planted in real stars, 246 stars with known planets and 120 known false alarms. The computer running them crashed at 06:06 UTC; nothing finished was lost, and the run picked up where it left off two minutes later. At about 11:40 UTC it pauses itself at 25% so we can judge that slice against rules written before any results. An early hint we'll check there: the faintest planted planets are often found at the right period but just below our detection bar.",
+    "title": "Test campaign half-way to its checkpoint; why faint planets get missed is answered",
+    "detail": "About 3,800 test searches are running: noise-only light curves to count fake signals, faint planets planted in real stars, 246 stars with known planets and 120 known false alarms. 543 are done and none has failed. It pauses itself at 25% around 11:15 UTC so we can judge that slice against rules written in advance. We found why some planted planets were missed: their stars flicker on the timescale of a transit, so a planet that looks bright enough on paper is hidden in that slow flicker. We now measure each planted planet's strength against the noise the search actually sees, the standard way Kepler completeness is measured, and we report the original yardstick alongside it.",
     "started": "2026-12-11"
   },
   "bench": {
