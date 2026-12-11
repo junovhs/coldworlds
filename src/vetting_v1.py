@@ -48,9 +48,32 @@ def phase_arc(times):
     return 1 - max(gaps)
 
 
+def to_original_times(receipt, ts):
+    """Scrambled receipts search shifted time; segment_context is in original time. Each product moved by
+    (new - old) years, where old = quarter // 4; find the shifted product containing the event and undo
+    that product's shift."""
+    perm = receipt.get("year_block_old_to_new")
+    if not perm:
+        return list(ts)
+    perm = {int(k): int(v) for k, v in perm.items()}
+    year = receipt["year_length_days"]
+    shifted = []
+    for s in receipt.get("segment_context") or []:
+        if s.get("quarter") is None:
+            continue
+        old = int(s["quarter"]) // 4
+        shift = (perm.get(old, old) - old) * year
+        shifted.append((s["t_start"] + shift - 0.5, s["t_end"] + shift + 0.5, shift))
+    out = []
+    for t in ts:
+        hits = [sh for a, b, sh in shifted if a <= t <= b]
+        out.append(t - hits[0] if hits else t)
+    return out
+
+
 def features(receipt, peak, near_days=(0.5, 1.0, 1.5)):
     segs = receipt.get("segment_context") or []
-    ts = events(peak)
+    ts = to_original_times(receipt, events(peak))
     dist = [edge_distance(t, segs) for t in ts] if segs else []
     found = [_segment_of(t, segs) for t in ts] if segs else []
     period = peak["period_days"]

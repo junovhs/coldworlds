@@ -25,3 +25,12 @@ def test_features_from_receipt():
     assert f["edge_days"] == [1.0, 1.0, 25.0]
     assert f["frac_within_1.5d"] == 2 / 3 and f["frac_within_0.5d"] == 0
     assert f["n_seasons"] == 2 and f["channels"] == [30, 44]
+
+
+def test_scrambled_events_map_back_to_original_time():
+    from src.vetting_v1 import to_original_times
+    # quarters 0-3 are year block 0, quarters 4-7 block 1; the two blocks swap places
+    r = {"year_block_old_to_new": {"0": "1", "1": "0"}, "year_length_days": 100.0,
+         "segment_context": [{"quarter": 1, "t_start": 0.0, "t_end": 90.0, "gaps": []},
+                             {"quarter": 5, "t_start": 100.0, "t_end": 190.0, "gaps": []}]}
+    assert to_original_times(r, [150.0, 40.0]) == [50.0, 140.0]

@@ -55,12 +55,11 @@ def _segment_at(t, segments):
 def coincidence(kic, receipt, peak, index, max_neighbours=8, z_cut=3.0, seed="coldworlds-vet-nbr-v1"):
     """Per event: neighbours checked and how many show |z| >= z_cut at the event time."""
     from src.kepler_stream import read_quarter
+    from src.vetting_v1 import to_original_times
     rng = random.Random(f"{seed}:{kic}:{peak['iteration']}")
     out = []
-    for w in peak["windows"]:
-        if w.get("cadences", 0) <= 0:
-            continue
-        t0 = w["epoch"]
+    shown = [w["epoch"] for w in peak["windows"] if w.get("cadences", 0) > 0]
+    for t0 in to_original_times(receipt, shown):   # scrambled nulls: back to the detector's real time
         seg = _segment_at(t0, receipt.get("segment_context") or [])
         if seg is None or seg.get("channel") is None:
             out.append({"epoch": t0, "checked": 0, "hits": 0, "z": []})
