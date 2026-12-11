@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-11T03:06:01Z — Practice planets had alternating-dip gaps too
+- Replayed 34 sealed planted recovery records. Of five long-period periodic matches, three had one observed window in one set of alternating dips. No new vetting verdict. [Chart and receipt](docs/reports/PIPE-02/injection-coverage/index.md).
+
 ## 2026-12-11T01:59:37Z — Repeated searches took longer in the reflected pilot
 - Verified all 32 pilot receipts and their copies; median worker times were 194.2 s for two passes and 568.2 s for six. No false-alarm score or runtime projection. [Chart and timings](docs/reports/P1-CAL-reflected-pilot-timing/index.md).
 

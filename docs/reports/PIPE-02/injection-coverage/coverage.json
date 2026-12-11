@@ -1,0 +1,327 @@
+{
+  "schema": "coldworlds.planted-reference-coverage.v1",
+  "bundle_sha256": "22fab7e28669edd1fee2878e0bbc15ae8c9341f4d5f656fc478e5e1f765ece35",
+  "verification_sha256": "9b333764eaa43c3a54e74aa303f267c31e92c4fe921b330222b584b7046b68c6",
+  "planted_records_checked": 34,
+  "periodic_matches_with_eight_quarters": 26,
+  "long_period_matches": 5,
+  "long_period_one_window_on_either_parity": 3,
+  "long_period_depth_ppm_range": [
+    1785.5,
+    12211.37
+  ],
+  "matches": [
+    {
+      "kic": 2285835,
+      "truth_period_days": 564.6537324838142,
+      "truth_depth_ppm": 6410.01,
+      "iteration": 0,
+      "search_receipt_sha256": "9ff31f8702a8c68fa3fc56970e7112069d55f7ba0fc8f3aadea322ac49f27246",
+      "data_windows_by_epoch_parity": [
+        2,
+        1
+      ],
+      "raw_tls_odd_even_depths": true
+    },
+    {
+      "kic": 3449994,
+      "truth_period_days": 495.7297594470769,
+      "truth_depth_ppm": 12211.37,
+      "iteration": 0,
+      "search_receipt_sha256": "32d1ca22e9d811715cb395225c3a020810742cc41eed161b85882f0e8b327713",
+      "data_windows_by_epoch_parity": [
+        2,
+        1
+      ],
+      "raw_tls_odd_even_depths": true
+    },
+    {
+      "kic": 3553321,
+      "truth_period_days": 37.11764025187271,
+      "truth_depth_ppm": 5205.94,
+      "iteration": 0,
+      "search_receipt_sha256": "f2bc8286a86210be5b968b4a872632e3b3d14589281eb8760dab9058d5c4fb7e",
+      "data_windows_by_epoch_parity": [
+        16,
+        12
+      ],
+      "raw_tls_odd_even_depths": true
+    },
+    {
+      "kic": 5683718,
+      "truth_period_days": 67.67053335952491,
+      "truth_depth_ppm": 1086.44,
+      "iteration": 0,
+      "search_receipt_sha256": "6d59286b25c51ad523f963a2949be5751a24e0e0f827804c8cec29ec93ce0ef6",
+      "data_windows_by_epoch_parity": [
+        7,
+        6
+      ],
+      "raw_tls_odd_even_depths": true
+    },
+    {
+      "kic": 5787977,
+      "truth_period_days": 196.37043604182563,
+      "truth_depth_ppm": 9788.88,
+      "iteration": 0,
+      "search_receipt_sha256": "e23fcd6d7523b6304ca93b16aedb9a6463ab09f6fcc2e1a53a4f26ea75b466d3",
+      "data_windows_by_epoch_parity": [
+        4,
+        3
+      ],
+      "raw_tls_odd_even_depths": true
+    },
+    {
+      "kic": 5858804,
+      "truth_period_days": 46.82187967124624,
+      "truth_depth_ppm": 657.27,
+      "iteration": 0,
+      "search_receipt_sha256": "64db55a066a7edcc7bdabb5b2cd12575be0615d1d793143cf659f47b810f820f",
+      "data_windows_by_epoch_parity": [
+        13,
+        12
+      ],
+      "raw_tls_odd_even_depths": true
+    },
+    {
+      "kic": 6138727,
+      "truth_period_days": 235.4986965954557,
+      "truth_depth_ppm": 837.28,
+      "iteration": 0,
+      "search_receipt_sha256": "3dc7a764bd68611743f594964c1411eba37df3da7de276388dd84ed353a6f307",
+      "data_windows_by_epoch_parity": [
+        3,
+        3
+      ],
+      "raw_tls_odd_even_depths": true
+    },
+    {
+      "kic": 6302902,
+      "truth_period_days": 309.5588154091572,
+      "truth_depth_ppm": 1785.5,
+      "iteration": 0,
+      "search_receipt_sha256": "206522496f1b82c784fcd787f0af564ef9ead561b58ec56638bf2f85d1b90a02",
+      "data_windows_by_epoch_parity": [
+        2,
+        2
+      ],
+      "raw_tls_odd_even_depths": true
+    },
+    {
+      "kic": 6312639,
+      "truth_period_days": 290.9035864251595,
+      "truth_depth_ppm": 8983.25,
+      "iteration": 0,
+      "search_receipt_sha256": "356edb2a887d74d5ec3dc6ece2b4f9327cfa300dd3f0a9566452680ca7637edb",
+      "data_windows_by_epoch_parity": [
+        2,
+        2
+      ],
+      "raw_tls_odd_even_depths": true
+    },
+    {
+      "kic": 7283087,
+      "truth_period_days": 43.82076663859162,
+      "truth_depth_ppm": 17333.54,
+      "iteration": 0,
+      "search_receipt_sha256": "567e7610ffc93f6fb84857fa5ee2c86b6d88ac347410c8538ae8da55a45e74d5",
+      "data_windows_by_epoch_parity": [
+        13,
+        17
+      ],
+      "raw_tls_odd_even_depths": true
+    },
+    {
+      "kic": 7748789,
+      "truth_period_days": 49.565364103166274,
+      "truth_depth_ppm": 16023.97,
+      "iteration": 0,
+      "search_receipt_sha256": "b34e84f39ab8bddd4ea22416422857a33b2c19122b5602904c85476f2d6264b7",
+      "data_windows_by_epoch_parity": [
+        13,
+        12
+      ],
+      "raw_tls_odd_even_depths": true
+    },
+    {
+      "kic": 8171848,
+      "truth_period_days": 81.09638899698982,
+      "truth_depth_ppm": 9781.27,
+      "iteration": 0,
+      "search_receipt_sha256": "6898392fa09d8aa0f5d98771fb4cdbb1ad17d44547b8854fe5a3d9f505cc905d",
+      "data_windows_by_epoch_parity": [
+        5,
+        4
+      ],
+      "raw_tls_odd_even_depths": true
+    },
+    {
+      "kic": 8221960,
+      "truth_period_days": 70.18469303093524,
+      "truth_depth_ppm": 5116.51,
+      "iteration": 0,
+      "search_receipt_sha256": "cc2f988e1f13a103f2953cc7d995f3860777b7038edafe199a1e79ed74395a84",
+      "data_windows_by_epoch_parity": [
+        9,
+        9
+      ],
+      "raw_tls_odd_even_depths": true
+    },
+    {
+      "kic": 8232306,
+      "truth_period_days": 483.10440392742555,
+      "truth_depth_ppm": 2055.59,
+      "iteration": 0,
+      "search_receipt_sha256": "a8dce7a026780005441b28feb2b3941ed495f3d8853afbddd1f9a9fff493bf24",
+      "data_windows_by_epoch_parity": [
+        2,
+        1
+      ],
+      "raw_tls_odd_even_depths": true
+    },
+    {
+      "kic": 8241468,
+      "truth_period_days": 210.18220891612532,
+      "truth_depth_ppm": 786.97,
+      "iteration": 0,
+      "search_receipt_sha256": "a68517982bf1012839d2b572a9ca4bafa2876e21015114937754ce48411bb2a3",
+      "data_windows_by_epoch_parity": [
+        4,
+        3
+      ],
+      "raw_tls_odd_even_depths": true
+    },
+    {
+      "kic": 8543546,
+      "truth_period_days": 176.25509020170765,
+      "truth_depth_ppm": 8318.2,
+      "iteration": 0,
+      "search_receipt_sha256": "03f3afeabf637cf042e8373f8076be065a2d2697c9b4e1e92e8be52b604ed151",
+      "data_windows_by_epoch_parity": [
+        4,
+        3
+      ],
+      "raw_tls_odd_even_depths": true
+    },
+    {
+      "kic": 9406659,
+      "truth_period_days": 147.54929987424921,
+      "truth_depth_ppm": 748.28,
+      "iteration": 0,
+      "search_receipt_sha256": "800950520ab7bb3247c0c2ed072565fe37f23245dc95f37ab0b1cd10cebab6b1",
+      "data_windows_by_epoch_parity": [
+        5,
+        5
+      ],
+      "raw_tls_odd_even_depths": true
+    },
+    {
+      "kic": 9410349,
+      "truth_period_days": 116.5341562408023,
+      "truth_depth_ppm": 3314.47,
+      "iteration": 0,
+      "search_receipt_sha256": "a14edabb6cd613d47de03a5f4a2eaf9d6cab614dc3251f0b50246ae91be0cfdc",
+      "data_windows_by_epoch_parity": [
+        6,
+        5
+      ],
+      "raw_tls_odd_even_depths": true
+    },
+    {
+      "kic": 9872273,
+      "truth_period_days": 246.39160596849774,
+      "truth_depth_ppm": 12027.38,
+      "iteration": 0,
+      "search_receipt_sha256": "9bb04d7cdd7dca70a1f7a44df822251fc225e469e85b56bc695c96fd63c3be23",
+      "data_windows_by_epoch_parity": [
+        3,
+        3
+      ],
+      "raw_tls_odd_even_depths": true
+    },
+    {
+      "kic": 10294613,
+      "truth_period_days": 181.63063912136496,
+      "truth_depth_ppm": 4562.71,
+      "iteration": 0,
+      "search_receipt_sha256": "45e34a20f018ae7b6dcfe72b9e50f10c7b045ebb2f4f066dcd759f318f3d32e6",
+      "data_windows_by_epoch_parity": [
+        4,
+        3
+      ],
+      "raw_tls_odd_even_depths": true
+    },
+    {
+      "kic": 10666592,
+      "truth_period_days": 36.85349640297084,
+      "truth_depth_ppm": 12148.51,
+      "iteration": 0,
+      "search_receipt_sha256": "8d103341d466a39f22bb043a6e0cdc46ff76fe22e035b70691e5d144cccb2062",
+      "data_windows_by_epoch_parity": [
+        18,
+        19
+      ],
+      "raw_tls_odd_even_depths": true
+    },
+    {
+      "kic": 10803099,
+      "truth_period_days": 78.05346649493616,
+      "truth_depth_ppm": 8684.36,
+      "iteration": 0,
+      "search_receipt_sha256": "4aa871a1c7ed12eb67e4d4d4ff9b3bbe7018209ef0357f2582aa8caaf053eeb3",
+      "data_windows_by_epoch_parity": [
+        8,
+        9
+      ],
+      "raw_tls_odd_even_depths": true
+    },
+    {
+      "kic": 10914096,
+      "truth_period_days": 227.152993107522,
+      "truth_depth_ppm": 383.75,
+      "iteration": 0,
+      "search_receipt_sha256": "a3f2a971630f8e626bbbeb5d0bafeede06090680b1c2ea42216d0e6fe185938a",
+      "data_windows_by_epoch_parity": [
+        3,
+        3
+      ],
+      "raw_tls_odd_even_depths": true
+    },
+    {
+      "kic": 11494709,
+      "truth_period_days": 97.47536551329777,
+      "truth_depth_ppm": 638.89,
+      "iteration": 0,
+      "search_receipt_sha256": "963246b779d13d55e55a7ce9e6c798fcdf900160d484e9b28b44f8a2506ea193",
+      "data_windows_by_epoch_parity": [
+        6,
+        6
+      ],
+      "raw_tls_odd_even_depths": true
+    },
+    {
+      "kic": 11496000,
+      "truth_period_days": 336.3137325118974,
+      "truth_depth_ppm": 11685.31,
+      "iteration": 0,
+      "search_receipt_sha256": "1585ae0d67b9324b9e397dcebe27b268ce8e7cf9093e4e2e9ffacb345021fe38",
+      "data_windows_by_epoch_parity": [
+        2,
+        2
+      ],
+      "raw_tls_odd_even_depths": true
+    },
+    {
+      "kic": 11808347,
+      "truth_period_days": 71.17016136699782,
+      "truth_depth_ppm": 17461.12,
+      "iteration": 0,
+      "search_receipt_sha256": "ade350ae96965940749e65a1273f6b946d6e70a89cf2d1a7d8940f770e26fb16",
+      "data_windows_by_epoch_parity": [
+        8,
+        10
+      ],
+      "raw_tls_odd_even_depths": true
+    }
+  ]
+}

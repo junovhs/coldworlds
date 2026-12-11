@@ -298,5 +298,13 @@
     "receipt": "docs/reports/P1-CAL-reflected-pilot-timing/timing.json",
     "receipt_sha256": "71df8cb5e8725f52f3c549d2aaec06c083f8100fc33fb21b6dcaff6e3f43e8c4",
     "report": "docs/reports/P1-CAL-reflected-pilot-timing/index.md"
+  },
+  "planted_reference_coverage": {
+    "planted_records_checked": 34,
+    "long_period_periodic_matches": 5,
+    "sparse_parity_matches": 3,
+    "receipt": "docs/reports/PIPE-02/injection-coverage/coverage.json",
+    "receipt_sha256": "986af07b9e17b9b826c807b30f2f0229b8e5c04d6feaf10e17af8584791cbde2",
+    "report": "docs/reports/PIPE-02/injection-coverage/index.md"
   }
 }

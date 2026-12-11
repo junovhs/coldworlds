@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-11T01:59:37Z",
-  "valid_until": "2026-12-11T02:59:37Z",
+  "observed_at": "2026-12-11T03:06:01Z",
+  "valid_until": "2026-12-11T04:06:01Z",
   "state": "blocked",
   "active_agents": 0,
   "metrics": {
@@ -53,6 +53,12 @@
     }
   ],
   "results": [
+    {
+      "title": "Three practice planets had the same kind of gap",
+      "detail": "Of five long-interval practice signals we previously found, three had only one window with data in one set of alternating dips. Those give us examples for checking what sparse observations can tell us. None is a new planet, and no vetting decision changed.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/PIPE-02/injection-coverage/index.md",
+      "at": "2026-12-11T03:06:01Z"
+    },
     {
       "title": "A closer look takes time",
       "detail": "We checked how long workers spent on 32 stars from the earlier noise test. The median rose from 3.2 minutes for two searches of the same record to 9.5 for six. This helps plan the next test; the false-alarm result is still on hold.",
@@ -242,6 +248,11 @@
   ],
   "plots": [
     {
+      "title": "Practice signals can have sparse coverage too",
+      "src": "plots/pipe02-injection-coverage.png",
+      "caption": "Each point is an already recovered planted signal. Diamonds mark the three with only one observed window in one set of alternating dips."
+    },
+    {
       "title": "Repeated searches took longer",
       "src": "plots/p1-cal-reflected-pilot-timing.png",
       "caption": "Each dot is a star in the earlier 32-record flipped-brightness pilot; the black lines show median worker time. These selected records do not predict the next pilot’s runtime."
@@ -390,8 +401,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "A closer look takes time",
-    "detail": "We checked how long workers spent on 32 stars from the earlier noise test. The median rose from 3.2 minutes for two searches of the same record to 9.5 for six. This helps plan the next test; the false-alarm result is still on hold.",
+    "title": "Three practice planets had the same kind of gap",
+    "detail": "Of five long-interval practice signals we previously found, three had only one window with data in one set of alternating dips. Those give us examples for checking what sparse observations can tell us. None is a new planet, and no vetting decision changed.",
     "started": "2026-12-11"
   },
   "bench": {
@@ -452,7 +463,10 @@
     "unflagged_peaks_with_raw_alternating_depths": 9,
     "unflagged_peaks_with_raw_duration_and_radius_ratio": 9,
     "long_period_peaks_checked_for_alternating_coverage": 7,
-    "long_period_peaks_with_one_window_on_either_parity": 4
+    "long_period_peaks_with_one_window_on_either_parity": 4,
+    "planted_records_checked_for_coverage": 34,
+    "long_period_planted_periodic_references": 5,
+    "long_period_planted_references_with_sparse_parity": 3
   },
   "hosts_readiness": {
     "catalogue_hosts": 3611,
