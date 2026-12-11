@@ -2,7 +2,7 @@
 import json
 import os
 
-from src.live_feed import _ts, find_progress, summarize
+from src.live_feed import _ts, find_progress, newest_progress, summarize
 from src.shard_run import _progress
 
 NOW = _ts("2026-12-10T12:00:00Z")
@@ -40,3 +40,24 @@ def test_runner_progress_file_is_what_the_feed_reads(tmp_path):
     data = json.loads(path.read_text())
     assert data["done"] == 101 and data["stars_total"] == 500 and data["updated_at"]
     assert summarize(data, NOW)["state"] == "finished"
+
+
+def test_receipt_campaign_counts_this_launch_and_reports_running(tmp_path):
+    """CAL-V writes one receipt per job and no progress.json; a resumed launch rates only its own receipts."""
+    c = {"run": "CAL-V", "dir": "run", "queue": "q.txt", "launcher": "x.sh", "unit": "tests"}
+    (tmp_path / "q.txt").write_text("".join(f"plain {i}\n" for i in range(10)))
+    (tmp_path / "run" / "plain").mkdir(parents=True)
+    (tmp_path / "run" / "started.txt").write_text("2026-12-10T10:00:00Z\n")
+    for i, t in enumerate(["2026-12-10T09:00:00Z", "2026-12-10T09:30:00Z", "2026-12-10T11:00:00Z",
+                           "2026-12-10T11:30:00Z", "2026-12-10T11:50:00Z", "2026-12-10T11:55:00Z", "2026-12-10T11:58:00Z"]):
+        f = tmp_path / "run" / "plain" / f"{i}.json"
+        f.write_text("{}")
+        os.utime(f, (_ts(t), _ts(t)))
+    p = newest_progress([tmp_path], [c], launcher_pid=lambda s: os.getpid())
+    assert p["done"] == 5 and p["stars_before"] == 2 and p["stars_total"] == 10
+    s = summarize(p, NOW, alive=lambda pid: True)
+    assert s["state"] == "running" and s["stars_searched"] == 7 and s["unit"] == "tests"
+    assert s["rate_per_hour"] == 2.5                       # 5 receipts since the 10:00 launch, not 7
+    assert summarize(newest_progress([tmp_path], [c], launcher_pid=lambda s: None), NOW)["state"] == "stopped"
+    (tmp_path / "run" / "PAUSED.json").write_text("{}")
+    assert summarize(newest_progress([tmp_path], [c], launcher_pid=lambda s: None), NOW)["state"] == "halted"

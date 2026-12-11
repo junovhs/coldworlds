@@ -55,6 +55,7 @@ def test_status_carries_what_the_public_site_reads():
     status = json.loads((ROOT / "docs/status.json").read_text(encoding="utf-8"))
     assert status["phase1_step"] in {"P1-CTRL", "P1-READY", "P1-CAL", "P1-VET", "P1-HOSTS", "P1-TDUO", "PHASE2"}
     assert status["now"]["title"] and status["now"]["detail"]
+    assert status["summary"] and all(r["q"] and r["a"] for r in status["summary"])   # plain-words big picture (SITE-08)
     score_path = ROOT / "docs" / status["bench"]["score"]
     score = json.loads(score_path.read_text(encoding="utf-8"))
     assert score["total"] == 20 and len(score["controls"]) == 20

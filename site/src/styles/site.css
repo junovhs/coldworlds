@@ -92,13 +92,21 @@ h1, h2, .h-page, .brand { padding-bottom: 0.14em; font-family: var(--display); f
 
 /* ---- hero ---- */
 .edge { position: absolute; left: calc(50% - 50vw); top: 94px; width: 43px; height: 125px; background: var(--yel); clip-path: polygon(0 0, 100% 0, 0 100%); }
-.hero { margin-top: 30px; display: grid; grid-template-columns: minmax(0, 1.58fr) minmax(0, 1fr) minmax(245px, .84fr); gap: 25px 24px; align-items: start; }
+.hero { margin-top: 30px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 25px 40px; align-items: start; }
 .hero h1 { margin: 14px 0 0; font-size: clamp(40px, 4.3vw, 54px); line-height: 1.02; font-weight: 800; letter-spacing: -0.015em; }
 .lede { margin: 20px 0 0; font-size: 18px; line-height: 1.55; max-width: 560px; }
 .note { margin: 14px 0 0; font-size: 16px; font-style: italic; color: var(--muted); }
 .note b { font-style: italic; color: var(--ink); }
 .hero > .hero-art { align-self: center; }
-.hero > .now { --fw: 2px; padding: 16px 18px; background: var(--card) var(--paper-tooth); margin-right: 12px; }
+/* where things stand: plain-words summary beside the Right now box */
+.standing { margin-top: 34px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px 40px; align-items: start; }
+.summary .kicker { font-size: 11.5px; letter-spacing: 0.1em; }
+.qa { margin: 10px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; border-top: 1.5px solid var(--ink); }
+.qa > div { padding: 12px 0; }
+.qa > div:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+.qa dt { font: 700 18px/1.3 var(--display); }
+.qa dd { margin: 4px 0 0; font-size: 16px; line-height: 1.5; color: var(--muted); }
+.standing > .now { --fw: 2px; padding: 16px 18px; background: var(--card) var(--paper-tooth); margin-right: 12px; }
 .now .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 11.5px; letter-spacing: 0.08em; }
 .now .row > span:last-child { letter-spacing: 0; white-space: nowrap; text-transform: none; }
 .now .row > span { display: flex; align-items: center; gap: 8px; }
@@ -250,7 +258,6 @@ h1, h2, .h-page, .brand { padding-bottom: 0.14em; font-family: var(--display); f
 /* ---- responsive ---- */
 @media (max-width: 1080px) {
   .hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
-  .hero > .now { grid-column: 1 / -1; }
   .results { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
   .scope-art { width: min(100%, 300px); justify-self: center; }
   .grid-fig { grid-column: 2; grid-row: 1 / span 2; }
@@ -260,7 +267,9 @@ h1, h2, .h-page, .brand { padding-bottom: 0.14em; font-family: var(--display); f
   body { font-size: 17px; }
   .wrap { padding: 16px 18px 36px; }
   .edge, .tagline { display: none; }
-  .hero, .how-top, .how-foot, .focus-row, .results, .pair { grid-template-columns: minmax(0, 1fr); }
+  .hero, .standing, .how-top, .how-foot, .focus-row, .results, .pair { grid-template-columns: minmax(0, 1fr); }
+  .standing > .now { margin-right: 0; }
+  .qa { grid-template-columns: 1fr; } .qa > div + div { border-top: 1px solid var(--rule); }
   .hero { margin-top: 22px; gap: 22px; }
   .hero > .hero-art { width: min(100%, 365px); justify-self: center; }
   .grid-fig { grid-column: auto; grid-row: auto; }

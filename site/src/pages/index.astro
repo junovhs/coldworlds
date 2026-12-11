@@ -7,7 +7,7 @@ import detectionBar from "../assets/detection-bar.svg?raw";
 import webb from "../assets/engraving/webb.webp?url";
 import globe from "../assets/engraving/cratered-globe.webp?url";
 import { loadAll } from "../lib/data";
-import { fmtWhen, misses, num, renderCounters, renderFocus, renderGate, renderGrid, renderLedgerList, renderNow, renderPipe } from "../lib/view";
+import { fmtWhen, misses, num, renderCounters, renderFocus, renderGate, renderGrid, renderLedgerList, renderNow, renderPipe, renderSummary } from "../lib/view";
 
 const { status, score, bench, ledger } = loadAll();
 const missed = score ? misses(score) : [];
@@ -28,6 +28,10 @@ const description = "ColdWorlds searches seventeen years of public Kepler, K2 an
       <p class="note" id="announce-note"><b>No new planets announced yet.</b> When we announce one, it will be <a href="/circulars/">here</a>, with a date you can check.</p>
     </div>
     <HeroTransit />
+  </section>
+
+  <section class="standing" aria-label="Where things stand">
+    <div class="summary" id="summary" set:html={renderSummary(status)} />
     <aside class="now frame shadow-y" aria-label="Right now">
       <div id="now" set:html={renderNow(status)} />
       <div id="live" class="live" aria-live="polite"></div>

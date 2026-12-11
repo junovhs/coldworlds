@@ -4,7 +4,7 @@ import type { BenchPlanet, Live, Score, Status } from "../lib/view";
 import detectionBar from "../assets/detection-bar.svg?raw";
 
 const FIGURES = { "P1-READY": detectionBar };
-import { RAW, ago, parseLedger, renderCounters, renderGate, renderGrid, renderLedgerFull, renderLedgerList, renderResearchFigures, renderFocus, renderLive, renderNow, renderPipe } from "../lib/view";
+import { RAW, ago, parseLedger, renderCounters, renderGate, renderGrid, renderLedgerFull, renderLedgerList, renderResearchFigures, renderFocus, renderLive, renderNow, renderPipe, renderSummary } from "../lib/view";
 
 const REFRESH_MS = 3 * 60 * 1000;
 const LIVE_MS = 30 * 1000;   // the feed itself changes at most every 2 minutes
@@ -52,6 +52,7 @@ export function boot() {
       const scorePath = st.bench?.score ?? build.scorePath;
       const score = scorePath ? await getJson<Score>([`${RAW}/docs/${scorePath}`, `/${scorePath}`]) : null;
       set("now", renderNow(st));
+      set("summary", renderSummary(st));
       set("counters", renderCounters(st, score));
       set("gate", renderGate(st, score));
       if (selected === undefined) { set("pipe", renderPipe(current)); set("focus", renderFocus(current, undefined, FIGURES)); }

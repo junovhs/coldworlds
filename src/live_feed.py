@@ -1,6 +1,7 @@
 """Publish what Homebox is searching right now to the public site's live feed.
 
-Every run started with `src/shard_run.py run` keeps <out>/progress.json current.
+Every run started with `src/shard_run.py run` keeps <out>/progress.json current; campaigns
+listed in CAMPAIGNS (CAL-V) are read from their receipts and queue instead.
 This script finds the newest one (in the main checkout or any Ishoo worktree), turns it
 into a small public summary, and stores it in Cloudflare KV, where the site's Worker
 serves it as /live.json. A systemd user timer runs it every 2 minutes on Homebox
@@ -51,6 +52,60 @@ def find_progress(roots):
     return max(found, key=lambda p: p.stat().st_mtime, default=None)
 
 
+# Campaigns that write one receipt per job instead of a progress.json (CAL-V, run by its own launcher).
+CAMPAIGNS = [{"run": "CAL-V", "dir": "docs/reports/CAL-V/run", "queue": "docs/reports/CAL-V/queue.txt",
+              "launcher": "scripts/run_calv.sh", "unit": "tests"}]
+
+
+def _launcher_pid(script):
+    """PID of a live `bash <script>` launcher (anchored, so a shell merely mentioning it doesn't count)."""
+    r = subprocess.run(["pgrep", "-f", f"^bash {script}"], capture_output=True, text=True)
+    pids = r.stdout.split()
+    return int(pids[0]) if pids else None
+
+
+def campaign_progress(root, c, launcher_pid=_launcher_pid):
+    """A progress.json-shaped dict for a receipt-per-job campaign, or None if it never started.
+
+    Receipts written before the latest launch (a resume) count as already searched, so the rate
+    and ETA come only from this launch."""
+    d, q = Path(root) / c["dir"], Path(root) / c["queue"]
+    if not (d / "started.txt").exists() or not q.exists():
+        return None
+    started = (d / "started.txt").read_text().strip()
+    t0 = _ts(started)
+    times = [p.stat().st_mtime for p in d.glob("*/*.json")]
+    before = sum(t < t0 for t in times)
+    total = sum(1 for line in q.read_text().splitlines() if line.strip())
+    if (d / "DONE").exists():
+        state = "finished"
+    elif (d / "HALT.json").exists() or (d / "PAUSED.json").exists():
+        state = "halted"
+    else:
+        state = "running"
+    return {"shard": c["run"], "unit": c.get("unit"), "pid": launcher_pid(c["launcher"]), "state": state,
+            "started_at": started, "updated_at": _iso(max(times)) if times else started, "stars_total": total,
+            "stars_before": before, "stars_this_run": total - before, "done": len(times) - before, "failed": 0,
+            "_mtime": max(times + [t0])}
+
+
+def newest_progress(roots, campaigns=CAMPAIGNS, launcher_pid=_launcher_pid):
+    """The most recently updated run: a shard_run progress.json or a receipt-per-job campaign."""
+    found = []
+    path = find_progress(roots)
+    if path:
+        found.append(json.loads(path.read_text()) | {"_mtime": path.stat().st_mtime})
+    for r in roots:
+        for c in campaigns:
+            p = campaign_progress(r, c, launcher_pid)
+            if p:
+                found.append(p)
+    if not found:
+        return None
+    best = max(found, key=lambda p: p["_mtime"])
+    return {k: v for k, v in best.items() if k != "_mtime"}
+
+
 def summarize(progress, now, alive=_alive):
     """The public summary of one run's progress.json (dict or None)."""
     base = {"checked_at": _iso(now)}
@@ -66,6 +121,8 @@ def summarize(progress, now, alive=_alive):
         "stars_total": p.get("stars_total"), "stars_searched": int(p.get("stars_before", 0)) + done,
         "failed": failed, "this_run": {"done": done, "of": p.get("stars_this_run")},
     }
+    if p.get("unit"):
+        out["unit"] = p["unit"]
     if state == "running" and p.get("started_at"):
         hours = max(now - _ts(p["started_at"]), 1) / 3600
         rate = (done + failed) / hours
@@ -105,8 +162,7 @@ def main():
     ap.add_argument("cmd", choices=["show", "publish"])
     a = ap.parse_args()
     roots = [REPO, *sorted((REPO / ".ishoo" / "worktrees").glob("*"))]
-    path = find_progress(roots)
-    summary = summarize(json.loads(path.read_text()) if path else None, time.time())
+    summary = summarize(newest_progress(roots), time.time())
     print(json.dumps(summary, indent=1))
     if a.cmd == "publish":
         state = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local/state")) / "coldworlds-live.json"

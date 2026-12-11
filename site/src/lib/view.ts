@@ -9,6 +9,8 @@ export interface Status {
   metrics?: { stars_processed?: number; candidates_vetted?: number; controls_verified?: number };
   phase1_step?: string;
   now?: { title: string; detail: string; started?: string };
+  /** The big picture in plain words, for a reader with no context: a few question-and-answer lines. */
+  summary?: Array<{ q: string; a: string }>;
   bench?: { score: string; attempts: number; scored?: string };
   gate?: { curves_calibrated?: boolean; phase2_plan_approved?: boolean };
   plots?: Array<{ title: string; src: string; caption: string }>;
@@ -105,6 +107,14 @@ export function renderNow(st: Status): string {
 <p class="now-title">${esc(st.now?.title ?? "Status not reported.")}</p>
 <p class="now-detail">${esc(st.now?.detail ?? "")}</p>
 <div class="now-meta"><div><div class="kicker">STARTED</div>${esc(started)}</div><div><div class="kicker">STEP</div>${at >= 0 ? `${at + 1} of ${STEPS.length}` : "—"} · <a href="#progress">the plan</a></div></div>`;
+}
+
+export function renderSummary(st: Status): string {
+  const rows = st.summary ?? [];
+  if (!rows.length) return "";
+  return `<div class="kicker">WHERE THINGS STAND · IN PLAIN WORDS</div><dl class="qa">${rows
+    .map((r) => `<div><dt>${esc(r.q)}</dt><dd>${esc(r.a)}</dd></div>`)
+    .join("")}</dl>`;
 }
 
 export function renderGate(st: Status, score: Score | null): string {
@@ -217,7 +227,7 @@ export function renderLedgerFull(entries: LedgerEntry[]): string {
 export interface Live {
   state: "idle" | "running" | "finished" | "stopped" | "halted" | "unknown";
   checked_at?: string; run?: string; started_at?: string; updated_at?: string;
-  stars_total?: number; stars_searched?: number; failed?: number;
+  stars_total?: number; stars_searched?: number; failed?: number; unit?: string;
   this_run?: { done: number; of: number }; rate_per_hour?: number; eta?: string;
 }
 
@@ -240,16 +250,18 @@ export function renderLive(live: Live | null, now = Date.now()): string {
   const total = live.stars_total ?? 0, done = live.stars_searched ?? 0;
   const pct = total ? Math.min(100, (done / total) * 100) : 0;
   const what = esc(live.run ?? "unnamed run");
+  const unit = live.unit === "tests" ? "tests" : "stars";
+  const one = unit === "tests" ? "test" : "star";
   if (live.state === "idle") return head("idle", "LIVE") + `<p class="live-line">No search running on our computer right now.</p>`;
   if (live.state === "running") {
     const pace = live.rate_per_hour
-      ? `About ${Math.round(live.rate_per_hour)} stars an hour${live.eta ? `, about ${duration(Date.parse(live.eta) - now)} to go` : ""}.`
+      ? `About ${Math.round(live.rate_per_hour)} ${unit} an hour${live.eta ? `, about ${duration(Date.parse(live.eta) - now)} to go` : ""}.`
       : "Measuring the pace…";
     return head("on", `LIVE · SEARCHING NOW · ${what}`)
-      + `<p class="live-big"><b>${num(done.toLocaleString("en-US"), "src/live_feed.py → /live.json: receipts written so far")}</b> of ${total.toLocaleString("en-US")} stars searched</p>`
-      + `<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" aria-label="Stars searched"><i style="width:${pct.toFixed(1)}%"></i></div>`
-      + `<p class="live-line">${pace} Last star finished <span data-ago="${esc(live.updated_at ?? "")}">${ago(live.updated_at, now)}</span>.${live.failed ? ` ${live.failed} star${live.failed > 1 ? "s" : ""} could not be read so far.` : ""}</p>`;
+      + `<p class="live-big"><b>${num(done.toLocaleString("en-US"), "src/live_feed.py → /live.json: receipts written so far")}</b> of ${total.toLocaleString("en-US")} ${unit === "tests" ? "tests done" : "stars searched"}</p>`
+      + `<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" aria-label="${unit === "tests" ? "Tests done" : "Stars searched"}"><i style="width:${pct.toFixed(1)}%"></i></div>`
+      + `<p class="live-line">${pace} Last ${one} finished <span data-ago="${esc(live.updated_at ?? "")}">${ago(live.updated_at, now)}</span>.${live.failed ? ` ${live.failed} ${one}${live.failed > 1 ? "s" : ""} could not be read so far.` : ""}</p>`;
   }
   const how = live.state === "finished" ? "finished" : live.state === "halted" ? "was paused by an automatic safety check" : "stopped";
-  return head("idle", "LIVE") + `<p class="live-line">No search running right now. The last one (${what}) ${how} <span data-ago="${esc(live.updated_at ?? "")}">${ago(live.updated_at, now)}</span>, at ${done.toLocaleString("en-US")} of ${total.toLocaleString("en-US")} stars.</p>`;
+  return head("idle", "LIVE") + `<p class="live-line">No search running right now. The last one (${what}) ${how} <span data-ago="${esc(live.updated_at ?? "")}">${ago(live.updated_at, now)}</span>, at ${done.toLocaleString("en-US")} of ${total.toLocaleString("en-US")} ${unit}.</p>`;
 }

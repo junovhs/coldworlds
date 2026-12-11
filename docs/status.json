@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-11T14:40:00Z",
-  "valid_until": "2026-12-11T20:40:00Z",
+  "observed_at": "2026-12-11T15:55:00Z",
+  "valid_until": "2026-12-11T21:55:00Z",
   "state": "running",
   "active_agents": 0,
   "metrics": {
@@ -435,9 +435,27 @@
   "phase1_step": "P1-CAL",
   "now": {
     "title": "Combined fake-signal filter passed its one-shot test; the test campaign is running again",
-    "detail": "The test campaign had paused at 25% because no single quick filter could tell fake signals from real planets. We combined three filters and tuned them on half the stars only. The most useful one turned out to be dip length: fake dips are much shorter than a real planet's transit would be at that orbit. We locked the settings in public, then tested them once on the other half. They removed 61% of fake signals and only 2% of planted planets, which beats the 50% and 10% we set in advance. So the remaining 75% of the campaign restarted at 14:30 UTC and should finish around 06:30 UTC tomorrow. These quick filters are only the first stage. Slower checks still have to remove the rest of the fake signals and the eclipsing binary stars before any signal can count as a candidate.",
+    "detail": "The test campaign paused at 25% because no quick check could tell fake signals from real planets. A combined filter, locked in public before its one test, then removed 61% of fake signals and only 2% of planted planets, beating the bar we set in advance. The remaining 75% restarted at 14:30 UTC and should finish early tomorrow (UTC).",
     "started": "2026-12-11"
   },
+  "summary": [
+    {
+      "q": "Are we making progress?",
+      "a": "Yes. We are testing the search itself before trusting it. Planted test planets are found 90% of the time when their signal is really in the data, and a new filter removes most fake signals while keeping almost all real ones."
+    },
+    {
+      "q": "Have we found a new planet?",
+      "a": "Not yet, and this stage isn't meant to. It plants fake planets, searches stars with the signal scrambled away, and re-finds known planets, all to measure how far the search can be trusted."
+    },
+    {
+      "q": "When does the real search start?",
+      "a": "Only when every check on our readiness list passes. The biggest one left: our search still turns up about 2 fake signals per 100 empty stars, and it must get under 1 in 1,000. Slower checks being built now have to close that gap."
+    },
+    {
+      "q": "What happens next?",
+      "a": "The test campaign finishes early tomorrow (UTC). Then we score the remaining checks: rerunning to confirm identical results, matching against known signals, and predicting 2027 transit times for known planets."
+    }
+  ],
   "bench": {
     "score": "reports/P1-CTRL-01/score-attempt-4.json",
     "attempts": 4,
