@@ -53,13 +53,16 @@ export function ago(iso: string | undefined, now = Date.now()): string {
 
 // ---------- Phase 1 steps (copy lives here; which one is current comes from status.json) ----------
 export const STEPS = [
-  { id: "P1-CTRL", label: "Prove the instrument", detail: "With the answers hidden, the search had to find 20 planets that are already known. Every look at the answer key is counted.", done: "It finds at least 18 of the 20." },
-  { id: "P1-READY", label: "Set the detection bar", detail: "Our first bar was crossed by almost every star, planet or not. We are setting a new one from real stars and from copies of their data with every dip flipped into a bump, which keeps the noise but removes real planets. Then the 20 test planets are scored again.", done: "No more than 1 in 100 empty stars crosses the bar, and the test planets still hold up." },
-  { id: "P1-CAL", label: "Test campaign", detail: "3,766 test searches: real stars with fake planets planted in their data, stars with every real signal scrambled away, and stars with known planets. They measure how often the search finds a planet and how often noise fools it. It paused at 25% to be judged against rules written in advance, then resumed.", done: "Published rates of what we find and what fools us, with the files behind them." },
-  { id: "P1-VET", label: "Build the vetting checks", detail: "Most signals that pass the search are not planets: noise near gaps in the data, glitches shared by neighbouring stars, or pairs of stars eclipsing each other. Cheap checks run first, then slower ones (shape, a hidden second eclipse, where on the camera the light dims, a statistical test).", done: "Across 3,000 empty stars, at most 3 fake signals survive every check." },
-  { id: "P1-GATE", label: "Pass the readiness checklist", detail: "Ten written tests, set before the results were known, that the full search must pass before it starts. They are listed below, each marked only when there is a file anyone can check.", done: "All ten pass, and the owner approves the plan for the full search." },
-  { id: "PHASE2", label: "Full search", detail: "About 65,000 Sun-like Kepler stars, searched in batches of 10,000, starting with stars already known to have several planets. Automatic stop rules halt a batch that looks wrong. TESS stars watched twice, years apart, come later.", done: "New candidates, each with a predicted date for its next transit that anyone can check." },
+  { id: "P1-CTRL", stage: "prove", label: "Blind test on 20 known planets", detail: "With the answers hidden, the search had to find 20 planets that are already known. Every look at the answer key is counted.", done: "It finds at least 18 of the 20." },
+  { id: "P1-READY", stage: "prove", label: "Fix the detection rule", detail: "Our first bar was crossed by almost every star, planet or not. We are setting a new one from real stars and from copies of their data with every dip flipped into a bump, which keeps the noise but removes real planets. Then the 20 test planets are scored again.", done: "No more than 1 in 100 empty stars crosses the bar, and the test planets still hold up." },
+  { id: "P1-CAL", stage: "prove", label: "Big test campaign", detail: "3,766 test searches: real stars with fake planets planted in their data, stars with every real signal scrambled away, and stars with known planets. They measure how often the search finds a planet and how often noise fools it. It paused at 25% to be judged against rules written in advance, then resumed.", done: "Published rates of what we find and what fools us, with the files behind them." },
+  { id: "P1-VET", stage: "prove", label: "Build the fake-signal checks", detail: "Most signals that pass the search are not planets: noise near gaps in the data, glitches shared by neighbouring stars, or pairs of stars eclipsing each other. Cheap checks run first, then slower ones (shape, a hidden second eclipse, where on the camera the light dims, a statistical test).", done: "Across 3,000 empty stars, at most 3 fake signals survive every check." },
+  { id: "P1-GATE", stage: "prove", label: "Pass the readiness checklist", detail: "Ten written tests, set before the results were known, that the full search must pass before it starts. They are listed below, each marked only when there is a file anyone can check.", done: "All ten pass, and the owner approves the plan for the full search." },
+  { id: "PHASE2", stage: "hunt", label: "Search 65,000 stars", detail: "About 65,000 Sun-like Kepler stars, searched in batches of 10,000, starting with stars already known to have several planets. Automatic stop rules halt a batch that looks wrong. TESS stars watched twice, years apart, come later.", done: "New candidates, each with a predicted date for its next transit that anyone can check." },
 ] as const;
+
+/** Two stages: everything before the hunt is proving the search can be trusted. */
+export const STAGES = { prove: "STAGE 1 · PROVING THE SEARCH WORKS (planted and known planets only)", hunt: "STAGE 2 · THE HUNT FOR NEW PLANETS" } as const;
 
 export type StepState = "done" | "now" | "next" | "later";
 
@@ -74,8 +77,10 @@ export function renderPipe(current: string | undefined, selected?: number): stri
   const sel = selected ?? Math.max(0, states.indexOf("now"));
   return STEPS.map((s, i) => {
     const st = states[i];
-    const arrow = i < STEPS.length - 1 ? `<span class="arrow" aria-hidden="true">→</span>` : "";
-    return `<li><button type="button" class="step ${st}" data-step="${i}" aria-pressed="${i === sel}"><span class="n">${i + 1}</span>${esc(s.label)}${st === "done" ? `<span class="ok" aria-label="done">✓</span>` : ""}</button>${arrow}</li>`;
+    const last = i === STEPS.length - 1 || STEPS[i + 1].stage !== s.stage;
+    const arrow = last ? "" : `<span class="arrow" aria-hidden="true">→</span>`;
+    const tag = i === 0 || STEPS[i - 1].stage !== s.stage ? `<li class="stage-tag kicker">${STAGES[s.stage]}</li>` : "";
+    return `${tag}<li><button type="button" class="step ${st}" data-step="${i}" aria-pressed="${i === sel}"><span class="n">${i + 1}</span>${esc(s.label)}${st === "done" ? `<span class="ok" aria-label="done">✓</span>` : ""}</button>${arrow}</li>`;
   }).join("");
 }
 

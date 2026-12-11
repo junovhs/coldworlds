@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { esc, inlineMd, parseLedger, renderGate, renderLedgerList, renderLive, stepStates, STEPS } from "./view";
+import { esc, inlineMd, parseLedger, renderGate, renderLedgerList, renderLive, renderPipe, stepStates, STEPS } from "./view";
 
 const repo = new URL("../../../", import.meta.url);
 const ledgerMd = readFileSync(new URL("RESEARCH_LEDGER.md", repo), "utf-8");
@@ -22,6 +22,15 @@ describe("public site views", () => {
     expect(states.at(-1)).toBe("later");
     expect(stepStates(status.phase1_step)).toContain("now"); // status.json names a step the site knows
     expect(STEPS.map((s) => s.id)).toContain(status.phase1_step);
+  });
+
+  it("splits the road into proving the search and the hunt", () => {
+    const html = renderPipe("P1-CAL");
+    expect(html).toContain("PROVING THE SEARCH WORKS");
+    expect(html).toContain("THE HUNT FOR NEW PLANETS");
+    expect(html.indexOf("PROVING")).toBeLessThan(html.indexOf("Big test campaign"));
+    expect(html.indexOf("THE HUNT")).toBeGreaterThan(html.indexOf("Pass the readiness checklist"));
+    expect(html).not.toContain("Prove the instrument");             // the whole of stage 1 is proving it
   });
 
   it("shows the ten-item checklist and ticks an item only with a receipt", () => {
