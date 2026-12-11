@@ -1,7 +1,7 @@
 # P1-CAL-SCRAMBLE500: measure false flags after shuffling whole Kepler years
 
 Tier: B
-Status: running (started 2026-12-11 03:41:19 UTC)
+Status: running (Homebox service started 2026-12-11 03:43:44 UTC)
 expected_hours: 2.9514 (pilot's observed 680 s × 500/32 ÷ 3600; holds measured effective throughput fixed, not a promised completion time)
 Approved by: captain, 2026-12-11 03:30 UTC (AGENTS.md §0)
 
@@ -22,3 +22,9 @@ Need 500 independently hash-verified receipts before giving a calibrated compari
 
 ## Incident log
 None before launch.
+
+
+## Launch incident (03:43 UTC, OPS-15)
+The detached 03:41:19 UTC launcher and its workers stopped before writing any receipt, failure log, or final marker. The kernel journal showed no matching OOM kill or segfault; the termination cause is unconfirmed. Preserved `docs/reports/P1-CAL-NULL/scramble500/` intact. This was an empty launch, not a crashed target recovery under DEC-16.
+
+At 03:43:44 UTC the same search settings and both frozen inputs started under Homebox's `coldworlds-scramble500.service` with output `docs/reports/P1-CAL-NULL/scramble500-service/`. Verified no concurrent search, at most 16 workers, and the same target and metadata SHA-256 values. The code at launch was `4989db76a`; search and completion code unchanged from `af2fd6a`. To reproduce this special empty-launch path, use the existing script via `systemd-run --user` with `--service-retry-empty` only while no search is running. The script refuses if the original folder contains results or failure evidence, and never overwrites either folder. Do not launch another copy.

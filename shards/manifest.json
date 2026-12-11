@@ -233,12 +233,16 @@
       "receipt_sha256": null,
       "issue": "CAL-04",
       "run_plan": "docs/runs/P1-CAL-SCRAMBLE500.md",
-      "started_at": "2026-12-11T03:41:19Z",
+      "started_at": "2026-12-11T03:43:44Z",
       "target_list": "shards/P1-CAL-scramble500-targets.txt",
       "target_list_sha256": "2c6104bce8e6cfb16af2f6f000190689417aaa12a938257e4344797220f8d9e1",
       "metadata": "shards/P1-CAL-scramble500-metadata.json",
       "metadata_sha256": "415ad5534bf502e18c0972dffc4c3e8186cad3f93e388f2fd26523a65bf578f3",
-      "report": "docs/reports/P1-CAL-scramble500-readiness/index.md"
+      "report": "docs/reports/P1-CAL-scramble500-readiness/index.md",
+      "receipt_directory": "docs/reports/P1-CAL-NULL/scramble500-service",
+      "execution_service": "coldworlds-scramble500.service",
+      "previous_empty_launch": "2026-12-11T03:41:19Z",
+      "launch_commit": "4989db76a05ae882e84f3bc3e01e03be3777be77"
     }
   ],
   "development_checkpoint": {

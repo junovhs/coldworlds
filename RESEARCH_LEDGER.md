@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-11T03:44:25Z — The 500-star test is running under the Homebox service
+- Initial launch ended without a receipt. Preserved its directory; re-launched at 03:43 UTC with identical inputs and settings in a fresh folder. [Run and incident plan](docs/runs/P1-CAL-SCRAMBLE500.md#launch-incident-0343-utc-ops-15).
+
 ## 2026-12-11T03:42:08Z — Four noise flags removed; the 500-star check is running
 - CAL-10 screened 29 peaks: 4 rejected, 25 pending. The Kepler-year phase flag is diagnostic only. CAL-04 launched 500 frozen fresh records at 03:41 UTC after examining the original pilot windows. [Vetting](docs/reports/CAL-10/index.md) · [Launch inputs and light curve](docs/reports/P1-CAL-scramble500-readiness/index.md).
 
