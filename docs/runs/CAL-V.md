@@ -1,6 +1,6 @@
 # CAL-V: calibration campaign for "ready to grind" (R1, R2, R3, R5, R7)
 
-Status: **cleared, tier C, captain sign-off 2026-12-11** (Claude). Plan derived from the three Claude Science answers of 2026-12-11 ([questions](SCIENCE-QUESTIONS-2026-12-11.md), [answers](SCIENCE-ANSWERS-2026-12-11.md), gate in [DEC-17](../decisions/DEC-17.md)).
+Status: **staged. Stage 1 (pilot) running, tier B; continuation only by the criteria below.** Restaged 2026-12-11 05:45 UTC after the owner's fail-fast challenge: the original single 22 h launch used a borrowed estimate and had no real pilot, contrary to docs/runs/README.md. Plan derived from the three Claude Science answers of 2026-12-11 ([questions](SCIENCE-QUESTIONS-2026-12-11.md), [answers](SCIENCE-ANSWERS-2026-12-11.md), gate in [DEC-17](../decisions/DEC-17.md)).
 
 ## Why
 The old gate asked for 3 new candidates; Science showed that at a 7.8% search-stage false-alarm rate, 3 "candidates" appear whether or not any are real. Readiness is now measured: completeness near threshold, after-vetting false alarms on a large held-out null, recovery of known planets, rejection of known false positives, and measured cost. The search is frozen (DEC-14); everything here produces search receipts once, and vetting is tuned and tested on them afterwards (tuning and held-out halves split by star).
@@ -25,3 +25,13 @@ Inputs: `docs/reports/CAL-V/` (`panel-targets.txt`, `known-targets.txt`, `fp-tar
 
 ## Success / stop
 Success: sealed receipts for all 3,766 jobs (ok or a recorded skip). Stop: the smoke stage fails, the tripwire is hit, or the same error hits 2 jobs in a row of one kind; diagnose before any restart (DEC-16 applies to single crashes).
+
+## Staging (owner's fail-fast rule, 2026-12-11)
+The queue is shuffled with a fixed seed, so its first jobs are a random sample of the whole campaign. `scripts/calv_checkpoint.sh` pauses the run at **940 receipts (25%, about 5.5 h; tier B)** and writes `run/PAUSED.json`. Nothing resumes until the slice is judged against these criteria, written **before** any result was seen:
+
+**Continue (resume `scripts/run_calv.sh`; remainder about 16 h, tier C, captain sign-off) only if all hold:**
+1. **Runs clean:** non-skip failures ≤ 2% of jobs, excluding transient network errors (those are re-run); measured throughput projects the remaining 75% at ≤ 24 h. Above 24 h it is tier D and goes to the owner.
+2. **The pipeline finds faint planets:** recovered injections with target SNR ≥ 10 and ≥ 3 transits with data ≥ 70%. Lower means a pipeline problem: stop and diagnose.
+3. **Vetting has something to work with** (Science Q1's rule, applied to the slice's DEC-14-passing peaks): edge proximity (any event within 1.5 d of a gap or edge) **or** same-channel coincidence flags ≥ 50% of null false alarms while flagging ≤ 10% of recovered injections. Report counts with Wilson intervals; with fewer than 15 null false alarms in the slice, extend the pilot to 50% (one more pause) rather than guess.
+
+**Stop if criterion 3 fails clearly** (both checks flag < 30% of null false alarms, or both flag > 25% of injections). Cheap vetting can't clean 300–700 d, so apply Science's band rule: plan the grind without 300–700 d in the main list, with candidates there on a separate low-reliability list. Write that narrower plan and its smaller calibration, then judge again. Don't spend the remaining 16 h on a question the slice already answered.
