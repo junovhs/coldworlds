@@ -66,3 +66,20 @@ def test_freeze_never_overwrites_and_held_out_is_evaluated_once(tmp_path):
         evaluate_holdout(rule, hold, 30, rec)
     with pytest.raises(ValueError):
         evaluate_holdout(rule, tune_rows, 30, tmp_path / "other.json")
+
+
+def test_short_duration_vetoes_and_tuner_caps_active_metrics_and_guards_known_planets():
+    th = {**OFF, "dur": 0.35}
+    assert decide({**row("null", 450.0), "duration_ratio": 0.28}, th) == "veto"
+    assert decide({**row("null", 450.0), "duration_ratio": 0.6}, th) == "main"
+    assert decide(row("null", 450.0), th) == "main"                     # unmeasured never vetoes
+    # nulls are short; one confirmed planet in 4 is too, so the duration cut would cost 25% of known planets
+    nulls = [{**row("null", 450.0, kic=k), "duration_ratio": 0.28} for k in range(8)]
+    known = [{**row("known", 100.0, kic=50 + k, kind="plain"), "duration_ratio": 0.3 if k == 0 else 0.9}
+             for k in range(4)]
+    t = tune(nulls + known, null_curves=50, grid={"nbr": [None], "edge": [None], "late": [None],
+                                                   "arc": [None], "detrend": [None], "dur": [None, 0.35]})
+    assert t["thresholds"]["dur"] is None and t["tune_stats"]["known_loss"] == 0
+    big = {m: [None, 1.0] for m in ("nbr", "edge", "late", "arc", "detrend", "dur")}
+    t = tune(nulls, null_curves=50, grid=big)
+    assert sum(v is not None for v in t["thresholds"].values()) <= 5

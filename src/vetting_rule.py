@@ -9,6 +9,11 @@ threshold; a threshold of None switches that metric off:
   late    veto if pass >= 2, 300-700 d, sde < t    higher SDE on later passes (Science rule 2)
   arc     veto if outside 335-410 d, arc <= t      Kepler-year phase, outside the zone only (rank 5)
   detrend veto if detrend_depth_ratio < t          detrending robustness (rank 3; None until measured)
+  dur     veto if duration_ratio < t               fitted duration / central-transit duration of a Sun-like
+                                                   star at that period (VET-13; systematics sit at TLS's
+                                                   short-duration floor, real planets rarely below 0.4)
+
+At most MAX_ACTIVE (5) metrics may be switched on at once (Science Q1: at most 5 thresholds).
 
 Inside the Kepler-year zone (335-410 d) the phase flag never vetoes. A zone peak that survives the vetoes
 goes to the main list only with extra evidence: the same-channel test actually ran and passed, and no event
@@ -25,7 +30,8 @@ from pathlib import Path
 
 from src.vetting_v1 import YEAR_ZONE, in_band
 
-METRICS = ("nbr", "edge", "late", "arc", "detrend")
+METRICS = ("nbr", "edge", "late", "arc", "detrend", "dur")
+MAX_ACTIVE = 5
 EDGE_KEY = "frac_within_1.5d"
 MAX_INJ_LOSS = 0.05          # R5: at most 5% of recovered injections rejected
 MIN_FP_REJECT = 0.90         # R5: at least 90% of known false positives rejected
@@ -49,6 +55,9 @@ def vetoes(row, th):
     v = row.get("detrend_depth_ratio")
     if th.get("detrend") is not None and v is not None and v < th["detrend"]:
         out.append("detrend")
+    v = row.get("duration_ratio")
+    if th.get("dur") is not None and v is not None and v < th["dur"]:
+        out.append("dur")
     return out
 
 
@@ -82,6 +91,10 @@ def stats(rows, th, null_curves):
     out["inj_loss"] = inj["veto"] / inj["n"] if inj["n"] else None
     fp = out["fp"]
     out["fp_reject"] = fp["veto"] / fp["n"] if fp["n"] else None
+    kn = out["known"]
+    out["known_loss"] = kn["veto"] / kn["n"] if kn["n"] else None
+    nl = out["null"]
+    out["null_kill"] = nl["veto"] / nl["n"] if nl["n"] else None
     out["null_main_rate"] = out["null_main_stars"] / null_curves if null_curves else None
     return out
 
@@ -94,21 +107,27 @@ def default_grid(rows):
             "edge": [None, 0.34, 0.5, 0.67, 1.0] if has(EDGE_KEY) else [None],
             "late": [None, 13.0, 14.0, 15.0, 16.0, 18.0],
             "arc": [None, 0.05, 0.1, 0.15, 0.25],
-            "detrend": [None, 0.3, 0.5, 0.7] if has("detrend_depth_ratio") else [None]}
+            "detrend": [None, 0.3, 0.5, 0.7] if has("detrend_depth_ratio") else [None],
+            "dur": [None, 0.3, 0.35, 0.4] if has("duration_ratio") else [None]}
 
 
 def tune(rows, null_curves, grid=None, max_inj_loss=MAX_INJ_LOSS):
-    """Choose thresholds on tune rows only: fewest main-list null stars with injection loss <= max_inj_loss;
-    ties go to lower injection loss, then fewer low-list nulls, then more false positives rejected, then
+    """Choose thresholds on tune rows only: fewest main-list null stars with injection loss <= max_inj_loss
+    and confirmed-planet loss <= max_inj_loss, at most MAX_ACTIVE metrics on; ties go to lower injection
+    loss, then fewer low-list nulls, then more false positives rejected, then
     fewer metrics switched on."""
     if any(r["side"] != "tune" for r in rows):
         raise ValueError("tune() was given held-out rows")
     grid = grid or default_grid(rows)
     best = None
     for combo in itertools.product(*(grid[m] for m in METRICS)):
+        if sum(v is not None for v in combo) > MAX_ACTIVE:
+            continue
         th = dict(zip(METRICS, combo))
         s = stats(rows, th, null_curves)
         if s["inj_loss"] is not None and s["inj_loss"] > max_inj_loss:
+            continue
+        if s["known_loss"] is not None and s["known_loss"] > max_inj_loss:
             continue
         key = (s["null_main_stars"], s["inj_loss"] or 0.0, s["null_low_stars"], -(s["fp_reject"] or 0.0),
                sum(v is not None for v in combo))

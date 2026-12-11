@@ -1,0 +1,117 @@
+{
+  "grid": {
+    "arc": [
+      null,
+      0.05,
+      0.1,
+      0.15,
+      0.25
+    ],
+    "detrend": [
+      null
+    ],
+    "dur": [
+      null,
+      0.3,
+      0.35,
+      0.4
+    ],
+    "edge": [
+      null,
+      0.34,
+      0.5,
+      0.67,
+      1.0
+    ],
+    "late": [
+      null,
+      13.0,
+      14.0,
+      15.0,
+      16.0,
+      18.0
+    ],
+    "nbr": [
+      null,
+      0.25,
+      0.375,
+      0.5,
+      0.75
+    ]
+  },
+  "max_inj_loss": 0.05,
+  "n_tune_rows": 102,
+  "resume_test_tune": {
+    "300_700": {
+      "inj_recovered": {
+        "fraction": 0.0,
+        "killed": 0,
+        "n": 9
+      },
+      "null": {
+        "fraction": 1.0,
+        "killed": 20,
+        "n": 20
+      },
+      "passes": true
+    },
+    "all": {
+      "inj_recovered": {
+        "fraction": 0.0,
+        "killed": 0,
+        "n": 47
+      },
+      "null": {
+        "fraction": 0.9545454545454546,
+        "killed": 21,
+        "n": 22
+      },
+      "passes": true
+    }
+  },
+  "thresholds": {
+    "arc": null,
+    "detrend": null,
+    "dur": 0.4,
+    "edge": 0.67,
+    "late": 13.0,
+    "nbr": null
+  },
+  "tune_stats": {
+    "fp": {
+      "low": 0,
+      "main": 8,
+      "n": 9,
+      "veto": 1
+    },
+    "fp_reject": 0.1111111111111111,
+    "inj_loss": 0.0,
+    "inj_recovered": {
+      "low": 3,
+      "main": 44,
+      "n": 47,
+      "veto": 0
+    },
+    "known": {
+      "low": 0,
+      "main": 23,
+      "n": 24,
+      "veto": 1
+    },
+    "known_loss": 0.041666666666666664,
+    "null": {
+      "low": 0,
+      "main": 1,
+      "n": 22,
+      "veto": 21
+    },
+    "null_curves": 274,
+    "null_kill": 0.9545454545454546,
+    "null_low_stars": 0,
+    "null_low_stars_300_700": 0,
+    "null_main_rate": 0.0036496350364963502,
+    "null_main_stars": 1,
+    "null_main_stars_300_700": 0
+  },
+  "tune_table_sha256": "12f1b1cef5ca1bced0d49786391a52f15650405d49b8b5ef0b6346919db9f899"
+}

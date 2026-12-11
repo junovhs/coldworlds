@@ -11,6 +11,16 @@ import math
 KEPLER_YEAR = 372.53
 PHASE_ZERO_BKJD = 169.52          # start of Q2
 YEAR_ZONE = (335.0, 410.0)        # +-10% of the Kepler year (Science Q1)
+SUN_DURATION_1YR_DAYS = 0.54      # central transit of a Sun-like star at P = 1 yr (13 h); scales as P^(1/3)
+
+
+def duration_ratio(peak):
+    """Fitted duration over the central-transit duration of a Sun-like star at this period (VET-13).
+    Null false alarms pile up at TLS's short-duration floor (about 0.25-0.33); confirmed KOIs sit above 0.39."""
+    d = peak.get("duration_days")
+    if d is None:
+        return None
+    return float(d / (SUN_DURATION_1YR_DAYS * (peak["period_days"] / 365.25) ** (1 / 3)))
 
 
 def events(peak):
@@ -79,7 +89,7 @@ def features(receipt, peak, near_days=(0.5, 1.0, 1.5)):
     period = peak["period_days"]
     f = {"pass_number": peak["iteration"] + 1, "sde": peak["sde"], "period_days": period,
          "n_events": len(ts), "in_year_zone": YEAR_ZONE[0] <= period <= YEAR_ZONE[1],
-         "year_phase_arc": phase_arc(ts), "has_context": bool(segs)}
+         "year_phase_arc": phase_arc(ts), "has_context": bool(segs), "duration_ratio": duration_ratio(peak)}
     if segs:
         f["edge_days"] = dist
         f["min_edge_days"] = min(dist) if dist else None
