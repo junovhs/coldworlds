@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-11T06:12:00Z — Computer crash; the test campaign resumed with nothing lost (captain)
+- Homebox rebooted at 06:06 UTC with 84 of 3,766 jobs done (all intact). Relaunched at 06:08 with unchanged search code; finished jobs are skipped, and the 25% pause now lands about 11:40 UTC. Original start markers are kept with the incident. [Incident](docs/runs/CAL-V.md#incident-log)
+
 ## 2026-12-11T06:05:00Z — Stop rules, 2027 timing check and reproducibility rerun built; early hint on faint planets (captain)
 - Built and tested while the test campaign runs: the big search's automatic stop rules S1–S7 (GATE-06), the 2027 transit-time check (GATE-07; first known planet agrees at 1.6σ) and the clean-environment rerun for reproducibility (GATE-08, launches after the campaign). Early hint: in the first 13 planted planets, those at target SNR ≥ 10 are recovered 2/6; most misses lose the first search pass to a stronger wrong-period peak, and measured SNR runs about 0.7× target. Judged at the 25% pause, not before (CAL-17, tool CAL-18).
 

@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-11T06:05:00Z",
-  "valid_until": "2026-12-11T11:30:00Z",
+  "observed_at": "2026-12-11T06:12:00Z",
+  "valid_until": "2026-12-11T12:00:00Z",
   "state": "running",
   "active_agents": 0,
   "metrics": {
@@ -434,8 +434,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "Test campaign running, with a check-in at the quarter mark",
-    "detail": "About 3,800 test searches are running: noise-only light curves to count fake signals, faint planets planted in real stars, 246 stars with known planets and 120 known false alarms. At about 11:15 UTC the run pauses itself at 25% and we judge that slice against rules written before any results, so a flawed test can't waste the remaining 16 hours. An early hint we'll check there: the faintest planted planets are often found at the right period but just below our detection bar. Meanwhile the automatic stop rules for the big search, the 2027 transit-time check and the reproducibility rerun are built and ready.",
+    "title": "Test campaign running again after a computer restart",
+    "detail": "About 3,800 test searches are running: noise-only light curves to count fake signals, faint planets planted in real stars, 246 stars with known planets and 120 known false alarms. The computer running them crashed at 06:06 UTC; nothing finished was lost, and the run picked up where it left off two minutes later. At about 11:40 UTC it pauses itself at 25% so we can judge that slice against rules written before any results. An early hint we'll check there: the faintest planted planets are often found at the right period but just below our detection bar.",
     "started": "2026-12-11"
   },
   "bench": {
