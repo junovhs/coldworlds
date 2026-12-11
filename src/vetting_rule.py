@@ -12,6 +12,10 @@ threshold; a threshold of None switches that metric off:
   dur     veto if duration_ratio < t               fitted duration / central-transit duration of a Sun-like
                                                    star at that period (VET-13; systematics sit at TLS's
                                                    short-duration floor, real planets rarely below 0.4)
+  sec     veto if sec_snr >= t                     secondary eclipse over phase 0.2-0.8, calibrated on the
+                                                   star's own phase scan (VET-14, src.vetting_eb)
+  vshape  veto if dchi2_v <= -t                    V-shaped primary: a V fits better than a flat bottom by
+                                                   t in chi2 (VET-14, src.vetting_eb)
 
 At most MAX_ACTIVE (5) metrics may be switched on at once (Science Q1: at most 5 thresholds).
 
@@ -30,7 +34,7 @@ from pathlib import Path
 
 from src.vetting_v1 import YEAR_ZONE, in_band
 
-METRICS = ("nbr", "edge", "late", "arc", "detrend", "dur")
+METRICS = ("nbr", "edge", "late", "arc", "detrend", "dur", "sec", "vshape")
 MAX_ACTIVE = 5
 EDGE_KEY = "frac_within_1.5d"
 MAX_INJ_LOSS = 0.05          # R5: at most 5% of recovered injections rejected
@@ -58,6 +62,12 @@ def vetoes(row, th):
     v = row.get("duration_ratio")
     if th.get("dur") is not None and v is not None and v < th["dur"]:
         out.append("dur")
+    v = row.get("sec_snr")
+    if th.get("sec") is not None and v is not None and v >= th["sec"]:
+        out.append("sec")
+    v = row.get("dchi2_v")
+    if th.get("vshape") is not None and v is not None and v <= -th["vshape"]:
+        out.append("vshape")
     return out
 
 
@@ -108,7 +118,9 @@ def default_grid(rows):
             "late": [None, 13.0, 14.0, 15.0, 16.0, 18.0],
             "arc": [None, 0.05, 0.1, 0.15, 0.25],
             "detrend": [None, 0.3, 0.5, 0.7] if has("detrend_depth_ratio") else [None],
-            "dur": [None, 0.3, 0.35, 0.4] if has("duration_ratio") else [None]}
+            "dur": [None, 0.3, 0.35, 0.4] if has("duration_ratio") else [None],
+            "sec": [None, 10.0, 20.0, 50.0, 100.0] if has("sec_snr") else [None],
+            "vshape": [None, 25.0, 100.0, 400.0] if has("dchi2_v") else [None]}
 
 
 def tune(rows, null_curves, grid=None, max_inj_loss=MAX_INJ_LOSS):
@@ -120,7 +132,7 @@ def tune(rows, null_curves, grid=None, max_inj_loss=MAX_INJ_LOSS):
         raise ValueError("tune() was given held-out rows")
     grid = grid or default_grid(rows)
     best = None
-    for combo in itertools.product(*(grid[m] for m in METRICS)):
+    for combo in itertools.product(*(grid.get(m, [None]) for m in METRICS)):
         if sum(v is not None for v in combo) > MAX_ACTIVE:
             continue
         th = dict(zip(METRICS, combo))

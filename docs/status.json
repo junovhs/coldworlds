@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-11T15:55:00Z",
-  "valid_until": "2026-12-11T21:55:00Z",
+  "observed_at": "2026-12-11T18:22:35Z",
+  "valid_until": "2026-12-12T00:22:35Z",
   "state": "running",
   "active_agents": 0,
   "metrics": {
@@ -434,8 +434,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "Combined fake-signal filter passed its one-shot test; the test campaign is running again",
-    "detail": "The test campaign paused at 25% because no quick check could tell fake signals from real planets. A combined filter, locked in public before its one test, then removed 61% of fake signals and only 2% of planted planets, beating the bar we set in advance. The remaining 75% restarted at 14:30 UTC and should finish early tomorrow (UTC).",
+    "title": "Test campaign running; a new check now catches obvious eclipsing stars",
+    "detail": "The test campaign is about 45% done and should finish early tomorrow (UTC). Meanwhile we built a second filter that looks for the telltale signs of two stars eclipsing each other: a second, shallower dip halfway round the orbit, and a V-shaped dip. On the stars it may be tuned on, it caught 4 of 7 known impostors and none of 37 confirmed planets or 66 planted ones.",
     "started": "2026-12-11"
   },
   "summary": [
@@ -475,7 +475,7 @@
     },
     "R5": {
       "state": "work",
-      "note": "The first check keeps 98% of planted planets but rejects only 1 of 11 known impostors so far."
+      "note": "Two checks built so far. The new eclipsing-star check catches 4 of 7 known impostors on the tuning stars and rejects no confirmed planet; the target is 90% on stars kept aside."
     },
     "R6": {
       "state": "scoring",

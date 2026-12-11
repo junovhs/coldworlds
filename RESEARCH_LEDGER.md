@@ -1,5 +1,9 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-11T18:25:00Z — Second vetting stage: eclipsing-binary check built and measured on the tune side (captain)
+- VET-14 ([report](docs/reports/CAL-V/vet14.md), `src/vetting_eb.py`): a secondary-eclipse scan (phase 0.2–0.8, calibrated on the star's own phase scan) and a V-versus-flat trapezoid fit. Tune-side stars only: flags 4/7 distinct false-positive KOIs (5/10 peaks), 0/37 confirmed-planet peaks, 0/66 recovered injections. Thresholds aren't frozen yet; they join VET-06's at most 5, tuned on sealed CAL-V.
+- The 3 flat-bottomed binaries it misses (K00044.01, K00259.01, K00145.01) need stellar radii: VET-15. CAL-V: 1,642/3,766, no errors.
+
 ## 2026-12-11T14:40:00Z — Combined quick filter passes its held-out test; the test campaign resumes (captain)
 - VET-13: tuned on the pause slice's tune side only, then frozen and pushed (45b93d2, [DEC-20](docs/decisions/DEC-20.md), [rule](docs/reports/CAL-V/vetting-v1-rule-1.json)) before the held-out side was read. Rule: veto if fitted duration < 0.4 of a Sun-like transit at that period, or >= 67% of events within 1.5 d of a data edge, or pass >= 2 at 300-700 d with SDE < 13.
 - Held-out, judged once ([receipt](docs/reports/CAL-V/vetting-v1-holdout-1.json)): 19/31 null false alarms killed (61%, Wilson 44-76%), 1/53 recovered injections (1.9%, 0-10%); at 300-700 d 13/17 vs 0/13. Meets criterion 3's bar, so CAL-V resumed at 14:30 UTC (tier C, captain sign-off; 2,826 jobs, ETA about 06:30 UTC 12-12). Disclosed: 2/45 confirmed planets vetoed (4.4%), 1/11 known false positives rejected, 6/265 null curves still survive this stage (2.3% per star), so later vetting stages must carry R3 and R5 (VET-06).
