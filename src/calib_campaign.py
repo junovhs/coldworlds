@@ -73,11 +73,9 @@ def _cached_lcs(kic):
     return list(read_manifest_target("Kepler", kic, {}))
 
 
-def run_inject(kic):
-    import src.blind_search as bs
+def run_inject(kic, lcs):
     from wotan import flatten
     from src.control_bench import TLS_BIN_DAYS, _bin, search_host
-    lcs = _cached_lcs(kic)
     ts, fs = [], []
     for _, lc in lcs:
         t, f = np.asarray(lc.time.value, float), np.asarray(lc.flux.value, float)
@@ -93,13 +91,7 @@ def run_inject(kic):
         raise ValueError("No usable products")
     tb, fb = np.concatenate(ts), np.concatenate(fs)
     truth = plan_injection(kic, tb, fb)
-    original = bs.read_manifest_target
-    bs.read_manifest_target = lambda *a, **k: iter(lcs)   # same products, downloaded once
-    try:
-        receipt = search_host("Kepler", kic, {}, inject=truth)
-    finally:
-        bs.read_manifest_target = original
-    return {"injection": truth, **receipt}
+    return {"injection": truth, **search_host("Kepler", kic, {}, inject=truth)}
 
 
 def run_plain(kic):
@@ -107,15 +99,46 @@ def run_plain(kic):
     return search_host("Kepler", kic, {})
 
 
+GAP_DAYS = 0.25
+
+
+def segment_context(lcs):
+    """Per product: quarter, detector channel/module/output, time span and internal gaps > GAP_DAYS.
+    Vetting uses this for event-to-gap distances and same-channel neighbours without re-downloading."""
+    out = []
+    for key, lc in lcs:
+        m = lc.meta
+        t = np.asarray(lc.time.value, float)
+        t = np.sort(t[np.isfinite(t)])
+        if t.size < 2:
+            continue
+        d = np.diff(t)
+        gaps = [[float(t[i]), float(t[i + 1])] for i in np.flatnonzero(d > GAP_DAYS)]
+        out.append({"key": str(key), "quarter": m.get("QUARTER"), "channel": m.get("CHANNEL"),
+                    "module": m.get("MODULE"), "output": m.get("OUTPUT"), "season": m.get("SEASON"),
+                    "t_start": float(t[0]), "t_end": float(t[-1]), "gaps": gaps})
+    return out
+
+
 def run_job(kind, kic):
-    if kind in ("reflect", "scramble"):
-        from src.sde_calibration import measure
-        return measure(kic, full=True, transform="reflect" if kind == "reflect" else "scramble_years")
-    if kind == "inject":
-        return run_inject(kic)
-    if kind == "plain":
-        return run_plain(kic)
-    raise ValueError(kind)
+    import src.blind_search as bs
+    lcs = _cached_lcs(kic)
+    original = bs.read_manifest_target
+    bs.read_manifest_target = lambda *a, **k: iter(lcs)   # every mode reads the same products, downloaded once
+    try:
+        if kind in ("reflect", "scramble"):
+            from src.sde_calibration import measure
+            result = measure(kic, full=True, transform="reflect" if kind == "reflect" else "scramble_years")
+        elif kind == "inject":
+            result = run_inject(kic, lcs)
+        elif kind == "plain":
+            result = run_plain(kic)
+        else:
+            raise ValueError(kind)
+    finally:
+        bs.read_manifest_target = original
+    result["segment_context"] = segment_context(lcs)
+    return result
 
 
 SKIP_MARKERS = ("require at least 8", "No usable products", "Year scrambling requires")

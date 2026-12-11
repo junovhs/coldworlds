@@ -27,3 +27,36 @@ def test_targets_are_near_threshold():
     t, f = fake_star()
     snrs = [plan_injection(k, t, f)["target_snr"] for k in range(500)]
     assert 5 <= min(snrs) and max(snrs) <= 30 and np.median(snrs) < 15
+
+
+class _Q:
+    def __init__(self, v):
+        self.value = v
+
+
+class _LC:
+    def __init__(self, t, quarter, channel):
+        self.time = _Q(t)
+        self.flux = _Q(np.ones_like(t))
+        self.meta = {"QUARTER": quarter, "CHANNEL": channel, "MODULE": 7, "OUTPUT": 2, "SEASON": quarter % 4}
+
+
+def test_segment_context_records_detector_and_gaps(monkeypatch):
+    import src.blind_search as bs
+    import src.calib_campaign as cc
+    t1 = np.concatenate([np.arange(100, 110, 0.02), np.arange(111, 120, 0.02)])
+    lcs = [("q1", _LC(t1, 1, 30)), ("q2", _LC(np.arange(130, 140, 0.02), 2, 44))]
+    seen = {}
+    monkeypatch.setattr(cc, "_cached_lcs", lambda kic: lcs)
+
+    def fake_plain(kic):
+        seen["lcs"] = list(bs.read_manifest_target("Kepler", kic, {}))
+        return {"periodic": {"peaks": [{}]}}
+    monkeypatch.setattr(cc, "run_plain", fake_plain)
+    original = bs.read_manifest_target
+    r = cc.run_job("plain", 123)
+    assert bs.read_manifest_target is original and seen["lcs"] == lcs
+    ctx = r["segment_context"]
+    assert [c["channel"] for c in ctx] == [30, 44]
+    assert len(ctx[0]["gaps"]) == 1 and ctx[0]["gaps"][0][0] < 110 < 111 <= ctx[0]["gaps"][0][1] + 1e-9
+    assert ctx[1]["gaps"] == [] and ctx[1]["t_start"] == 130
