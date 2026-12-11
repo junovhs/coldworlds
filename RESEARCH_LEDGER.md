@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-11T05:35:44Z — Readiness test campaign started (captain)
+- Claude Science answered our three questions; readiness is now a measured checklist (DEC-17). CAL-V started 05:34 UTC: 1,200 reflected and 1,000 shuffled noise curves, 1,200 faint planted planets (target SNR 5–30), 246 known-planet hosts and 120 false-positive hosts; smoke stage 8/8, ETA about 22 h. [Plan](docs/runs/CAL-V.md) · [Answers](docs/runs/SCIENCE-ANSWERS-2026-12-11.md).
+
 ## 2026-12-11T03:44:25Z — The 500-star test is running under the Homebox service
 - Initial launch ended without a receipt. Preserved its directory; re-launched at 03:43 UTC with identical inputs and settings in a fresh folder. [Run and incident plan](docs/runs/P1-CAL-SCRAMBLE500.md#launch-incident-0343-utc-ops-15).
 

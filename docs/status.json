@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-11T03:44:25Z",
-  "valid_until": "2026-12-11T04:44:25Z",
+  "observed_at": "2026-12-11T05:35:44Z",
+  "valid_until": "2026-12-11T09:35:44Z",
   "state": "running",
   "active_agents": 0,
   "metrics": {
@@ -434,8 +434,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "The 500-star test is running",
-    "detail": "We’ve started searching 500 fresh Kepler records after shuffling whole years of observations. That tests how often unrelated dips line up like a planet. In the earlier noise tests, the first checks ruled out four of 29 flagged patterns; 25 still need follow-up.",
+    "title": "Running the full test campaign before the big search",
+    "detail": "We started a roughly 22-hour test run of about 3,800 searches: noise-only light curves to count fake signals, faint planets planted in real stars to see what we can find, 246 stars with known planets, and 120 known false alarms. The results will set the vetting rules and tell us whether we're ready for the long search.",
     "started": "2026-12-11"
   },
   "bench": {
