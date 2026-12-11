@@ -1,0 +1,72 @@
+"""Vetting v1 features that need only a CAL-V-style receipt (VET-06; Science 2026-12-11, Q1 ranking 2, 4, 5).
+
+Per DEC-14-passing peak this returns the features the v1 rule is tuned on: where each data-bearing transit
+sits relative to data edges and gaps, how many seasons and detector channels the events span, whether the
+period is in the Kepler-year zone (335-410 d, where the phase flag is uninformative), the Kepler-year phase
+arc, and the search pass and SDE. Thresholds are NOT set here; they are tuned on the tuning half only and
+frozen in a numbered decision before the held-out half is read.
+"""
+import math
+
+KEPLER_YEAR = 372.53
+PHASE_ZERO_BKJD = 169.52          # start of Q2
+YEAR_ZONE = (335.0, 410.0)        # +-10% of the Kepler year (Science Q1)
+
+
+def events(peak):
+    """Times of the transits that have at least one in-window cadence."""
+    return [w["epoch"] for w in peak["windows"] if w.get("cadences", 0) > 0]
+
+
+def _segment_of(t, segments):
+    for s in segments:
+        if s["t_start"] - 0.5 <= t <= s["t_end"] + 0.5:
+            return s
+    return None
+
+
+def edge_distance(t, segments):
+    """Days from t to the nearest data edge: a product boundary or either side of an internal gap.
+    0 if t falls outside any product or inside a gap."""
+    seg = _segment_of(t, segments)
+    if seg is None or not (seg["t_start"] <= t <= seg["t_end"]):
+        return 0.0
+    edges = [seg["t_start"], seg["t_end"]]
+    for a, b in seg["gaps"]:
+        if a < t < b:
+            return 0.0
+        edges += [a, b]
+    return float(min(abs(t - e) for e in edges))
+
+
+def phase_arc(times):
+    """Smallest arc of Kepler-year phase (0-1) containing every event."""
+    ph = sorted(((t - PHASE_ZERO_BKJD) % KEPLER_YEAR) / KEPLER_YEAR for t in times)
+    if len(ph) < 2:
+        return 0.0
+    gaps = [(ph[(i + 1) % len(ph)] - ph[i]) % 1 for i in range(len(ph))]
+    return 1 - max(gaps)
+
+
+def features(receipt, peak, near_days=(0.5, 1.0, 1.5)):
+    segs = receipt.get("segment_context") or []
+    ts = events(peak)
+    dist = [edge_distance(t, segs) for t in ts] if segs else []
+    found = [_segment_of(t, segs) for t in ts] if segs else []
+    period = peak["period_days"]
+    f = {"pass_number": peak["iteration"] + 1, "sde": peak["sde"], "period_days": period,
+         "n_events": len(ts), "in_year_zone": YEAR_ZONE[0] <= period <= YEAR_ZONE[1],
+         "year_phase_arc": phase_arc(ts), "has_context": bool(segs)}
+    if segs:
+        f["edge_days"] = dist
+        f["min_edge_days"] = min(dist) if dist else None
+        for d in near_days:
+            f[f"frac_within_{d}d"] = sum(x < d for x in dist) / len(dist) if dist else None
+        f["n_seasons"] = len({s.get("season") for s in found if s})
+        f["n_channels"] = len({s.get("channel") for s in found if s})
+        f["channels"] = sorted({s.get("channel") for s in found if s and s.get("channel") is not None})
+    return f
+
+
+def in_band(period, lo=300.0, hi=700.0):
+    return lo <= period <= hi and not math.isnan(period)

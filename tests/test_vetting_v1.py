@@ -1,0 +1,27 @@
+from src.vetting_v1 import KEPLER_YEAR, edge_distance, features, phase_arc
+
+SEGS = [{"t_start": 100.0, "t_end": 190.0, "gaps": [[140.0, 142.0]], "season": 1, "channel": 30},
+        {"t_start": 195.0, "t_end": 285.0, "gaps": [], "season": 2, "channel": 44}]
+
+
+def test_edge_distance_counts_gaps_and_product_edges():
+    assert edge_distance(139.0, SEGS) == 1.0          # 1 d before an internal gap
+    assert edge_distance(141.0, SEGS) == 0.0          # inside the gap
+    assert edge_distance(192.0, SEGS) == 0.0          # between products
+    assert edge_distance(240.0, SEGS) == 45.0         # middle of a product
+
+
+def test_phase_arc_is_small_for_year_period_and_large_otherwise():
+    assert phase_arc([200 + k * KEPLER_YEAR for k in range(4)]) < 1e-9
+    assert phase_arc([200 + k * 500 for k in range(3)]) > 0.3
+
+
+def test_features_from_receipt():
+    peak = {"iteration": 2, "sde": 13.0, "period_days": 50.0,
+            "windows": [{"epoch": 139.0, "cadences": 10}, {"epoch": 189.0, "cadences": 5},
+                        {"epoch": 239.0, "cadences": 0}, {"epoch": 260.0, "cadences": 9}]}
+    f = features({"segment_context": SEGS}, peak)
+    assert f["pass_number"] == 3 and f["n_events"] == 3 and not f["in_year_zone"]
+    assert f["edge_days"] == [1.0, 1.0, 25.0]
+    assert f["frac_within_1.5d"] == 2 / 3 and f["frac_within_0.5d"] == 0
+    assert f["n_seasons"] == 2 and f["channels"] == [30, 44]
