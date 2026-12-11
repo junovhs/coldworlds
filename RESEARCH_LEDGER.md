@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-11T06:05:00Z — Stop rules, 2027 timing check and reproducibility rerun built; early hint on faint planets (captain)
+- Built and tested while the test campaign runs: the big search's automatic stop rules S1–S7 (GATE-06), the 2027 transit-time check (GATE-07; first known planet agrees at 1.6σ) and the clean-environment rerun for reproducibility (GATE-08, launches after the campaign). Early hint: in the first 13 planted planets, those at target SNR ≥ 10 are recovered 2/6; most misses lose the first search pass to a stronger wrong-period peak, and measured SNR runs about 0.7× target. Judged at the 25% pause, not before (CAL-17, tool CAL-18).
+
 ## 2026-12-11T05:50:00Z — Shuffled-years noise fools the search on 5.6% of stars (captain)
 - The 500-star year-shuffled null is sealed (500/500, one record re-run after a download error). 28 stars pass at search stage: 2 below 300 d, 21 at 300–700 d, 5 above 700 d. Most pass on the first search pass, so vetting must rely on per-event context and same-channel checks. [Report](docs/reports/P1-CAL-NULL/index.md).
 

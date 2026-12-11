@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-11T05:41:00Z",
-  "valid_until": "2026-12-11T09:41:00Z",
+  "observed_at": "2026-12-11T06:05:00Z",
+  "valid_until": "2026-12-11T11:30:00Z",
   "state": "running",
   "active_agents": 0,
   "metrics": {
@@ -434,8 +434,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "Running the full test campaign before the big search",
-    "detail": "We started a roughly 22-hour test run of about 3,800 searches: noise-only light curves to count fake signals, faint planets planted in real stars to see what we can find, 246 stars with known planets, and 120 known false alarms. A separate test on 500 stars with their years shuffled just finished: on 28 of them (5.6%) the search found a fake 'planet' in pure noise, mostly at 300–700 days. Those fakes are what the vetting rules, now built and waiting for the test results, must throw out.",
+    "title": "Test campaign running, with a check-in at the quarter mark",
+    "detail": "About 3,800 test searches are running: noise-only light curves to count fake signals, faint planets planted in real stars, 246 stars with known planets and 120 known false alarms. At about 11:15 UTC the run pauses itself at 25% and we judge that slice against rules written before any results, so a flawed test can't waste the remaining 16 hours. An early hint we'll check there: the faintest planted planets are often found at the right period but just below our detection bar. Meanwhile the automatic stop rules for the big search, the 2027 transit-time check and the reproducibility rerun are built and ready.",
     "started": "2026-12-11"
   },
   "bench": {
