@@ -281,5 +281,14 @@
     "receipt": "docs/reports/PIPE-02/receipt-inventory/inventory.json",
     "receipt_sha256": "d835967473e28eda71a9d2689fbceceaac1acfaa038e7a770aa6e265c3d80f79",
     "report": "docs/reports/PIPE-02/receipt-inventory/index.md"
+  },
+  "stage3_alternating_coverage": {
+    "unflagged_peaks_checked": 9,
+    "long_period_peaks_checked": 7,
+    "one_window_on_either_parity": 4,
+    "receipt": "docs/reports/PIPE-02/alternating-coverage/coverage.json",
+    "receipt_sha256": "762ce784366de6fdd984f54e4b4d3416af35798c7057e0859cae1a0f75597b38",
+    "report": "docs/reports/PIPE-02/alternating-coverage/index.md",
+    "review": "docs/runs/P1-VET.md"
   }
 }

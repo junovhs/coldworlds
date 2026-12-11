@@ -1,0 +1,159 @@
+{
+  "schema": "coldworlds.stage3-receipt-inventory.v2",
+  "pool_sha256": "b5eb5c4c79e855ea0b0c7184273cdee7ed70afb96f90c117ffa9f6dd4c76869b",
+  "bundle_sha256": "22fab7e28669edd1fee2878e0bbc15ae8c9341f4d5f656fc478e5e1f765ece35",
+  "card_sha256": {
+    "3003991": "62599177d6ca9d7209bca3a2862ef78ef1195b7fb6cc09537a7d2e1bcdbd0c52",
+    "3097891": "0fbca4109b6308e6b11c8938e62eedc259df44a9b9720bdf587521a1a2a7b6dc",
+    "3117123": "3eeaf9a0db333e35d5803443a032cde3c86908da2c3c27b83fc214f43068a3b7",
+    "4358823": "1cc142cfe63371ba8e97fe2c72628e806986ac735e2a6f28420fee162d815d78",
+    "4451755": "7377c46af1d28107703dc53a6fc35e2dd1105315083b60d6a7742f2e4948449e",
+    "4650270": "c01a44b97bea4f19c988b0874799b53f818340030e0a982505bb2acfec5d5c51",
+    "4813563": "64b1b27df0d07fffb9c7695f72c4cc78d4c934c2dd1842ebc96755604d3b731b",
+    "5179711": "b792984dace5c8edcff985e48e9cd2981676fbf1d243d0d050e9b64a94557771",
+    "5456359": "cc88083b136cdbfaf33712df5aa0ef1e593cc8a3a22c315d842fa74c765b4d4a",
+    "5535890": "9c082c73d16441de7a6fb8585124f463f0f17dd55f702c30beb58574700a2a1f",
+    "6545018": "d00098b0aa9cd442fca139dce3bd52197cef0b0b399a87ec0b6b2a149b7d89e7",
+    "7464282": "4dd74cc1dc9cc071319584454fb14cce5ddd57fb1f1b99387c16f6843d25eaef",
+    "7950775": "7ecdca04cc3f0302649705185c6bce2fd48edd01a6fd7f1101c8ebd8bac305a9",
+    "8277796": "63defed75a60303e734f91c9a495eb847b8fcba8d80ba1fdc8e98f284ed6d4b8",
+    "8331644": "bbe187b13e83a924c53c11d89ec17907ce550cbf13a2795614a0673747c6d634",
+    "8442795": "49f91943de00128f7b7b77f5f756a81b7640dc7e8b9976e2e92881378d75bdd5",
+    "8686941": "d80734d20131ef36df7bff6d386ecb16e0d238b39660ae92d1eb9f658de48c52",
+    "8742270": "a4c13a25a2c7927822a0370f63bf458b3ffb31f3a2de4df488450b5d2b40679d",
+    "8937867": "a49a16019bbe2bdddedd214067e1023e18fc030a2ee6ed133de6d3be642eba6d",
+    "8958035": "93d09386a4151fcfc697302138016c871035fbd2dd8828c6c403aadc5c04b9d4",
+    "9159012": "62a83337b2ed110cffd737d0e9e58f47667c8638606eed01b2c7e61a278ed825",
+    "9664387": "e21dac4c67e64ddf7bde6b93bfcc3a2625f718293c01ccababba6f6841b777c7",
+    "9774400": "055be5d45370fa0a818351388dbab398372d40b875387789c3d56887c49746ec",
+    "9965439": "4d73ce3968362ef7cf094884f1929e72d61ab099784e52cb5a7b1f7b938aa866",
+    "9970443": "f907536d4a385035fd9c9395e99b43ae226219bae7dcf51598f60e031de3c245",
+    "10033959": "3d20ae0bcc82b0f24e4a2d796c1f4c06bde019c4bddd3bbdc1ef0b6a0cae8cbd",
+    "10267640": "d769ff9b160ba327702a1ca9b502073c8fbe3486dc2c117bb550238aaef1dd0a",
+    "10274244": "31aa7e7b5cae70e7cfa5314dc5a2af2f43538aad5bb4ebdb3d9a1281f747fd9f",
+    "11187608": "8403ebbf06bad1dcf1efbac3f7646c4d426f6aeb966e7419074bd0d050c07de4",
+    "11548780": "a9a75dea66abaaaa3b57b1907cb576fe3eddb9642e57e2148cb9a5ac447071bb",
+    "11566064": "5eb49186b7cb02e6f93bfc2d114d9a4c066befd1b6d7e88cd979266f891396d9",
+    "12734905": "ef451c35bb806b657bab9907335214cb91da0b038a5b1d151a441c08463c1e54"
+  },
+  "peaks_checked": 75,
+  "unflagged_unresolved_peaks": 9,
+  "raw_tls_odd_even_depths": 9,
+  "raw_tls_duration_and_radius_ratio": 9,
+  "not_measured_by_this_audit": [
+    "calibrated odd/even or secondary eclipse",
+    "shape versus stellar density",
+    "centroid localization",
+    "calibrated FPP and NFPP"
+  ],
+  "peaks": [
+    {
+      "kic": 3117123,
+      "iteration": 0,
+      "period_days": 461.3166361706859,
+      "data_windows_by_epoch_parity": [
+        2,
+        1
+      ],
+      "tls_duration_hours": 18.657737842881787,
+      "has_tls_odd_even_depths": true,
+      "has_tls_duration_and_radius_ratio": true
+    },
+    {
+      "kic": 4358823,
+      "iteration": 0,
+      "period_days": 449.7559787914655,
+      "data_windows_by_epoch_parity": [
+        2,
+        1
+      ],
+      "tls_duration_hours": 27.31679434628977,
+      "has_tls_odd_even_depths": true,
+      "has_tls_duration_and_radius_ratio": true
+    },
+    {
+      "kic": 4451755,
+      "iteration": 0,
+      "period_days": 36.23234465322347,
+      "data_windows_by_epoch_parity": [
+        21,
+        19
+      ],
+      "tls_duration_hours": 11.113106258097334,
+      "has_tls_odd_even_depths": true,
+      "has_tls_duration_and_radius_ratio": true
+    },
+    {
+      "kic": 5179711,
+      "iteration": 0,
+      "period_days": 399.31886229212824,
+      "data_windows_by_epoch_parity": [
+        2,
+        2
+      ],
+      "tls_duration_hours": 29.995889193203503,
+      "has_tls_odd_even_depths": true,
+      "has_tls_duration_and_radius_ratio": true
+    },
+    {
+      "kic": 5535890,
+      "iteration": 1,
+      "period_days": 460.02635241117235,
+      "data_windows_by_epoch_parity": [
+        2,
+        2
+      ],
+      "tls_duration_hours": 3.349885636144365,
+      "has_tls_odd_even_depths": true,
+      "has_tls_duration_and_radius_ratio": true
+    },
+    {
+      "kic": 8331644,
+      "iteration": 3,
+      "period_days": 482.17476561981675,
+      "data_windows_by_epoch_parity": [
+        2,
+        1
+      ],
+      "tls_duration_hours": 30.123594099833525,
+      "has_tls_odd_even_depths": true,
+      "has_tls_duration_and_radius_ratio": true
+    },
+    {
+      "kic": 9664387,
+      "iteration": 1,
+      "period_days": 30.8197746346792,
+      "data_windows_by_epoch_parity": [
+        20,
+        18
+      ],
+      "tls_duration_hours": 1.7072997241132502,
+      "has_tls_odd_even_depths": true,
+      "has_tls_duration_and_radius_ratio": true
+    },
+    {
+      "kic": 11548780,
+      "iteration": 1,
+      "period_days": 331.2218201213608,
+      "data_windows_by_epoch_parity": [
+        2,
+        1
+      ],
+      "tls_duration_hours": 11.194643949402662,
+      "has_tls_odd_even_depths": true,
+      "has_tls_duration_and_radius_ratio": true
+    },
+    {
+      "kic": 12734905,
+      "iteration": 0,
+      "period_days": 325.3554633968126,
+      "data_windows_by_epoch_parity": [
+        3,
+        2
+      ],
+      "tls_duration_hours": 19.83199490234169,
+      "has_tls_odd_even_depths": true,
+      "has_tls_duration_and_radius_ratio": true
+    }
+  ]
+}

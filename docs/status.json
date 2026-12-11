@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-10T22:59:16Z",
-  "valid_until": "2026-12-10T23:59:16Z",
+  "observed_at": "2026-12-11T00:57:05Z",
+  "valid_until": "2026-12-11T01:57:05Z",
   "state": "blocked",
   "active_agents": 0,
   "metrics": {
@@ -53,6 +53,12 @@
     }
   ],
   "results": [
+    {
+      "title": "For four signals, Kepler caught only one of every other kind of dip",
+      "detail": "An eclipsing pair of stars can make alternating dips of different depths. For four of the seven slowest patterns we’re checking, one set of alternating dips had just one window with data. That limits what we can tell from the comparison. No signal cleared vetting.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/PIPE-02/alternating-coverage/index.md",
+      "at": "2026-12-11T00:57:05Z"
+    },
     {
       "title": "What the original search saved about nine unexplained signals",
       "detail": "All nine have saved estimates of how long the dips lasted and whether alternating dips were equally deep. That gives us a place to start checking what caused them. None has been vetted, and the false-alarm rate is still on hold.",
@@ -230,6 +236,11 @@
   ],
   "plots": [
     {
+      "title": "How many alternating dips could Kepler see?",
+      "src": "plots/pipe02-alternating-coverage.png",
+      "caption": "Each bar is one long-interval signal. For four of seven, one set of alternating dips has data in just one predicted window. A window with data isn’t a confirmed dip."
+    },
+    {
       "title": "Nine signals to check next",
       "src": "plots/pipe02-receipt-inventory.png",
       "caption": "How long the original search estimated each dip lasted, plotted against the time between dips. These estimates do not identify what caused the dips."
@@ -368,9 +379,9 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "What the original search saved about nine unexplained signals",
-    "detail": "All nine have saved estimates of how long the dips lasted and whether alternating dips were equally deep. That gives us a place to start checking what caused them. None has been vetted, and the false-alarm rate is still on hold.",
-    "started": "2026-12-10"
+    "title": "For four signals, Kepler caught only one of every other kind of dip",
+    "detail": "An eclipsing pair of stars can make alternating dips of different depths. For four of the seven slowest patterns we’re checking, one set of alternating dips had just one window with data. That limits what we can tell from the comparison. No signal cleared vetting.",
+    "started": "2026-12-11"
   },
   "bench": {
     "score": "reports/P1-CTRL-01/score-attempt-4.json",
@@ -426,7 +437,9 @@
     "sealed_diagnostics": 7,
     "calibrated_diagnostics": 0,
     "unflagged_peaks_with_raw_alternating_depths": 9,
-    "unflagged_peaks_with_raw_duration_and_radius_ratio": 9
+    "unflagged_peaks_with_raw_duration_and_radius_ratio": 9,
+    "long_period_peaks_checked_for_alternating_coverage": 7,
+    "long_period_peaks_with_one_window_on_either_parity": 4
   },
   "hosts_readiness": {
     "catalogue_hosts": 3611,

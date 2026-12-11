@@ -23,6 +23,25 @@ def depth_pair(value):
             and finite(value[0]) and positive(value[1]))
 
 
+def alternating_coverage(peak):
+    """Count predicted windows with any cadences, not independent detections."""
+    period, epoch = peak["period_days"], peak["epoch"]
+    if not positive(period) or not finite(epoch):
+        raise ValueError("Invalid ephemeris")
+    seen, counts = set(), [0, 0]
+    for w in peak["windows"]:
+        if not finite(w["epoch"]) or type(w["cadences"]) is not int or w["cadences"] < 0:
+            raise ValueError("Invalid window")
+        time = w["epoch"]
+        number = round((time - epoch) / period)
+        if number in seen or not math.isclose(time, epoch + number * period, rel_tol=0, abs_tol=1e-7):
+            raise ValueError("Duplicate or off-ephemeris window")
+        seen.add(number)
+        if w["cadences"]:
+            counts[number % 2] += 1
+    return counts
+
+
 def inventory(root):
     cal = root / CAL
     pool_raw = (cal / "vetting-pool.json").read_bytes()
@@ -61,6 +80,7 @@ def inventory(root):
             rows.append({
                 "kic": kic, "iteration": key[1],
                 "period_days": peak["period_days"],
+                "data_windows_by_epoch_parity": alternating_coverage(peak),
                 "tls_duration_hours": 24 * peak["duration_days"] if positive(peak.get("duration_days")) else None,
                 "has_tls_odd_even_depths": all(depth_pair(fields.get(k))
                                                for k in ("depth_mean_odd", "depth_mean_even")),
@@ -70,7 +90,7 @@ def inventory(root):
     if seen != set(expected):
         raise ValueError("Cards do not cover the complete sealed pool")
     return {
-        "schema": "coldworlds.stage3-receipt-inventory.v1",
+        "schema": "coldworlds.stage3-receipt-inventory.v2",
         "pool_sha256": sha(pool_raw), "bundle_sha256": seal["bundle_sha256"],
         "card_sha256": card_hashes, "peaks_checked": len(seen),
         "unflagged_unresolved_peaks": len(rows),

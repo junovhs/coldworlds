@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-11T00:57:05Z — Four slow signals have sparse coverage for alternating dips
+- Four of seven long-interval peaks have only one window with data in one parity. No new measurements or vetting passes. [Figure](docs/reports/PIPE-02/alternating-coverage/index.md) · [Science question](docs/runs/P1-VET.md).
+
 ## 2026-12-10T22:59:16Z — What the original search saved about nine unexplained signals
 - Verified that 9/9 unflagged, unresolved peaks have raw TLS alternating-depth, duration and radius-ratio estimates in sealed receipts. No new fits or vetting passes. [Chart and evidence](docs/reports/PIPE-02/receipt-inventory/index.md).
 
