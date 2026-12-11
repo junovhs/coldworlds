@@ -1,0 +1,106 @@
+{
+  "archive_id": 12154943,
+  "transform": "season_preserving_year_block_derangement",
+  "distinct_quarters": 17,
+  "year_blocks": 5,
+  "year_block_old_to_new": {
+    "0": 2,
+    "1": 0,
+    "2": 1,
+    "3": 4,
+    "4": 3
+  },
+  "year_length_days": 372.53,
+  "rng_seed": 12154943,
+  "rng_algorithm": "PCG64",
+  "search": "full",
+  "segments": 17,
+  "periodic": {
+    "cadences": 64797,
+    "settings": {
+      "iterations": 6,
+      "stop_below_sde": 12.0,
+      "period_days": [
+        30,
+        1000
+      ],
+      "n_transits_min": 2,
+      "bin_days": 0.0208333,
+      "wotan": {
+        "method": "biweight",
+        "window_length": 3.0,
+        "break_tolerance": 0.5
+      },
+      "mask_width": "2x duration"
+    },
+    "versions": {
+      "wotan": "2.1.1",
+      "transitleastsquares": "2.3.0",
+      "lightkurve": "2.6.0"
+    },
+    "peaks": [
+      {
+        "iteration": 0,
+        "period_days": 538.8932395990747,
+        "epoch": 160.466281507967,
+        "duration_days": 0.2682713578913417,
+        "depth": 0.999151826290864,
+        "sde": 11.207781091753489,
+        "windows": [
+          {
+            "epoch": 160.466281507967,
+            "cadences": 12
+          },
+          {
+            "epoch": 699.3595211070417,
+            "cadences": 0
+          },
+          {
+            "epoch": 1238.2527607061165,
+            "cadences": 0
+          },
+          {
+            "epoch": 1777.1460003051914,
+            "cadences": 0
+          }
+        ],
+        "vetting": {
+          "snr": 3.7560037,
+          "FAP": 8e-05,
+          "odd_even_mismatch": null,
+          "transit_count": 4.0,
+          "distinct_transit_count": 1.0,
+          "empty_transit_count": 3.0,
+          "rp_rs": 0.0261908,
+          "snr_pink_per_transit": [
+            3.5249519,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "depth_mean_odd": [
+            null,
+            null
+          ],
+          "depth_mean_even": [
+            0.9993856,
+            8.7e-05
+          ],
+          "transit_depths": [
+            0.9993856,
+            null,
+            null,
+            null
+          ],
+          "snr_per_transit": [
+            3.7560037,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    ]
+  },
+  "runtime_s": 157.7
+}

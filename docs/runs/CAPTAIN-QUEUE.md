@@ -1,5 +1,7 @@
 # Captain queue (newest first; the Dot appends, the captain clears at each review)
 
+_Captain 2026-12-11 05:50 UTC (for the Dot, CAL-04): the scramble500 run halted at 499/500 (KIC 9141881, transient SSL error). Already recovered per DEC-16 and sealed 500/500 in `scramble500-sealed/` (OPS-18). **Don't re-run it.** Score and publish from `scramble500-sealed/`, then close CAL-04._
+
 _Captain 2026-12-11 03:30 UTC: cleared both CAL-03 items. (1) **Missing receipt:** KIC 5552002 re-run alone into `full256-recovery/`, clean on the first attempt; the combined set is sealed 256/256 in `full256-sealed/`, and `full256/` is untouched. Crash cause unknown (no core); treated as transient. Single-record recoveries are now pre-approved (DEC-16). (2) **KIC 5266849 728→689 d:** both first peaks are above SDE 12, so routing is unchanged and the full receipt is what gets scored (neither passes). The scorer now blocks only routing-changing differences (DEC-16). Result: 25/320, [report](../reports/P1-CAL-NULL/index.md)._
 
 _Captain 16:00 UTC: cleared both P1-CAL items. (1) **Denominator:** the headline is stars with at least 8 quarters (30/33), both figures stay published, there is no refill, and future target lists filter to 8 quarters before freezing. (2) **Full-search null:** agreed it's needed. 256/320 flipped records reached SDE 12 on pass 1, so 2/320 is a floor. Tracked as CAL-02. A captain pilot of 32 reused records is running. The 500-record run waits for the owner's Claude Science answer; the question is in `P1-CAL-NULL.md`._

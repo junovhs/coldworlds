@@ -1,0 +1,19 @@
+{
+  "schema": "coldworlds.null-recovery-provenance.v1",
+  "decision": "DEC-16",
+  "original_run": "docs/reports/P1-CAL-NULL/scramble500-service",
+  "original_halt_sha256": "842fad70d8b4bb7a74aca5caa9731930b13caf10ecc5556e90559281edf68cbe",
+  "original_failure": "requests.exceptions.SSLError: DECRYPTION_FAILED_OR_BAD_RECORD_MAC during download",
+  "recovered": {
+    "kic": 9141881,
+    "from": "docs/reports/P1-CAL-NULL/scramble500-recovery",
+    "receipt_sha256": "014ae3ca05a34efaa7dc60ea44c2a4083f5e113e4fd56d5dad8f92e6438a58c2",
+    "attempts": [
+      "1 2026-12-11T05:28:12Z 9141881 exit 0 (first and only re-run)"
+    ],
+    "git_sha": "b173608e35b429cb24b620ffe634edf262fe4efd",
+    "original_git_sha": "4989db76a05ae882e84f3bc3e01e03be3777be77",
+    "search_code_changed_between": false
+  },
+  "copied_unchanged": 499
+}
