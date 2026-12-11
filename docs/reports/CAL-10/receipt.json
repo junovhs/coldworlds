@@ -1,0 +1,2238 @@
+{
+  "schema": "coldworlds.null-vetting.v1",
+  "scope": "Available PIPE-02 stages; no post-vetting rate or veto introduced",
+  "null_star_denominators": {
+    "reflect": 320,
+    "scramble": 32
+  },
+  "reflected_seal_sha256": "088b3d04f02e0c3d59d97de4c4557456adca8b908a999abff7fc1851c3df7f83",
+  "scramble_seal_sha256": "8cad8eaf522f6d679216e3e8bf005636299a1ff612081341922bf5639bf12673",
+  "injection_cohort": {
+    "schema": "coldworlds.planted-reference-coverage.v1",
+    "bundle_sha256": "22fab7e28669edd1fee2878e0bbc15ae8c9341f4d5f656fc478e5e1f765ece35",
+    "verification_sha256": "9b333764eaa43c3a54e74aa303f267c31e92c4fe921b330222b584b7046b68c6",
+    "planted_records_checked": 34,
+    "periodic_matches_with_eight_quarters": 26,
+    "long_period_matches": 5,
+    "long_period_one_window_on_either_parity": 3,
+    "long_period_depth_ppm_range": [
+      1785.5,
+      12211.37
+    ],
+    "hypothetically_lost_periodic": 0,
+    "reference": [
+      {
+        "kic": 10294613,
+        "truth_period_days": 181.63063912136496,
+        "truth_depth_ppm": 4562.71,
+        "iteration": 0,
+        "search_receipt_sha256": "45e34a20f018ae7b6dcfe72b9e50f10c7b045ebb2f4f066dcd759f318f3d32e6",
+        "data_windows_by_epoch_parity": [
+          4,
+          3
+        ],
+        "raw_tls_odd_even_depths": true,
+        "period_band": "100\u2013<300",
+        "kepler_year_diagnostic": {
+          "observed_windows": 7,
+          "shortest_phase_arc": 0.5621909154028485,
+          "flagged": false,
+          "veto": false
+        }
+      },
+      {
+        "kic": 10666592,
+        "truth_period_days": 36.85349640297084,
+        "truth_depth_ppm": 12148.51,
+        "iteration": 0,
+        "search_receipt_sha256": "8d103341d466a39f22bb043a6e0cdc46ff76fe22e035b70691e5d144cccb2062",
+        "data_windows_by_epoch_parity": [
+          18,
+          19
+        ],
+        "raw_tls_odd_even_depths": true,
+        "period_band": "30\u2013<100",
+        "kepler_year_diagnostic": {
+          "observed_windows": 37,
+          "shortest_phase_arc": 0.9224880292203683,
+          "flagged": false,
+          "veto": false
+        }
+      },
+      {
+        "kic": 10803099,
+        "truth_period_days": 78.05346649493616,
+        "truth_depth_ppm": 8684.36,
+        "iteration": 0,
+        "search_receipt_sha256": "4aa871a1c7ed12eb67e4d4d4ff9b3bbe7018209ef0357f2582aa8caaf053eeb3",
+        "data_windows_by_epoch_parity": [
+          8,
+          9
+        ],
+        "raw_tls_odd_even_depths": true,
+        "period_band": "30\u2013<100",
+        "kepler_year_diagnostic": {
+          "observed_windows": 17,
+          "shortest_phase_arc": 0.8856684140076578,
+          "flagged": false,
+          "veto": false
+        }
+      },
+      {
+        "kic": 10914096,
+        "truth_period_days": 227.152993107522,
+        "truth_depth_ppm": 383.75,
+        "iteration": 0,
+        "search_receipt_sha256": "a3f2a971630f8e626bbbeb5d0bafeede06090680b1c2ea42216d0e6fe185938a",
+        "data_windows_by_epoch_parity": [
+          3,
+          3
+        ],
+        "raw_tls_odd_even_depths": true,
+        "period_band": "100\u2013<300",
+        "kepler_year_diagnostic": {
+          "observed_windows": 6,
+          "shortest_phase_arc": 0.780552203035026,
+          "flagged": false,
+          "veto": false
+        }
+      },
+      {
+        "kic": 11494709,
+        "truth_period_days": 97.47536551329777,
+        "truth_depth_ppm": 638.89,
+        "iteration": 0,
+        "search_receipt_sha256": "963246b779d13d55e55a7ce9e6c798fcdf900160d484e9b28b44f8a2506ea193",
+        "data_windows_by_epoch_parity": [
+          6,
+          6
+        ],
+        "raw_tls_odd_even_depths": true,
+        "period_band": "30\u2013<100",
+        "kepler_year_diagnostic": {
+          "observed_windows": 12,
+          "shortest_phase_arc": 0.7383460629149341,
+          "flagged": false,
+          "veto": false
+        }
+      },
+      {
+        "kic": 11496000,
+        "truth_period_days": 336.3137325118974,
+        "truth_depth_ppm": 11685.31,
+        "iteration": 0,
+        "search_receipt_sha256": "1585ae0d67b9324b9e397dcebe27b268ce8e7cf9093e4e2e9ffacb345021fe38",
+        "data_windows_by_epoch_parity": [
+          2,
+          2
+        ],
+        "raw_tls_odd_even_depths": true,
+        "period_band": "300\u2013700",
+        "kepler_year_diagnostic": {
+          "observed_windows": 4,
+          "shortest_phase_arc": 0.2916953662346906,
+          "flagged": false,
+          "veto": false
+        }
+      },
+      {
+        "kic": 11808347,
+        "truth_period_days": 71.17016136699782,
+        "truth_depth_ppm": 17461.12,
+        "iteration": 0,
+        "search_receipt_sha256": "ade350ae96965940749e65a1273f6b946d6e70a89cf2d1a7d8940f770e26fb16",
+        "data_windows_by_epoch_parity": [
+          8,
+          10
+        ],
+        "raw_tls_odd_even_depths": true,
+        "period_band": "30\u2013<100",
+        "kepler_year_diagnostic": {
+          "observed_windows": 18,
+          "shortest_phase_arc": 0.8537590249436391,
+          "flagged": false,
+          "veto": false
+        }
+      },
+      {
+        "kic": 2285835,
+        "truth_period_days": 564.6537324838142,
+        "truth_depth_ppm": 6410.01,
+        "iteration": 0,
+        "search_receipt_sha256": "9ff31f8702a8c68fa3fc56970e7112069d55f7ba0fc8f3aadea322ac49f27246",
+        "data_windows_by_epoch_parity": [
+          2,
+          1
+        ],
+        "raw_tls_odd_even_depths": true,
+        "period_band": "300\u2013700",
+        "kepler_year_diagnostic": {
+          "observed_windows": 3,
+          "shortest_phase_arc": 0.5157620665330984,
+          "flagged": false,
+          "veto": false
+        }
+      },
+      {
+        "kic": 3449994,
+        "truth_period_days": 495.7297594470769,
+        "truth_depth_ppm": 12211.37,
+        "iteration": 0,
+        "search_receipt_sha256": "32d1ca22e9d811715cb395225c3a020810742cc41eed161b85882f0e8b327713",
+        "data_windows_by_epoch_parity": [
+          2,
+          1
+        ],
+        "raw_tls_odd_even_depths": true,
+        "period_band": "300\u2013700",
+        "kepler_year_diagnostic": {
+          "observed_windows": 3,
+          "shortest_phase_arc": 0.6615133458202259,
+          "flagged": false,
+          "veto": false
+        }
+      },
+      {
+        "kic": 3553321,
+        "truth_period_days": 37.11764025187271,
+        "truth_depth_ppm": 5205.94,
+        "iteration": 0,
+        "search_receipt_sha256": "f2bc8286a86210be5b968b4a872632e3b3d14589281eb8760dab9058d5c4fb7e",
+        "data_windows_by_epoch_parity": [
+          16,
+          12
+        ],
+        "raw_tls_odd_even_depths": true,
+        "period_band": "30\u2013<100",
+        "kepler_year_diagnostic": {
+          "observed_windows": 28,
+          "shortest_phase_arc": 0.9003618280717527,
+          "flagged": false,
+          "veto": false
+        }
+      },
+      {
+        "kic": 5683718,
+        "truth_period_days": 67.67053335952491,
+        "truth_depth_ppm": 1086.44,
+        "iteration": 0,
+        "search_receipt_sha256": "6d59286b25c51ad523f963a2949be5751a24e0e0f827804c8cec29ec93ce0ef6",
+        "data_windows_by_epoch_parity": [
+          7,
+          6
+        ],
+        "raw_tls_odd_even_depths": true,
+        "period_band": "30\u2013<100",
+        "kepler_year_diagnostic": {
+          "observed_windows": 13,
+          "shortest_phase_arc": 0.6367037169821763,
+          "flagged": false,
+          "veto": false
+        }
+      },
+      {
+        "kic": 5787977,
+        "truth_period_days": 196.37043604182563,
+        "truth_depth_ppm": 9788.88,
+        "iteration": 0,
+        "search_receipt_sha256": "e23fcd6d7523b6304ca93b16aedb9a6463ab09f6fcc2e1a53a4f26ea75b466d3",
+        "data_windows_by_epoch_parity": [
+          4,
+          3
+        ],
+        "raw_tls_odd_even_depths": true,
+        "period_band": "100\u2013<300",
+        "kepler_year_diagnostic": {
+          "observed_windows": 7,
+          "shortest_phase_arc": 0.6355361173856637,
+          "flagged": false,
+          "veto": false
+        }
+      },
+      {
+        "kic": 5858804,
+        "truth_period_days": 46.82187967124624,
+        "truth_depth_ppm": 657.27,
+        "iteration": 0,
+        "search_receipt_sha256": "64db55a066a7edcc7bdabb5b2cd12575be0615d1d793143cf659f47b810f820f",
+        "data_windows_by_epoch_parity": [
+          13,
+          12
+        ],
+        "raw_tls_odd_even_depths": true,
+        "period_band": "30\u2013<100",
+        "kepler_year_diagnostic": {
+          "observed_windows": 25,
+          "shortest_phase_arc": 0.7705506650874474,
+          "flagged": false,
+          "veto": false
+        }
+      },
+      {
+        "kic": 6138727,
+        "truth_period_days": 235.4986965954557,
+        "truth_depth_ppm": 837.28,
+        "iteration": 0,
+        "search_receipt_sha256": "3dc7a764bd68611743f594964c1411eba37df3da7de276388dd84ed353a6f307",
+        "data_windows_by_epoch_parity": [
+          3,
+          3
+        ],
+        "raw_tls_odd_even_depths": true,
+        "period_band": "100\u2013<300",
+        "kepler_year_diagnostic": {
+          "observed_windows": 6,
+          "shortest_phase_arc": 0.7356652133262531,
+          "flagged": false,
+          "veto": false
+        }
+      },
+      {
+        "kic": 6302902,
+        "truth_period_days": 309.5588154091572,
+        "truth_depth_ppm": 1785.5,
+        "iteration": 0,
+        "search_receipt_sha256": "206522496f1b82c784fcd787f0af564ef9ead561b58ec56638bf2f85d1b90a02",
+        "data_windows_by_epoch_parity": [
+          2,
+          2
+        ],
+        "raw_tls_odd_even_depths": true,
+        "period_band": "300\u2013700",
+        "kepler_year_diagnostic": {
+          "observed_windows": 4,
+          "shortest_phase_arc": 0.5069627414670481,
+          "flagged": false,
+          "veto": false
+        }
+      },
+      {
+        "kic": 6312639,
+        "truth_period_days": 290.9035864251595,
+        "truth_depth_ppm": 8983.25,
+        "iteration": 0,
+        "search_receipt_sha256": "356edb2a887d74d5ec3dc6ece2b4f9327cfa300dd3f0a9566452680ca7637edb",
+        "data_windows_by_epoch_parity": [
+          2,
+          2
+        ],
+        "raw_tls_odd_even_depths": true,
+        "period_band": "100\u2013<300",
+        "kepler_year_diagnostic": {
+          "observed_windows": 4,
+          "shortest_phase_arc": 0.657314586159742,
+          "flagged": false,
+          "veto": false
+        }
+      },
+      {
+        "kic": 7283087,
+        "truth_period_days": 43.82076663859162,
+        "truth_depth_ppm": 17333.54,
+        "iteration": 0,
+        "search_receipt_sha256": "567e7610ffc93f6fb84857fa5ee2c86b6d88ac347410c8538ae8da55a45e74d5",
+        "data_windows_by_epoch_parity": [
+          13,
+          17
+        ],
+        "raw_tls_odd_even_depths": true,
+        "period_band": "30\u2013<100",
+        "kepler_year_diagnostic": {
+          "observed_windows": 30,
+          "shortest_phase_arc": 0.9410265219885998,
+          "flagged": false,
+          "veto": false
+        }
+      },
+      {
+        "kic": 7748789,
+        "truth_period_days": 49.565364103166274,
+        "truth_depth_ppm": 16023.97,
+        "iteration": 0,
+        "search_receipt_sha256": "b34e84f39ab8bddd4ea22416422857a33b2c19122b5602904c85476f2d6264b7",
+        "data_windows_by_epoch_parity": [
+          13,
+          12
+        ],
+        "raw_tls_odd_even_depths": true,
+        "period_band": "30\u2013<100",
+        "kepler_year_diagnostic": {
+          "observed_windows": 25,
+          "shortest_phase_arc": 0.8711257311581598,
+          "flagged": false,
+          "veto": false
+        }
+      },
+      {
+        "kic": 8171848,
+        "truth_period_days": 81.09638899698982,
+        "truth_depth_ppm": 9781.27,
+        "iteration": 0,
+        "search_receipt_sha256": "6898392fa09d8aa0f5d98771fb4cdbb1ad17d44547b8854fe5a3d9f505cc905d",
+        "data_windows_by_epoch_parity": [
+          5,
+          4
+        ],
+        "raw_tls_odd_even_depths": true,
+        "period_band": "30\u2013<100",
+        "kepler_year_diagnostic": {
+          "observed_windows": 9,
+          "shortest_phase_arc": 0.47618299993418534,
+          "flagged": false,
+          "veto": false
+        }
+      },
+      {
+        "kic": 8221960,
+        "truth_period_days": 70.18469303093524,
+        "truth_depth_ppm": 5116.51,
+        "iteration": 0,
+        "search_receipt_sha256": "cc2f988e1f13a103f2953cc7d995f3860777b7038edafe199a1e79ed74395a84",
+        "data_windows_by_epoch_parity": [
+          9,
+          9
+        ],
+        "raw_tls_odd_even_depths": true,
+        "period_band": "30\u2013<100",
+        "kepler_year_diagnostic": {
+          "observed_windows": 18,
+          "shortest_phase_arc": 0.8840436792299802,
+          "flagged": false,
+          "veto": false
+        }
+      },
+      {
+        "kic": 8232306,
+        "truth_period_days": 483.10440392742555,
+        "truth_depth_ppm": 2055.59,
+        "iteration": 0,
+        "search_receipt_sha256": "a8dce7a026780005441b28feb2b3941ed495f3d8853afbddd1f9a9fff493bf24",
+        "data_windows_by_epoch_parity": [
+          2,
+          1
+        ],
+        "raw_tls_odd_even_depths": true,
+        "period_band": "300\u2013700",
+        "kepler_year_diagnostic": {
+          "observed_windows": 3,
+          "shortest_phase_arc": 0.5935267209887235,
+          "flagged": false,
+          "veto": false
+        }
+      },
+      {
+        "kic": 8241468,
+        "truth_period_days": 210.18220891612532,
+        "truth_depth_ppm": 786.97,
+        "iteration": 0,
+        "search_receipt_sha256": "a68517982bf1012839d2b572a9ca4bafa2876e21015114937754ce48411bb2a3",
+        "data_windows_by_epoch_parity": [
+          4,
+          3
+        ],
+        "raw_tls_odd_even_depths": true,
+        "period_band": "100\u2013<300",
+        "kepler_year_diagnostic": {
+          "observed_windows": 7,
+          "shortest_phase_arc": 0.8210077264621267,
+          "flagged": false,
+          "veto": false
+        }
+      },
+      {
+        "kic": 8543546,
+        "truth_period_days": 176.25509020170765,
+        "truth_depth_ppm": 8318.2,
+        "iteration": 0,
+        "search_receipt_sha256": "03f3afeabf637cf042e8373f8076be065a2d2697c9b4e1e92e8be52b604ed151",
+        "data_windows_by_epoch_parity": [
+          4,
+          3
+        ],
+        "raw_tls_odd_even_depths": true,
+        "period_band": "100\u2013<300",
+        "kepler_year_diagnostic": {
+          "observed_windows": 7,
+          "shortest_phase_arc": 0.6344044639536682,
+          "flagged": false,
+          "veto": false
+        }
+      },
+      {
+        "kic": 9406659,
+        "truth_period_days": 147.54929987424921,
+        "truth_depth_ppm": 748.28,
+        "iteration": 0,
+        "search_receipt_sha256": "800950520ab7bb3247c0c2ed072565fe37f23245dc95f37ab0b1cd10cebab6b1",
+        "data_windows_by_epoch_parity": [
+          5,
+          5
+        ],
+        "raw_tls_odd_even_depths": true,
+        "period_band": "100\u2013<300",
+        "kepler_year_diagnostic": {
+          "observed_windows": 10,
+          "shortest_phase_arc": 0.8118060363285635,
+          "flagged": false,
+          "veto": false
+        }
+      },
+      {
+        "kic": 9410349,
+        "truth_period_days": 116.5341562408023,
+        "truth_depth_ppm": 3314.47,
+        "iteration": 0,
+        "search_receipt_sha256": "a14edabb6cd613d47de03a5f4a2eaf9d6cab614dc3251f0b50246ae91be0cfdc",
+        "data_windows_by_epoch_parity": [
+          6,
+          5
+        ],
+        "raw_tls_odd_even_depths": true,
+        "period_band": "100\u2013<300",
+        "kepler_year_diagnostic": {
+          "observed_windows": 11,
+          "shortest_phase_arc": 0.8101899930546089,
+          "flagged": false,
+          "veto": false
+        }
+      },
+      {
+        "kic": 9872273,
+        "truth_period_days": 246.39160596849774,
+        "truth_depth_ppm": 12027.38,
+        "iteration": 0,
+        "search_receipt_sha256": "9bb04d7cdd7dca70a1f7a44df822251fc225e469e85b56bc695c96fd63c3be23",
+        "data_windows_by_epoch_parity": [
+          3,
+          3
+        ],
+        "raw_tls_odd_even_depths": true,
+        "period_band": "100\u2013<300",
+        "kepler_year_diagnostic": {
+          "observed_windows": 6,
+          "shortest_phase_arc": 0.6771549300839634,
+          "flagged": false,
+          "veto": false
+        }
+      }
+    ]
+  },
+  "bands": [
+    "30\u2013<100",
+    "100\u2013<300",
+    "300\u2013700",
+    "outside 30\u2013700"
+  ],
+  "by_band_transit_count": [
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "transit_count": 3,
+      "search_flags": 12,
+      "initially_screened_out": 1,
+      "pending_recurrence": 1,
+      "pending_no_recurrence": 10,
+      "stage3_cleared": 0
+    },
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "transit_count": 4,
+      "search_flags": 13,
+      "initially_screened_out": 3,
+      "pending_recurrence": 1,
+      "pending_no_recurrence": 9,
+      "stage3_cleared": 0
+    },
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "transit_count": 5,
+      "search_flags": 1,
+      "initially_screened_out": 0,
+      "pending_recurrence": 0,
+      "pending_no_recurrence": 1,
+      "stage3_cleared": 0
+    },
+    {
+      "null": "scramble",
+      "period_band": "300\u2013700",
+      "transit_count": 3,
+      "search_flags": 2,
+      "initially_screened_out": 0,
+      "pending_recurrence": 0,
+      "pending_no_recurrence": 2,
+      "stage3_cleared": 0
+    },
+    {
+      "null": "scramble",
+      "period_band": "outside 30\u2013700",
+      "transit_count": 3,
+      "search_flags": 1,
+      "initially_screened_out": 0,
+      "pending_recurrence": 0,
+      "pending_no_recurrence": 1,
+      "stage3_cleared": 0
+    }
+  ],
+  "catalogue": {
+    "generated_at": "2026-12-11T03:39:18.494254+00:00",
+    "tap": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+    "query": "select kepid,kepoi_name,kepler_name,koi_disposition,koi_period,koi_fpflag_ss from cumulative where kepid in (3354647,4945026,5552002,5900235,6266369,7373610,7635313,7910649,8093287,8112431,8164300,8289558,8504478,8645784,8811646,9222884,9446903,9656826,9753647,10139448,10262647,10293870,10317904,10483784,10584175,10844478,10922636,11086189)",
+    "catalogue_rows": [
+      {
+        "kepid": 5900235,
+        "kepoi_name": "K03426.01",
+        "kepler_name": null,
+        "koi_disposition": "CANDIDATE",
+        "koi_period": 58.7701045,
+        "koi_fpflag_ss": 0
+      }
+    ]
+  },
+  "rows": [
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "with_data": 3,
+      "disposition": "pending_no_recurrence",
+      "kic": 3354647,
+      "period_days": 337.22991027574045,
+      "epoch": 424.8350805742741,
+      "sde": 12.257665362340267,
+      "iteration": 4,
+      "input_sha256": "5ee02e805550060c54a2b3872dcdc9302500ca4b9369c9c21fe879c5b6ada77c",
+      "tls_diagnostics": {
+        "duration_hours": 10.51,
+        "tls_odd_even_mismatch": 0.3401731,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 424.8350805742741,
+            "cadences": 21,
+            "depth_ppm": 439.9,
+            "tls_snr": 6.7786921
+          },
+          {
+            "window": 3,
+            "epoch": 1099.2949011257551,
+            "cadences": 5,
+            "depth_ppm": 622.1,
+            "tls_snr": 4.6771387
+          },
+          {
+            "window": 4,
+            "epoch": 1436.5248114014955,
+            "cadences": 21,
+            "depth_ppm": 398.3,
+            "tls_snr": 6.1371368
+          }
+        ],
+        "empty_or_unmeasured_windows": 1
+      },
+      "kepler_year_diagnostic": {
+        "observed_windows": 3,
+        "shortest_phase_arc": 0.2842731301446284,
+        "flagged": false,
+        "veto": false
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "with_data": 5,
+      "disposition": "pending_no_recurrence",
+      "kic": 4945026,
+      "period_days": 308.6385917062077,
+      "epoch": 352.81681914743854,
+      "sde": 13.524058871258722,
+      "iteration": 1,
+      "input_sha256": "41638fd897bb35d6c82e2d709d88c7cf33d3dedb7b5ab790fc7387df5f198f2b",
+      "tls_diagnostics": {
+        "duration_hours": 21.82,
+        "tls_odd_even_mismatch": 1.7089182,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 352.81681914743854,
+            "cadences": 41,
+            "depth_ppm": 349.3,
+            "tls_snr": 6.4290728
+          },
+          {
+            "window": 2,
+            "epoch": 661.4554108536463,
+            "cadences": 42,
+            "depth_ppm": 524.7,
+            "tls_snr": 9.7733559
+          },
+          {
+            "window": 3,
+            "epoch": 970.094002559854,
+            "cadences": 23,
+            "depth_ppm": 390.9,
+            "tls_snr": 5.3880251
+          },
+          {
+            "window": 4,
+            "epoch": 1278.7325942660616,
+            "cadences": 38,
+            "depth_ppm": 132.8,
+            "tls_snr": 2.3533825
+          },
+          {
+            "window": 5,
+            "epoch": 1587.3711859722694,
+            "cadences": 43,
+            "depth_ppm": 721.5,
+            "tls_snr": 13.5976524
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
+      "kepler_year_diagnostic": {
+        "observed_windows": 5,
+        "shortest_phase_arc": 0.6860269862163288,
+        "flagged": false,
+        "veto": false
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "with_data": 4,
+      "disposition": "initially_screened_out",
+      "kic": 5552002,
+      "period_days": 361.70029584403903,
+      "epoch": 248.85037598004686,
+      "sde": 16.618159152563933,
+      "iteration": 1,
+      "input_sha256": "7cd1138720861475ae8e73a92a68554cda9fea586046a2606becb6648f9fdc9f",
+      "tls_diagnostics": null,
+      "kepler_year_diagnostic": {
+        "observed_windows": 4,
+        "shortest_phase_arc": 0.08721207008263132,
+        "flagged": true,
+        "veto": false
+      },
+      "outcome": "spacecraft_period_veto",
+      "stage": "period_veto",
+      "center_days": 372.5,
+      "fraction": 0.03,
+      "stage3": "not_applicable",
+      "stage3_pass": false,
+      "gaia_dr4_rows": [],
+      "pending": []
+    },
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "with_data": 4,
+      "disposition": "pending_no_recurrence",
+      "kic": 5900235,
+      "period_days": 359.66071281272866,
+      "epoch": 176.58384502602635,
+      "sde": 12.455870109956136,
+      "iteration": 5,
+      "input_sha256": "a28f39614a244546124830117b48204e61b323fd3c7e5206c7c333eade038b57",
+      "tls_diagnostics": {
+        "duration_hours": 3.68,
+        "tls_odd_even_mismatch": 0.062595,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 176.58384502602635,
+            "cadences": 8,
+            "depth_ppm": 682.3,
+            "tls_snr": 6.9461449
+          },
+          {
+            "window": 2,
+            "epoch": 536.244557838755,
+            "cadences": 7,
+            "depth_ppm": 939.1,
+            "tls_snr": 8.9426221
+          },
+          {
+            "window": 3,
+            "epoch": 895.9052706514836,
+            "cadences": 8,
+            "depth_ppm": 317.1,
+            "tls_snr": 3.2278989
+          },
+          {
+            "window": 4,
+            "epoch": 1255.5659834642124,
+            "cadences": 7,
+            "depth_ppm": 177.4,
+            "tls_snr": 1.6891995
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
+      "kepler_year_diagnostic": {
+        "observed_windows": 4,
+        "shortest_phase_arc": 0.10363691934022423,
+        "flagged": true,
+        "veto": false
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "with_data": 4,
+      "disposition": "pending_no_recurrence",
+      "kic": 6266369,
+      "period_days": 350.4789357564388,
+      "epoch": 348.7404985810314,
+      "sde": 12.438415526018458,
+      "iteration": 3,
+      "input_sha256": "937b639f62a5e9369d247ff58eff16e1125facf57b030c4c8bd7d9cc078b9c86",
+      "tls_diagnostics": {
+        "duration_hours": 3.66,
+        "tls_odd_even_mismatch": 0.3690156,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 348.7404985810314,
+            "cadences": 7,
+            "depth_ppm": 278.7,
+            "tls_snr": 3.374441
+          },
+          {
+            "window": 2,
+            "epoch": 699.2194343374701,
+            "cadences": 7,
+            "depth_ppm": 483.9,
+            "tls_snr": 5.8584577
+          },
+          {
+            "window": 3,
+            "epoch": 1049.698370093909,
+            "cadences": 7,
+            "depth_ppm": 113.6,
+            "tls_snr": 1.3756951
+          },
+          {
+            "window": 4,
+            "epoch": 1400.1773058503477,
+            "cadences": 7,
+            "depth_ppm": 219.7,
+            "tls_snr": 2.6592771
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
+      "kepler_year_diagnostic": {
+        "observed_windows": 4,
+        "shortest_phase_arc": 0.17757816210958455,
+        "flagged": true,
+        "veto": false
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "with_data": 4,
+      "disposition": "pending_no_recurrence",
+      "kic": 7373610,
+      "period_days": 384.2222192536413,
+      "epoch": 147.27091927061977,
+      "sde": 15.038336970690096,
+      "iteration": 2,
+      "input_sha256": "e8435cd97805fa9055a208f657eadbb33084f33fee3852e5179e16ad7f3659d2",
+      "tls_diagnostics": {
+        "duration_hours": 3.68,
+        "tls_odd_even_mismatch": 0.3930188,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 147.27091927061977,
+            "cadences": 7,
+            "depth_ppm": 993.0,
+            "tls_snr": 10.1078188
+          },
+          {
+            "window": 2,
+            "epoch": 531.4931385242611,
+            "cadences": 8,
+            "depth_ppm": -102.3,
+            "tls_snr": -1.1135852
+          },
+          {
+            "window": 3,
+            "epoch": 915.7153577779023,
+            "cadences": 7,
+            "depth_ppm": 787.0,
+            "tls_snr": 8.0106731
+          },
+          {
+            "window": 4,
+            "epoch": 1299.9375770315437,
+            "cadences": 8,
+            "depth_ppm": 1006.2,
+            "tls_snr": 10.9485998
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
+      "kepler_year_diagnostic": {
+        "observed_windows": 4,
+        "shortest_phase_arc": 0.09415794100052066,
+        "flagged": true,
+        "veto": false
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "with_data": 3,
+      "disposition": "pending_no_recurrence",
+      "kic": 7635313,
+      "period_days": 493.22882374351497,
+      "epoch": 539.8415757778571,
+      "sde": 15.578983484294135,
+      "iteration": 0,
+      "input_sha256": "c2877b8ffc33f616dcd39a148fa80ca04c052b8e99f29a9a687f21e0fdd5d48b",
+      "tls_diagnostics": {
+        "duration_hours": 12.78,
+        "tls_odd_even_mismatch": 0.0645209,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 539.8415757778571,
+            "cadences": 26,
+            "depth_ppm": 153.8,
+            "tls_snr": 10.4865155
+          },
+          {
+            "window": 2,
+            "epoch": 1033.070399521372,
+            "cadences": 14,
+            "depth_ppm": 128.4,
+            "tls_snr": 6.4238582
+          },
+          {
+            "window": 3,
+            "epoch": 1526.2992232648871,
+            "cadences": 19,
+            "depth_ppm": 98.3,
+            "tls_snr": 5.727268
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
+      "kepler_year_diagnostic": {
+        "observed_windows": 3,
+        "shortest_phase_arc": 0.6479951882721664,
+        "flagged": false,
+        "veto": false
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "with_data": 4,
+      "disposition": "pending_no_recurrence",
+      "kic": 7910649,
+      "period_days": 458.2524136911354,
+      "epoch": 172.46546428063903,
+      "sde": 14.28076589514335,
+      "iteration": 1,
+      "input_sha256": "aaa9d78574b5a21b479b72c876bbd4e99e193a5a22bd492ce0c616654a70ddf1",
+      "tls_diagnostics": {
+        "duration_hours": 3.35,
+        "tls_odd_even_mismatch": 0.7737179,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 172.46546428063903,
+            "cadences": 7,
+            "depth_ppm": 472.5,
+            "tls_snr": 7.3164496
+          },
+          {
+            "window": 2,
+            "epoch": 630.7178779717744,
+            "cadences": 6,
+            "depth_ppm": 244.5,
+            "tls_snr": 3.5049827
+          },
+          {
+            "window": 3,
+            "epoch": 1088.9702916629099,
+            "cadences": 7,
+            "depth_ppm": 445.6,
+            "tls_snr": 6.8996162
+          },
+          {
+            "window": 4,
+            "epoch": 1547.2227053540453,
+            "cadences": 6,
+            "depth_ppm": 97.8,
+            "tls_snr": 1.4022982
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
+      "kepler_year_diagnostic": {
+        "observed_windows": 4,
+        "shortest_phase_arc": 0.6903262584849714,
+        "flagged": false,
+        "veto": false
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "with_data": 3,
+      "disposition": "pending_no_recurrence",
+      "kic": 8112431,
+      "period_days": 413.9889337814433,
+      "epoch": 430.6377675932352,
+      "sde": 15.78759007929642,
+      "iteration": 4,
+      "input_sha256": "16bfbea557a665cb87a8c79837274da9f45e0b1cca229defacfce69a6a3519e7",
+      "tls_diagnostics": {
+        "duration_hours": 4.47,
+        "tls_odd_even_mismatch": 0.2725721,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 430.6377675932352,
+            "cadences": 9,
+            "depth_ppm": 832.7,
+            "tls_snr": 8.5301992
+          },
+          {
+            "window": 2,
+            "epoch": 844.6267013746785,
+            "cadences": 9,
+            "depth_ppm": 461.7,
+            "tls_snr": 4.7301441
+          },
+          {
+            "window": 3,
+            "epoch": 1258.6156351561217,
+            "cadences": 9,
+            "depth_ppm": 589.6,
+            "tls_snr": 6.0399038
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
+      "kepler_year_diagnostic": {
+        "observed_windows": 3,
+        "shortest_phase_arc": 0.22258037624590377,
+        "flagged": true,
+        "veto": false
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "with_data": 3,
+      "disposition": "pending_no_recurrence",
+      "kic": 8164300,
+      "period_days": 416.09302630629185,
+      "epoch": 361.1413501214255,
+      "sde": 12.14893014236852,
+      "iteration": 4,
+      "input_sha256": "78994ce30b74d568bc0cb5a46df3a639b835c331adfc1c443382656074961ffe",
+      "tls_diagnostics": {
+        "duration_hours": 4.48,
+        "tls_odd_even_mismatch": 0.5815985,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 361.1413501214255,
+            "cadences": 9,
+            "depth_ppm": 457.8,
+            "tls_snr": 10.3688668
+          },
+          {
+            "window": 2,
+            "epoch": 777.2343764277173,
+            "cadences": 9,
+            "depth_ppm": 156.5,
+            "tls_snr": 3.5450664
+          },
+          {
+            "window": 3,
+            "epoch": 1193.3274027340092,
+            "cadences": 9,
+            "depth_ppm": 210.2,
+            "tls_snr": 4.7608042
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
+      "kepler_year_diagnostic": {
+        "observed_windows": 3,
+        "shortest_phase_arc": 0.23387660755532114,
+        "flagged": true,
+        "veto": false
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "with_data": 4,
+      "disposition": "pending_no_recurrence",
+      "kic": 8289558,
+      "period_days": 405.26812533045273,
+      "epoch": 207.9535006118687,
+      "sde": 13.794429874129674,
+      "iteration": 3,
+      "input_sha256": "fa57dcb7a7feee34e5abc0c0b456b64e56a66c04f13a3acaa858c8a474a22914",
+      "tls_diagnostics": {
+        "duration_hours": 3.68,
+        "tls_odd_even_mismatch": 0.5701299,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 207.9535006118687,
+            "cadences": 7,
+            "depth_ppm": 39.1,
+            "tls_snr": 0.3585675
+          },
+          {
+            "window": 2,
+            "epoch": 613.2216259423215,
+            "cadences": 7,
+            "depth_ppm": 411.5,
+            "tls_snr": 3.7697147
+          },
+          {
+            "window": 3,
+            "epoch": 1018.4897512727741,
+            "cadences": 7,
+            "depth_ppm": 584.0,
+            "tls_snr": 5.349015
+          },
+          {
+            "window": 4,
+            "epoch": 1423.757876603227,
+            "cadences": 8,
+            "depth_ppm": 1064.7,
+            "tls_snr": 10.4262166
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
+      "kepler_year_diagnostic": {
+        "observed_windows": 4,
+        "shortest_phase_arc": 0.2636415214650054,
+        "flagged": false,
+        "veto": false
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "with_data": 3,
+      "disposition": "initially_screened_out",
+      "kic": 8504478,
+      "period_days": 362.8152916890351,
+      "epoch": 188.06829752099725,
+      "sde": 16.867640408656303,
+      "iteration": 1,
+      "input_sha256": "89996711ab19c00d7e94ebefbcee8896f1c0d7621ca8ff1a791a7ad4ee6c0fe8",
+      "tls_diagnostics": null,
+      "kepler_year_diagnostic": {
+        "observed_windows": 3,
+        "shortest_phase_arc": 0.07823296092366905,
+        "flagged": true,
+        "veto": false
+      },
+      "outcome": "spacecraft_period_veto",
+      "stage": "period_veto",
+      "center_days": 372.5,
+      "fraction": 0.03,
+      "stage3": "not_applicable",
+      "stage3_pass": false,
+      "gaia_dr4_rows": [],
+      "pending": []
+    },
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "with_data": 3,
+      "disposition": "pending_no_recurrence",
+      "kic": 8645784,
+      "period_days": 463.7878410536102,
+      "epoch": 228.83174964630894,
+      "sde": 12.713632662851978,
+      "iteration": 4,
+      "input_sha256": "c62250dd28fca4b63c643d6edd23280b261930528c156a3803e486855420a627",
+      "tls_diagnostics": {
+        "duration_hours": 4.06,
+        "tls_odd_even_mismatch": 0.4208264,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 228.83174964630894,
+            "cadences": 8,
+            "depth_ppm": 823.8,
+            "tls_snr": 7.2130855
+          },
+          {
+            "window": 2,
+            "epoch": 692.6195906999192,
+            "cadences": 9,
+            "depth_ppm": 321.6,
+            "tls_snr": 2.9871572
+          },
+          {
+            "window": 3,
+            "epoch": 1156.4074317535292,
+            "cadences": 8,
+            "depth_ppm": 431.6,
+            "tls_snr": 3.7796062
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
+      "kepler_year_diagnostic": {
+        "observed_windows": 3,
+        "shortest_phase_arc": 0.4899355276278965,
+        "flagged": false,
+        "veto": false
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "with_data": 3,
+      "disposition": "pending_no_recurrence",
+      "kic": 8811646,
+      "period_days": 566.2820648597351,
+      "epoch": 252.96944319248934,
+      "sde": 18.121824179318327,
+      "iteration": 4,
+      "input_sha256": "4369d76ec607a8825ddf01c3faee624b67bdbf238615de68a299c37c4f856b5d",
+      "tls_diagnostics": {
+        "duration_hours": 3.69,
+        "tls_odd_even_mismatch": 0.3814874,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 252.96944319248934,
+            "cadences": 7,
+            "depth_ppm": 724.5,
+            "tls_snr": 5.7159457
+          },
+          {
+            "window": 2,
+            "epoch": 819.2515080522244,
+            "cadences": 8,
+            "depth_ppm": 1298.1,
+            "tls_snr": 10.9476894
+          },
+          {
+            "window": 3,
+            "epoch": 1385.5335729119595,
+            "cadences": 8,
+            "depth_ppm": 570.7,
+            "tls_snr": 4.8130599
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
+      "kepler_year_diagnostic": {
+        "observed_windows": 3,
+        "shortest_phase_arc": 0.5200978843575956,
+        "flagged": false,
+        "veto": false
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "with_data": 3,
+      "disposition": "pending_no_recurrence",
+      "kic": 8811646,
+      "period_days": 529.6735082489167,
+      "epoch": 172.36197636992708,
+      "sde": 14.419046777677748,
+      "iteration": 5,
+      "input_sha256": "4369d76ec607a8825ddf01c3faee624b67bdbf238615de68a299c37c4f856b5d",
+      "tls_diagnostics": {
+        "duration_hours": 4.06,
+        "tls_odd_even_mismatch": 0.1431868,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 172.36197636992708,
+            "cadences": 9,
+            "depth_ppm": 732.3,
+            "tls_snr": 6.5804255
+          },
+          {
+            "window": 2,
+            "epoch": 702.0354846188438,
+            "cadences": 8,
+            "depth_ppm": 827.8,
+            "tls_snr": 7.0129453
+          },
+          {
+            "window": 3,
+            "epoch": 1231.7089928677606,
+            "cadences": 6,
+            "depth_ppm": 651.9,
+            "tls_snr": 4.7831221
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
+      "kepler_year_diagnostic": {
+        "observed_windows": 3,
+        "shortest_phase_arc": 0.5781722055970878,
+        "flagged": false,
+        "veto": false
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "with_data": 3,
+      "disposition": "pending_recurrence",
+      "kic": 9222884,
+      "period_days": 571.7377703330905,
+      "epoch": 326.312760939706,
+      "sde": 14.244208291483062,
+      "iteration": 3,
+      "input_sha256": "1db7a856f45827555723d047656ce4dd9c77220d31a00d0cc6a85b0f95c330ad",
+      "tls_diagnostics": {
+        "duration_hours": 3.69,
+        "tls_odd_even_mismatch": 0.5954964,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 326.312760939706,
+            "cadences": 8,
+            "depth_ppm": 386.8,
+            "tls_snr": 4.3835568
+          },
+          {
+            "window": 2,
+            "epoch": 898.0505312727964,
+            "cadences": 8,
+            "depth_ppm": 287.8,
+            "tls_snr": 3.2615265
+          },
+          {
+            "window": 3,
+            "epoch": 1469.7883016058868,
+            "cadences": 7,
+            "depth_ppm": 884.8,
+            "tls_snr": 9.3791433
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
+      "kepler_year_diagnostic": {
+        "observed_windows": 3,
+        "shortest_phase_arc": 0.5347428940839405,
+        "flagged": false,
+        "veto": false
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "variability_flag": {
+        "reason": "period_recurred_after_masking",
+        "relative_tolerance": 0.01,
+        "matched_pass_pairs": [
+          {
+            "masked_iteration": 3,
+            "masked_period_days": 571.7377703330905,
+            "later_iteration": 4,
+            "later_period_days": 570.428565021096,
+            "relative_difference": 0.0022898702515870006
+          }
+        ]
+      },
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "with_data": 4,
+      "disposition": "initially_screened_out",
+      "kic": 9446903,
+      "period_days": 372.22553377239046,
+      "epoch": 211.6153472728922,
+      "sde": 12.008059938793211,
+      "iteration": 2,
+      "input_sha256": "a0f7a01368d63a0cb1e0bdeb4a366e62a7dc4bf441ebe300dd8e65f7415a196b",
+      "tls_diagnostics": null,
+      "kepler_year_diagnostic": {
+        "observed_windows": 4,
+        "shortest_phase_arc": 0.0024518795340738864,
+        "flagged": true,
+        "veto": false
+      },
+      "outcome": "spacecraft_period_veto",
+      "stage": "period_veto",
+      "center_days": 372.5,
+      "fraction": 0.03,
+      "stage3": "not_applicable",
+      "stage3_pass": false,
+      "gaia_dr4_rows": [],
+      "pending": []
+    },
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "with_data": 4,
+      "disposition": "pending_no_recurrence",
+      "kic": 9656826,
+      "period_days": 344.2663482903667,
+      "epoch": 436.0791337344522,
+      "sde": 27.499610342455313,
+      "iteration": 1,
+      "input_sha256": "9ed02c0994c89ae908b9e06b40a3dbd61fb61b42d9d7283f7b27979ec9e1cdf8",
+      "tls_diagnostics": {
+        "duration_hours": 3.22,
+        "tls_odd_even_mismatch": 0.40844,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 436.0791337344522,
+            "cadences": 6,
+            "depth_ppm": 1412.6,
+            "tls_snr": 11.2014781
+          },
+          {
+            "window": 2,
+            "epoch": 780.3454820248189,
+            "cadences": 6,
+            "depth_ppm": 1452.1,
+            "tls_snr": 11.5144646
+          },
+          {
+            "window": 3,
+            "epoch": 1124.6118303151857,
+            "cadences": 6,
+            "depth_ppm": 1084.6,
+            "tls_snr": 8.6004524
+          },
+          {
+            "window": 4,
+            "epoch": 1468.8781786055522,
+            "cadences": 6,
+            "depth_ppm": -115.4,
+            "tls_snr": -0.9150231
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
+      "kepler_year_diagnostic": {
+        "observed_windows": 4,
+        "shortest_phase_arc": 0.22760839430086133,
+        "flagged": true,
+        "veto": false
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "with_data": 4,
+      "disposition": "pending_no_recurrence",
+      "kic": 10262647,
+      "period_days": 349.8598890223697,
+      "epoch": 250.9085284865091,
+      "sde": 14.0502201001031,
+      "iteration": 3,
+      "input_sha256": "68ff47ee29d447d24addbcfa94d7777b41175a4ef0700dd3b508d34f1cc563d5",
+      "tls_diagnostics": {
+        "duration_hours": 3.68,
+        "tls_odd_even_mismatch": 0.3413532,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 250.9085284865091,
+            "cadences": 7,
+            "depth_ppm": 408.2,
+            "tls_snr": 5.891661
+          },
+          {
+            "window": 2,
+            "epoch": 600.7684175088789,
+            "cadences": 7,
+            "depth_ppm": 9.4,
+            "tls_snr": 0.1361396
+          },
+          {
+            "window": 3,
+            "epoch": 950.6283065312485,
+            "cadences": 8,
+            "depth_ppm": 358.9,
+            "tls_snr": 5.5378685
+          },
+          {
+            "window": 4,
+            "epoch": 1300.4881955536182,
+            "cadences": 8,
+            "depth_ppm": 479.5,
+            "tls_snr": 7.3971426
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
+      "kepler_year_diagnostic": {
+        "observed_windows": 4,
+        "shortest_phase_arc": 0.18256337189727223,
+        "flagged": true,
+        "veto": false
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "with_data": 4,
+      "disposition": "pending_no_recurrence",
+      "kic": 10293870,
+      "period_days": 356.2372721803618,
+      "epoch": 423.26937237133797,
+      "sde": 15.824412535707875,
+      "iteration": 4,
+      "input_sha256": "0292d88e7746d8641f438f771e2583d95a62d13c692eff0fa90859b20a2358e5",
+      "tls_diagnostics": {
+        "duration_hours": 3.68,
+        "tls_odd_even_mismatch": 0.3751059,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 423.26937237133797,
+            "cadences": 8,
+            "depth_ppm": 969.4,
+            "tls_snr": 7.55065
+          },
+          {
+            "window": 2,
+            "epoch": 779.5066445516998,
+            "cadences": 8,
+            "depth_ppm": 1293.3,
+            "tls_snr": 10.0736224
+          },
+          {
+            "window": 3,
+            "epoch": 1135.7439167320615,
+            "cadences": 7,
+            "depth_ppm": 116.5,
+            "tls_snr": 0.8487483
+          },
+          {
+            "window": 4,
+            "epoch": 1491.9811889124235,
+            "cadences": 7,
+            "depth_ppm": 703.1,
+            "tls_snr": 5.1229009
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
+      "kepler_year_diagnostic": {
+        "observed_windows": 4,
+        "shortest_phase_arc": 0.13120603296087385,
+        "flagged": true,
+        "veto": false
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "with_data": 4,
+      "disposition": "pending_no_recurrence",
+      "kic": 10317904,
+      "period_days": 404.38898132001333,
+      "epoch": 253.8455081320296,
+      "sde": 14.082762010669018,
+      "iteration": 3,
+      "input_sha256": "127130d611ae9642dbac0eead8424a08a06e35b15fe70635fc33ea256d90363d",
+      "tls_diagnostics": {
+        "duration_hours": 3.68,
+        "tls_odd_even_mismatch": 0.6872704,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 253.8455081320296,
+            "cadences": 7,
+            "depth_ppm": 1039.3,
+            "tls_snr": 8.6681834
+          },
+          {
+            "window": 2,
+            "epoch": 658.2344894520429,
+            "cadences": 8,
+            "depth_ppm": 51.0,
+            "tls_snr": 0.4551413
+          },
+          {
+            "window": 3,
+            "epoch": 1062.6234707720562,
+            "cadences": 8,
+            "depth_ppm": 730.8,
+            "tls_snr": 6.5163091
+          },
+          {
+            "window": 4,
+            "epoch": 1467.0124520920697,
+            "cadences": 7,
+            "depth_ppm": 664.5,
+            "tls_snr": 5.5419994
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
+      "kepler_year_diagnostic": {
+        "observed_windows": 4,
+        "shortest_phase_arc": 0.2565617372024809,
+        "flagged": false,
+        "veto": false
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "with_data": 3,
+      "disposition": "pending_no_recurrence",
+      "kic": 10483784,
+      "period_days": 539.9439082196179,
+      "epoch": 240.92901098327837,
+      "sde": 14.718650772053854,
+      "iteration": 5,
+      "input_sha256": "5651b51e5b0e40724977830386221d0f1a33ba43e12cae5bc564c4885b8e448a",
+      "tls_diagnostics": {
+        "duration_hours": 3.69,
+        "tls_odd_even_mismatch": 0.0638932,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 240.92901098327837,
+            "cadences": 8,
+            "depth_ppm": 611.4,
+            "tls_snr": 5.2887918
+          },
+          {
+            "window": 2,
+            "epoch": 780.8729192028964,
+            "cadences": 5,
+            "depth_ppm": 495.8,
+            "tls_snr": 3.3906224
+          },
+          {
+            "window": 3,
+            "epoch": 1320.8168274225143,
+            "cadences": 8,
+            "depth_ppm": 457.5,
+            "tls_snr": 3.9575334
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
+      "kepler_year_diagnostic": {
+        "observed_windows": 3,
+        "shortest_phase_arc": 0.5506028823997582,
+        "flagged": false,
+        "veto": false
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "with_data": 3,
+      "disposition": "pending_no_recurrence",
+      "kic": 10584175,
+      "period_days": 385.1887256135486,
+      "epoch": 498.8934007249776,
+      "sde": 12.041838280591572,
+      "iteration": 4,
+      "input_sha256": "1361815054a8c6e7b69d59a612f72df61f2d73673ef673d2a7d364f4f3c76b5a",
+      "tls_diagnostics": {
+        "duration_hours": 4.91,
+        "tls_odd_even_mismatch": 0.3518986,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 498.8934007249776,
+            "cadences": 10,
+            "depth_ppm": 617.2,
+            "tls_snr": 5.8140937
+          },
+          {
+            "window": 2,
+            "epoch": 884.0821263385262,
+            "cadences": 11,
+            "depth_ppm": 467.2,
+            "tls_snr": 4.6160899
+          },
+          {
+            "window": 3,
+            "epoch": 1269.2708519520747,
+            "cadences": 7,
+            "depth_ppm": 796.1,
+            "tls_snr": 6.2739497
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
+      "kepler_year_diagnostic": {
+        "observed_windows": 3,
+        "shortest_phase_arc": 0.06796083866291891,
+        "flagged": true,
+        "veto": false
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "with_data": 3,
+      "disposition": "pending_no_recurrence",
+      "kic": 10844478,
+      "period_days": 527.2386965521325,
+      "epoch": 281.6736114903087,
+      "sde": 17.332111824773666,
+      "iteration": 0,
+      "input_sha256": "f87dc4bc3d335800d389f7c6d33c20c2ae6175bd1930f4df12bd547b4b545044",
+      "tls_diagnostics": {
+        "duration_hours": 30.05,
+        "tls_odd_even_mismatch": 5.5837685,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 281.6736114903087,
+            "cadences": 47,
+            "depth_ppm": 2714.5,
+            "tls_snr": 29.6763043
+          },
+          {
+            "window": 2,
+            "epoch": 808.9123080424413,
+            "cadences": 50,
+            "depth_ppm": 1891.6,
+            "tls_snr": 21.3298932
+          },
+          {
+            "window": 3,
+            "epoch": 1336.1510045945738,
+            "cadences": 38,
+            "depth_ppm": 2745.6,
+            "tls_snr": 26.9902972
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
+      "kepler_year_diagnostic": {
+        "observed_windows": 3,
+        "shortest_phase_arc": 0.5847080864571106,
+        "flagged": false,
+        "veto": false
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "with_data": 4,
+      "disposition": "initially_screened_out",
+      "kic": 10922636,
+      "period_days": 370.5198236083106,
+      "epoch": 137.14032497648245,
+      "sde": 13.066261695413395,
+      "iteration": 2,
+      "input_sha256": "20d06235e7cdd0232786df81cc74f093c301b08c0583733a21454a533712e706",
+      "tls_diagnostics": null,
+      "kepler_year_diagnostic": {
+        "observed_windows": 4,
+        "shortest_phase_arc": 0.01618803633282706,
+        "flagged": true,
+        "veto": false
+      },
+      "outcome": "spacecraft_period_veto",
+      "stage": "period_veto",
+      "center_days": 372.5,
+      "fraction": 0.03,
+      "stage3": "not_applicable",
+      "stage3_pass": false,
+      "gaia_dr4_rows": [],
+      "pending": []
+    },
+    {
+      "null": "reflect",
+      "period_band": "300\u2013700",
+      "with_data": 4,
+      "disposition": "pending_recurrence",
+      "kic": 11086189,
+      "period_days": 446.26319918164546,
+      "epoch": 204.6638649876897,
+      "sde": 13.725679196508421,
+      "iteration": 4,
+      "input_sha256": "553f9479b9958f51d8b48379fd339e6ae311ed772a4605b0465d1d8cfaff6bc5",
+      "tls_diagnostics": {
+        "duration_hours": 3.35,
+        "tls_odd_even_mismatch": 0.0903064,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 204.6638649876897,
+            "cadences": 7,
+            "depth_ppm": 141.2,
+            "tls_snr": 1.3295315
+          },
+          {
+            "window": 2,
+            "epoch": 650.9270641693352,
+            "cadences": 7,
+            "depth_ppm": 789.8,
+            "tls_snr": 7.4361097
+          },
+          {
+            "window": 3,
+            "epoch": 1097.1902633509806,
+            "cadences": 7,
+            "depth_ppm": 1120.4,
+            "tls_snr": 10.5482382
+          },
+          {
+            "window": 4,
+            "epoch": 1543.4534625326262,
+            "cadences": 7,
+            "depth_ppm": 664.2,
+            "tls_snr": 6.2530253
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
+      "kepler_year_diagnostic": {
+        "observed_windows": 4,
+        "shortest_phase_arc": 0.5937766020050372,
+        "flagged": false,
+        "veto": false
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "variability_flag": {
+        "reason": "period_recurred_after_masking",
+        "relative_tolerance": 0.01,
+        "matched_pass_pairs": [
+          {
+            "masked_iteration": 1,
+            "masked_period_days": 444.6181987672434,
+            "later_iteration": 4,
+            "later_period_days": 446.26319918164546,
+            "relative_difference": 0.003699804504095905
+          }
+        ]
+      },
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "null": "scramble",
+      "period_band": "300\u2013700",
+      "with_data": 3,
+      "disposition": "pending_no_recurrence",
+      "kic": 8093287,
+      "period_days": 398.387671191016,
+      "epoch": 272.97195446192944,
+      "sde": 18.18144160880101,
+      "iteration": 0,
+      "input_sha256": "49da7292b751fda6e28a773ea70870749810b5e81cc49b3752b6a509403069fe",
+      "tls_diagnostics": {
+        "duration_hours": 16.7,
+        "tls_odd_even_mismatch": 2.6190839,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 272.97195446192944,
+            "cadences": 34,
+            "depth_ppm": 392.9,
+            "tls_snr": 8.3036395
+          },
+          {
+            "window": 3,
+            "epoch": 1069.7472968439615,
+            "cadences": 33,
+            "depth_ppm": 589.8,
+            "tls_snr": 12.2788658
+          },
+          {
+            "window": 4,
+            "epoch": 1468.1349680349774,
+            "cadences": 34,
+            "depth_ppm": 221.9,
+            "tls_snr": 4.6881356
+          }
+        ],
+        "empty_or_unmeasured_windows": 1
+      },
+      "kepler_year_diagnostic": {
+        "observed_windows": 3,
+        "shortest_phase_arc": 0.20823293042989333,
+        "flagged": true,
+        "veto": false
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "null": "scramble",
+      "period_band": "300\u2013700",
+      "with_data": 3,
+      "disposition": "pending_no_recurrence",
+      "kic": 9753647,
+      "period_days": 438.1474282201943,
+      "epoch": 318.905856842109,
+      "sde": 12.063678897981998,
+      "iteration": 2,
+      "input_sha256": "320f86b478375ae37e68fd42646ef61950515e89a51f8ddd262da112b5b1546e",
+      "tls_diagnostics": {
+        "duration_hours": 20.2,
+        "tls_odd_even_mismatch": 2.2579174,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 318.905856842109,
+            "cadences": 33,
+            "depth_ppm": 555.8,
+            "tls_snr": 11.2487908
+          },
+          {
+            "window": 2,
+            "epoch": 757.0532850623033,
+            "cadences": 31,
+            "depth_ppm": 409.8,
+            "tls_snr": 8.0387783
+          },
+          {
+            "window": 4,
+            "epoch": 1633.3481415026918,
+            "cadences": 40,
+            "depth_ppm": 359.0,
+            "tls_snr": 8.0006155
+          }
+        ],
+        "empty_or_unmeasured_windows": 1
+      },
+      "kepler_year_diagnostic": {
+        "observed_windows": 3,
+        "shortest_phase_arc": 0.5284199518443693,
+        "flagged": false,
+        "veto": false
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    },
+    {
+      "null": "scramble",
+      "period_band": "outside 30\u2013700",
+      "with_data": 3,
+      "disposition": "pending_no_recurrence",
+      "kic": 10139448,
+      "period_days": 775.878560980435,
+      "epoch": 256.03878049837886,
+      "sde": 16.908199977033497,
+      "iteration": 0,
+      "input_sha256": "3059689fe83a581815a0fc692d38931b7b9dcd4ce2bf92322495daea4b5a9e11",
+      "tls_diagnostics": {
+        "duration_hours": 29.64,
+        "tls_odd_even_mismatch": 4.1284837,
+        "events": [
+          {
+            "window": 1,
+            "epoch": 256.03878049837886,
+            "cadences": 59,
+            "depth_ppm": 2151.9,
+            "tls_snr": 31.7819963
+          },
+          {
+            "window": 2,
+            "epoch": 1031.9173414788138,
+            "cadences": 23,
+            "depth_ppm": 1515.0,
+            "tls_snr": 13.9699605
+          },
+          {
+            "window": 3,
+            "epoch": 1807.795902459249,
+            "cadences": 54,
+            "depth_ppm": 1993.0,
+            "tls_snr": 28.1595563
+          }
+        ],
+        "empty_or_unmeasured_windows": 0
+      },
+      "kepler_year_diagnostic": {
+        "observed_windows": 3,
+        "shortest_phase_arc": 0.16545545851574417,
+        "flagged": true,
+        "veto": false
+      },
+      "outcome": "unvetted",
+      "stage": "initial_screen",
+      "pending": [
+        "calibrated odd/even and secondary eclipse assessment",
+        "shape and duration versus stellar density",
+        "calibrated centroid localization",
+        "reliable FPP and NFPP"
+      ],
+      "stage3": "pending",
+      "stage3_pass": false,
+      "gaia_dr4_rows": []
+    }
+  ]
+}

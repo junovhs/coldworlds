@@ -17,6 +17,30 @@ ARTIFACT_FRACTION = 0.03
 PERIOD_FRACTION = 0.01
 EB_HARMONICS = (1/3, 1/2, 1, 2, 3)
 RECURRENCE_FRACTION = 0.01
+KEPLER_PHASE_YEAR_DAYS = 372.53
+KEPLER_PHASE_ZERO_BKJD = 169.52
+KEPLER_PHASE_SPAN_LIMIT = 0.25
+KEPLER_NULL_TRANSFORMS = (
+    "reflect_flattened_flux_about_median", "season_preserving_year_block_derangement",
+)
+
+
+def kepler_year_diagnostic(peak):
+    """Smallest circle arc spanning observed windows, in Kepler-year units."""
+    phases = []
+    for w in peak["windows"]:
+        if w["cadences"] <= 0:
+            continue
+        if not isfinite(w["epoch"]):
+            raise ValueError("Nonfinite observed window epoch")
+        phases.append(((w["epoch"] - KEPLER_PHASE_ZERO_BKJD) / KEPLER_PHASE_YEAR_DAYS) % 1)
+    phases.sort()
+    span = (1 - max(b-a for a, b in zip(phases, phases[1:] + [phases[0]+1]))
+            if len(phases) >= 2 else None)
+    return {"observed_windows": len(phases), "shortest_phase_arc": span,
+            "flagged": len(phases) >= 3 and span is not None and span <= KEPLER_PHASE_SPAN_LIMIT,
+            "veto": False}
+
 
 
 def screen_kepler(archive_id, peak, catalog_rows):
@@ -97,17 +121,19 @@ def run_kepler_screen(paths):
     return run_kepler_screen_records([p.read_bytes() for p in paths])
 
 
-def run_kepler_screen_records(records):
+def run_kepler_screen_records(records, *, transformed_kepler=False, catalogue_rows=None):
     """Screen trusted receipt bytes without unpacking a compressed bundle to disk."""
     targets = [json.loads(data) for data in records]
-    if any(t["mission"] != "Kepler" for t in targets):
+    if any(not (t.get("mission") == "Kepler" or (
+        transformed_kepler and "mission" not in t and t.get("transform") in KEPLER_NULL_TRANSFORMS
+    )) for t in targets):
         raise ValueError("This screen supports only Kepler receipts")
     ids = sorted({int(t["archive_id"]) for t in targets})
     if not ids:
         raise ValueError("No receipts")
     query = ("select kepid,kepoi_name,kepler_name,koi_disposition,koi_period,koi_fpflag_ss "
              "from cumulative where kepid in (" + ",".join(map(str, ids)) + ")")
-    rows = tap(query)
+    rows = tap(query) if catalogue_rows is None else catalogue_rows
     if not isinstance(rows, list):
         raise ValueError("Catalogue response is not a row list")
     if any(int(r["kepid"]) not in ids for r in rows):
@@ -141,7 +167,8 @@ def run_kepler_screen_records(records):
                                 "epoch": peak["epoch"], "sde": peak["sde"],
                                 "iteration": peak["iteration"],
                                 "input_sha256": hashlib.sha256(data).hexdigest(),
-                                "tls_diagnostics": measured, **screen})
+                                "tls_diagnostics": measured,
+                                "kepler_year_diagnostic": kepler_year_diagnostic(peak), **screen})
     return {"generated_at": datetime.now(timezone.utc).isoformat(), "tap": TAP,
             "query": query, "catalogue_rows": rows, "screens": results}
 
