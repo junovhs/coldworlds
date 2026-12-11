@@ -1,0 +1,151 @@
+"""VET-06: the vetting v1 decision rule, its tuner (tuning half only) and the one-shot held-out test.
+
+A row is one DEC-14-passing peak from src.vetting_tune.collect, plus same-channel results merged in as
+`nbr_max_hit_fraction` (src.vetting_neighbours.coincidence). At most 5 metrics (Science Q1), each with one
+threshold; a threshold of None switches that metric off:
+
+  nbr     veto if nbr_max_hit_fraction >= t        same-channel coincidence (rank 1)
+  edge    veto if frac_within_1.5d >= t            per-event distance to gaps and quarter edges (rank 2)
+  late    veto if pass >= 2, 300-700 d, sde < t    higher SDE on later passes (Science rule 2)
+  arc     veto if outside 335-410 d, arc <= t      Kepler-year phase, outside the zone only (rank 5)
+  detrend veto if detrend_depth_ratio < t          detrending robustness (rank 3; None until measured)
+
+Inside the Kepler-year zone (335-410 d) the phase flag never vetoes. A zone peak that survives the vetoes
+goes to the main list only with extra evidence: the same-channel test actually ran and passed, and no event
+lies within 1.5 d of a data edge. Otherwise it goes to the low-reliability list (Science Q1). Season depth
+agreement is not yet measured; when it is, it joins that evidence test.
+
+The tuner sees tune rows only. The held-out evaluation writes a receipt once and refuses to run again, so
+the held-out half cannot be used to retune (Science: "retune only on fresh nulls").
+"""
+import hashlib
+import itertools
+import json
+from pathlib import Path
+
+from src.vetting_v1 import YEAR_ZONE, in_band
+
+METRICS = ("nbr", "edge", "late", "arc", "detrend")
+EDGE_KEY = "frac_within_1.5d"
+MAX_INJ_LOSS = 0.05          # R5: at most 5% of recovered injections rejected
+MIN_FP_REJECT = 0.90         # R5: at least 90% of known false positives rejected
+
+
+def vetoes(row, th):
+    """Names of the metrics that veto this row under thresholds th."""
+    out = []
+    v = row.get("nbr_max_hit_fraction")
+    if th.get("nbr") is not None and v is not None and v >= th["nbr"]:
+        out.append("nbr")
+    v = row.get(EDGE_KEY)
+    if th.get("edge") is not None and v is not None and v >= th["edge"]:
+        out.append("edge")
+    if (th.get("late") is not None and row["pass_number"] >= 2 and in_band(row["period_days"])
+            and row["sde"] < th["late"]):
+        out.append("late")
+    in_zone = YEAR_ZONE[0] <= row["period_days"] <= YEAR_ZONE[1]
+    if th.get("arc") is not None and not in_zone and row["n_events"] >= 2 and row["year_phase_arc"] <= th["arc"]:
+        out.append("arc")
+    v = row.get("detrend_depth_ratio")
+    if th.get("detrend") is not None and v is not None and v < th["detrend"]:
+        out.append("detrend")
+    return out
+
+
+def decide(row, th):
+    """'veto', 'low' (low-reliability list) or 'main'."""
+    if vetoes(row, th):
+        return "veto"
+    if YEAR_ZONE[0] <= row["period_days"] <= YEAR_ZONE[1]:
+        nbr_ok = row.get("nbr_max_hit_fraction") is not None
+        edge_ok = row.get("min_edge_days") is not None and row["min_edge_days"] >= 1.5
+        if not (nbr_ok and edge_ok):
+            return "low"
+    return "main"
+
+
+def stats(rows, th, null_curves):
+    """Survivors and losses for one side. null_curves: null light curves on that side (the denominator,
+    including curves with no passing peak). Survivors are counted per star, not per peak."""
+    out = {"null_curves": null_curves}
+    for lab in ("null", "inj_recovered", "known", "fp"):
+        rs = [r for r in rows if r["label"] == lab]
+        d = [decide(r, th) for r in rs]
+        out[lab] = {"n": len(rs), "veto": d.count("veto"), "low": d.count("low"), "main": d.count("main")}
+    nulls = [r for r in rows if r["label"] == "null"]
+    for lst in ("main", "low"):
+        keep = {(r["kind"], r["kic"]) for r in nulls if decide(r, th) == lst}
+        band = {(r["kind"], r["kic"]) for r in nulls if decide(r, th) == lst and in_band(r["period_days"])}
+        out[f"null_{lst}_stars"] = len(keep)
+        out[f"null_{lst}_stars_300_700"] = len(band)
+    inj = out["inj_recovered"]
+    out["inj_loss"] = inj["veto"] / inj["n"] if inj["n"] else None
+    fp = out["fp"]
+    out["fp_reject"] = fp["veto"] / fp["n"] if fp["n"] else None
+    out["null_main_rate"] = out["null_main_stars"] / null_curves if null_curves else None
+    return out
+
+
+def default_grid(rows):
+    """Candidate thresholds per metric, None (off) always included. Kept small: the grid is the only
+    freedom the tuner has, and it is recorded with the frozen rule."""
+    has = lambda k: any(r.get(k) is not None for r in rows)
+    return {"nbr": [None, 0.25, 0.375, 0.5, 0.75] if has("nbr_max_hit_fraction") else [None],
+            "edge": [None, 0.34, 0.5, 0.67, 1.0] if has(EDGE_KEY) else [None],
+            "late": [None, 13.0, 14.0, 15.0, 16.0, 18.0],
+            "arc": [None, 0.05, 0.1, 0.15, 0.25],
+            "detrend": [None, 0.3, 0.5, 0.7] if has("detrend_depth_ratio") else [None]}
+
+
+def tune(rows, null_curves, grid=None, max_inj_loss=MAX_INJ_LOSS):
+    """Choose thresholds on tune rows only: fewest main-list null stars with injection loss <= max_inj_loss;
+    ties go to lower injection loss, then fewer low-list nulls, then more false positives rejected, then
+    fewer metrics switched on."""
+    if any(r["side"] != "tune" for r in rows):
+        raise ValueError("tune() was given held-out rows")
+    grid = grid or default_grid(rows)
+    best = None
+    for combo in itertools.product(*(grid[m] for m in METRICS)):
+        th = dict(zip(METRICS, combo))
+        s = stats(rows, th, null_curves)
+        if s["inj_loss"] is not None and s["inj_loss"] > max_inj_loss:
+            continue
+        key = (s["null_main_stars"], s["inj_loss"] or 0.0, s["null_low_stars"], -(s["fp_reject"] or 0.0),
+               sum(v is not None for v in combo))
+        if best is None or key < best[0]:
+            best = (key, th, s)
+    if best is None:
+        raise ValueError("no threshold set keeps injection loss within budget")
+    return {"thresholds": best[1], "tune_stats": best[2], "grid": grid, "max_inj_loss": max_inj_loss}
+
+
+def table_sha(rows):
+    return hashlib.sha256(json.dumps(rows, sort_keys=True, default=str).encode()).hexdigest()
+
+
+def freeze(tuned, tune_rows, path):
+    """Write the frozen rule. Never overwrites: a new rule is a new numbered file and a new DEC."""
+    path = Path(path)
+    if path.exists():
+        raise FileExistsError(f"{path} exists; frozen rules are never rewritten")
+    doc = {**tuned, "tune_table_sha256": table_sha(tune_rows), "n_tune_rows": len(tune_rows)}
+    path.write_text(json.dumps(doc, indent=2, sort_keys=True) + "\n")
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def evaluate_holdout(frozen_path, hold_rows, null_curves, receipt_path):
+    """The one look at the held-out half. Refuses if a receipt already exists or a tune row slipped in."""
+    receipt_path = Path(receipt_path)
+    if receipt_path.exists():
+        raise FileExistsError(f"held-out half already evaluated: {receipt_path}")
+    if any(r["side"] != "hold" for r in hold_rows):
+        raise ValueError("evaluate_holdout() was given tune rows")
+    frozen = Path(frozen_path)
+    th = json.loads(frozen.read_text())["thresholds"]
+    s = stats(hold_rows, th, null_curves)
+    s["passes_r5"] = (s["inj_loss"] is not None and s["inj_loss"] <= MAX_INJ_LOSS
+                      and s["fp_reject"] is not None and s["fp_reject"] >= MIN_FP_REJECT)
+    doc = {"frozen_rule": str(frozen), "frozen_rule_sha256": hashlib.sha256(frozen.read_bytes()).hexdigest(),
+           "hold_table_sha256": table_sha(hold_rows), "stats": s}
+    receipt_path.write_text(json.dumps(doc, indent=2, sort_keys=True) + "\n")
+    return doc
