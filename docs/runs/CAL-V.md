@@ -38,5 +38,24 @@ The queue is shuffled with a fixed seed, so its first jobs are a random sample o
 
 **Stop if criterion 3 fails clearly** (both checks flag < 30% of null false alarms, or both flag > 25% of injections). Cheap vetting can't clean 300–700 d, so apply Science's band rule: plan the grind without 300–700 d in the main list, with candidates there on a separate low-reliability list. Write that narrower plan and its smaller calibration, then judge again. Don't spend the remaining 16 h on a question the slice already answered.
 
+### Pause verdict (captain, 2026-12-11 12:35 UTC): STOP, criterion 3, branch STOP-BAND-RULE
+Paused 10:53 UTC at 940 receipts. MES finished for all 295 injections first, then `src.calv_pause … --neighbours --mes` ([verdict](../reports/CAL-V/pause-verdict.json), every peak's neighbour detail inside).
+
+| Criterion | Result | Pass |
+|---|---|---|
+| 1. Runs clean | 937 ok, 3 skipped, 0 failed, 0 network; 180 receipts/h, remaining 2,826 jobs ≈ 15.7 h | yes |
+| 2-MES (DEC-18, decides) | 84/93 recovered at MES ≥ 10, ≥ 3 transits = 90% (Wilson 83–95%) | yes |
+| 2 as written (disclosed) | 95/168 at target SNR ≥ 10 = 57% (49–64%) | no |
+| 3. Vetting has something to work with | edge: 42/53 null FAs (79%) vs 75/100 injections (75%); same-channel: 34/53 (64%) vs 68/100 (68%) | **no: both flag > 25% of injections** |
+
+Completeness by MES: 0/81 below 5, 1/44 at 5–7, 15/45 at 7–10, 49/57 at 10–15, 35/36 at 15 and above.
+
+**So the remaining 75% does not resume** as pre-registered. What the receipts say about why:
+- **The band rule alone doesn't rescue it.** Outside 300–700 d the checks fail too (edge 94% of nulls vs 83% of injections; same-channel 88% vs 77%, 16 null peaks against 78 injections). Search-stage null false alarms per star: 35/539 = 6.5% (4.7–8.9%) in 300–700 d and 11/539 = 2.0% (1.1–3.6%) outside it. A narrower grind still needs checks that discriminate.
+- **Same-channel is miscalibrated, not empty.** Per event it flags 38% of null events against 20% of injection events, so it carries signal. But its z-score divides by white noise: 11–17% of neighbour windows reach |z| ≥ 3 where Gaussian noise gives 0.3%, and "any event flags the peak" punishes planets with many transits (14 events per injection vs 8 per null).
+- **Edge proximity at 1.5 d is uninformative on Kepler**, whose monthly downlinks put most long-period events within 1.5 d of some gap.
+
+**Amendment 2: calibrated same-channel re-test (captain, written 12:35 UTC, before running it).** The check is rebuilt with no fitted parameter: each neighbour's event-window mean is ranked against that same neighbour's windows of the same width across the whole quarter (stride a quarter of the duration), giving an empirical p = (1 + #{|z_win| ≥ |z_event|}) / (1 + N); a neighbour counts as checked only with N ≥ 99 windows and is a hit at p ≤ 0.01. The event and peak rules are unchanged (event flagged at ≥ 2 hits and ≥ 25% of checked; peak flagged if any event is). Under no-coincidence the chance flag rate is about 0.3% per event, about 4% for a 14-event planet. It runs on the same 53 null false alarms and 100 recovered injections with the same neighbours (same seed). **Resume** only if it flags ≥ 50% of null false alarms and ≤ 10% of recovered injections (criterion 3's own thresholds). Otherwise CAL-V stays paused, and vetting is redesigned before any more search compute. Either way the result is recorded here.
+
 ## Incident log
 - **2026-12-11 06:06 UTC, host crash (not a science failure).** Homebox crashed and rebooted, killing the run and its pause watchdog at 84 receipts (all parse, no partial `.tmp` files, no marker written). Search code unchanged since launch (b173608; later commits only add modules), so the captain relaunched `scripts/run_calv.sh` detached at 06:08 UTC; it skips jobs with receipts, so the 16 in-flight jobs simply re-run. The launcher rewrites `git-sha.txt`, `started.txt` and `smoke-passed.txt`; the originals, the receipt count and the in-flight log list are kept in [`incidents/2026-12-11T0606Z-host-crash/`](../reports/CAL-V/incidents/2026-12-11T0606Z-host-crash/). The relaunched watchdog was first handed the wrong session id (a `pgrep -f` that matched the launching shell) and was corrected within a minute; it now targets the launcher's session and still pauses at 940 receipts. The pause moves to about 11:40 UTC. The slice stays a random sample (the queue order is unchanged), and the verdict's throughput counts only receipts written after the relaunch. Lesson for later launches: take the session id from the launcher's own PID (`$!`), never from `pgrep -f`.
