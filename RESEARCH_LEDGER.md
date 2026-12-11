@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-11T20:32:01Z — Third vetting stage: impostor stars caught by their size (captain)
+- VET-15 ([report](docs/reports/CAL-V/vet15.md), `src/vetting_size.py`): implied companion radius from the TLS depth and the host's Kepler DR25 radius (frozen, `controls/stellar/`), vetoed above 2 R_Jup at the host's lower 1σ radius. That is a physical bound, not a tuned threshold. Tune side: 5/9 false-positive KOIs vetoed (2 that VET-14 missed: K00145.01, K00259.01); 0/52 confirmed planets, 0/89 recovered injections, 0/40 null peaks; the largest confirmed planet is 1.10 R_J. Stages 2+3 together: 6/9. K00044.01 is still missed (transit 2.2× too long for its star, a candidate tuned threshold for VET-06). CAL-V: 2,050/3,766, no errors.
+
 ## 2026-12-11T18:25:00Z — Second vetting stage: eclipsing-binary check built and measured on the tune side (captain)
 - VET-14 ([report](docs/reports/CAL-V/vet14.md), `src/vetting_eb.py`): a secondary-eclipse scan (phase 0.2–0.8, calibrated on the star's own phase scan) and a V-versus-flat trapezoid fit. Tune-side stars only: flags 4/7 distinct false-positive KOIs (5/10 peaks), 0/37 confirmed-planet peaks, 0/66 recovered injections. Thresholds aren't frozen yet; they join VET-06's at most 5, tuned on sealed CAL-V.
 - The 3 flat-bottomed binaries it misses (K00044.01, K00259.01, K00145.01) need stellar radii: VET-15. CAL-V: 1,642/3,766, no errors.

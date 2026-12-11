@@ -17,6 +17,10 @@ threshold; a threshold of None switches that metric off:
   vshape  veto if dchi2_v <= -t                    V-shaped primary: a V fits better than a flat bottom by
                                                    t in chi2 (VET-14, src.vetting_eb)
 
+Physical vetoes (not thresholds, so not among the 5; switched on with th["size"] = True):
+  size    veto if size_veto                        implied companion radius at the host's lower 1-sigma
+                                                   radius exceeds 2 R_Jup (VET-15, src.vetting_size)
+
 At most MAX_ACTIVE (5) metrics may be switched on at once (Science Q1: at most 5 thresholds).
 
 Inside the Kepler-year zone (335-410 d) the phase flag never vetoes. A zone peak that survives the vetoes
@@ -68,6 +72,8 @@ def vetoes(row, th):
     v = row.get("dchi2_v")
     if th.get("vshape") is not None and v is not None and v <= -th["vshape"]:
         out.append("vshape")
+    if th.get("size") and row.get("size_veto") is True:
+        out.append("size")
     return out
 
 
@@ -131,11 +137,12 @@ def tune(rows, null_curves, grid=None, max_inj_loss=MAX_INJ_LOSS):
     if any(r["side"] != "tune" for r in rows):
         raise ValueError("tune() was given held-out rows")
     grid = grid or default_grid(rows)
+    physical = {"size": True} if any(r.get("size_veto") is not None for r in rows) else {}
     best = None
     for combo in itertools.product(*(grid.get(m, [None]) for m in METRICS)):
         if sum(v is not None for v in combo) > MAX_ACTIVE:
             continue
-        th = dict(zip(METRICS, combo))
+        th = {**dict(zip(METRICS, combo)), **physical}
         s = stats(rows, th, null_curves)
         if s["inj_loss"] is not None and s["inj_loss"] > max_inj_loss:
             continue

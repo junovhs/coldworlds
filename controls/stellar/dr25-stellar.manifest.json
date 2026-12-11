@@ -1,0 +1,10 @@
+{
+ "fetched_utc": "2026-12-11T20:33:00+00:00",
+ "endpoint": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+ "query": "select kepid,teff,logg,feh,mass,radius,radius_err1,radius_err2,dens from keplerstellar where st_delivname='q1_q17_dr25_stellar'",
+ "reference": "Mathur et al. 2017 (Kepler DR25 stellar properties)",
+ "n_rows": 200038,
+ "file": "dr25-stellar.csv.gz",
+ "file_sha256": "4a3ab0fac3c97ae4415649fa63dfa7ed33986df33a9ecc99bf2565071c81a128",
+ "note": "Frozen for VET-15. Berger et al. 2020 Gaia-based radii (J/AJ/159/280) were the first choice but VizieR was unreachable on 2026-12-11; switching to them is a versioned change (re-freeze and re-measure)."
+}
