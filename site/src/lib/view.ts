@@ -11,6 +11,8 @@ export interface Status {
   now?: { title: string; detail: string; started?: string };
   /** The big picture in plain words, for a reader with no context: a few question-and-answer lines. */
   summary?: Array<{ q: string; a: string }>;
+  /** Readiness checklist state per item (R1..R10); "met" needs a receipt path. */
+  readiness?: Record<string, { state: "met" | "scoring" | "measuring" | "work"; note?: string; receipt?: string }>;
   bench?: { score: string; attempts: number; scored?: string };
   gate?: { curves_calibrated?: boolean; phase2_plan_approved?: boolean };
   plots?: Array<{ title: string; src: string; caption: string }>;
@@ -53,11 +55,10 @@ export function ago(iso: string | undefined, now = Date.now()): string {
 export const STEPS = [
   { id: "P1-CTRL", label: "Prove the instrument", detail: "With the answers hidden, the search had to find 20 planets that are already known. Every look at the answer key is counted.", done: "It finds at least 18 of the 20." },
   { id: "P1-READY", label: "Set the detection bar", detail: "Our first bar was crossed by almost every star, planet or not. We are setting a new one from real stars and from copies of their data with every dip flipped into a bump, which keeps the noise but removes real planets. Then the 20 test planets are scored again.", done: "No more than 1 in 100 empty stars crosses the bar, and the test planets still hold up." },
-  { id: "P1-CAL", label: "Calibrate on 500 stars", detail: "Search 500 Kepler stars, 5% of them with fake planets planted in the data, and publish how often each size and orbit is found and how often noise fools us.", done: "Published charts of what we can and cannot find, with the files behind them." },
-  { id: "P1-VET", label: "Vet candidates", detail: "Cheap checks first: is it already a known object, do alternate dips match, is there a second eclipse, is the shape right? Then a statistical test of how likely it is to be something else.", done: "Every candidate passes the same written checks, in the same order." },
-  { id: "P1-HOSTS", label: "Search Kepler planet hosts", detail: "Stars already known to have planets often have more. We search them for long-period companions the original surveys could miss. Expected: 2 to 4 new candidates.", done: "Each new candidate is vetted and has a predicted next transit." },
-  { id: "P1-TDUO", label: "TESS stars seen twice", detail: "About 140,000 stars that TESS watched in 2019–20 and again years later. We look for one dip in each visit and match the pairs.", done: "At least 20% of what we find is new. If not, we stop and say so." },
-  { id: "PHASE2", label: "Phase 2 survey", detail: "A large survey across many more stars, run only once every gate condition below holds and the plan, with a measured cost per star, is approved.", done: "All four gate conditions hold." },
+  { id: "P1-CAL", label: "Test campaign", detail: "3,766 test searches: real stars with fake planets planted in their data, stars with every real signal scrambled away, and stars with known planets. They measure how often the search finds a planet and how often noise fools it. It paused at 25% to be judged against rules written in advance, then resumed.", done: "Published rates of what we find and what fools us, with the files behind them." },
+  { id: "P1-VET", label: "Build the vetting checks", detail: "Most signals that pass the search are not planets: noise near gaps in the data, glitches shared by neighbouring stars, or pairs of stars eclipsing each other. Cheap checks run first, then slower ones (shape, a hidden second eclipse, where on the camera the light dims, a statistical test).", done: "Across 3,000 empty stars, at most 3 fake signals survive every check." },
+  { id: "P1-GATE", label: "Pass the readiness checklist", detail: "Ten written tests, set before the results were known, that the full search must pass before it starts. They are listed below, each marked only when there is a file anyone can check.", done: "All ten pass, and the owner approves the plan for the full search." },
+  { id: "PHASE2", label: "Full search", detail: "About 65,000 Sun-like Kepler stars, searched in batches of 10,000, starting with stars already known to have several planets. Automatic stop rules halt a batch that looks wrong. TESS stars watched twice, years apart, come later.", done: "New candidates, each with a predicted date for its next transit that anyone can check." },
 ] as const;
 
 export type StepState = "done" | "now" | "next" | "later";
@@ -117,18 +118,36 @@ export function renderSummary(st: Status): string {
     .join("")}</dl>`;
 }
 
-export function renderGate(st: Status, score: Score | null): string {
-  const cands = st.metrics?.candidates_vetted ?? 0;
-  const rows: Array<[boolean, string, string]> = [
-    [!!score && score.recovered / score.total >= 0.9, "At least 90% of the known test planets found blind", score ? `${score.recovered}/${score.total}` : "—"],
-    [!!st.gate?.curves_calibrated, "Detection rates measured on 500 calibration stars", ""],
-    [cands >= 3, "At least 3 new vetted candidates, each with a predicted next transit", `${cands} of 3`],
-    [!!st.gate?.phase2_plan_approved, "A Phase 2 plan with a measured cost per star, approved", ""],
-  ];
-  const met = rows.filter((r) => r[0]).length;
-  return `<div class="kicker">PHASE 2 STARTS WHEN ALL FOUR HOLD (${met} OF 4)</div><ul class="gate">${rows
-    .map(([ok, t, v]) => `<li class="${ok ? "ok" : ""}"><span class="box" aria-label="${ok ? "met" : "not yet"}">${ok ? "✓" : ""}</span><span>${esc(t)}${v ? ` <span class="v">${esc(v)}</span>` : ""}</span></li>`)
-    .join("")}</ul>`;
+// The readiness checklist (DEC-17). Wording lives here; each item's state comes from status.json.
+export const READINESS = [
+  { id: "R1", text: "Finds known planets: at least 85% of them, every miss explained" },
+  { id: "R2", text: "Finds planted test planets: 2,000 of them, reliably above the target signal strength" },
+  { id: "R3", text: "Few fakes: at most 3 fake signals survive every check across 3,000 empty stars" },
+  { id: "R4", text: "Expected fake candidates at most twice the expected real ones" },
+  { id: "R5", text: "Fair checks: keep 95% of real planted planets, reject 90% of 100+ known impostors" },
+  { id: "R6", text: "Repeatable: a rerun of 500 stars on a fresh setup gives identical results" },
+  { id: "R7", text: "Robust: 1,000 random stars run end to end, timed, with at most 1% failures" },
+  { id: "R8", text: "Knows what is new: every known planet recognised, no planted planet mistaken for a known one" },
+  { id: "R9", text: "Predicts: 2027 transit times for known planets agree with published ones for 90%" },
+  { id: "R10", text: "Stops itself: automatic stop rules fire on a deliberately broken batch" },
+] as const;
+
+export type ReadinessState = "met" | "scoring" | "measuring" | "work";
+const RSTATE: Record<ReadinessState, string> = { met: "passed", scoring: "built, waiting for data", measuring: "being measured", work: "work left" };
+
+/** Ticks an item only when status.json gives it a receipt to check; a "met" without one shows as not yet. */
+export function renderGate(st: Status): string {
+  const r = st.readiness ?? {};
+  const rows = READINESS.map((it) => {
+    const e = r[it.id];
+    const ok = e?.state === "met" && !!e.receipt;
+    const state: ReadinessState = ok ? "met" : e?.state && e.state !== "met" ? e.state : "work";
+    const note = e?.note ? ` ${esc(e.note)}` : "";
+    const link = ok ? ` <a href="${esc(e!.receipt!.startsWith("http") ? e!.receipt! : `https://github.com/junovhs/coldworlds/blob/main/${e!.receipt}`)}">receipt</a>` : "";
+    return `<li class="${ok ? "ok" : ""}"><span class="box" aria-label="${ok ? "passed" : "not yet"}">${ok ? "✓" : ""}</span><span><b class="rid">${it.id}</b> ${esc(it.text)} <span class="v">${RSTATE[state]}</span>${note ? `<span class="rnote">${note}</span>` : ""}${link}</span></li>`;
+  });
+  const met = rows.filter((h) => h.startsWith('<li class="ok"')).length;
+  return `<div class="kicker">THE FULL SEARCH STARTS WHEN ALL TEN PASS (${met} OF ${READINESS.length})</div><ul class="gate">${rows.join("")}</ul><p class="gate-foot">Plus the owner's go-ahead. Set in advance (<a href="https://github.com/junovhs/coldworlds/blob/main/docs/decisions/DEC-17.md">DEC-17</a>).</p>`;
 }
 
 // ---------- Blind-test grid ----------

@@ -54,7 +54,7 @@ export function boot() {
       set("now", renderNow(st));
       set("summary", renderSummary(st));
       set("counters", renderCounters(st, score));
-      set("gate", renderGate(st, score));
+      set("gate", renderGate(st));
       if (selected === undefined) { set("pipe", renderPipe(current)); set("focus", renderFocus(current, undefined, FIGURES)); }
       if (score) set("grid", renderGrid(score, build.bench));
     }

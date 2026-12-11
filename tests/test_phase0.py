@@ -53,7 +53,13 @@ def test_manifests_and_status_valid():
 def test_status_carries_what_the_public_site_reads():
     """The site renders these fields; a missing or dangling one would show stale or blank text (SITE-03)."""
     status = json.loads((ROOT / "docs/status.json").read_text(encoding="utf-8"))
-    assert status["phase1_step"] in {"P1-CTRL", "P1-READY", "P1-CAL", "P1-VET", "P1-HOSTS", "P1-TDUO", "PHASE2"}
+    assert status["phase1_step"] in {"P1-CTRL", "P1-READY", "P1-CAL", "P1-VET", "P1-GATE", "PHASE2"}   # the site's road (DEC-17)
+    ready = status["readiness"]                                       # the public R1-R10 checklist (SITE-09)
+    assert set(ready) == {f"R{i}" for i in range(1, 11)}
+    for item in ready.values():
+        assert item["state"] in {"met", "scoring", "measuring", "work"}
+        if item["state"] == "met":                                    # never ticked without a checkable file
+            assert (ROOT / item["receipt"]).exists()
     assert status["now"]["title"] and status["now"]["detail"]
     assert status["summary"] and all(r["q"] and r["a"] for r in status["summary"])   # plain-words big picture (SITE-08)
     score_path = ROOT / "docs" / status["bench"]["score"]

@@ -456,6 +456,48 @@
       "a": "The test campaign finishes early tomorrow (UTC). Then we score the remaining checks: rerunning to confirm identical results, matching against known signals, and predicting 2027 transit times for known planets."
     }
   ],
+  "readiness": {
+    "R1": {
+      "state": "measuring",
+      "note": "Being measured on 246 stars with known planets in the test campaign."
+    },
+    "R2": {
+      "state": "measuring",
+      "note": "The test campaign plants 1,200 test planets; 800 more are still needed."
+    },
+    "R3": {
+      "state": "work",
+      "note": "After the first check about 2 in 100 empty stars still leave a fake; slower checks are being built."
+    },
+    "R4": {
+      "state": "work",
+      "note": "Worked out once R2 and R3 are measured."
+    },
+    "R5": {
+      "state": "work",
+      "note": "The first check keeps 98% of planted planets but rejects only 1 of 11 known impostors so far."
+    },
+    "R6": {
+      "state": "scoring",
+      "note": "Rerun kit and fresh setup are ready; it runs when the test campaign finishes."
+    },
+    "R7": {
+      "state": "measuring",
+      "note": "No failed jobs so far in the test campaign."
+    },
+    "R8": {
+      "state": "scoring",
+      "note": "Matcher built against known-planet and eclipsing-star catalogues; scored when the campaign finishes."
+    },
+    "R9": {
+      "state": "scoring",
+      "note": "Prediction code built and checked on one known planet so far (it agrees)."
+    },
+    "R10": {
+      "state": "work",
+      "note": "Stop rules built and tested on simulated batches; the drill on a real broken batch is still to do."
+    }
+  },
   "bench": {
     "score": "reports/P1-CTRL-01/score-attempt-4.json",
     "attempts": 4,

@@ -24,12 +24,13 @@ describe("public site views", () => {
     expect(STEPS.map((s) => s.id)).toContain(status.phase1_step);
   });
 
-  it("only ticks a gate box when the record backs it", () => {
-    const score = { recovered: 18, total: 20, controls: [] };
-    const html = renderGate({ metrics: { candidates_vetted: 2 }, gate: {} }, score);
-    expect(html).toContain("1 OF 4");
-    expect(html).toContain("2 of 3");
-    expect(renderGate({ metrics: { candidates_vetted: 3 }, gate: { curves_calibrated: true } }, { ...score, recovered: 17 })).toContain("2 OF 4");
+  it("shows the ten-item checklist and ticks an item only with a receipt", () => {
+    const html = renderGate({ readiness: { R1: { state: "met", receipt: "docs/x.json" }, R2: { state: "met" }, R6: { state: "scoring" } } });
+    expect(html).toContain("ALL TEN PASS (1 OF 10)");                 // R2 claims met without a receipt: not ticked
+    expect((html.match(/<li/g) ?? []).length).toBe(10);
+    expect(html).toContain("built, waiting for data");
+    expect(html).not.toMatch(/3 new vetted candidates/i);              // the retired gate (DEC-17)
+    expect(renderGate(status)).toContain("OF 10");                    // the live status.json renders
   });
 
   it("escapes ledger text and maps repository links", () => {
