@@ -306,5 +306,15 @@
     "receipt": "docs/reports/PIPE-02/injection-coverage/coverage.json",
     "receipt_sha256": "986af07b9e17b9b826c807b30f2f0229b8e5c04d6feaf10e17af8584791cbde2",
     "report": "docs/reports/PIPE-02/injection-coverage/index.md"
+  },
+  "reflected_search_score": {
+    "stars": 320,
+    "flagged_stars": 25,
+    "flagged_peaks": 26,
+    "full_receipts_verified": 256,
+    "scope": "search_stage_only",
+    "receipt": "docs/reports/P1-CAL-NULL/independent/check.json",
+    "receipt_sha256": "b4f6605b812f2ebb99053829216060b45884bd2389c56e5b9f9f45039970371f",
+    "report": "docs/reports/P1-CAL-NULL/independent/index.md"
   }
 }

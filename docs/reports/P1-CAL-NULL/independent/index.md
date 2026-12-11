@@ -1,0 +1,7 @@
+# Noise mimicked planets on long orbits
+
+We flipped the brightness records of 320 Kepler stars so real dips became bumps. I recounted the results from the saved searches: **25 stars still produced planet-like patterns**. All the flagged patterns had gaps of about 309 to 572 days. More than half lay near Kepler's own year, a clue that the telescope may have helped create some of those patterns. Only two stars were flagged on the first search; the others surfaced when the software looked again.
+
+![Twenty-six dots show the apparent orbit length and search pass for each flagged pattern. All are above 300 days. Fourteen fall in the shaded band around Kepler’s year.](../../../plots/p1-cal-null-independent-check.png)
+
+**Technical details.** The independent DEC-14 tally, run against all 320 first-pass receipts and the 256 sealed repeat receipts, reproduced all 26 peaks on 25 distinct stars, with exact 95% interval **5.12%–11.32%**. It matches the original score peak-for-peak and in each period and transit-count band. The recovered receipt is included; the changed first peak did not affect routing under DEC-16. The 14 near-year peaks (within 10% in *period*) are distinct from the same-year-phase diagnostic. These are **search flags before vetting**, not a surviving false-alarm estimate. [Independent receipt](check.json) · [Original report and score](../index.md). Replay: `PYTHONPATH=. python -m src.reflected_independent_check`.

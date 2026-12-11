@@ -10,6 +10,8 @@ About half of them (14 of 26 passing peaks) have a period within 10% of Kepler's
 
 This is a **search-stage** rate, before vetting. Under DEC-15 the gate is the number that survives vetting, which still has to be measured. In practice: a planet-search over 3,500 stars would raise roughly 180–400 false alarms at 300–700 days that vetting must remove, and close to none at shorter periods.
 
+The [independent replay and chart](independent/index.md) reproduced every reported peak and count.
+
 ## Passing peaks
 
 | KIC | pass | period (d) | SDE | transits with data | per-transit SNR |

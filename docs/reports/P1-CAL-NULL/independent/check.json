@@ -1,0 +1,545 @@
+{
+  "schema": "coldworlds.reflected-independent-check.v1",
+  "all_stars": {
+    "stars_with_a_pass": 25,
+    "stars_searched": 320,
+    "fraction": 0.078125,
+    "exact_95pct_interval": [
+      0.05119460317893089,
+      0.1131688104485907
+    ]
+  },
+  "period_bands": {
+    "30\u2013<100": {
+      "stars_with_a_pass": 0,
+      "stars_searched": 320,
+      "fraction": 0.0,
+      "exact_95pct_interval": [
+        0.0,
+        0.011461558388074887
+      ]
+    },
+    "100\u2013<300": {
+      "stars_with_a_pass": 0,
+      "stars_searched": 320,
+      "fraction": 0.0,
+      "exact_95pct_interval": [
+        0.0,
+        0.011461558388074887
+      ]
+    },
+    "300\u2013700": {
+      "stars_with_a_pass": 25,
+      "stars_searched": 320,
+      "fraction": 0.078125,
+      "exact_95pct_interval": [
+        0.05119460317893089,
+        0.1131688104485907
+      ]
+    },
+    "outside 30\u2013700": {
+      "stars_with_a_pass": 0,
+      "stars_searched": 320,
+      "fraction": 0.0,
+      "exact_95pct_interval": [
+        0.0,
+        0.011461558388074887
+      ]
+    }
+  },
+  "nonempty_strata": [
+    {
+      "period_band": "300\u2013700",
+      "transits_with_data": 3,
+      "stars_with_a_pass": 11,
+      "stars_searched": 320,
+      "fraction": 0.034375,
+      "exact_95pct_interval": [
+        0.01728245087068535,
+        0.060672869279338675
+      ]
+    },
+    {
+      "period_band": "300\u2013700",
+      "transits_with_data": 4,
+      "stars_with_a_pass": 13,
+      "stars_searched": 320,
+      "fraction": 0.040625,
+      "exact_95pct_interval": [
+        0.021805520150588804,
+        0.06846816066334296
+      ]
+    },
+    {
+      "period_band": "300\u2013700",
+      "transits_with_data": 5,
+      "stars_with_a_pass": 1,
+      "stars_searched": 320,
+      "fraction": 0.003125,
+      "exact_95pct_interval": [
+        7.911502019264458e-05,
+        0.01728752047681093
+      ]
+    }
+  ],
+  "passing_peaks": [
+    {
+      "kic": 3354647,
+      "pass_number": 5,
+      "period_days": 337.22991027574045,
+      "epoch": 424.8350805742741,
+      "sde": 12.257665362340267,
+      "transit_snrs": [
+        6.7786921,
+        0.0,
+        4.6771387,
+        6.1371368
+      ],
+      "period_band": "300\u2013700",
+      "with_data": 3,
+      "good": 3,
+      "fraction": 1.0
+    },
+    {
+      "kic": 4945026,
+      "pass_number": 2,
+      "period_days": 308.6385917062077,
+      "epoch": 352.81681914743854,
+      "sde": 13.524058871258722,
+      "transit_snrs": [
+        6.4290728,
+        9.7733559,
+        5.3880251,
+        2.3533825,
+        13.5976524
+      ],
+      "period_band": "300\u2013700",
+      "with_data": 5,
+      "good": 4,
+      "fraction": 0.8
+    },
+    {
+      "kic": 5552002,
+      "pass_number": 2,
+      "period_days": 361.70029584403903,
+      "epoch": 248.85037598004686,
+      "sde": 16.618159152563933,
+      "transit_snrs": [
+        8.0245472,
+        12.5984213,
+        4.894375,
+        0.4553044
+      ],
+      "period_band": "300\u2013700",
+      "with_data": 4,
+      "good": 3,
+      "fraction": 0.75
+    },
+    {
+      "kic": 5900235,
+      "pass_number": 6,
+      "period_days": 359.66071281272866,
+      "epoch": 176.58384502602635,
+      "sde": 12.455870109956136,
+      "transit_snrs": [
+        6.9461449,
+        8.9426221,
+        3.2278989,
+        1.6891995
+      ],
+      "period_band": "300\u2013700",
+      "with_data": 4,
+      "good": 3,
+      "fraction": 0.75
+    },
+    {
+      "kic": 6266369,
+      "pass_number": 4,
+      "period_days": 350.4789357564388,
+      "epoch": 348.7404985810314,
+      "sde": 12.438415526018458,
+      "transit_snrs": [
+        3.374441,
+        5.8584577,
+        1.3756951,
+        2.6592771
+      ],
+      "period_band": "300\u2013700",
+      "with_data": 4,
+      "good": 3,
+      "fraction": 0.75
+    },
+    {
+      "kic": 7373610,
+      "pass_number": 3,
+      "period_days": 384.2222192536413,
+      "epoch": 147.27091927061977,
+      "sde": 15.038336970690096,
+      "transit_snrs": [
+        10.1078188,
+        -1.1135852,
+        8.0106731,
+        10.9485998
+      ],
+      "period_band": "300\u2013700",
+      "with_data": 4,
+      "good": 3,
+      "fraction": 0.75
+    },
+    {
+      "kic": 7635313,
+      "pass_number": 1,
+      "period_days": 493.22882374351497,
+      "epoch": 539.8415757778571,
+      "sde": 15.578983484294135,
+      "transit_snrs": [
+        10.4865155,
+        6.4238582,
+        5.727268
+      ],
+      "period_band": "300\u2013700",
+      "with_data": 3,
+      "good": 3,
+      "fraction": 1.0
+    },
+    {
+      "kic": 7910649,
+      "pass_number": 2,
+      "period_days": 458.2524136911354,
+      "epoch": 172.46546428063903,
+      "sde": 14.28076589514335,
+      "transit_snrs": [
+        7.3164496,
+        3.5049827,
+        6.8996162,
+        1.4022982
+      ],
+      "period_band": "300\u2013700",
+      "with_data": 4,
+      "good": 3,
+      "fraction": 0.75
+    },
+    {
+      "kic": 8112431,
+      "pass_number": 5,
+      "period_days": 413.9889337814433,
+      "epoch": 430.6377675932352,
+      "sde": 15.78759007929642,
+      "transit_snrs": [
+        8.5301992,
+        4.7301441,
+        6.0399038
+      ],
+      "period_band": "300\u2013700",
+      "with_data": 3,
+      "good": 3,
+      "fraction": 1.0
+    },
+    {
+      "kic": 8164300,
+      "pass_number": 5,
+      "period_days": 416.09302630629185,
+      "epoch": 361.1413501214255,
+      "sde": 12.14893014236852,
+      "transit_snrs": [
+        10.3688668,
+        3.5450664,
+        4.7608042
+      ],
+      "period_band": "300\u2013700",
+      "with_data": 3,
+      "good": 3,
+      "fraction": 1.0
+    },
+    {
+      "kic": 8289558,
+      "pass_number": 4,
+      "period_days": 405.26812533045273,
+      "epoch": 207.9535006118687,
+      "sde": 13.794429874129674,
+      "transit_snrs": [
+        0.3585675,
+        3.7697147,
+        5.349015,
+        10.4262166
+      ],
+      "period_band": "300\u2013700",
+      "with_data": 4,
+      "good": 3,
+      "fraction": 0.75
+    },
+    {
+      "kic": 8504478,
+      "pass_number": 2,
+      "period_days": 362.8152916890351,
+      "epoch": 188.06829752099725,
+      "sde": 16.867640408656303,
+      "transit_snrs": [
+        14.4352019,
+        17.360788,
+        0.0,
+        23.5937923
+      ],
+      "period_band": "300\u2013700",
+      "with_data": 3,
+      "good": 3,
+      "fraction": 1.0
+    },
+    {
+      "kic": 8645784,
+      "pass_number": 5,
+      "period_days": 463.7878410536102,
+      "epoch": 228.83174964630894,
+      "sde": 12.713632662851978,
+      "transit_snrs": [
+        7.2130855,
+        2.9871572,
+        3.7796062
+      ],
+      "period_band": "300\u2013700",
+      "with_data": 3,
+      "good": 3,
+      "fraction": 1.0
+    },
+    {
+      "kic": 8811646,
+      "pass_number": 5,
+      "period_days": 566.2820648597351,
+      "epoch": 252.96944319248934,
+      "sde": 18.121824179318327,
+      "transit_snrs": [
+        5.7159457,
+        10.9476894,
+        4.8130599
+      ],
+      "period_band": "300\u2013700",
+      "with_data": 3,
+      "good": 3,
+      "fraction": 1.0
+    },
+    {
+      "kic": 8811646,
+      "pass_number": 6,
+      "period_days": 529.6735082489167,
+      "epoch": 172.36197636992708,
+      "sde": 14.419046777677748,
+      "transit_snrs": [
+        6.5804255,
+        7.0129453,
+        4.7831221
+      ],
+      "period_band": "300\u2013700",
+      "with_data": 3,
+      "good": 3,
+      "fraction": 1.0
+    },
+    {
+      "kic": 9222884,
+      "pass_number": 4,
+      "period_days": 571.7377703330905,
+      "epoch": 326.312760939706,
+      "sde": 14.244208291483062,
+      "transit_snrs": [
+        4.3835568,
+        3.2615265,
+        9.3791433
+      ],
+      "period_band": "300\u2013700",
+      "with_data": 3,
+      "good": 3,
+      "fraction": 1.0
+    },
+    {
+      "kic": 9446903,
+      "pass_number": 3,
+      "period_days": 372.22553377239046,
+      "epoch": 211.6153472728922,
+      "sde": 12.008059938793211,
+      "transit_snrs": [
+        0.2858551,
+        6.3278216,
+        7.8028606,
+        10.4779332
+      ],
+      "period_band": "300\u2013700",
+      "with_data": 4,
+      "good": 3,
+      "fraction": 0.75
+    },
+    {
+      "kic": 9656826,
+      "pass_number": 2,
+      "period_days": 344.2663482903667,
+      "epoch": 436.0791337344522,
+      "sde": 27.499610342455313,
+      "transit_snrs": [
+        11.2014781,
+        11.5144646,
+        8.6004524,
+        -0.9150231
+      ],
+      "period_band": "300\u2013700",
+      "with_data": 4,
+      "good": 3,
+      "fraction": 0.75
+    },
+    {
+      "kic": 10262647,
+      "pass_number": 4,
+      "period_days": 349.8598890223697,
+      "epoch": 250.9085284865091,
+      "sde": 14.0502201001031,
+      "transit_snrs": [
+        5.891661,
+        0.1361396,
+        5.5378685,
+        7.3971426
+      ],
+      "period_band": "300\u2013700",
+      "with_data": 4,
+      "good": 3,
+      "fraction": 0.75
+    },
+    {
+      "kic": 10293870,
+      "pass_number": 5,
+      "period_days": 356.2372721803618,
+      "epoch": 423.26937237133797,
+      "sde": 15.824412535707875,
+      "transit_snrs": [
+        7.55065,
+        10.0736224,
+        0.8487483,
+        5.1229009
+      ],
+      "period_band": "300\u2013700",
+      "with_data": 4,
+      "good": 3,
+      "fraction": 0.75
+    },
+    {
+      "kic": 10317904,
+      "pass_number": 4,
+      "period_days": 404.38898132001333,
+      "epoch": 253.8455081320296,
+      "sde": 14.082762010669018,
+      "transit_snrs": [
+        8.6681834,
+        0.4551413,
+        6.5163091,
+        5.5419994
+      ],
+      "period_band": "300\u2013700",
+      "with_data": 4,
+      "good": 3,
+      "fraction": 0.75
+    },
+    {
+      "kic": 10483784,
+      "pass_number": 6,
+      "period_days": 539.9439082196179,
+      "epoch": 240.92901098327837,
+      "sde": 14.718650772053854,
+      "transit_snrs": [
+        5.2887918,
+        3.3906224,
+        3.9575334
+      ],
+      "period_band": "300\u2013700",
+      "with_data": 3,
+      "good": 3,
+      "fraction": 1.0
+    },
+    {
+      "kic": 10584175,
+      "pass_number": 5,
+      "period_days": 385.1887256135486,
+      "epoch": 498.8934007249776,
+      "sde": 12.041838280591572,
+      "transit_snrs": [
+        5.8140937,
+        4.6160899,
+        6.2739497
+      ],
+      "period_band": "300\u2013700",
+      "with_data": 3,
+      "good": 3,
+      "fraction": 1.0
+    },
+    {
+      "kic": 10844478,
+      "pass_number": 1,
+      "period_days": 527.2386965521325,
+      "epoch": 281.6736114903087,
+      "sde": 17.332111824773666,
+      "transit_snrs": [
+        29.6763043,
+        21.3298932,
+        26.9902972
+      ],
+      "period_band": "300\u2013700",
+      "with_data": 3,
+      "good": 3,
+      "fraction": 1.0
+    },
+    {
+      "kic": 10922636,
+      "pass_number": 3,
+      "period_days": 370.5198236083106,
+      "epoch": 137.14032497648245,
+      "sde": 13.066261695413395,
+      "transit_snrs": [
+        0.7154106,
+        6.6510919,
+        8.0745341,
+        3.8879497
+      ],
+      "period_band": "300\u2013700",
+      "with_data": 4,
+      "good": 3,
+      "fraction": 0.75
+    },
+    {
+      "kic": 11086189,
+      "pass_number": 5,
+      "period_days": 446.26319918164546,
+      "epoch": 204.6638649876897,
+      "sde": 13.725679196508421,
+      "transit_snrs": [
+        1.3295315,
+        7.4361097,
+        10.5482382,
+        6.2530253
+      ],
+      "period_band": "300\u2013700",
+      "with_data": 4,
+      "good": 3,
+      "fraction": 0.75
+    }
+  ],
+  "seal_sha256": "088b3d04f02e0c3d59d97de4c4557456adca8b908a999abff7fc1851c3df7f83",
+  "captain_score_sha256": "09f50d5f7a36ab7af4a7556ffe232dbca9a9afc4242ab16b3548991a2b98b114",
+  "full_receipts": 256,
+  "first_pass_only": 64,
+  "nonrouting_replay_differences": [
+    {
+      "kic": 5266849,
+      "earlier": {
+        "period_days": 728.0451914266579,
+        "sde": 23.745038454220875
+      },
+      "iteration_one": {
+        "period_days": 689.3236150181095,
+        "sde": 25.198321780338397
+      },
+      "changes_routing": false,
+      "same_segment_count": true,
+      "same_cadence_count": true,
+      "earlier_sha256": "889cec23feec2055d0e0a5551609a8e01e76776bf6c0e93ccaaeb8cf8a433288",
+      "full_sha256": "c8d5adc4aec8f32d798a4a86b77418ab9ec6012bd605565d8eb66f7e0013bc19"
+    }
+  ],
+  "first_pass_passing_stars": 2,
+  "near_year_peaks": 14,
+  "scope": "Search stage only; no vetting-survival estimate."
+}

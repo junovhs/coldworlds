@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-11T03:28:13Z",
-  "valid_until": "2026-12-11T05:28:13Z",
+  "observed_at": "2026-12-11T03:39:32Z",
+  "valid_until": "2026-12-11T04:39:32Z",
   "state": "running",
   "active_agents": 0,
   "metrics": {
@@ -44,7 +44,7 @@
     {
       "title": "Measure how often noise fools the search",
       "state": "active",
-      "detail": "The first-pass test and the repeat searches are separate. A crash and one changed interval still need review. The final rate must include signals that survive vetting."
+      "detail": "The flipped-brightness search flagged 25 of 320 stars before vetting. A second method flagged 3 of 32 in its pilot. We are now checking what survives follow-up."
     },
     {
       "title": "Narrowing down the Kepler signals",
@@ -53,6 +53,12 @@
     }
   ],
   "results": [
+    {
+      "title": "Noise mimicked planets on long orbits",
+      "detail": "We flipped the recorded brightness of 320 Kepler stars to turn real dips into bumps. The search still flagged 25 stars, all with apparent cycles measured in hundreds of days. Those are search flags, not planets. Next we check which ones make it through vetting.",
+      "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-NULL/independent/index.md",
+      "at": "2026-12-11T03:39:32Z"
+    },
     {
       "title": "Three practice planets had the same kind of gap",
       "detail": "Of five long-interval practice signals we previously found, three had only one window with data in one set of alternating dips. Those give us examples for checking what sparse observations can tell us. None is a new planet, and no vetting decision changed.",
@@ -248,6 +254,11 @@
   ],
   "plots": [
     {
+      "title": "Noise mimicked planets on long orbits",
+      "src": "plots/p1-cal-null-independent-check.png",
+      "caption": "All 26 search flags had apparent periods of 309–572 days. Fourteen had periods within 10% of Kepler’s year. No vetting-survival rate yet."
+    },
+    {
       "title": "Practice signals can have sparse coverage too",
       "src": "plots/pipe02-injection-coverage.png",
       "caption": "Each point is an already recovered planted signal. Diamonds mark the three with only one observed window in one set of alternating dips."
@@ -401,8 +412,8 @@
   },
   "phase1_step": "P1-CAL",
   "now": {
-    "title": "Measured: how often pure noise fools the search",
-    "detail": "We searched 320 star light curves turned upside down, where any 'planet' must be fake. 25 of them (about 8%) produced a convincing-looking signal, and every one had an orbit of 300 to 600 days. None appeared at shorter periods. Next we measure how many of these fakes our vetting checks catch, and repeat the test on 500 fresh stars with shuffled years.",
+    "title": "Noise mimicked planets on long orbits",
+    "detail": "We flipped the recorded brightness of 320 Kepler stars to turn real dips into bumps. The search still flagged 25 stars, all with apparent cycles measured in hundreds of days. Those are search flags, not planets. Next we check which ones make it through vetting.",
     "started": "2026-12-11"
   },
   "bench": {
@@ -428,15 +439,21 @@
     "deep_signals_found_with_eight_quarters": 24,
     "deep_signals_checked_with_eight_quarters": 24,
     "reflected_full_expected": 256,
-    "reflected_full_receipts_verified": 255,
-    "reflected_full_score_status": "blocked",
+    "reflected_full_receipts_verified": 256,
+    "reflected_full_score_status": "verified_search_stage",
     "scramble_synthetic_checks_verified": 2,
     "scramble_pilot_metadata_targets": 32,
     "reflection_first_pass_receipts_checked": 320,
     "reflection_first_peaks_exact_replays": 254,
     "reflection_first_peak_discrepancies": 1,
     "reflected_pilot_timings_verified": 32,
-    "reflected_pilot_median_worker_seconds": 401.05
+    "reflected_pilot_median_worker_seconds": 401.05,
+    "reflected_full_search_stars": 320,
+    "reflected_full_search_flagged_stars": 25,
+    "reflected_full_search_flagged_peaks": 26,
+    "reflected_full_vetting_survivors": null,
+    "scramble_pilot_completed": 32,
+    "scramble_pilot_search_flagged_stars": 3
   },
   "vetting_work": {
     "stars_initially_screened": 32,
