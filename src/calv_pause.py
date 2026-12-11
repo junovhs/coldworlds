@@ -9,6 +9,9 @@ below are fixed here so nothing is chosen after seeing results.
                allowed; any beyond that count as timeouts, i.e. failures). Remaining time is projected from
                receipts per hour since the smoke stage passed; it must be <= 24 h.
 2 Faint planets   DEC-14 recovers >= 70% of injections with target SNR >= 10 and >= 3 transits with data.
+               Amended by DEC-18 (before the pause): with --mes <file> (src.calv_mes) the pass is judged on
+               criterion 2-MES, >= 70% at MES >= 10 with >= 3 transits, and every such injection must have an
+               MES; the as-written target-SNR result is still reported under "as_written".
 3 Vetting has something to work with   edge proximity (any data-bearing event within 1.5 d of a gap or
                edge) or same-channel coincidence flags >= 50% of null false alarms (DEC-14-passing null
                peaks) while flagging <= 10% of recovered injections. Under 15 null false alarms: extend
@@ -18,7 +21,7 @@ below are fixed here so nothing is chosen after seeing results.
                this is not a frozen vetting threshold.
 Verdict: CONTINUE only if 1, 2 and 3 all pass; EXTEND if 3 has too few null false alarms (and 1, 2 pass);
 otherwise STOP with the failing criteria named. Criterion 2 failing means "stop and diagnose" per the plan.
-Usage: python -m src.calv_pause <run_dir> <queue.txt> <koi_csv> [--neighbours] [out.json]
+Usage: python -m src.calv_pause <run_dir> <queue.txt> <koi_csv> [--neighbours] [--mes mes.json] [out.json]
 """
 import datetime as dt
 import json
@@ -88,10 +91,17 @@ def _t_paused(run):
     return dt.datetime.now(dt.timezone.utc)
 
 
-def criterion2(run):
-    c = diagnose(run)["criterion2"]
+def criterion2(run, mes=None):
+    d = diagnose(run, mes)
+    c = d["criterion2"]
     frac = c["recovered"] / c["n"] if c["n"] else 0.0
-    return {"pass": c["n"] > 0 and frac >= MIN_RECOVERY, "fraction": frac, **c}
+    out = {"pass": c["n"] > 0 and frac >= MIN_RECOVERY, "fraction": frac, **c}
+    if mes is None:
+        return out
+    m = d["criterion2_mes"]
+    mfrac = m["recovered"] / m["n"] if m["n"] else 0.0
+    return {"pass": m["n"] > 0 and m["rows_without_mes"] == 0 and mfrac >= MIN_RECOVERY, "judged_on": "MES (DEC-18)",
+            "fraction": mfrac, **m, "as_written": out, "by_mes": d["by_mes"]}
 
 
 def same_channel_flag(coinc):
@@ -143,8 +153,8 @@ def neighbour_flags(run, rows):
     return flags
 
 
-def verdict(run, queue, koi_csv, neighbours=False):
-    c1, c2 = criterion1(run, queue), criterion2(run)
+def verdict(run, queue, koi_csv, neighbours=False, mes=None):
+    c1, c2 = criterion1(run, queue), criterion2(run, mes)
     rows = [r for r in collect(run, koi_csv) if r["label"] in ("null", "inj_recovered")]
     c3 = criterion3(rows, neighbour_flags(run, rows) if neighbours else None)
     if c1["pass"] and c2["pass"] and c3["pass"]:
@@ -158,9 +168,14 @@ def verdict(run, queue, koi_csv, neighbours=False):
 
 
 def main(argv):
+    mes = None
+    if "--mes" in argv:
+        i = argv.index("--mes")
+        mes = json.loads(Path(argv[i + 1]).read_text())
+        argv = argv[:i] + argv[i + 2:]
     flags = [a for a in argv if a.startswith("--")]
     args = [a for a in argv if not a.startswith("--")]
-    out = verdict(*args[:3], neighbours="--neighbours" in flags)
+    out = verdict(*args[:3], neighbours="--neighbours" in flags, mes=mes)
     text = json.dumps(out, indent=1, default=float)
     if len(args) > 3:
         Path(args[3]).write_text(text + "\n")

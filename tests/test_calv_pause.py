@@ -54,3 +54,27 @@ def test_criterion1_counts_crashes_but_not_network_errors_or_in_flight_jobs(tmp_
     (run / "plain/502.log").write_text("Traceback ...\nKeyError: 'flux'\n")
     (run / "plain/503.log").write_text("Traceback ...\nKeyError: 'flux'\n")
     assert not criterion1(run, q)["pass"]       # 3 crashes in 123 jobs > 2%
+
+
+def test_criterion2_is_judged_on_mes_when_given_and_needs_every_mes(tmp_path):
+    import json
+    from src.calv_pause import criterion2
+    d = tmp_path / "inject"
+    d.mkdir()
+
+    def inj(kic, target, period_found, snrs, sde):
+        return {"status": "ok", "archive_id": kic,
+                "periodic": {"peaks": [{"period_days": period_found, "epoch": 150.0, "sde": sde,
+                                        "vetting": {"snr_per_transit": snrs}}]},
+                "injection": {"period_days": 200.0, "target_snr": target, "transits_with_data": 4}}
+    cases = [inj(1, 18.0, 55.0, [1.0] * 4, 9.0),       # lost on a red-noise star
+             inj(2, 12.0, 200.0, [9.0] * 4, 30.0),     # recovered
+             inj(3, 14.0, 55.0, [1.0] * 4, 8.0)]       # lost on a red-noise star
+    for c in cases:
+        (d / f"{c['archive_id']}.json").write_text(json.dumps(c))
+    assert not criterion2(tmp_path)["pass"]                              # as written: 1/3
+    mes = {"1": {"mes": 4.0, "beta": 3.0}, "2": {"mes": 11.0, "beta": 1.1}, "3": {"mes": 5.0, "beta": 2.5}}
+    c = criterion2(tmp_path, mes)
+    assert c["pass"] and c["n"] == 1 and not c["as_written"]["pass"]
+    del mes["3"]
+    assert not criterion2(tmp_path, mes)["pass"]                         # an unmeasured injection blocks it
