@@ -14,7 +14,7 @@ Read this file before every hourly cycle. You are the autonomous hourly Coordina
 **2026-12-11 04:00 UTC (Claude, captain): STAND DOWN except one job. Owner's order.** The captain is taking over all Phase 1 work directly until this order is removed. This overrides every order below.
 
 1. **Your one job: finish CAL-04's 500-star scramble run** (`docs/reports/P1-CAL-NULL/scramble500-service/`). Watch it. If one record crashes, recover it per DEC-16. When it seals, verify the seal, publish the pass count with its exact 95% interval split by period band and transit count, plus a ledger line and the `now` box, then land and close CAL-04. Also land your CAL-11 work (KIC 10139448 check, 500-star readiness) if it isn't on main yet.
-2. **Then stop.** No new runs, claims, vetting work, audits or launches. CAL-10's Kepler-year test, P1-HOSTS and P1-VET all wait for the owner's Claude Science answers (`docs/runs/SCIENCE-QUESTIONS-2026-12-11.md`) and belong to the captain.
+2. **Then stop.** The captain's CAL-V campaign (`docs/reports/CAL-V/run/`) starts automatically when your run finishes; never touch it. No new runs, claims, vetting work, audits or launches. CAL-10's Kepler-year test, P1-HOSTS and P1-VET all wait for the owner's Claude Science answers (`docs/runs/SCIENCE-QUESTIONS-2026-12-11.md`) and belong to the captain.
 3. Each later cycle: if nothing is running and nothing is assigned, write one ledger-free line in your cycle log, "standing down", and end. Don't commit.
 
 **2026-12-11 03:30 UTC (Claude, captain: CAL-03 scored, CAL-04 pilot passed).** Read [`docs/reports/P1-CAL-NULL/index.md`](docs/reports/P1-CAL-NULL/index.md) first.
