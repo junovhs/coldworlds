@@ -1,0 +1,146 @@
+"""CAL-V calibration campaign: one job = (kind, KIC). Every job writes exactly one receipt, success or skip.
+
+Kinds
+  reflect   full release search on the median-reflected flattened light curve (null; src.sde_calibration)
+  scramble  full release search on the Kepler-year-block derangement (null; src.sde_calibration)
+  inject    full release search (src.control_bench.search_host, frozen) with one planted planet whose
+            depth is set from the star's own noise to hit a drawn target SNR (log-uniform 5-30), so the
+            completeness curve can be fitted against SNR near the detection threshold (Science, 2026-12-11)
+  plain     full release search on the real light curve (known planets R1, known false positives R5)
+
+A star that the frozen pipeline refuses (for example fewer than 8 usable products) gets a "skipped" receipt
+with the reason, so completion is checkable without treating a refusal as a crash.
+"""
+import argparse
+import hashlib
+import json
+import time
+import traceback
+from pathlib import Path
+
+import numpy as np
+
+INJECT_SEED = "coldworlds-calv-inject-v1"
+INJECT_PERIOD_DAYS = (30.0, 730.0)   # log-uniform; 3 transits are impossible above ~735 d in Kepler
+INJECT_SNR = (5.0, 30.0)             # log-uniform target SNR over all in-transit binned cadences
+INJECT_IMPACT = (0.0, 0.9)
+MAX_RP_RS = 0.3
+
+
+def _rng(kic):
+    h = hashlib.sha256(f"{INJECT_SEED}:{kic}".encode()).digest()
+    return np.random.default_rng(int.from_bytes(h[:8], "big"))
+
+
+def _geometry(period, k, impact):
+    from src.injection import AU_IN_R_SUN
+    a = (period / 365.25) ** (2 / 3) * AU_IN_R_SUN
+    inc = float(np.degrees(np.arccos(impact / a)))
+    dur = period / np.pi * np.arcsin(np.sqrt((1 + k) ** 2 - impact ** 2) / (a * np.sin(np.radians(inc))))
+    return a, inc, float(dur)
+
+
+def plan_injection(kic, t_binned, flat_binned):
+    """Draw period/epoch/impact/target SNR, then solve the depth from this star's own scatter."""
+    rng = _rng(kic)
+    period = float(np.exp(rng.uniform(*np.log(INJECT_PERIOD_DAYS))))
+    impact = float(rng.uniform(*INJECT_IMPACT))
+    target = float(np.exp(rng.uniform(*np.log(INJECT_SNR))))
+    t0 = float(t_binned.min() + rng.uniform(0, period))
+    good = np.isfinite(flat_binned)
+    sigma = float(1.4826 * np.median(np.abs(flat_binned[good] - np.median(flat_binned[good]))))
+    k = 0.02
+    for _ in range(4):
+        a, inc, dur = _geometry(period, k, impact)
+        phase = ((t_binned - t0 + 0.5 * period) % period) - 0.5 * period
+        n_in = int(np.count_nonzero(np.abs(phase) <= dur / 2))
+        if n_in == 0:
+            break
+        depth = target * sigma / np.sqrt(n_in)
+        k = float(min(np.sqrt(depth), MAX_RP_RS))
+    a, inc, dur = _geometry(period, k, impact)
+    epochs = t0 + period * np.arange(np.ceil((t_binned.min() - t0) / period),
+                                     np.floor((t_binned.max() - t0) / period) + 1)
+    with_data = int(sum(np.any(np.abs(t_binned - e) <= dur / 2) for e in epochs))
+    return {"period_days": period, "epoch": t0, "rp_over_rs": k, "a_over_rs": a, "impact": impact,
+            "inc_deg": inc, "duration_hours": dur * 24, "depth_approx": k ** 2,
+            "target_snr": target, "noise_per_bin": sigma, "in_transit_bins": n_in,
+            "transits_with_data": with_data, "capped": k >= MAX_RP_RS, "seed": INJECT_SEED}
+
+
+def _cached_lcs(kic):
+    from src.blind_search import read_manifest_target
+    return list(read_manifest_target("Kepler", kic, {}))
+
+
+def run_inject(kic):
+    import src.blind_search as bs
+    from wotan import flatten
+    from src.control_bench import TLS_BIN_DAYS, _bin, search_host
+    lcs = _cached_lcs(kic)
+    ts, fs = [], []
+    for _, lc in lcs:
+        t, f = np.asarray(lc.time.value, float), np.asarray(lc.flux.value, float)
+        good = np.isfinite(t) & np.isfinite(f) & (f > 0)
+        if np.count_nonzero(good) < 30:
+            continue
+        t, f = t[good], f[good] / np.median(f[good])
+        tb, fb = _bin(t, f, TLS_BIN_DAYS)
+        flat = flatten(tb, fb, method="biweight", window_length=3.0, break_tolerance=0.5)
+        ts.append(tb)
+        fs.append(flat)
+    if not ts:
+        raise ValueError("No usable products")
+    tb, fb = np.concatenate(ts), np.concatenate(fs)
+    truth = plan_injection(kic, tb, fb)
+    original = bs.read_manifest_target
+    bs.read_manifest_target = lambda *a, **k: iter(lcs)   # same products, downloaded once
+    try:
+        receipt = search_host("Kepler", kic, {}, inject=truth)
+    finally:
+        bs.read_manifest_target = original
+    return {"injection": truth, **receipt}
+
+
+def run_plain(kic):
+    from src.control_bench import search_host
+    return search_host("Kepler", kic, {})
+
+
+def run_job(kind, kic):
+    if kind in ("reflect", "scramble"):
+        from src.sde_calibration import measure
+        return measure(kic, full=True, transform="reflect" if kind == "reflect" else "scramble_years")
+    if kind == "inject":
+        return run_inject(kic)
+    if kind == "plain":
+        return run_plain(kic)
+    raise ValueError(kind)
+
+
+SKIP_MARKERS = ("require at least 8", "No usable products", "Year scrambling requires")
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("kind")
+    p.add_argument("kic", type=int)
+    p.add_argument("--out", type=Path, required=True)
+    a = p.parse_args()
+    started = time.monotonic()
+    try:
+        result = {"status": "ok", "kind": a.kind, **run_job(a.kind, a.kic)}
+    except Exception as exc:   # a refusal by the frozen pipeline is a skip; anything else re-raises
+        if not any(m in str(exc) for m in SKIP_MARKERS):
+            traceback.print_exc()
+            raise
+        result = {"status": "skipped", "kind": a.kind, "archive_id": a.kic, "reason": str(exc)}
+    result["wall_s"] = round(time.monotonic() - started, 1)
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = a.out.with_suffix(".tmp")
+    tmp.write_text(json.dumps(result, allow_nan=False, indent=1, default=float) + "\n")
+    tmp.replace(a.out)
+
+
+if __name__ == "__main__":
+    main()

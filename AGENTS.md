@@ -104,12 +104,6 @@ The original "10,000 Kepler stars + 5 TESS sectors" plan is retired ([why](docs/
 4. **P1-HOSTS: long-period and single-transit search of Kepler planet hosts** (confirmed and candidate KOI hosts, minus any already covered by Hansen & Dittmann 2026 if their list can be obtained). Expected yield: 2–4 new.
 5. **P1-TDUO: TESS northern "two-visit" test.** About 140,000 SPOC-FFI dwarfs (Tmag ≤ 13.5) observed in Cycle 2 and again in Cycle 4 or 6. Single-event search, then pair matching. Its first readiness item is measuring **download volume and rate** from the archive. Stop rule, fixed now: if fewer than 20% of detected two-visit candidates are new (not TOI/CTOI/Planet Hunters TESS), stop and report to the owner.
 
-**Go/No-Go for Phase 2.** All of these must hold:
-- **≥90% blind recovery** on `controls/benchmark_v1.json` with the final Phase 1 settings (currently 18/20).
-- **Calibrated completeness and false-alarm curves** from P1-CAL, published with receipts.
-- **≥3 new vetted candidates** from P1-HOSTS and P1-TDUO together, each with timestamped next-transit windows in `predictions/active.json`, **and** P1-TDUO passes its 20%-new stop rule.
-- **A Phase 2 run plan** (tier D) with measured cost per star, approved by the owner.
-
-The original "≥10 vetted new candidates" target moves to the first Phase 2 milestone.
+**Go/No-Go for Phase 2 (rewritten 2026-12-11, [DEC-17](docs/decisions/DEC-17.md)).** "Ready to grind" means checklist **R1–R10** in [`docs/runs/SCIENCE-ANSWERS-2026-12-11.md`](docs/runs/SCIENCE-ANSWERS-2026-12-11.md) passes: known-planet recovery, near-threshold injection completeness, after-vetting null false alarms (≤ 3 survivors in ≥ 3,000 null curves), a purity forecast, vetting tested on injections and known false positives, reproducibility, measured throughput, novelty matching, ephemeris checks and automated stop rules. Most of these are measured by the CAL-V campaign ([plan](docs/runs/CAL-V.md)). The owner's go is still required to start the grind (tier D). "≥ 3 new candidates" and the TESS two-visit test are **no longer gate items**; they are Phase 2 outputs. The grind runs on the 65,267-star Kepler FGK set in 10,000-star chunks under stop rules S1–S7; its first chunk is TTV and multi-planet hosts.
 
 If bench recovery falls below **70%**, false alarms can't be controlled, or P1-TDUO fails its stop rule, **STOP** and report the blocker to the owner.
