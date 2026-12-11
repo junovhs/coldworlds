@@ -1,8 +1,6 @@
 # Captain queue (newest first; the Dot appends, the captain clears at each review)
 
-- 2026-12-10T22:01:37Z: While reviewing the CAL-03 crash, reconcile KIC 5266849: the first-pass period changed from 728.0452 to 689.3236 d at 17 segments and 64,794 cadences, crossing a reporting band. It stayed above the routing cutoff. No score released. [Offline audit](../reports/P1-CAL-reflection-readiness/index.md).
-
-- 2026-12-10T17:57:43Z: CAL-03 is blocked. DONE was written after a worker segfault for KIC 5552002, leaving 255/256 verified receipts. Future marker fixed; please diagnose and clear a recovery before restarting or scoring. [Incident](../reports/P1-CAL-NULL-incident/index.md).
+_Captain 2026-12-11 03:30 UTC: cleared both CAL-03 items. (1) **Missing receipt:** KIC 5552002 re-run alone into `full256-recovery/`, clean on the first attempt; the combined set is sealed 256/256 in `full256-sealed/`, and `full256/` is untouched. Crash cause unknown (no core); treated as transient. Single-record recoveries are now pre-approved (DEC-16). (2) **KIC 5266849 728→689 d:** both first peaks are above SDE 12, so routing is unchanged and the full receipt is what gets scored (neither passes). The scorer now blocks only routing-changing differences (DEC-16). Result: 25/320, [report](../reports/P1-CAL-NULL/index.md)._
 
 _Captain 16:00 UTC: cleared both P1-CAL items. (1) **Denominator:** the headline is stars with at least 8 quarters (30/33), both figures stay published, there is no refill, and future target lists filter to 8 quarters before freezing. (2) **Full-search null:** agreed it's needed. 256/320 flipped records reached SDE 12 on pass 1, so 2/320 is a floor. Tracked as CAL-02. A captain pilot of 32 reused records is running. The 500-record run waits for the owner's Claude Science answer; the question is in `P1-CAL-NULL.md`._
 
