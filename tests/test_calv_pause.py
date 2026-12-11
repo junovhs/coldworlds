@@ -78,3 +78,24 @@ def test_criterion2_is_judged_on_mes_when_given_and_needs_every_mes(tmp_path):
     assert c["pass"] and c["n"] == 1 and not c["as_written"]["pass"]
     del mes["3"]
     assert not criterion2(tmp_path, mes)["pass"]                         # an unmeasured injection blocks it
+
+
+def test_pooled_neighbour_check_matches_sequential(tmp_path, monkeypatch):
+    import src.calv_pause as cp
+    import src.vetting_neighbours as vn
+    for kind, kic in (("reflect", 11), ("inject", 22), ("scramble", 33)):
+        (tmp_path / kind).mkdir()
+        (tmp_path / kind / f"{kic}.json").write_text(json.dumps({
+            "status": "ok", "kind": kind, "archive_id": kic,
+            "periodic": {"peaks": [{"iteration": 0, "period_days": 400.0 + kic}]}}))
+    monkeypatch.setattr(vn, "build_index", lambda receipts: {})
+    # deterministic stub: star 22 gets a two-neighbour hit, the others don't
+    monkeypatch.setattr(vn, "coincidence", lambda kic, r, peak, index: {"events": [
+        {"checked": 2, "hits": 2 if kic == 22 else 0}]})
+    rows = [{"label": "null", "kind": k, "kic": c, "pass_number": 1, "period_days": 400.0 + c}
+            for k, c in (("reflect", 11), ("inject", 22), ("scramble", 33))]
+    seq_detail, pool_detail = [], []
+    seq = cp.neighbour_flags(tmp_path, rows, workers=1, detail=seq_detail)
+    pool = cp.neighbour_flags(tmp_path, rows, workers=2, detail=pool_detail)
+    assert [seq[id(r)] for r in rows] == [pool[id(r)] for r in rows] == [False, True, False]
+    assert seq_detail == pool_detail

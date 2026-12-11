@@ -21,7 +21,7 @@ below are fixed here so nothing is chosen after seeing results.
                this is not a frozen vetting threshold.
 Verdict: CONTINUE only if 1, 2 and 3 all pass; EXTEND if 3 has too few null false alarms (and 1, 2 pass);
 otherwise STOP with the failing criteria named. Criterion 2 failing means "stop and diagnose" per the plan.
-Usage: python -m src.calv_pause <run_dir> <queue.txt> <koi_csv> [--neighbours] [--mes mes.json] [out.json]
+Usage: python -m src.calv_pause <run_dir> <queue.txt> <koi_csv> [--neighbours] [--workers N] [--mes mes.json] [out.json]
 """
 import datetime as dt
 import json
@@ -136,27 +136,59 @@ def criterion3(rows, coinc_flags=None):
     return {**out, "pass": good, "branch": "PASS" if good else "STOP-BAND-RULE" if clear_fail else "UNCLEAR"}
 
 
-def neighbour_flags(run, rows):
-    from src.vetting_neighbours import build_index, coincidence
+_NBR = {}
+
+
+def _nbr_init(receipts, index):
+    _NBR["receipts"], _NBR["index"] = receipts, index
+
+
+def _nbr_check(task):
+    """One peak's same-channel coincidence (module level so a process pool can run it)."""
+    import src.vetting_neighbours as vn
+    kind, kic, pass_number, period = task
+    r = _NBR["receipts"][(kind, kic)]
+    peak = next(pk for pk in r["periodic"]["peaks"]
+                if pk["iteration"] + 1 == pass_number and pk["period_days"] == period)
+    return vn.coincidence(kic, r, peak, _NBR["index"])
+
+
+def neighbour_flags(run, rows, workers=16, detail=None):
+    """Same-channel flag per row. Neighbour choice is seeded per star and pass, so the pooled
+    and sequential paths give identical answers; the pool only spreads the quarter fetches."""
+    from src.vetting_neighbours import build_index
     receipts = {}
     for p in Path(run).glob("*/*.json"):
         r = json.loads(p.read_text())
         if r.get("status") == "ok":
             receipts[(r["kind"], int(r["archive_id"]))] = r
     index = build_index(receipts.values())
+    tasks = [(row["kind"], row["kic"], row["pass_number"], row["period_days"]) for row in rows]
+    if workers <= 1:
+        _nbr_init(receipts, index)
+        results = [_nbr_check(t) for t in tasks]
+    else:
+        import multiprocessing as mp
+        from concurrent.futures import ProcessPoolExecutor
+        with ProcessPoolExecutor(workers, mp_context=mp.get_context("fork"),
+                                 initializer=_nbr_init, initargs=(receipts, index)) as ex:
+            results = list(ex.map(_nbr_check, tasks))
     flags = {}
-    for row in rows:
-        r = receipts[(row["kind"], row["kic"])]
-        peak = next(pk for pk in r["periodic"]["peaks"]
-                    if pk["iteration"] + 1 == row["pass_number"] and pk["period_days"] == row["period_days"])
-        flags[id(row)] = same_channel_flag(coincidence(row["kic"], r, peak, index))
+    for row, task, coinc in zip(rows, tasks, results):
+        flags[id(row)] = same_channel_flag(coinc)
+        if detail is not None:
+            detail.append({"label": row["label"], "kind": task[0], "kic": task[1], "pass_number": task[2],
+                           "period_days": task[3], "flag": flags[id(row)], **coinc})
     return flags
 
 
-def verdict(run, queue, koi_csv, neighbours=False, mes=None):
+def verdict(run, queue, koi_csv, neighbours=False, mes=None, workers=16):
     c1, c2 = criterion1(run, queue), criterion2(run, mes)
     rows = [r for r in collect(run, koi_csv) if r["label"] in ("null", "inj_recovered")]
-    c3 = criterion3(rows, neighbour_flags(run, rows) if neighbours else None)
+    detail = []
+    c3 = criterion3(rows, neighbour_flags(run, rows, workers, detail) if neighbours else None)
+    if neighbours:
+        c3["same_channel_detail"] = detail
     if c1["pass"] and c2["pass"] and c3["pass"]:
         v = "CONTINUE"
     elif c1["pass"] and c2["pass"] and c3["branch"] == "EXTEND":
@@ -173,9 +205,14 @@ def main(argv):
         i = argv.index("--mes")
         mes = json.loads(Path(argv[i + 1]).read_text())
         argv = argv[:i] + argv[i + 2:]
+    workers = 16
+    if "--workers" in argv:
+        i = argv.index("--workers")
+        workers = int(argv[i + 1])
+        argv = argv[:i] + argv[i + 2:]
     flags = [a for a in argv if a.startswith("--")]
     args = [a for a in argv if not a.startswith("--")]
-    out = verdict(*args[:3], neighbours="--neighbours" in flags, mes=mes)
+    out = verdict(*args[:3], neighbours="--neighbours" in flags, mes=mes, workers=workers)
     text = json.dumps(out, indent=1, default=float)
     if len(args) > 3:
         Path(args[3]).write_text(text + "\n")
