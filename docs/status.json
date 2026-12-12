@@ -1,8 +1,8 @@
 {
  "version": 1,
  "project": "ColdWorlds",
- "observed_at": "2026-12-12T01:05:00Z",
- "valid_until": "2026-12-12T07:05:00Z",
+ "observed_at": "2026-12-12T03:00:00Z",
+ "valid_until": "2026-12-12T09:00:00Z",
  "state": "running",
  "active_agents": 0,
  "metrics": {
@@ -434,8 +434,8 @@
  },
  "phase1_step": "P1-CAL",
  "now": {
-  "title": "Test campaign restarted after a computer reboot; about 76% done",
-  "detail": "The machine rebooted and the campaign restarted within minutes. We tested a check that watches whether a star's light shifts position during a dip, but it mostly reacts to how deep the dip is, so we are building a sharper image-based version. We also set aside 400 known impostor stars, chosen before seeing any results, so the impostor test will have enough cases to be convincing.",
+  "title": "Test campaign about 86% done; a sharper impostor check works",
+  "detail": "The big test campaign is 86% done and should finish around 06:00 UTC. A new check that pinpoints where on the sky a dip really comes from caught both known cases where a background star was faking a planet, while flagging only 4 of 92 real planets. A forecast also shows our filters must remove about 99% of false alarms before a full search pays off, up from 61% today, so that is the main work after the campaign.",
   "started": "2026-12-11"
  },
  "summary": [
@@ -471,11 +471,11 @@
   },
   "R4": {
    "state": "work",
-   "note": "Worked out once R2 and R3 are measured."
+   "note": "Forecast tool built. With today's filters, false alarms would outnumber real finds about 100 to 1 on random stars and about 20 to 1 on stars already known to host planets; filters must remove about 99% of false alarms to pass."
   },
   "R5": {
    "state": "work",
-   "note": "Two checks built so far. The new eclipsing-star check catches 4 of 7 known impostors on the tuning stars and rejects no confirmed planet; the target is 90% on stars kept aside."
+   "note": "Four checks built. The newest locates the source of a dip and catches both known background-star impostors on the tuning stars while flagging 4 of 92 real planets; the target is 90% of impostors rejected on stars kept aside."
   },
   "R6": {
    "state": "scoring",
