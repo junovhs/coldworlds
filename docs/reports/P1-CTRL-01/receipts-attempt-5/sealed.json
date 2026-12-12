@@ -1,0 +1,53 @@
+{
+ "search_manifest_sha256": "163778c44d2035ad44154ecad8b773202f315c5e2f9dc8e707cdf9843521fdaa",
+ "tess_keys_sha256": "8bcd986d00a2e532680cd0cace6832e55167315afae8235ae1ed0587f123a6f0",
+ "sealed_at": "2026-12-12T11:54:15Z",
+ "receipts": {
+  "kepler-10027323.json": "0abeceb9042318551b1ddeece5f4836a07ac632c64e5a503fd5b640b90417e30",
+  "kepler-10028792.json": "74eacee2433de290921798cb67b8c4ec66453e7ef01035710a249778931cee74",
+  "kepler-11442793.json": "0abe39b3f06219c8741e0d8762db75c271ff31fd6bf09cd49dd5418fdeabbbfc",
+  "kepler-3832474.json": "99dd9b432621324945bbea75dd7e7dae1e6987b71ee43d02abd7b09f498ff58c",
+  "kepler-5881813.json": "d40b3d1b79f2a3d78a9b4959e4e5e79eade220fa010f8a2eccfb91ffabfe8e22",
+  "kepler-6541920.json": "07ab6ac5b9f7fcf0c01f31314f3ed183f68421b3e6609b7d5c8f00afda6b262b",
+  "kepler-7303287.json": "83b5acbc5d77eb480df2c326f8e19e3144385dbc4319334467391eecfba532cc",
+  "kepler-8459663.json": "9fe4f5a710ed71c502795dfeb2073ec94af5a09896874a73bbede5be2395b1f1",
+  "tess-157698565.json": "bb4d1da97d23bdaaf71527138e4c58e5a2987575572e1655fb3d6a2d326b2d38",
+  "tess-232608943.json": "149f90ae5f035c769535406b136e791d79b9f33103fbcd4333a39dc72b9f5867",
+  "tess-260128333.json": "864ff6780bae152e5ffe28a283c95b449654a5900d53c7ee3d73abd0f2d5eeb7",
+  "tess-306263608.json": "1333021f2690e325fe633aa1d9a65c8dfe5ec9c0e4f109258a01612d57f4478c",
+  "tess-309792357.json": "e10f3779a7ad2a2667ce00fe6f5e83c3b82d1e24ac72e61dbcc5b6dce1b10439",
+  "tess-350618622.json": "9958ab4235933f9292c30d193295538cfa733264ff5b7001d6f068cb0478b065",
+  "tess-453147896.json": "7c3ad9e98fac436d8514004b1473ceb9639c246ddf33fbb490c8d1f240649d3b",
+  "tess-75878355.json": "87cb9b79b8da93cc4b377e9afb706391cbe3f18a690c93bca3dd6215d2b6a6ef"
+ },
+ "failures": {},
+ "known_mask_sha256": "69b0cba84138b6227e7cab91d6b42f4a2905acd91fff914b7112a2c08a247cfd",
+ "keep_map": {
+  "3832474": [
+   "K00806.01 (CONFIRMED)"
+  ],
+  "5881813": [
+   "K02744.01 (CONFIRMED)"
+  ],
+  "6541920": [
+   "K00157.05 (CONFIRMED)"
+  ],
+  "7303287": [
+   "K01353.01 (CONFIRMED)"
+  ],
+  "8459663": [
+   "K04356.01 (CONFIRMED)"
+  ],
+  "10027323": [
+   "K01596.02 (CONFIRMED)"
+  ],
+  "10028792": [
+   "K01574.01 (CONFIRMED)",
+   "K01574.02 (CONFIRMED)"
+  ],
+  "11442793": [
+   "K00351.01 (CONFIRMED)",
+   "K00351.07 (CONFIRMED)"
+  ]
+ }
+}

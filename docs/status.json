@@ -434,9 +434,9 @@
  },
  "phase1_step": "P1-CAL",
  "now": {
-  "title": "Stricter list rules built; ignoring known planets is next",
-  "detail": "Two agreed fixes are now built into the pipeline: a signal goes on the main list only if at least four separate transits each carry their share, and genuine stellar brightenings are no longer counted as fake signals. Together they cut fake signals to about 1 in 500 empty stars; the goal is about 1 in 3,000. The cost is that planets on orbits longer than about 490 days, which Kepler saw at most three times, can only reach the lower-confidence list. Code that ignores known planets' signals during the search is built and tested, and goes in once the two checks now running finish, in about three hours.",
-  "started": "2026-12-11"
+  "title": "Two more checks done; the known-planet filter failed its test",
+  "detail": "Rerunning 500 test searches from scratch gave identical answers, so the search is reproducible, and a batch of 400 stars with known impostor signals finished, giving enough impostors for a fair test of the filters. The code that hides already-known planets during the search re-found one fewer benchmark planet than without it (17 of 20 instead of 18), because hiding a star's short-period planets also cut pieces out of a longer planet's transits, so it is not being used. A 1.6-hour run on 246 known planetary systems is now measuring how many planets that filter rescues and how many it costs.",
+  "started": "2026-12-12"
  },
  "summary": [
   {
@@ -459,7 +459,7 @@
  "readiness": {
   "R1": {
    "state": "work",
-   "note": "236 of 290 known planets re-found (81%; the goal is 85%). 25 of the misses look hidden by timing wobbles or by other planets' signals, which the search will now ignore; being checked."
+   "note": "236 of 290 known planets re-found (81%; the goal is 85%). A filter that hides other known planets on the same star was tried: on the benchmark it lost one planet, so it is not in use; a run on 246 systems now measures what it gains and loses."
   },
   "R2": {
    "state": "scoring",
@@ -503,7 +503,7 @@
  },
  "bench": {
   "score": "reports/P1-CTRL-01/score-attempt-4.json",
-  "attempts": 4,
+  "attempts": 5,
   "scored": "2026-12-10"
  },
  "gate": {

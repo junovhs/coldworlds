@@ -1,5 +1,11 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-12T12:35:00Z — Reproducibility met; enough impostors for the filter test; known-planet mask fails its bench test (captain)
+- R6 met: 500/500 CAL-V jobs reproduced in a clean pinned environment at 8 workers (max ΔSDE 5.2e-6, Δperiod 0; [receipt](docs/reports/R6/result.json), [report](docs/reports/GATE-02/index.md)). Same archive and machine, so this shows software determinism, not hardware independence.
+- CAL-FP sealed 400/400, 0 failures: 114 known false-positive KOIs reach the frozen rule at their own period ([receipt](docs/reports/CAL-V/fp-batch-detections.json)), enough for R5's held-out sample of 100. Not yet run through vetting; that happens once, at VET-06's held-out look.
+- PIPE-04 mask landed, off by default. Bench attempt 5 with it (leave-one-out keep map built from the answer key's periods, disclosed): **17/20**, one worse than attempt 4. Kepler-87 c came back at its 2x alias (382 d) because masking its 5.8 d and 9.0 d siblings removed 10.7% of the data and clipped its 17 h transits ([attempts](docs/reports/P1-CTRL-01/attempts.md)). Not adopted ([DEC-26](docs/decisions/DEC-26.md)); five scored bench looks.
+- R1-MASK running (tier B, about 1.6 h, [plan](docs/runs/R1-MASK.md)): the 246 known-planet hosts with the mask, to measure planets gained and lost on 290 planets before any redesign (CAL-30).
+
 ## 2026-12-12T08:45:00Z — Main-list tier and null accounting built; known-planet mask ready but held (captain)
 - VET-22 ([report](docs/reports/CAL-V/tiers.md)): DEC-25's main-list rule (≥ 4 good transits) is now in the vetting rule engine. On sealed CAL-V injections at MES ≥ 10, main-list completeness is 89–94% below 300 d, 58% at 300–490 d and 0% at 490–730 d, where Kepler's baseline fits at most 3 transits; main plus low list is 92–100%. Planning cost: 0.2–0.4 of the 2–4 expected new host planets move to the low list, or up to about 2 if they are all long-period.
 - VET-23 ([report](docs/reports/CAL-V/null-accounting-tune.md)): mirrored-astrophysics accounting in code (`src/null_accounting.py`) reproduces the hand count: 2/1,060 tune-half main-list noise stars, pooled 95% upper limit 5.9e-3, still about 6× the hosts bar.
