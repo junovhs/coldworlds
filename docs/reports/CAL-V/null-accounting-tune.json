@@ -1,0 +1,258 @@
+{
+ "check": "VET-23",
+ "side": "tune",
+ "rule": "docs/reports/CAL-V/vetting-v1-rule-1.json",
+ "measured": "docs/reports/CAL-V/vet19-noise.json",
+ "families": {
+  "reflect": {
+   "curves": 576,
+   "noise_main_stars": 1,
+   "noise_low_stars": 2,
+   "mirrored_only_stars": 2,
+   "unmeasured_peaks": 0,
+   "main_rate": 0.001736111111111111,
+   "main_upper95": 0.008209158648042999,
+   "main_kics": [
+    8934235
+   ]
+  },
+  "scramble": {
+   "curves": 484,
+   "noise_main_stars": 1,
+   "noise_low_stars": 6,
+   "mirrored_only_stars": 0,
+   "unmeasured_peaks": 0,
+   "main_rate": 0.002066115702479339,
+   "main_upper95": 0.009763546418630626,
+   "main_kics": [
+    7017186
+   ]
+  }
+ },
+ "peaks": [
+  {
+   "kind": "reflect",
+   "kic": 10140383,
+   "pass_number": 6,
+   "period_days": 365.059,
+   "n_good": 4,
+   "list": "low",
+   "measured": true,
+   "n_events": 4,
+   "depth_chi2r": 1.154572955253215,
+   "class": "noise"
+  },
+  {
+   "kind": "reflect",
+   "kic": 10229903,
+   "pass_number": 1,
+   "period_days": 30.08,
+   "n_good": 39,
+   "list": "main",
+   "measured": true,
+   "n_events": 39,
+   "depth_chi2r": 0.3142765648641945,
+   "class": "mirrored"
+  },
+  {
+   "kind": "reflect",
+   "kic": 10229903,
+   "pass_number": 2,
+   "period_days": 30.08,
+   "n_good": 36,
+   "list": "main",
+   "measured": true,
+   "n_events": 37,
+   "depth_chi2r": 0.3736873413371391,
+   "class": "mirrored"
+  },
+  {
+   "kind": "reflect",
+   "kic": 10229903,
+   "pass_number": 3,
+   "period_days": 30.08,
+   "n_good": 35,
+   "list": "main",
+   "measured": true,
+   "n_events": 38,
+   "depth_chi2r": 0.3835596764783495,
+   "class": "mirrored"
+  },
+  {
+   "kind": "reflect",
+   "kic": 10229903,
+   "pass_number": 4,
+   "period_days": 30.08,
+   "n_good": 37,
+   "list": "main",
+   "measured": true,
+   "n_events": 38,
+   "depth_chi2r": 0.439669940419152,
+   "class": "mirrored"
+  },
+  {
+   "kind": "reflect",
+   "kic": 10229903,
+   "pass_number": 5,
+   "period_days": 30.08,
+   "n_good": 35,
+   "list": "main",
+   "measured": true,
+   "n_events": 38,
+   "depth_chi2r": 0.36912734820520365,
+   "class": "mirrored"
+  },
+  {
+   "kind": "reflect",
+   "kic": 10229903,
+   "pass_number": 6,
+   "period_days": 30.079,
+   "n_good": 31,
+   "list": "main",
+   "measured": true,
+   "n_events": 35,
+   "depth_chi2r": 0.44478248020839883,
+   "class": "mirrored"
+  },
+  {
+   "kind": "reflect",
+   "kic": 11072105,
+   "pass_number": 1,
+   "period_days": 377.927,
+   "n_good": 3,
+   "list": "low",
+   "measured": true,
+   "n_events": 3,
+   "depth_chi2r": 0.24371842978993769,
+   "class": "noise"
+  },
+  {
+   "kind": "reflect",
+   "kic": 5265212,
+   "pass_number": 3,
+   "period_days": 43.079,
+   "n_good": 29,
+   "list": "main",
+   "measured": true,
+   "n_events": 33,
+   "depth_chi2r": 0.9398756015835564,
+   "class": "mirrored"
+  },
+  {
+   "kind": "reflect",
+   "kic": 8934235,
+   "pass_number": 4,
+   "period_days": 246.533,
+   "n_good": 4,
+   "list": "main",
+   "measured": true,
+   "n_events": 5,
+   "depth_chi2r": 10.246131435639477,
+   "class": "noise"
+  },
+  {
+   "kind": "scramble",
+   "kic": 5522802,
+   "pass_number": 1,
+   "period_days": 348.753,
+   "n_good": 3,
+   "list": "low",
+   "measured": true,
+   "n_events": 4,
+   "depth_chi2r": 5.666015549645227,
+   "class": "noise"
+  },
+  {
+   "kind": "scramble",
+   "kic": 5808867,
+   "pass_number": 1,
+   "period_days": 674.096,
+   "n_good": 3,
+   "list": "low",
+   "measured": true,
+   "n_events": 3,
+   "depth_chi2r": 2.362537010338984,
+   "class": "noise"
+  },
+  {
+   "kind": "scramble",
+   "kic": 7017186,
+   "pass_number": 2,
+   "period_days": 296.19,
+   "n_good": 4,
+   "list": "main",
+   "measured": true,
+   "n_events": 5,
+   "depth_chi2r": 3.3355496580591364,
+   "class": "noise"
+  },
+  {
+   "kind": "scramble",
+   "kic": 7175289,
+   "pass_number": 1,
+   "period_days": 622.505,
+   "n_good": 3,
+   "list": "low",
+   "measured": true,
+   "n_events": 3,
+   "depth_chi2r": 5.11377464824504,
+   "class": "noise"
+  },
+  {
+   "kind": "scramble",
+   "kic": 8547972,
+   "pass_number": 1,
+   "period_days": 370.897,
+   "n_good": 4,
+   "list": "low",
+   "measured": true,
+   "n_events": 4,
+   "depth_chi2r": 0.2513372614722351,
+   "class": "noise"
+  },
+  {
+   "kind": "scramble",
+   "kic": 8748991,
+   "pass_number": 2,
+   "period_days": 817.551,
+   "n_good": 3,
+   "list": "low",
+   "measured": true,
+   "n_events": 3,
+   "depth_chi2r": 1.481114466914902,
+   "class": "noise"
+  },
+  {
+   "kind": "scramble",
+   "kic": 8937786,
+   "pass_number": 1,
+   "period_days": 372.355,
+   "n_good": 3,
+   "list": "low",
+   "measured": true,
+   "n_events": 3,
+   "depth_chi2r": 5.673312852035985,
+   "class": "noise"
+  },
+  {
+   "kind": "scramble",
+   "kic": 8937786,
+   "pass_number": 2,
+   "period_days": 739.549,
+   "n_good": 3,
+   "list": "low",
+   "measured": true,
+   "n_events": 3,
+   "depth_chi2r": 2.1512693806759215,
+   "class": "noise"
+  }
+ ],
+ "fisher_p": 1.0,
+ "adopted": {
+  "basis": "pooled",
+  "main_stars": 2,
+  "curves": 1060,
+  "rate": 0.0018867924528301887,
+  "upper95": 0.005927404229786194
+ }
+}

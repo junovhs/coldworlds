@@ -119,7 +119,9 @@ def stats(rows, th, null_curves):
         rs = [r for r in rows if r["label"] == lab]
         d = [decide(r, th) for r in rs]
         out[lab] = {"n": len(rs), "veto": d.count("veto"), "low": d.count("low"), "main": d.count("main")}
-    nulls = [r for r in rows if r["label"] == "null"]
+    # DEC-25: peaks marked mirrored astrophysics (src.null_accounting) are not noise and leave the null counts
+    nulls = [r for r in rows if r["label"] == "null" and not r.get("mirrored_astrophysics")]
+    out["null_mirrored_peaks"] = sum(1 for r in rows if r["label"] == "null" and r.get("mirrored_astrophysics"))
     for lst in ("main", "low"):
         keep = {(r["kind"], r["kic"]) for r in nulls if decide(r, th) == lst}
         band = {(r["kind"], r["kic"]) for r in nulls if decide(r, th) == lst and in_band(r["period_days"])}
