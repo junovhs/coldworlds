@@ -1,8 +1,8 @@
 {
  "version": 1,
  "project": "ColdWorlds",
- "observed_at": "2026-12-12T03:00:00Z",
- "valid_until": "2026-12-12T09:00:00Z",
+ "observed_at": "2026-12-12T04:25:00Z",
+ "valid_until": "2026-12-12T10:25:00Z",
  "state": "running",
  "active_agents": 0,
  "metrics": {
@@ -434,8 +434,8 @@
  },
  "phase1_step": "P1-CAL",
  "now": {
-  "title": "Test campaign about 86% done; a sharper impostor check works",
-  "detail": "The big test campaign is 86% done and should finish around 06:00 UTC. A new check that pinpoints where on the sky a dip really comes from caught both known cases where a background star was faking a planet, while flagging only 4 of 92 real planets. A forecast also shows our filters must remove about 99% of false alarms before a full search pays off, up from 61% today, so that is the main work after the campaign.",
+  "title": "New plan from the science review: known planet systems first",
+  "detail": "An independent science review and a literature search agree that no published search has removed nearly all fake signals without also losing many real planets. So the first real search will cover the 3,521 stars already known to have planets, where new finds are most likely, and our filters now need checks aimed at instrument noise. The test campaign is about 90% done and should finish around 06:00 UTC.",
   "started": "2026-12-11"
  },
  "summary": [

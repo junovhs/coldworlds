@@ -1,0 +1,271 @@
+{
+ "check": "GATE-12 W1",
+ "rule": "docs/reports/CAL-V/vetting-v1-rule-1.json",
+ "side": "tune",
+ "loose": {
+  "sec_snr_min": 10.0,
+  "dchi2_v_max": -25.0,
+  "size": true
+ },
+ "surviving_null_stars": 11,
+ "stars_removed": 3,
+ "decision_rule": "removed <= 4 of 12: build the noise checks before any fresh-null run",
+ "rows": [
+  {
+   "kind": "reflect",
+   "kic": 5265212,
+   "pass_number": 3,
+   "period_days": 43.07883432363469,
+   "sde": 15.09833276162931,
+   "list": "main",
+   "sec_snr": 2.459213103857331,
+   "dchi2_v": 9.716853088157222,
+   "g_best": 0.25,
+   "rp_rjup_lo": 0.09003507164923859,
+   "size_veto": false,
+   "flags": []
+  },
+  {
+   "kind": "reflect",
+   "kic": 8934235,
+   "pass_number": 4,
+   "period_days": 246.5331502556212,
+   "sde": 12.532747701697554,
+   "list": "main",
+   "sec_snr": 5.153340833508933,
+   "dchi2_v": 0.22007383593972918,
+   "g_best": 0.35,
+   "rp_rjup_lo": 0.14560582461076962,
+   "size_veto": false,
+   "flags": []
+  },
+  {
+   "kind": "reflect",
+   "kic": 10140383,
+   "pass_number": 6,
+   "period_days": 365.05900606027353,
+   "sde": 14.41664676697788,
+   "list": "low",
+   "sec_snr": 3.2852235651292117,
+   "dchi2_v": 7.093640383940624,
+   "g_best": 0.25,
+   "rp_rjup_lo": 0.164380355294537,
+   "size_veto": false,
+   "flags": []
+  },
+  {
+   "kind": "reflect",
+   "kic": 10229903,
+   "pass_number": 1,
+   "period_days": 30.079847496178566,
+   "sde": 14.041539872813514,
+   "list": "main",
+   "sec_snr": 2.355529651310784,
+   "dchi2_v": -374.67766106523777,
+   "g_best": 0.45,
+   "rp_rjup_lo": 0.3612336559173317,
+   "size_veto": false,
+   "flags": [
+    "vshape"
+   ]
+  },
+  {
+   "kind": "reflect",
+   "kic": 10229903,
+   "pass_number": 2,
+   "period_days": 30.079847496178566,
+   "sde": 13.43428939756806,
+   "list": "main",
+   "sec_snr": 2.4281547774877215,
+   "dchi2_v": -286.4797189927831,
+   "g_best": 0.45,
+   "rp_rjup_lo": 0.35914531306736336,
+   "size_veto": false,
+   "flags": [
+    "vshape"
+   ]
+  },
+  {
+   "kind": "reflect",
+   "kic": 10229903,
+   "pass_number": 3,
+   "period_days": 30.079847496178566,
+   "sde": 13.647116182661813,
+   "list": "main",
+   "sec_snr": 2.567680653875215,
+   "dchi2_v": -311.3532114279842,
+   "g_best": 0.45,
+   "rp_rjup_lo": 0.3635580589716023,
+   "size_veto": false,
+   "flags": [
+    "vshape"
+   ]
+  },
+  {
+   "kind": "reflect",
+   "kic": 10229903,
+   "pass_number": 4,
+   "period_days": 30.08002311184836,
+   "sde": 14.095803716797906,
+   "list": "main",
+   "sec_snr": 2.230080769998997,
+   "dchi2_v": -223.28688197824067,
+   "g_best": 0.45,
+   "rp_rjup_lo": 0.3580306000877831,
+   "size_veto": false,
+   "flags": [
+    "vshape"
+   ]
+  },
+  {
+   "kind": "reflect",
+   "kic": 10229903,
+   "pass_number": 5,
+   "period_days": 30.080182006097694,
+   "sde": 15.010132115259555,
+   "list": "main",
+   "sec_snr": 4.193029385032185,
+   "dchi2_v": -242.86135363073936,
+   "g_best": 0.45,
+   "rp_rjup_lo": 0.36163017561026206,
+   "size_veto": false,
+   "flags": [
+    "vshape"
+   ]
+  },
+  {
+   "kind": "reflect",
+   "kic": 10229903,
+   "pass_number": 6,
+   "period_days": 30.078576728505737,
+   "sde": 15.299019664873773,
+   "list": "main",
+   "sec_snr": 5.293635242210077,
+   "dchi2_v": -285.7558052065406,
+   "g_best": 0.45,
+   "rp_rjup_lo": 0.3657090535034321,
+   "size_veto": false,
+   "flags": [
+    "vshape"
+   ]
+  },
+  {
+   "kind": "reflect",
+   "kic": 11072105,
+   "pass_number": 1,
+   "period_days": 377.92704513635107,
+   "sde": 17.314005817159764,
+   "list": "low",
+   "sec_snr": 4.794319564266339,
+   "dchi2_v": 86.74066686526385,
+   "g_best": 0.15,
+   "rp_rjup_lo": 0.11004723585931135,
+   "size_veto": false,
+   "flags": []
+  },
+  {
+   "kind": "scramble",
+   "kic": 5522802,
+   "pass_number": 1,
+   "period_days": 348.7534020833315,
+   "sde": 12.324636826473972,
+   "list": "low",
+   "sec_snr": 3.376428548097835,
+   "dchi2_v": -25.545737535763692,
+   "g_best": 0.4,
+   "rp_rjup_lo": 0.11306193777451906,
+   "size_veto": false,
+   "flags": [
+    "vshape"
+   ]
+  },
+  {
+   "kind": "scramble",
+   "kic": 5808867,
+   "pass_number": 1,
+   "period_days": 674.0964803222666,
+   "sde": 14.056730066972287,
+   "list": "main",
+   "sec_snr": 8.062122163974461,
+   "dchi2_v": 0.5989602760179196,
+   "g_best": 0.3,
+   "rp_rjup_lo": 0.16995921580721576,
+   "size_veto": false,
+   "flags": []
+  },
+  {
+   "kind": "scramble",
+   "kic": 7017186,
+   "pass_number": 2,
+   "period_days": 296.1896155800014,
+   "sde": 12.58731380601518,
+   "list": "main",
+   "sec_snr": 3.0717038824704406,
+   "dchi2_v": 55.050309936348185,
+   "g_best": 0.15,
+   "rp_rjup_lo": 0.2157592313003885,
+   "size_veto": false,
+   "flags": []
+  },
+  {
+   "kind": "scramble",
+   "kic": 7175289,
+   "pass_number": 1,
+   "period_days": 622.5051080092402,
+   "sde": 12.501967648893164,
+   "list": "main",
+   "sec_snr": 4.306652065447239,
+   "dchi2_v": -31.17705397340569,
+   "g_best": 0.5,
+   "rp_rjup_lo": 0.3363167374903622,
+   "size_veto": false,
+   "flags": [
+    "vshape"
+   ]
+  },
+  {
+   "kind": "scramble",
+   "kic": 8748991,
+   "pass_number": 2,
+   "period_days": 817.5509147296217,
+   "sde": 16.39434975838803,
+   "list": "main",
+   "sec_snr": 6.706364691666473,
+   "dchi2_v": 4.342230776549513,
+   "g_best": 0.1,
+   "rp_rjup_lo": 0.129525357515812,
+   "size_veto": false,
+   "flags": []
+  },
+  {
+   "kind": "scramble",
+   "kic": 8937786,
+   "pass_number": 1,
+   "period_days": 372.35538454930617,
+   "sde": 15.29903233825023,
+   "list": "low",
+   "sec_snr": 4.818789410853281,
+   "dchi2_v": 18.316626929819904,
+   "g_best": 0.15,
+   "rp_rjup_lo": 0.2366350540811399,
+   "size_veto": false,
+   "flags": []
+  },
+  {
+   "kind": "scramble",
+   "kic": 8937786,
+   "pass_number": 2,
+   "period_days": 739.5494289773335,
+   "sde": 16.97490112397979,
+   "list": "main",
+   "sec_snr": 12.399653396818485,
+   "dchi2_v": 5.349985849189011,
+   "g_best": 0.2,
+   "rp_rjup_lo": 0.2131201852803361,
+   "size_veto": false,
+   "flags": [
+    "sec"
+   ]
+  }
+ ]
+}

@@ -1,5 +1,10 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-12T04:25:00Z — Science and the literature agree: the planet hosts first, and vetting needs noise checks (captain)
+- Claude Science answered the false-alarms-versus-real-finds question and a deep-research report came back ([questions, answers, verification](docs/runs/SCIENCE-QUESTIONS-2026-12-12.md)); every number was recomputed and confirmed. The best published benchmark (Kepler DR25) removed 98.8% of fake signals at 200–500 d, but only by losing about a quarter of real planets.
+- Science's quick check W1: the eclipsing-binary checks remove only 3 of 11 fake curves that still survive the first filter ([receipt](docs/reports/CAL-V/w1-null-eb.json)), so noise-specific checks come next (VET-19).
+- [DEC-23](docs/decisions/DEC-23.md): the readiness bar is now list purity (at least one in three real) on a 95% upper limit; the first search covers the 3,521 known planet hosts, with fake-data tests built from host light curves (about 6,000, stopped early on failure); the 65,267-star search waits for a stricter threshold. Test campaign 3,412/3,766, healthy.
+
 ## 2026-12-12T01:05:00Z — Computer restart recovered; centroid check built but it measures depth, not location; R5 sample fixed (captain)
 - Homebox rebooted at 00:35 UTC with 2,818 of 3,766 test-campaign jobs done. Two receipts being written were left empty and were moved aside to re-run; every other receipt is intact. Relaunched at 00:42 UTC with unchanged search code (16 workers), ETA about 06:30 UTC. [Incident](docs/runs/CAL-V.md#incident-log)
 - VET-17 ([report](docs/reports/CAL-V/vet17.md)): in-transit centroid shift from Kepler pixel files, tune side only. At ≥ 17σ it vetoes 5 false-positive KOIs and 0 of 81 confirmed-planet peaks, but all 5 are deep on-target binaries the size check already catches. The two KOIs flagged for a centroid offset (K03900.01, K04008.01) score 4.9σ and 3.3σ, inside the confirmed planets' spread. Location needs a difference-image fit: VET-18.
