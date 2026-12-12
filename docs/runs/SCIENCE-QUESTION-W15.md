@@ -1,6 +1,6 @@
 # CAL-31: Claude Science question on the detrending window (captain → owner, drafted 2026-12-12)
 
-Status: **READY TO PASTE (2026-12-12 20:30 UTC).** R1-W15 and R3-W15 are both sealed and scored; every number below is from their receipts (`docs/reports/R1-W15/index.md`, `docs/reports/R3-W15/index.md`). Owner: paste the quoted block into Claude Science and put the answer under `## Answer` at the bottom of this file.
+Status: **ANSWERED 2026-12-12 (owner pasted it about 23:10 UTC); verified and adopted as [DEC-27](../decisions/DEC-27.md).** Was: READY TO PASTE (2026-12-12 20:30 UTC). R1-W15 and R3-W15 are both sealed and scored; every number below is from their receipts (`docs/reports/R1-W15/index.md`, `docs/reports/R3-W15/index.md`). Owner: paste the quoted block into Claude Science and put the answer under `## Answer` at the bottom of this file.
 
 ---
 
@@ -26,4 +26,14 @@ Status: **READY TO PASTE (2026-12-12 20:30 UTC).** R1-W15 and R3-W15 are both se
 
 ## Answer
 
-(owner: paste Claude Science's answer here)
+Claude Science's answer, pasted by the owner on 2026-12-12 about 23:10 UTC. Summary (the full text is in this conversation's record and condensed here; every number it quotes was re-checked, see below):
+
+- **Verdict: adopt a shorter window, preferably period-routed.** Run the 6-pass search on both the 1.5 d and the 3.0 d detrended curves independently; keep accepted signals from 1.5 d when P < 300 d and from 3.0 d when P >= 300 d, union, de-duplicated. The 300 d cut is physical: for a Sun-like host the central transit duration reaches 12 h (one third of 1.5 d) at P of about 290 d. Fix the cut in a decision record before computing with it. Routed R1 and the routed null rate follow exactly from the paired R1, R1-W15 and R3 outputs already on disk. Rough estimate: R1 about 258/290, null ratio about 1.1-1.2 instead of 1.58. No more than two windows.
+- **Other detrenders:** CBV/cosine removes instrument systematics, not the 1-3 d stellar variability behind the misses; an unmasked per-star GP erodes depth the same way the window does and costs a much larger v2. Neither changes the decision.
+- **Choosing on R1 is acceptable with disclosure** (one parameter, five correlated options, 24:1 gains to losses, independent CAL-V and bench support). Add a bootstrap or split-half stability check of the selection rule on the existing MES grid; use the re-tuned CAL-V held-out half as the independent confirmation; re-measure R1 once on the frozen v2. Note: on the Wilson lower bound, 258-259/290 sits right at 85%.
+- **Adopt rather than keep 3.0 d:** keeping 3.0 d and narrowing "ready" to low-beta stars defines the subset after the fact and leaves R1 failing under DEC-25.
+- **Decision rules:** Step 0 (record W15, RT, the gates and the bootstrap rule before computing); Gate A offline (A1: R1_RT >= 250/290 and RT null ratio <= 1.25 -> RT; A2: else the lower null ratio among configurations with R1 >= 250; A3: bootstrap picks the chosen configuration in < 80% of resamples -> continue but report R1 as selection-dependent and lean on Gate C); Gate B after the CAL-V rerun (B1: tune-half planted gain >= +20 net with 300-730 d no worse than -2; B2: re-tuned vetting with main-list noise stars <= 2 and low-list <= 12 must still beat v1 main-list recovery by >= +15 planted planets); Gate C (R6 on the new code path, final R1 >= 247/290 on frozen v2, one held-out look). Waste if B1 fails, B2 can't be met without giving back the gain, or final R1 < 247: revert to 3.0 d and report R1 missed with the red-noise explanation, saying the narrower "ready" reading is post hoc.
+- **Suggested diagnostic:** check whether the passing 1.5 d null transits fall within one window of a data gap (gap and quarter-edge effects).
+
+### Captain verification (2026-12-12)
+Checked against the receipts before acting: R1 gains by band 11 (30-100 d) + 12 (100-300 d, 11 net after the 232 d loss) + 1 (300-730 d) = 24 (`docs/reports/R1-W15/index.md`); CAL-V planted MES >= 10 nets +33 / +15 / +5 (`docs/reports/CAL-V/detrend-probe.md`); 26 of the 30 new sampled null peaks at 300-700 d and the low list about 17 vs 8 at 370-770 d (`docs/reports/R3-W15/index.md`); transit duration 13 h x (P/365 d)^(1/3) = 12.0 h at 290 d. The rough routed R1 (236 + 23 - 1 = 258) is consistent with the per-planet table. Per-pass peak lists are saved in every receipt, so Gate A can be computed exactly. Adopted as DEC-27, committed before any routed number was computed.
