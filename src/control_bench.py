@@ -111,14 +111,18 @@ def periodic_search(t, f, *, max_passes=TLS_ITERATIONS):
             "peaks": peaks}
 
 
-def search_host(mission, archive_id, tess_keys, inject=None):
-    """inject: optional truth dict from src.injection.plan (multiplied into normalized flux)."""
+def search_host(mission, archive_id, tess_keys, inject=None, mask=None):
+    """inject: optional truth dict from src.injection.plan (multiplied into normalized flux).
+    mask: optional src.known_mask.load_entries result; catalogued KOI transits are dropped from raw cadences
+    before binning (PIPE-04) and the receipt records what was masked."""
     import numpy as np
     from wotan import flatten
     from src.blind_search import read_manifest_target
     from src.isolated_dips import find_dips
 
+    from src.known_mask import Tally
     started = time.time()
+    tally = Tally(mask)
     segments, flat_t, flat_f, errors = [], [], [], []
     time_format = None
     for key, lc in read_manifest_target(mission, archive_id, tess_keys):
@@ -132,6 +136,7 @@ def search_host(mission, archive_id, tess_keys, inject=None):
         t, f = t[order], f[order]
         t, u = np.unique(t, return_index=True)
         f = f[u]
+        t, f = tally.apply(t, f)
         if len(t) < 30:
             continue
         f = f / np.median(f)
@@ -156,7 +161,8 @@ def search_host(mission, archive_id, tess_keys, inject=None):
     t, u = np.unique(t, return_index=True); f = f[u]
     return {"mission": mission, "archive_id": archive_id, "time_format": time_format,
             "coverage": _intervals(t), "segments": segments, "segment_errors": errors,
-            "periodic": periodic_search(t, f), "runtime_s": round(time.time() - started, 1)}
+            "periodic": periodic_search(t, f), "runtime_s": round(time.time() - started, 1),
+            **({"known_mask": tally.receipt()} if mask else {})}
 
 
 def _write_receipt(mission, archive_id, tess_keys, out):

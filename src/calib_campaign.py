@@ -73,7 +73,7 @@ def _cached_lcs(kic):
     return list(read_manifest_target("Kepler", kic, {}))
 
 
-def run_inject(kic, lcs):
+def run_inject(kic, lcs, mask=None):
     from wotan import flatten
     from src.control_bench import TLS_BIN_DAYS, _bin, search_host
     ts, fs = [], []
@@ -91,12 +91,12 @@ def run_inject(kic, lcs):
         raise ValueError("No usable products")
     tb, fb = np.concatenate(ts), np.concatenate(fs)
     truth = plan_injection(kic, tb, fb)
-    return {"injection": truth, **search_host("Kepler", kic, {}, inject=truth)}
+    return {"injection": truth, **search_host("Kepler", kic, {}, inject=truth, mask=mask)}
 
 
-def run_plain(kic):
+def run_plain(kic, mask=None):
     from src.control_bench import search_host
-    return search_host("Kepler", kic, {})
+    return search_host("Kepler", kic, {}, mask=mask)
 
 
 GAP_DAYS = 0.25
@@ -120,7 +120,8 @@ def segment_context(lcs):
     return out
 
 
-def run_job(kind, kic):
+def run_job(kind, kic, mask=None):
+    """mask: optional src.known_mask.load_entries result (PIPE-04); None keeps CAL-V's unmasked search."""
     import src.blind_search as bs
     lcs = _cached_lcs(kic)
     original = bs.read_manifest_target
@@ -128,11 +129,11 @@ def run_job(kind, kic):
     try:
         if kind in ("reflect", "scramble"):
             from src.sde_calibration import measure
-            result = measure(kic, full=True, transform="reflect" if kind == "reflect" else "scramble_years")
+            result = measure(kic, full=True, transform="reflect" if kind == "reflect" else "scramble_years", mask=mask)
         elif kind == "inject":
-            result = run_inject(kic, lcs)
+            result = run_inject(kic, lcs, mask=mask)
         elif kind == "plain":
-            result = run_plain(kic)
+            result = run_plain(kic, mask=mask)
         else:
             raise ValueError(kind)
     finally:
@@ -149,10 +150,16 @@ def main():
     p.add_argument("kind")
     p.add_argument("kic", type=int)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--known-mask", type=Path, help="frozen novelty catalogue: mask every KOI on the star (PIPE-04)")
+    p.add_argument("--keep-koi", action="append", default=[], help="KOI left in the curve (R1 leave-one-out)")
     a = p.parse_args()
     started = time.monotonic()
+    mask = None
+    if a.known_mask:
+        from src.known_mask import load_entries
+        mask = load_entries(a.known_mask, a.kic, keep_names=a.keep_koi)
     try:
-        result = {"status": "ok", "kind": a.kind, **run_job(a.kind, a.kic)}
+        result = {"status": "ok", "kind": a.kind, **run_job(a.kind, a.kic, mask=mask)}
     except Exception as exc:   # a refusal by the frozen pipeline is a skip; anything else re-raises
         if not any(m in str(exc) for m in SKIP_MARKERS):
             traceback.print_exc()
