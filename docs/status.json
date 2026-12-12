@@ -1,8 +1,8 @@
 {
  "version": 1,
  "project": "ColdWorlds",
- "observed_at": "2026-12-12T15:20:00Z",
- "valid_until": "2026-12-13T03:20:00Z",
+ "observed_at": "2026-12-12T17:35:00Z",
+ "valid_until": "2026-12-13T05:35:00Z",
  "state": "running",
  "active_agents": 0,
  "metrics": {
@@ -434,8 +434,8 @@
  },
  "phase1_step": "P1-CAL",
  "now": {
-  "title": "Found why some known planets are missed; testing a fix",
-  "detail": "The run on 246 known planetary systems finished: hiding a star's other known planets rescued 6 planets but cost 5, so it does not help (237 of 290 re-found; the goal is 247). The planets we miss are not too faint: their stars flicker, and our light-curve cleaning step, which smooths over 3 days, leaves that flicker in. Smoothing over 1.5 days instead re-found the same 18 of 20 benchmark planets and should rescue many of the missed ones, so two runs (about 4 hours) are now checking how many it really finds and whether it adds false alarms.",
+  "title": "A gentler cleaning step finds 259 of 290 known planets",
+  "detail": "Smoothing light curves over 1.5 days instead of 3 re-found 259 of 290 known planets (89%, above the 85% goal), up from 236, losing only one, and kept the benchmark at 18 of 20. It is not switched on yet: a 2.5-hour run is now checking whether it also creates more false alarms, and because it would mean redoing the 16-hour calibration campaign, an independent science review will be asked before adopting it. The automatic stop rules for the eventual search were also tested on real data, and two bugs they turned up were fixed.",
   "started": "2026-12-12"
  },
  "summary": [
@@ -459,7 +459,7 @@
  "readiness": {
   "R1": {
    "state": "work",
-   "note": "236 of 290 known planets re-found (81%; the goal is 85%). Hiding other known planets on the same star gives 237, no real gain. Most misses are on flickering stars that our 3-day smoothing leaves noisy; a 1.5-day setting is being tested on the same 246 systems."
+   "note": "236 of 290 known planets re-found with the current settings (81%; the goal is 85%). With 1.5-day smoothing, 259 of 290 (89%) in a full test run; not yet adopted while false alarms are checked and a science review is asked."
   },
   "R2": {
    "state": "scoring",
@@ -498,7 +498,7 @@
   },
   "R10": {
    "state": "work",
-   "note": "Stop rules built and tested on simulated batches; the drill on a real broken batch is still to do."
+   "note": "Stop rules are code and passed a drill on real data (quiet on a clean batch, stopped on a changed setting and on broken test signals); to be redone once the vetting filters are frozen."
   }
  },
  "bench": {

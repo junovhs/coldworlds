@@ -1,5 +1,9 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-12T17:35:00Z — With 1.5 d smoothing the search re-finds 259 of 290 known planets; stop-rule drill passes (captain)
+- R1-W15 sealed 246/246, 0 failures ([report](docs/reports/R1-W15/index.md)): **R1 = 259/290 (89.3%, 95% 85.2–92.4%) at a 1.5 d detrending window**, against 236/290 at v1's 3.0 d; 24 gained, 1 lost; P ≥ 100 d 136/154 (was 124). Measured on the planets the window was chosen on (disclosed). Not adopted: R3-W15 (paired nulls, [plan](docs/runs/R3-W15.md), running since 17:27 UTC) and a Claude Science question ([draft](docs/runs/SCIENCE-QUESTION-W15.md)) come first, since adoption means re-running CAL-V under it.
+- GATE-16, R10 drill (provisional, search stage; [report](docs/reports/GATE-03/r10-drill.md)): clean held-out chunk quiet; a 1.5 d chunk stops on S7 and S6; a chunk with half its injections broken stops on S1. The drill's first run false-fired S2 (baseline rate treated as exact) and S5 (one star's transits counted as a channel cluster); both fixed and tested.
+
 ## 2026-12-12T15:20:00Z — Known-planet mask is net neutral; the missed planets are on noisy stars; a shorter smoothing window passes the bench (captain)
 - CAL-30: R1-MASK sealed 246/246, 0 failures. With the known-planet mask R1 is 237/290 against 236/290 without (6 gained, 5 lost; only Kepler-87 c clearly lost to clipping) ([report](docs/reports/R1-MASK/index.md)). The mask stays off (DEC-26).
 - CAL-26: every R1 miss now has a cause. Of the 25 that read far below their catalogue SNR, 2 show timing variations and none is clipped by masks; all 25 sit on stars with red-noise factor ≥ 1.9 after the 3.0 d detrending (median 2.6 vs 1.2) ([timing check](docs/reports/CAL-V/r1-ttv-check.md)).

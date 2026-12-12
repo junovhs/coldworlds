@@ -10,7 +10,7 @@ ephemeris, 1x catalogue duration) that falls inside the mask windows of the host
 29.4 min grid over the receipt's coverage segments (no light curve download needed). A large clipped fraction
 means the mask hid the planet (the Kepler-87 c failure, DEC-26).
 
-  python -m src.r1_mask_compare MASKED_RUN UNMASKED_RUN KOI_CSV CATALOG OUT_JSON OUT_MD
+  python -m src.r1_mask_compare RUN CALV_RUN KOI_CSV CATALOG OUT_JSON OUT_MD [TITLE]
 """
 import json
 import sys
@@ -69,13 +69,14 @@ def compare(masked_run, unmasked_run, koi_csv, catalog):
                      (False, False): "missed"}.get((bool(fm), bool(fu)))
             row = {"kic": kic, "koi": name, "period": period, "masked_found": fm, "unmasked_found": fu,
                    "state": state, "masked_fraction": km.get("masked_fraction"), "n_masked_kois": len(km.get("masked", []))}
-            if state in ("lost", "missed"):
+            if state in ("lost", "missed") and km:
                 me = cat.get(name.split(" ")[0])
                 others = load_entries(catalog, kic, keep_names=km.get("kept_in_curve", []))["entries"]
                 if me and me.get("duration_days") and me.get("t0") is not None:
                     row["clipped"] = clipped_fraction(_grid(m.get("coverage", [])), period, float(me["t0"]),
                                                       float(me["duration_days"]), others)
                     row["duration_h"] = float(me["duration_days"]) * 24
+            if state in ("lost", "missed"):
                 row["masked_peaks"] = [round(pk["period_days"], 3) for pk in m["periodic"]["peaks"] if passes(pk)]
             rows.append(row)
     n = len(rows)
@@ -100,16 +101,16 @@ def render(s):
     m, u, st = s["masked"], s["unmasked"], s["states"]
     pct = lambda x: f"{100 * x:.1f}%"
     L = [
-        "# CAL-30: R1 with the known-planet mask (R1-MASK) against CAL-V unmasked",
+        f"# R1 per planet: {s.get('title', 'this run against CAL-V')}",
         "",
         "Search stage only (no vetting). A planet is recovered when a DEC-14-passing peak lies within 1% of its "
         "catalogue period, the same count CAL-V used. Produced by `python -m src.r1_mask_compare`.",
         "",
         f"| | Recovered of {s['planets']} | Share | Wilson 95% | P >= 100 d |",
         "|---|---|---|---|---|",
-        f"| Unmasked (CAL-V) | {u['recovered']} | {pct(u['fraction'])} | {pct(u['wilson95'][0])}-{pct(u['wilson95'][1])} "
+        f"| CAL-V (v1) | {u['recovered']} | {pct(u['fraction'])} | {pct(u['wilson95'][0])}-{pct(u['wilson95'][1])} "
         f"| {u['long_ge_100d'][0]}/{u['long_ge_100d'][1]} |",
-        f"| Masked (R1-MASK) | {m['recovered']} | {pct(m['fraction'])} | {pct(m['wilson95'][0])}-{pct(m['wilson95'][1])} "
+        f"| This run | {m['recovered']} | {pct(m['fraction'])} | {pct(m['wilson95'][0])}-{pct(m['wilson95'][1])} "
         f"| {m['long_ge_100d'][0]}/{m['long_ge_100d'][1]} |",
         "",
         f"R1's bar is {int(100 * s['r1_bar'])}%, i.e. {s['needed_for_bar']}/{s['planets']}.",
@@ -131,15 +132,19 @@ def render(s):
                      f"{r.get('duration_h', 0):.1f} | {', '.join(map(str, r.get('masked_peaks', [])))} |")
         L.append("")
     ms = [r for r in s["rows"] if r["state"] == "missed"]
-    clip = Counter("clipped >= 10%" if (r.get("clipped") or 0) >= 0.10 else "not clipped" for r in ms)
-    L += [f"## Missed both ways ({len(ms)})", "", f"Own transit clipped by sibling masks: {dict(clip)}. Their causes "
-          "without the mask are in `docs/reports/CAL-V/r1-misses.md` (CAL-26).", ""]
+    L += [f"## Missed both ways ({len(ms)})", ""]
+    if any("clipped" in r for r in ms):
+        clip = Counter("clipped >= 10%" if (r.get("clipped") or 0) >= 0.10 else "not clipped" for r in ms)
+        L.append(f"Own transit clipped by sibling masks: {dict(clip)}.")
+    L += [", ".join(r["koi"] for r in ms) + ".", "", "Their causes at 3.0 d are in `docs/reports/CAL-V/r1-misses.md` (CAL-26).", ""]
     return "\n".join(L)
 
 
 if __name__ == "__main__":
     masked, unmasked, koi_csv, catalog, out_json, out_md = sys.argv[1:7]
     s = compare(masked, unmasked, koi_csv, catalog)
+    if len(sys.argv) > 7:
+        s["title"] = sys.argv[7]
     Path(out_json).write_text(json.dumps(s, indent=1) + "\n")
     Path(out_md).write_text(render(s) + "\n")
     print(json.dumps({k: s[k] for k in ("planets", "masked", "unmasked", "states")}, indent=1))

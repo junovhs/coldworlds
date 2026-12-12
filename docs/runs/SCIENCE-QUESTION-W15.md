@@ -1,6 +1,6 @@
 # CAL-31: Claude Science question on the detrending window (captain → owner, drafted 2026-12-12)
 
-Status: **draft, not ready to paste.** Two measurements are still running: R1-W15 (search on 246 known-planet hosts at 1.5 d) and R3-W15 (463 paired tune-half nulls at 1.5 d). The captain fills in the bracketed lines from their sealed receipts, then sets this to "ready" and flags it in the status box. If R1-W15 gains <= 2 planets net, the idea is dropped (R1-W15 plan) and this question is withdrawn.
+Status: **draft, not ready to paste.** R1-W15 is in (below). R3-W15 (463 paired tune-half nulls at 1.5 d, started 17:27 UTC, about 2.5 h) is still running; the captain fills in its line from the sealed receipts, then sets this to "ready" and flags it in the status box. Owner: don't paste until this line says ready.
 
 ---
 
@@ -12,7 +12,7 @@ Status: **draft, not ready to paste.** Two measurements are still running: R1-W1
 > - Window grid 0.5 / 0.75 / 1.0 / 1.5 / 3.0 d on the 290 R1 planets. At 1.5 d: 16/25 of the red-noise misses reach MES ≥ 10 (0 at 3.0 d); other misses 17 → 22; recovered planets at MES ≥ 10 unchanged (228). Median MES ratio to 3.0 d for transits over 12 h: 1.01.
 > - Same grid on 1,072 CAL-V planted planets (other stars, independent of the choice): MES ≥ 10 rises 366 → 419 at 1.5 d (+73 / −20): 30–100 d 159 → 192, 100–300 d 137 → 152, 300–730 d 70 → 75. 1.0 d gains more overall (431) but loses at 300–730 d (70 → 69).
 > - Bench (20 controls, fresh blind search, attempt 6 of 6 scored looks): 18/20 at 1.5 d, the same as v1 (same two misses).
-> - **[R1-W15: R1 at 1.5 d = __/290; gained __, lost __ against v1.]**
+> - **R1-W15 (full search, 246 hosts, sealed 246/246, no mask): R1 at 1.5 d = 259/290 (89.3%, Wilson 95% 85.2–92.4%) against 236/290 at 3.0 d; 24 gained, 1 lost.** By period: 30–100 d 112 → 123/136, 100–300 d 113 → 124/137, 300–730 d 11 → 12/17. Nine gains are among the 25 red-noise misses; the loss (232 d, 12 h transits) went to a 36.7 d signal on all passes.
 > - **[R3-W15: paired tune-half nulls at 1.5 d: of 63 null jobs passing DEC-14 at 3.0 d, __ still pass; of 400 random non-passing jobs, __ now pass; estimated search-stage rate __ vs 63/1,060 at 3.0 d.]**
 >
 > **Cost of adopting.** A window change is a v2 search change. Every calibration receipt (CAL-V: 3,766 jobs, about 16 h at 16 workers) was made at 3.0 d, and vetting v1's thresholds were tuned on CAL-V's tune half. Adopting 1.5 d means re-running CAL-V under it (tier C, about 16 h) and re-tuning the vetting stages before the held-out look, R6 reproducibility on the new code path, and the planned injection top-up and host null pilot under the new window. Not adopting means R1 stays about 10 planets short with misses that are explained but not fixed, which DEC-25 counts toward "not ready".

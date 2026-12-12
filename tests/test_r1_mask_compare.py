@@ -45,4 +45,4 @@ def test_states_and_counts(tmp_path):
     lost = [r for r in s["rows"] if r["state"] == "lost"][0]
     assert lost["koi"] == "K1.03" and lost["clipped"] is not None and lost["clipped"] > 0.9   # 5 d sibling shares t0
     md = render(s)
-    assert "kept 1, gained 1, lost 1, missed both ways 1" in md and "| 4 | K1.03 |" in md
+    assert "kept 1, gained 1, lost 1, missed both ways 1" in md and "| 4 | K1.03 |" in md and "this run against CAL-V" in md
