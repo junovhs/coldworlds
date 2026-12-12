@@ -1,0 +1,17 @@
+# GATE-02: R8 novelty matching and R9 2027 ephemerides on sealed CAL-V
+
+Both scored once on the sealed CAL-V run (`run/DONE` sha256 `611fbc95…a9d2`, 3,766/3,766 receipts valid) with frozen catalogues. R6 (reproducibility rerun) started 2026-12-12 05:58 UTC and is scored when it finishes.
+
+## R8 novelty matching: passes
+`python -m src.r8_score docs/reports/CAL-V/run docs/reports/CAL-V/koi-30-730.csv controls/novelty/catalog.json docs/reports/GATE-02/r8-novelty.json`
+
+- **236/236** recovered known planets come out `known` (R8: 100%). For 8 of them the best-matching catalogue row is not their own KOI: 7 duplicate rows in the Kepler EB catalogue and 1 sibling KOI (K01922.03 matched to K01922.02). They are still never reported as new; the attribution is listed in the receipt.
+- **0/395** recovered injections match as `known` (R8: 0). 7 are `partial` (some events land on a catalogued TCE's predicted transits).
+- Context: of null passing peaks, reflected 118 new, 11 partial, 7 known; scrambled 49 new.
+
+## R9 2027 ephemerides: fails
+`python -m src.ephemeris_check score docs/reports/CAL-V/run controls/ephemeris/koi-ephem.json docs/reports/GATE-02/r9-ephemeris.json`
+
+- **90/236 (38%)** agree with the archive ephemeris within 2σ at the transit nearest 2027-07-01 (R9: ≥ 90%).
+- The predictions are close but the error bars are not honest: median |difference| 2.7 h, 90% within 6.0 h, 235/236 within 12 h, against a median quoted σ of 0.37 h (archive 0.83 h). Scaling our σ by 2, 3, 5 or 10 would give 112, 128, 160 or 206 agreeing, so no modest inflation rescues it, and inflating would hide the cause.
+- Cause: the ephemeris is TLS's grid period and epoch with a Carter-formula error. Fix (GATE-14): per-transit mid-time fits on the unbinned curve and a weighted linear ephemeris with fit-scatter errors, applied to vetted peaks only.

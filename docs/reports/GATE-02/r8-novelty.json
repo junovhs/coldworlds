@@ -1,0 +1,83 @@
+{
+ "check": "R8",
+ "known_planets": 236,
+ "known_matched_correctly": 236,
+ "injections": 395,
+ "injections_matched_known": 0,
+ "injections_partial": 7,
+ "passes": true,
+ "null_passing_peaks": {
+  "reflect:known": 7,
+  "reflect:new": 118,
+  "reflect:partial": 11,
+  "scramble:new": 49
+ },
+ "known_failures": [],
+ "known_matched_to_other_entry": [
+  {
+   "kic": 11449844,
+   "koi": "K00125.01",
+   "status": "known",
+   "matched_to": "KEBC 11449844 (primary)",
+   "ok": true,
+   "same_entry": false
+  },
+  {
+   "kic": 6504954,
+   "koi": "K01790.01",
+   "status": "known",
+   "matched_to": "KEBC 6504954 (primary)",
+   "ok": true,
+   "same_entry": false
+  },
+  {
+   "kic": 8022489,
+   "koi": "K02674.01",
+   "status": "known",
+   "matched_to": "KEBC 8022489 (primary)",
+   "ok": true,
+   "same_entry": false
+  },
+  {
+   "kic": 8552719,
+   "koi": "K01792.01",
+   "status": "known",
+   "matched_to": "KEBC 8552719 (primary)",
+   "ok": true,
+   "same_entry": false
+  },
+  {
+   "kic": 9411166,
+   "koi": "K01922.03",
+   "status": "known",
+   "matched_to": "K01922.02 (CANDIDATE)",
+   "ok": true,
+   "same_entry": false
+  },
+  {
+   "kic": 9480535,
+   "koi": "K03901.01",
+   "status": "known",
+   "matched_to": "KEBC 9480535 (primary)",
+   "ok": true,
+   "same_entry": false
+  },
+  {
+   "kic": 9758089,
+   "koi": "K01871.01",
+   "status": "known",
+   "matched_to": "KEBC 9758089 (primary)",
+   "ok": true,
+   "same_entry": false
+  },
+  {
+   "kic": 9886255,
+   "koi": "K01846.01",
+   "status": "known",
+   "matched_to": "KEBC 9886255 (primary)",
+   "ok": true,
+   "same_entry": false
+  }
+ ],
+ "injection_false_matches": []
+}
