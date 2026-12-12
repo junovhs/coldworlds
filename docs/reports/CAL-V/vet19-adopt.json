@@ -1,0 +1,84 @@
+{
+ "check": "VET-19 adoption",
+ "measured": "docs/reports/CAL-V/vet19-noise.json",
+ "max_planted_loss": 0.01,
+ "min_null_removed_in_band": 0.5,
+ "band_days": [
+  30.0,
+  300.0
+ ],
+ "metrics": {
+  "single_share": {
+   "direction": "hi",
+   "threshold": 0.7517440959194355,
+   "planted_n": 188,
+   "planted_lost": 1,
+   "planted_loss": 0.005319148936170213,
+   "null_stars": 12,
+   "null_stars_removed": 4,
+   "band_null_stars": 4,
+   "band_null_stars_removed": 1,
+   "kept": false
+  },
+  "drop_frac": {
+   "direction": "lo",
+   "threshold": 0.7177939641051022,
+   "planted_n": 188,
+   "planted_lost": 1,
+   "planted_loss": 0.005319148936170213,
+   "null_stars": 12,
+   "null_stars_removed": 2,
+   "band_null_stars": 4,
+   "band_null_stars_removed": 1,
+   "kept": false
+  },
+  "share_norm": {
+   "direction": "hi",
+   "threshold": 2.663956948094902,
+   "planted_n": 188,
+   "planted_lost": 1,
+   "planted_loss": 0.005319148936170213,
+   "null_stars": 12,
+   "null_stars_removed": 0,
+   "band_null_stars": 4,
+   "band_null_stars_removed": 0,
+   "kept": false
+  },
+  "drop_norm": {
+   "direction": "lo",
+   "threshold": 0.8329240262310182,
+   "planted_n": 188,
+   "planted_lost": 1,
+   "planted_loss": 0.005319148936170213,
+   "null_stars": 12,
+   "null_stars_removed": 2,
+   "band_null_stars": 4,
+   "band_null_stars_removed": 1,
+   "kept": false
+  },
+  "depth_chi2r": {
+   "direction": "hi",
+   "threshold": 6.9911147670642375,
+   "planted_n": 188,
+   "planted_lost": 1,
+   "planted_loss": 0.005319148936170213,
+   "null_stars": 12,
+   "null_stars_removed": 1,
+   "band_null_stars": 4,
+   "band_null_stars_removed": 1,
+   "kept": false
+  },
+  "recur": {
+   "direction": "hi",
+   "threshold": 1,
+   "planted_n": 188,
+   "planted_lost": 1,
+   "planted_loss": 0.005319148936170213,
+   "null_stars": 12,
+   "null_stars_removed": 1,
+   "band_null_stars": 4,
+   "band_null_stars_removed": 1,
+   "kept": false
+  }
+ }
+}
