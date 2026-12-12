@@ -37,3 +37,5 @@ Keep R4 as a point estimate on the full search (fails by 113x and needs about 15
 ## Consequences
 
 CAL-16 becomes host-derived nulls, budget about 6,000 (about 34 h, tier C). VET-06's tuner must change to fixed-planted-loss thresholds. VET-19 and VET-20 filed. The CAL-24 random-dwarf pool is kept for injections and cross-checks only. W5 goes to the owner: whether follow-up can absorb a main list of about 10 that may be two-thirds false.
+
+**Amended 2026-12-12 by [DEC-25](DEC-25.md):** the CAL-16 stopping rule in (3) (fail at k >= 4 by 2,500) is withdrawn and replaced by DEC-25's (fail at the second main-list survivor; pass at 0/2,996 or 1/4,744); CAL-16 now follows an unsealed host pilot and a launch gate. Everything else here stands.
