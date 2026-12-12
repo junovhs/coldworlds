@@ -1,0 +1,206 @@
+{
+ "check": "VET-23",
+ "side": "tune",
+ "rule": "docs/reports/CAL-V/vetting-v1-rule-1.json",
+ "measured": "docs/reports/R3-W15/noise-measure.json",
+ "families": {
+  "reflect": {
+   "curves": 256,
+   "noise_main_stars": 0,
+   "noise_low_stars": 3,
+   "mirrored_only_stars": 1,
+   "unmeasured_peaks": 0,
+   "main_rate": 0.0,
+   "main_upper95": 0.011633876163163281,
+   "main_kics": []
+  },
+  "scramble": {
+   "curves": 207,
+   "noise_main_stars": 0,
+   "noise_low_stars": 5,
+   "mirrored_only_stars": 0,
+   "unmeasured_peaks": 0,
+   "main_rate": 0.0,
+   "main_upper95": 0.014367918576685021,
+   "main_kics": []
+  }
+ },
+ "peaks": [
+  {
+   "kind": "reflect",
+   "kic": 10229903,
+   "pass_number": 1,
+   "period_days": 30.078,
+   "n_good": 37,
+   "list": "main",
+   "measured": true,
+   "n_events": 39,
+   "depth_chi2r": 0.7874012908689967,
+   "class": "mirrored"
+  },
+  {
+   "kind": "reflect",
+   "kic": 10229903,
+   "pass_number": 2,
+   "period_days": 30.078,
+   "n_good": 33,
+   "list": "main",
+   "measured": true,
+   "n_events": 37,
+   "depth_chi2r": 1.0139024699817965,
+   "class": "mirrored"
+  },
+  {
+   "kind": "reflect",
+   "kic": 10229903,
+   "pass_number": 3,
+   "period_days": 30.078,
+   "n_good": 36,
+   "list": "main",
+   "measured": true,
+   "n_events": 38,
+   "depth_chi2r": 0.8200414719143292,
+   "class": "mirrored"
+  },
+  {
+   "kind": "reflect",
+   "kic": 10229903,
+   "pass_number": 4,
+   "period_days": 30.08,
+   "n_good": 34,
+   "list": "main",
+   "measured": true,
+   "n_events": 37,
+   "depth_chi2r": 0.9059600989293918,
+   "class": "mirrored"
+  },
+  {
+   "kind": "reflect",
+   "kic": 10229903,
+   "pass_number": 5,
+   "period_days": 30.078,
+   "n_good": 31,
+   "list": "main",
+   "measured": true,
+   "n_events": 35,
+   "depth_chi2r": 1.213776701537362,
+   "class": "mirrored"
+  },
+  {
+   "kind": "reflect",
+   "kic": 10229903,
+   "pass_number": 6,
+   "period_days": 30.08,
+   "n_good": 35,
+   "list": "main",
+   "measured": true,
+   "n_events": 38,
+   "depth_chi2r": 1.15710890783762,
+   "class": "mirrored"
+  },
+  {
+   "kind": "reflect",
+   "kic": 4931047,
+   "pass_number": 6,
+   "period_days": 517.503,
+   "n_good": 3,
+   "list": "low",
+   "measured": true,
+   "n_events": 3,
+   "depth_chi2r": 2.7492795249063455,
+   "class": "noise"
+  },
+  {
+   "kind": "reflect",
+   "kic": 5522802,
+   "pass_number": 2,
+   "period_days": 373.006,
+   "n_good": 3,
+   "list": "low",
+   "measured": true,
+   "n_events": 4,
+   "depth_chi2r": 24.575958993611536,
+   "class": "noise"
+  },
+  {
+   "kind": "reflect",
+   "kic": 8439923,
+   "pass_number": 4,
+   "period_days": 467.778,
+   "n_good": 3,
+   "list": "low",
+   "measured": true,
+   "n_events": 3,
+   "depth_chi2r": 2.3500056423221736,
+   "class": "noise"
+  },
+  {
+   "kind": "scramble",
+   "kic": 10200768,
+   "pass_number": 1,
+   "period_days": 494.158,
+   "n_good": 3,
+   "list": "low",
+   "measured": true,
+   "n_events": 3,
+   "depth_chi2r": 2.4986107867145373,
+   "class": "noise"
+  },
+  {
+   "kind": "scramble",
+   "kic": 3353629,
+   "pass_number": 2,
+   "period_days": 769.673,
+   "n_good": 3,
+   "list": "low",
+   "measured": true,
+   "n_events": 3,
+   "depth_chi2r": 1.886233666795318,
+   "class": "noise"
+  },
+  {
+   "kind": "scramble",
+   "kic": 8307729,
+   "pass_number": 1,
+   "period_days": 375.029,
+   "n_good": 3,
+   "list": "low",
+   "measured": true,
+   "n_events": 4,
+   "depth_chi2r": 9.222842620860474,
+   "class": "noise"
+  },
+  {
+   "kind": "scramble",
+   "kic": 8547972,
+   "pass_number": 1,
+   "period_days": 370.897,
+   "n_good": 4,
+   "list": "low",
+   "measured": true,
+   "n_events": 4,
+   "depth_chi2r": 0.12185109565253982,
+   "class": "noise"
+  },
+  {
+   "kind": "scramble",
+   "kic": 9201378,
+   "pass_number": 2,
+   "period_days": 607.169,
+   "n_good": 3,
+   "list": "low",
+   "measured": true,
+   "n_events": 3,
+   "depth_chi2r": 1.725709285748112,
+   "class": "noise"
+  }
+ ],
+ "fisher_p": 1.0,
+ "adopted": {
+  "basis": "pooled",
+  "main_stars": 0,
+  "curves": 463,
+  "rate": 0.0,
+  "upper95": 0.006449377003653984
+ }
+}

@@ -1,5 +1,10 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-12T20:55:00Z — Paired nulls at 1.5 d: more noise at search stage, none on the main list after vetting; window question ready for Claude Science (captain)
+- R3-W15 sealed 463/463, 0 failures ([report](docs/reports/R3-W15/index.md)). Same tune-half null curves as CAL-V, window 1.5 d instead of 3.0 d. **Search stage: 9.4% of null curves pass DEC-14 vs 5.9% (ratio 1.58)**: 30/63 old passers persist, 28/400 sampled non-passers now pass, mostly at 300–700 d.
+- After vetting v1 unchanged (rule 1, tuned at 3.0 d; DEC-25 tiers and mirrored accounting): **main-list noise stars 0 vs 2** on the tune half (estimate; the 597 unsearched curves can't exclude a few), **low-list noise stars about 17 vs 8**, all at 370–770 d with 3–4 transits. Indicative only: thresholds would be re-tuned on a 1.5 d CAL-V before any held-out look.
+- The window question is complete and marked ready ([question](docs/runs/SCIENCE-QUESTION-W15.md)); waiting for the owner to send it. The window stays 3.0 d until the answer is verified. CAL-22/27/28 wait on it.
+
 ## 2026-12-12T17:35:00Z — With 1.5 d smoothing the search re-finds 259 of 290 known planets; stop-rule drill passes (captain)
 - R1-W15 sealed 246/246, 0 failures ([report](docs/reports/R1-W15/index.md)): **R1 = 259/290 (89.3%, 95% 85.2–92.4%) at a 1.5 d detrending window**, against 236/290 at v1's 3.0 d; 24 gained, 1 lost; P ≥ 100 d 136/154 (was 124). Measured on the planets the window was chosen on (disclosed). Not adopted: R3-W15 (paired nulls, [plan](docs/runs/R3-W15.md), running since 17:27 UTC) and a Claude Science question ([draft](docs/runs/SCIENCE-QUESTION-W15.md)) come first, since adoption means re-running CAL-V under it.
 - GATE-16, R10 drill (provisional, search stage; [report](docs/reports/GATE-03/r10-drill.md)): clean held-out chunk quiet; a 1.5 d chunk stops on S7 and S6; a chunk with half its injections broken stops on S1. The drill's first run false-fired S2 (baseline rate treated as exact) and S5 (one star's transits counted as a channel cluster); both fixed and tested.

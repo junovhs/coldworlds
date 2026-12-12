@@ -1,8 +1,8 @@
 {
  "version": 1,
  "project": "ColdWorlds",
- "observed_at": "2026-12-12T17:35:00Z",
- "valid_until": "2026-12-13T05:35:00Z",
+ "observed_at": "2026-12-12T20:55:00Z",
+ "valid_until": "2026-12-13T08:55:00Z",
  "state": "running",
  "active_agents": 0,
  "metrics": {
@@ -434,8 +434,8 @@
  },
  "phase1_step": "P1-CAL",
  "now": {
-  "title": "A gentler cleaning step finds 259 of 290 known planets",
-  "detail": "Smoothing light curves over 1.5 days instead of 3 re-found 259 of 290 known planets (89%, above the 85% goal), up from 236, losing only one, and kept the benchmark at 18 of 20. It is not switched on yet: a 2.5-hour run is now checking whether it also creates more false alarms, and because it would mean redoing the 16-hour calibration campaign, an independent science review will be asked before adopting it. The automatic stop rules for the eventual search were also tested on real data, and two bugs they turned up were fixed.",
+  "title": "Gentler cleaning step: more known planets, a longer review list, waiting on a science review",
+  "detail": "Smoothing light curves over 1.5 days instead of 3 re-finds 259 of 290 known planets instead of 236. The matching test on 463 empty (scrambled) stars is now in: at 1.5 days more fake signals get through the first search stage (about 9% of empty stars instead of 6%), but after the existing filters none reach the main candidate list (two did at 3 days), while the lower-confidence list roughly doubles. Adopting it means redoing the 16-hour calibration campaign, so a question is ready for an independent science review (waiting on the owner to send it) before anything changes.",
   "started": "2026-12-12"
  },
  "summary": [
@@ -453,7 +453,7 @@
   },
   {
    "q": "What happens next?",
-   "a": "The search will ignore known planets' signals (which today hide some planets and create fake ones), signals seen only three times will go on a separate lower-confidence list, and we will test the remaining filters on many more planted planets. A rerun to confirm identical results and a batch of known impostor signals are running now."
+   "a": "An independent science review decides whether to switch to the gentler cleaning step; the question is ready and waiting for the owner to send it. If it is adopted, the calibration campaign is rerun with it and the filters are re-tuned. Either way, the next tests plant many more test planets and run a 1,000-star trial on stars known to have planets, before the large sealed test of false alarms."
   }
  ],
  "readiness": {
