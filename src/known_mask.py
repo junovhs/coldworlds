@@ -74,3 +74,30 @@ class Tally:
                 "masked": [e["name"] for e in self.mask["entries"]], "kept_in_curve": self.mask.get("kept_in_curve", []),
                 "cadences_seen": self.seen, "cadences_masked": self.masked,
                 "masked_fraction": self.masked / self.seen if self.seen else 0.0}
+
+
+def bench_keep_map(bench_path, targets_path, catalog_path, rel_tol=0.01):
+    """R1 leave-one-out for the blind bench: {archive_id: [KOI names to keep in the curve]}.
+
+    Each Kepler control is matched to the KOI row on its host whose period is within rel_tol of the control's.
+    This reads the answer key's periods before the search, a stated departure from the ID-only manifest
+    (bench attempt 5). TESS hosts have no KOI rows and get no entry. A Kepler control with no matching KOI
+    raises, because masking it would hide the planet being scored."""
+    bench = json.loads(Path(bench_path).read_text())
+    mapping = json.loads(Path(targets_path).read_text())
+    rows = [r for r in json.loads(Path(catalog_path).read_text())["rows"] if r["source"] == SOURCE]
+    keep = {}
+    for t in mapping["targets"]:
+        if t["mission"] != "Kepler":
+            continue
+        kic = int(t["archive_id"])
+        host = [r for r in rows if r["kepid"] == kic and r.get("period")]
+        names = []
+        for i in t["control_rows"]:
+            p = float(bench["controls"][i]["pl_orbper_days"])
+            hit = [r["name"] for r in host if abs(r["period"] - p) / p <= rel_tol]
+            if not hit:
+                raise ValueError(f"No KOI within {rel_tol:.0%} of {bench['controls'][i]['pl_name']} ({p} d) on KIC {kic}")
+            names += hit
+        keep[str(kic)] = sorted(set(names))
+    return keep

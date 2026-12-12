@@ -70,3 +70,25 @@ def test_inner_planet_harmonic_wins_without_mask_and_outer_planet_wins_with_it(m
     assert abs(plain / 41.8 - 1) > 0.01                    # unmasked: a harmonic of the inner planet wins
     assert abs(r["periodic"]["peaks"][0]["period_days"] / 41.8 - 1) <= 0.01
     assert r["known_mask"]["masked"] == [INNER["name"]] and 0.04 < r["known_mask"]["masked_fraction"] < 0.06
+
+
+def test_bench_keep_map_keeps_each_control_and_refuses_an_unmatched_one(tmp_path):
+    import json
+    import pytest
+    from src.known_mask import bench_keep_map, load_entries
+    cat = {"rows_sha256": "x", "rows": [
+        {"kepid": 1, "source": "koi", "name": "K00001.01 (CONFIRMED)", "period": 100.0, "t0": 1.0, "duration_days": 0.2},
+        {"kepid": 1, "source": "koi", "name": "K00001.02 (CONFIRMED)", "period": 4.76, "t0": 1.0, "duration_days": 0.1},
+        {"kepid": 1, "source": "tce", "name": "TCE", "period": 9.0, "t0": 1.0, "duration_days": 0.1}]}
+    bench = {"controls": [{"pl_name": "X b", "pl_orbper_days": 100.4}, {"pl_name": "T b", "pl_orbper_days": 50.0}]}
+    targets = {"targets": [{"mission": "Kepler", "archive_id": 1, "control_rows": [0]},
+                           {"mission": "TESS", "archive_id": 9, "control_rows": [1]}]}
+    for name, doc in (("c", cat), ("b", bench), ("t", targets)):
+        (tmp_path / name).write_text(json.dumps(doc))
+    keep = bench_keep_map(tmp_path / "b", tmp_path / "t", tmp_path / "c")
+    assert keep == {"1": ["K00001.01 (CONFIRMED)"]}
+    assert [e["name"] for e in load_entries(tmp_path / "c", 1, keep["1"])["entries"]] == ["K00001.02 (CONFIRMED)"]
+    bench["controls"][0]["pl_orbper_days"] = 300.0
+    (tmp_path / "b").write_text(json.dumps(bench))
+    with pytest.raises(ValueError):
+        bench_keep_map(tmp_path / "b", tmp_path / "t", tmp_path / "c")
