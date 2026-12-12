@@ -9,7 +9,7 @@ Gate: ≥ 18/20 (90%). Hard stop below 14/20 (70%).
 | 2 | 2026-12-10 01:31 | same + change above | TLS up to 6 passes, stop at first pass with SDE < 7 | **18/20 (90%)** | Kepler-1593 b, TOI-1338 b |
 | 3 | 2026-12-10 05:56 | `8b4068f` (READY-01), attempt-2 receipts rescored, no new search | SDE ≥ 12 (stop and match) + per-transit consistency rule (`src/transit_consistency.py`) | **14/20, void** | 14 periodic matches rejected: see note |
 | 4 | 2026-12-10 06:13 | `829777c` (READY-01), fresh blind search with current code | same as attempt 3, receipts now carry vetting fields | **18/20 (90%)** | Kepler-1593 b, TOI-1338 b |
-| 5 | 2026-12-12 12:15 | `c9118d0` (PIPE-04), fresh blind search | PIPE-04 known-planet mask: every catalogued KOI except the scored control's own KOI removed at 2x duration (Kepler hosts only) | **17/20 (85%)** | Kepler-87 c, Kepler-1593 b, TOI-1338 b |
+| 5 | 2026-12-12 11:54 | `c9118d0` (PIPE-04), fresh blind search | PIPE-04 known-planet mask: every catalogued KOI except the scored control's own KOI removed at 2x duration (Kepler hosts only) | **17/20 (85%)** | Kepler-87 c, Kepler-1593 b, TOI-1338 b |
 
 ## Attempt 1 diagnosis (written before attempt 2 ran)
 
@@ -33,7 +33,7 @@ Attempt 2 re-check (ISS-02, captain 03:50 UTC): the fixed scorer on the same sea
 
 **Attempt 4 (v1 release candidate 2).** A fresh blind search of all 16 hosts with the current code (sealed 06:12 UTC, `sealed.json` SHA-256 `4d049541…`, 0 failures), scored once. 18/20, the same two misses as attempt 2. All 14 periodic recoveries pass the consistency rule (weakest SDE 14.8, TOI-4600 b). The dip tests are unchanged and recover the other 4. The higher threshold cut TLS passes per host from 4.9 to 3.1 and mean wall time from 465 s to 386 s, measured with 8 extra workers running on the machine. Four scored looks so far (attempt 3 void).
 
-**Attempt 5 (PIPE-05, known-planet mask; 2026-12-12).** Fresh blind search of all 16 hosts at `c9118d0` with `--known-mask controls/novelty/catalog.json --keep-map attempt-5-keep-map.json`, sealed 12:15 UTC (`sealed.json` sha256 `23efe91d…caa7`, 0 failures), scored once. **Disclosed departure from the blind protocol:** the keep map was built before the search from the controls' periods in the answer key (`src.known_mask.bench_keep_map`) so the scored planet is not masked. TESS hosts have no KOI rows and searched as before.
+**Attempt 5 (PIPE-05, known-planet mask; 2026-12-12).** Fresh blind search of all 16 hosts at `c9118d0` with `--known-mask controls/novelty/catalog.json --keep-map attempt-5-keep-map.json`, sealed 11:54 UTC (`sealed.json` sha256 `23efe91d…caa7`, 0 failures), scored once. **Disclosed departure from the blind protocol:** the keep map was built before the search from the controls' periods in the answer key (`src.known_mask.bench_keep_map`) so the scored planet is not masked. TESS hosts have no KOI rows and searched as before.
 
 17/20, one worse than attempt 4. **Lost: Kepler-87 c** (191.2 d, 17 h transits). Its host's two short-period candidates (K01574.03 at 5.83 d and .04 at 8.98 d) were masked, removing 10.7% of cadences. At those periods a 0.7 d transit overlaps a mask window about 30% of the time, and the search returned the 2x alias at 382.3 d (SDE 29.2, 3 transits, passes DEC-14) instead of 191.2 d. Gained nothing: KOI-351 f was already recovered in attempt 4. Five scored looks so far (attempt 3 void).
 
