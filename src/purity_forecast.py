@@ -65,6 +65,33 @@ def forecast(n_stars, null_survivors, null_curves, real_per_star):
     return out
 
 
+# --- GATE-19 / DEC-29 (2.1): DEC-23's full definition ---------------------------------------------------------
+# expected real (surviving main list)  Y = new detectable planets x search completeness x vetting keep x main-list share
+# expected astrophysical false         A = N x astrophysical false-positive rate x survival through the full chain
+# expected noise false                 N x U (U = one-sided 95% upper limit of the per-host noise rate)
+# purity = Y / (Y + A + N U) >= PURITY_MIN  <=>  U <= (Y (1/PURITY_MIN - 1) - A) / N   (= (2Y - A)/N at 1/3)
+
+PURITY_MIN = 1 / 3
+
+
+def surviving_yield(new_detectable, completeness, vetting_keep, main_share):
+    return new_detectable * completeness * vetting_keep * main_share
+
+
+def noise_budget(n_hosts, y_main, a_astro, purity_min=PURITY_MIN):
+    """Largest per-host noise upper limit U that keeps main-list purity >= purity_min (<= 0: infeasible, C1)."""
+    return (y_main * (1 / purity_min - 1) - a_astro) / n_hosts
+
+
+def budget_verdicts(u, eligible_hosts, n_hosts, conf=CONF):
+    """DEC-29 C1-C3 for an independent-host, zero-survivor design."""
+    best = 1 - (1 - conf) ** (1 / n_hosts)          # U reachable with every host and 0 survivors
+    need = curves_needed(u, conf) if 0 < u < 1 else None
+    return {"U": u, "hosts_needed_at_zero": need, "best_possible_U_all_hosts": best,
+            "C1_budget_nonpositive": u <= 0, "C2_too_few_eligible_hosts": need is None or need > eligible_hosts,
+            "C3_below_all_host_bound": u < best}
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--stars", type=int, required=True)

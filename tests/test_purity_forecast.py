@@ -23,3 +23,19 @@ def test_current_held_out_rate_fails_for_random_kepler_dwarfs():
     assert not f["r4_met"]
     assert f["gap_point_low"] == pytest.approx((6 / 265) / 2e-4)
     assert f["expected_false_alarms"][0] == pytest.approx(65267 * 6 / 265)
+
+
+def test_noise_budget_reproduces_science_table():
+    from src.purity_forecast import budget_verdicts, curves_needed, noise_budget
+    for y, a, u, n in ((2.0, 0.0, 1.136e-3, 2636), (2.0, 0.5, 9.94e-4, 3013), (2.0, 1.0, 8.52e-4, 3515),
+                       (1.5, 0.5, 7.10e-4, 4218), (1.5, 1.0, 5.68e-4, 5273)):
+        got = noise_budget(3521, y, a)
+        assert abs(got - u) < 1e-6 and curves_needed(got) == n
+    v = budget_verdicts(noise_budget(3521, 1.5, 1.0), eligible_hosts=3275, n_hosts=3521)
+    assert v["C2_too_few_eligible_hosts"] and v["C3_below_all_host_bound"] and not v["C1_budget_nonpositive"]
+    assert budget_verdicts(noise_budget(3521, 0.2, 1.0), 3521, 3521)["C1_budget_nonpositive"]
+
+
+def test_surviving_yield_multiplies_the_losses():
+    from src.purity_forecast import surviving_yield
+    assert abs(surviving_yield(2.0, 0.9, 0.95, 0.9) - 1.539) < 1e-9
