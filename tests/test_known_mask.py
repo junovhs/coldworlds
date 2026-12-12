@@ -56,6 +56,7 @@ def test_tally_records_masked_fraction():
 
 def test_inner_planet_harmonic_wins_without_mask_and_outer_planet_wins_with_it(monkeypatch):
     """PIPE-04 check: KOI-343-like host, 4.76 d inner planet and 41.8 d outer planet."""
+    pytest.importorskip("jax")   # search_host imports src.isolated_dips (jax); CI has no jax
     import functools
     import src.blind_search as bs
     import src.control_bench as cb
