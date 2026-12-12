@@ -475,11 +475,12 @@
   },
   "R5": {
    "state": "work",
-   "note": "39 of 125 known impostor signals get through the search stage, so the filters must reject them; a batch of 400 more impostor stars is running to reach the 100 needed for a fair test."
+   "note": "39 of 125 known impostor signals get through the search stage in the main test. A further batch of 400 impostor stars finished: the search picked up 114 more known impostors, so there are now enough (100 needed) for a fair test of the filters, which happens once they are frozen."
   },
   "R6": {
-   "state": "measuring",
-   "note": "Rerun of 500 test searches in a fresh setup is running (about a quarter done). Early results match exactly. A first attempt crashed on a setup problem, now fixed."
+   "state": "met",
+   "note": "500 test searches were rerun from scratch in a fresh, pinned software setup with a different number of workers, and all 500 gave the same answer (to within a millionth).",
+   "receipt": "docs/reports/R6/result.json"
   },
   "R7": {
    "state": "measuring",

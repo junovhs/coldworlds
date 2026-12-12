@@ -1,6 +1,12 @@
-# GATE-02: R8 novelty matching and R9 2027 ephemerides on sealed CAL-V
+# GATE-02: R6 reproducibility, R8 novelty matching and R9 2027 ephemerides on sealed CAL-V
 
-Both scored once on the sealed CAL-V run (`run/DONE` sha256 `611fbc95…a9d2`, 3,766/3,766 receipts valid) with frozen catalogues. R6 (reproducibility rerun) started 2026-12-12 05:58 UTC and is scored when it finishes.
+Both scored once on the sealed CAL-V run (`run/DONE` sha256 `611fbc95…a9d2`, 3,766/3,766 receipts valid) with frozen catalogues. R6 (reproducibility rerun) ran 2026-12-12 05:58-11:29 UTC and is scored below.
+
+## R6 reproducibility: passes
+Plan: [`docs/runs/R6.md`](../../runs/R6.md). 500 jobs frozen from sealed CAL-V (50 inject, 46 plain, 221 reflect, 183 scramble), rerun in a clean pinned environment (`~/.cache/coldworlds/r6-venv`, `run/env-freeze.txt`) at 8 workers instead of CAL-V's 16, with a numba warm-up stage after the first attempt's segfault incident. Compared with `src.repro_check compare` against thresholds fixed before the run (ΔSDE ≤ 0.1, Δperiod/period ≤ 1e-4, identical DEC-14 pass pattern).
+
+- **500/500 reproduced.** Largest ΔSDE 5.2e-6, largest Δperiod/period 0. Receipt: [`docs/reports/R6/result.json`](../R6/result.json) (sha256 `0583b738…88d1`), `run/DONE` written by the launcher only because every job reproduced.
+- Caveat stated plainly: both runs streamed the same archive products on the same machine (Homebox), so this proves software and environment determinism, not independence from the archive or the hardware.
 
 ## R8 novelty matching: passes
 `python -m src.r8_score docs/reports/CAL-V/run docs/reports/CAL-V/koi-30-730.csv controls/novelty/catalog.json docs/reports/GATE-02/r8-novelty.json`
