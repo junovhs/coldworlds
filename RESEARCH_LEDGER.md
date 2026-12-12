@@ -1,5 +1,9 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-12T20:40:00Z — Pixel check rejects 4 of the 7 null survivors it can measure; cost on weak planets still unmeasured (captain)
+- VET-25 ([report](docs/reports/CAL-V/vet25.md)): difference-image offset at the null events' real detector cadences (scrambled events mapped back; reflected events measured as brightenings), VET-18's 3σ cut. Of 12 tune-half survivor stars: 4 rejected, 3 kept, 5 unmeasurable (fewer than 3 quarters, all 374–818 d). Noise stars 3/10, between the pre-set "drop" and "build pixel nulls" thresholds; DEC-25's not-ready trigger is not hit.
+- Confirmed planets beyond 250 d pass (0/7), but they're far stronger (SDE 31–79) than the survivors (12–17). VET-26 (pixel-level injections) measures the cost on weak planets before the stage counts against noise.
+
 ## 2026-12-12T20:30:00Z — Paired nulls at 1.5 d: more noise at search stage, none on the main list after vetting; window question ready for Claude Science (captain)
 - R3-W15 sealed 463/463, 0 failures ([report](docs/reports/R3-W15/index.md)). Same tune-half null curves as CAL-V, window 1.5 d instead of 3.0 d. **Search stage: 9.4% of null curves pass DEC-14 vs 5.9% (ratio 1.58)**: 30/63 old passers persist, 28/400 sampled non-passers now pass, mostly at 300–700 d.
 - After vetting v1 unchanged (rule 1, tuned at 3.0 d; DEC-25 tiers and mirrored accounting): **main-list noise stars 0 vs 2** on the tune half (estimate; the 597 unsearched curves can't exclude a few), **low-list noise stars about 17 vs 8**, all at 370–770 d with 3–4 transits. Indicative only: thresholds would be re-tuned on a 1.5 d CAL-V before any held-out look.
