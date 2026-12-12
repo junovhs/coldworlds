@@ -1,0 +1,8 @@
+# GATE-14: refined ephemerides; R9 passes (226/236)
+
+`python -m src.ephem_refine refine docs/reports/CAL-V/run controls/ephemeris/koi-ephem.json docs/reports/GATE-14/refined.json`, then `python -m src.ephem_refine score docs/reports/CAL-V/run controls/ephemeris/koi-ephem.json docs/reports/GATE-14/refined.json docs/reports/GATE-14/r9-refined.json`.
+
+- Method (`src/ephem_refine.py`): a trapezoid template from the stacked fold; each transit's mid-time from a χ² grid fit with parabolic refinement and a Δχ² = 1 error; a weighted linear ephemeris with covariance scaled by max(1, reduced χ²). Earlier passes are masked as in the search. Runs only on passing peaks.
+- **R9: 226/236 (95.8%, Wilson 92–98%) agree with the archive within 2σ at the transit nearest 2027-07-01 (bar ≥ 90%): passes.** All 236 recovered known planets were refined (0 fell back to the TLS ephemeris).
+- Accuracy improved as well as honesty: median |difference| 0.68 h (TLS ephemeris: 2.7 h); median quoted σ 1.31 h (TLS: 0.37 h). The median reduced χ² of transit times is 4.8 (155/236 above 3), so the formal per-transit errors from 30-minute bins are optimistic by about 2× and the scaling matters. Ten planets disagree at 2.2–3.9σ (K01917.01, K04371.01, K00620.02 (Kepler-51, strong TTVs), K01215.02, K04742.01, K00842.02, K02744.01, K02487.01, K02257.01, K02020.01).
+- Tests: `tests/test_ephem_refine.py` recovers an off-grid period from a TLS-like wrong start to within 15 minutes in 2027 with ≥ 75% of pulls within 2σ (the unrefined grid ephemeris misses by about 56 minutes), and checks that injected timing variations widen the errors.

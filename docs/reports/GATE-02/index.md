@@ -9,9 +9,10 @@ Both scored once on the sealed CAL-V run (`run/DONE` sha256 `611fbc95…a9d2`, 3
 - **0/395** recovered injections match as `known` (R8: 0). 7 are `partial` (some events land on a catalogued TCE's predicted transits).
 - Context: of null passing peaks, reflected 118 new, 11 partial, 7 known; scrambled 49 new.
 
-## R9 2027 ephemerides: fails
+## R9 2027 ephemerides: failed as first scored; passes with refined ephemerides (GATE-14)
 `python -m src.ephemeris_check score docs/reports/CAL-V/run controls/ephemeris/koi-ephem.json docs/reports/GATE-02/r9-ephemeris.json`
 
 - **90/236 (38%)** agree with the archive ephemeris within 2σ at the transit nearest 2027-07-01 (R9: ≥ 90%).
 - The predictions are close but the error bars are not honest: median |difference| 2.7 h, 90% within 6.0 h, 235/236 within 12 h, against a median quoted σ of 0.37 h (archive 0.83 h). Scaling our σ by 2, 3, 5 or 10 would give 112, 128, 160 or 206 agreeing, so no modest inflation rescues it, and inflating would hide the cause.
 - Cause: the ephemeris is TLS's grid period and epoch with a Carter-formula error. Fix (GATE-14): per-transit mid-time fits on the unbinned curve and a weighted linear ephemeris with fit-scatter errors, applied to vetted peaks only.
+- **Rescored 2026-12-12 with per-transit timing fits (GATE-14, [report](../GATE-14/index.md)): 226/236 (95.8%, Wilson 92–98%) agree. R9 passes.** Median |difference| 0.68 h, median σ 1.31 h.
