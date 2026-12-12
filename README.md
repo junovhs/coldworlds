@@ -1,8 +1,8 @@
 # ColdWorlds — Kepler + K2 + TESS + Gaia DR4 Long-Period Cold-Giant Census
 
-**Scale `X` → Unlock `Y`:**
-- **Scale `X`:** Pin down **500+ long-period (`P > 30–1,000+ d`) cold transiting worlds and hidden TTV companions** by stitching isolated single dips across 17 years of NASA light curves (`Kepler` 2009–2013, `K2` 2014–2018, `TESS` 2018–2026+) and combining them with **ESA Gaia DR4 astrometry** (released Dec 2, 2026) for true companion masses on bright/nearby hosts.
-- **Unlock `Y`:** The first uniform, completeness-calibrated census of Solar-System-like cold giants and a JWST-ready target menu of cold transiting planets with **public, timestamped, self-verifying next-transit predictions**.
+**First milestone (2026-12-12, DEC-28):** discover and independently substantiate **one previously unreported long-period transiting planet around a known Kepler planetary system**, with a reproducible evidence package and a prospective, checkable prediction of its next transit. One real, well-documented discovery comes before any catalogue.
+
+**Long-term aspiration:** a uniform, completeness-calibrated census of long-period (`P > 30–1,000+ d`) cold transiting worlds and hidden TTV companions, stitching isolated dips across `Kepler`, `K2` and `TESS` light curves and adding **ESA Gaia DR4 astrometry** for companion masses on bright, nearby hosts, plus a JWST-ready menu of cold transiting planets with **public, timestamped next-transit predictions**. The earlier "500+ worlds" figure is an aspiration, not a forecast: the measured planning estimate for the first search (3,521 Kepler planet hosts) is 2–4 new planets.
 
 **Live dashboard:** https://coldworlds.strangesystems.dev
 

@@ -18,6 +18,8 @@ person = "junovhs"
 
 # DEC-25: Hosts route after VET-19: N_good >= 4 main list, mirrored-astrophysics null accounting, unsealed host pilot first, CAL-16 fails at the second survivor
 
+> **Amended by [DEC-28](DEC-28.md) (2026-12-12):** item (5)'s CAL-16 stopping rule (pass at 0/2,996 or 1/4,744) is void: with two chances to pass it passes 7.6% of the time at the 1e-3 boundary. CAL-16 and the CAL-28 host pilot are held until a host-dependence-aware redesign is answered by Claude Science. The rest of DEC-25 stands.
+
 ## Context
 
 VET-19 found no light-curve noise check that passes the adoption rule; 8/1,060 tune-half null stars stay on the main list after rule 1 (7.5e-3) against a host noise bar of about 1.0e-3 on the 95% upper limit. Claude Science answered the VET-21 question on 2026-12-12 (docs/runs/SCIENCE-QUESTION-VET-21.md); the captain recomputed every figure exactly and ran the Q2 and Q3 diagnostics on live receipts.

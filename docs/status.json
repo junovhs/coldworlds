@@ -1,8 +1,8 @@
 {
  "version": 1,
  "project": "ColdWorlds",
- "observed_at": "2026-12-12T20:40:00Z",
- "valid_until": "2026-12-13T08:40:00Z",
+ "observed_at": "2026-12-12T23:25:00Z",
+ "valid_until": "2026-12-13T11:25:00Z",
  "state": "running",
  "active_agents": 0,
  "metrics": {
@@ -434,8 +434,8 @@
  },
  "phase1_step": "P1-CAL",
  "now": {
-  "title": "Gentler cleaning step: more known planets, a longer review list, waiting on a science review",
-  "detail": "Smoothing light curves over 1.5 days instead of 3 re-finds 259 of 290 known planets instead of 236. The matching test on 463 empty (scrambled) stars is now in: at 1.5 days more fake signals get through the first search stage (about 9% of empty stars instead of 6%), but after the existing filters none reach the main candidate list (two did at 3 days), while the lower-confidence list roughly doubles. Adopting it means redoing the 16-hour calibration campaign, so a question is ready for an independent science review (waiting on the owner to send it) before anything changes.",
+  "title": "Science review adopted; an outside review caught a flaw in a planned test",
+  "detail": "The science review approved a split smoothing step (1.5 days for orbits under 300 days, 3 days above), which finds 258 of 290 known planets with almost no extra false alarms; a 7.5-hour rerun to confirm it on planted test planets started at 23:12 UTC. An outside review found that a planned large test of false alarms would have passed a pipeline that misses its own bar 7.6% of the time instead of 5%, and that there may not be enough independent stars to run it as designed. That test is on hold, and a question on how to redesign it is ready for the science review.",
   "started": "2026-12-12"
  },
  "summary": [
@@ -453,13 +453,13 @@
   },
   {
    "q": "What happens next?",
-   "a": "An independent science review decides whether to switch to the gentler cleaning step; the question is ready and waiting for the owner to send it. If it is adopted, the calibration campaign is rerun with it and the filters are re-tuned. Either way, the next tests plant many more test planets and run a 1,000-star trial on stars known to have planets, before the large sealed test of false alarms."
+   "a": "A rerun confirms the new smoothing step on planted test planets (results about 07:00 UTC). The large false-alarm test is being redesigned after an outside review found a statistical flaw; the redesign goes to the science review first. The first goal is now one well-documented new long-period planet around a star already known to have planets, not a big catalogue."
   }
  ],
  "readiness": {
   "R1": {
    "state": "work",
-   "note": "236 of 290 known planets re-found with the current settings (81%; the goal is 85%). With 1.5-day smoothing, 259 of 290 (89%) in a full test run; not yet adopted while false alarms are checked and a science review is asked."
+   "note": "236 of 290 known planets re-found with the current settings (81%; the goal is 85%). The adopted plan smooths with 1.5 days for orbits under 300 days and 3 days above: 258 of 290 (89%) on existing runs, being confirmed by a full rerun. For the longest orbits (300-730 days), the ones this project is about, it is 11 of 17 (65%) either way, and that is now reported as a headline number."
   },
   "R2": {
    "state": "scoring",
