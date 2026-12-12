@@ -1,8 +1,8 @@
 {
  "version": 1,
  "project": "ColdWorlds",
- "observed_at": "2026-12-12T04:25:00Z",
- "valid_until": "2026-12-12T10:25:00Z",
+ "observed_at": "2026-12-12T07:48:19Z",
+ "valid_until": "2026-12-12T19:48:19Z",
  "state": "running",
  "active_agents": 0,
  "metrics": {
@@ -48,20 +48,20 @@
   },
   {
    "title": "Narrowing down the Kepler signals",
-   "detail": "We checked what Kepler previously flagged on the same 14 stars. Its archive listed 16 events, but none had the same repeating interval as the signals we\u2019re checking. That doesn\u2019t mean the remaining patterns are planets.",
+   "detail": "We checked what Kepler previously flagged on the same 14 stars. Its archive listed 16 events, but none had the same repeating interval as the signals we’re checking. That doesn’t mean the remaining patterns are planets.",
    "state": "active"
   }
  ],
  "results": [
   {
    "title": "The 500-star test is running",
-   "detail": "We\u2019ve started searching 500 fresh Kepler records after shuffling whole years of observations. That tests how often unrelated dips line up like a planet. In the earlier noise tests, the first checks ruled out four of 29 flagged patterns; 25 still need follow-up.",
+   "detail": "We’ve started searching 500 fresh Kepler records after shuffling whole years of observations. That tests how often unrelated dips line up like a planet. In the earlier noise tests, the first checks ruled out four of 29 flagged patterns; 25 still need follow-up.",
    "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-scramble500-readiness/index.md",
    "at": "2026-12-11T03:42:08Z"
   },
   {
    "title": "The first checks ruled out four of 29 noise signals",
-   "detail": "Twenty-five patterns remain unresolved, so we don\u2019t yet know how many will survive vetting. A new check flags dips that bunch up in Kepler\u2019s observing year but doesn\u2019t reject them.",
+   "detail": "Twenty-five patterns remain unresolved, so we don’t yet know how many will survive vetting. A new check flags dips that bunch up in Kepler’s observing year but doesn’t reject them.",
    "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/CAL-10/index.md",
    "at": "2026-12-11T03:42:08Z"
   },
@@ -85,7 +85,7 @@
   },
   {
    "title": "For four signals, Kepler caught only one of every other kind of dip",
-   "detail": "An eclipsing pair of stars can make alternating dips of different depths. For four of the seven slowest patterns we\u2019re checking, one set of alternating dips had just one window with data. That limits what we can tell from the comparison. No signal cleared vetting.",
+   "detail": "An eclipsing pair of stars can make alternating dips of different depths. For four of the seven slowest patterns we’re checking, one set of alternating dips had just one window with data. That limits what we can tell from the comparison. No signal cleared vetting.",
    "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/PIPE-02/alternating-coverage/index.md",
    "at": "2026-12-11T00:57:05Z"
   },
@@ -103,7 +103,7 @@
   },
   {
    "title": "Before trusting a check, make sure it tested the same dip",
-   "detail": "We traced 15 follow-up measurements back to the exact searches they used. Seven matched the search records we\u2019re vetting; eight used different inputs. None clears a signal as a candidate. The reflected-noise check is still on hold.",
+   "detail": "We traced 15 follow-up measurements back to the exact searches they used. Seven matched the search records we’re vetting; eight used different inputs. None clears a signal as a candidate. The reflected-noise check is still on hold.",
    "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/PIPE-02/evidence/index.md",
    "at": "2026-12-10T21:07:13Z"
   },
@@ -145,19 +145,19 @@
   },
   {
    "title": "A known planet shows what a repeatable dip looks like",
-   "detail": "Kepler\u2019s pictures dimmed at all 29 usable crossings of a known planet. Three less certain signals didn\u2019t show the same consistency. Their dips were often smaller than changes outside the event, and none has cleared vetting.",
+   "detail": "Kepler’s pictures dimmed at all 29 usable crossings of a known planet. Three less certain signals didn’t show the same consistency. Their dips were often smaller than changes outside the event, and none has cleared vetting.",
    "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-vetting/pixel-controls/index.md",
    "at": "2026-12-10T15:04:27Z"
   },
   {
-   "title": "Kepler\u2019s images show why it\u2019s hard to pin down these dips",
-   "detail": "We compared pictures during four possible events with pictures taken just before and after. The two halfway dips showed light loss in the brightest pixel, but the picture was changing outside the dips too. We can\u2019t yet tell which star the signal came from.",
+   "title": "Kepler’s images show why it’s hard to pin down these dips",
+   "detail": "We compared pictures during four possible events with pictures taken just before and after. The two halfway dips showed light loss in the brightest pixel, but the picture was changing outside the dips too. We can’t yet tell which star the signal came from.",
    "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-vetting/pixel-differences/index.md",
    "at": "2026-12-10T14:05:37Z"
   },
   {
-   "title": "The halfway dip didn\u2019t repeat consistently",
-   "detail": "We checked the same star one orbit at a time. It got dimmer halfway through two cycles, but slightly brighter in the third. That\u2019s why the dip we saw in the combined record isn\u2019t enough to call this an eclipse.",
+   "title": "The halfway dip didn’t repeat consistently",
+   "detail": "We checked the same star one orbit at a time. It got dimmer halfway through two cycles, but slightly brighter in the third. That’s why the dip we saw in the combined record isn’t enough to call this an eclipse.",
    "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-vetting/individual-dips/index.md",
    "at": "2026-12-10T13:01:08Z"
   },
@@ -168,14 +168,14 @@
    "at": "2026-12-10T12:02:38Z"
   },
   {
-   "title": "The 46 patterns don\u2019t match Kepler\u2019s archived events",
-   "detail": "We checked what Kepler previously flagged on the same 14 stars. Its archive listed 16 events, but none had the same repeating interval as the signals we\u2019re checking. That doesn\u2019t mean the remaining patterns are planets.",
+   "title": "The 46 patterns don’t match Kepler’s archived events",
+   "detail": "We checked what Kepler previously flagged on the same 14 stars. Its archive listed 16 events, but none had the same repeating interval as the signals we’re checking. That doesn’t mean the remaining patterns are planets.",
    "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-vetting/archive-history/index.md",
    "at": "2026-12-10T12:01:41Z"
   },
   {
    "title": "The first check leaves 14 stars to examine",
-   "detail": "We compared the possible repeating dips on 32 stars with known signals and the spacecraft\u2019s own repeating patterns. 18 stars had nothing left after that first check. The other 14 still need vetting.",
+   "detail": "We compared the possible repeating dips on 32 stars with known signals and the spacecraft’s own repeating patterns. 18 stars had nothing left after that first check. The other 14 still need vetting.",
    "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-vetting/index.md",
    "at": "2026-12-10T11:01:44Z"
   },
@@ -186,14 +186,14 @@
    "at": "2026-12-10T10:11:42Z"
   },
   {
-   "title": "The years Kepler wasn\u2019t looking",
-   "detail": "We\u2019ve checked 479 of 500 brightness records. A new side-by-side chart shows why a record spanning years can still miss most chances to see a planet cross its star.",
+   "title": "The years Kepler wasn’t looking",
+   "detail": "We’ve checked 479 of 500 brightness records. A new side-by-side chart shows why a record spanning years can still miss most chances to see a planet cross its star.",
    "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-checkpoints/1000-coverage-gaps.md",
    "at": "2026-12-10T10:02:50Z"
   },
   {
-   "title": "Years apart doesn\u2019t mean years of coverage",
-   "detail": "We checked 309 of the 500 star records. One practice planet is in a record with only four observing quarters, half the minimum. We\u2019ll show how that gap affects the final score.",
+   "title": "Years apart doesn’t mean years of coverage",
+   "detail": "We checked 309 of the 500 star records. One practice planet is in a record with only four observing quarters, half the minimum. We’ll show how that gap affects the final score.",
    "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-checkpoints/0900-quarter-audit.md",
    "at": "2026-12-10T08:58:54Z"
   },
@@ -252,7 +252,7 @@
    "at": "2026-12-10T01:31:00Z"
   },
   {
-   "title": "Why two glimpses don\u2019t settle an orbit",
+   "title": "Why two glimpses don’t settle an orbit",
    "detail": "Both search methods ran together on 35,850 measurements from one TESS star. Only two of the six predicted dips had nearby observations. This was a development test, not a benchmark recovery. See the chart, methods and receipts.",
    "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/PIPE-01/tess-combined-public.md",
    "at": "2026-12-10T00:00:00Z"
@@ -266,7 +266,7 @@
  ],
  "plots": [
   {
-   "title": "Kepler\u2019s original observations, before shuffling",
+   "title": "Kepler’s original observations, before shuffling",
    "src": "plots/p1-cal-original-windows.png",
    "caption": "The three apparent dips in the shuffled pilot are not three matching eclipses in the original measurements. One window lacks data at the predicted center."
   },
@@ -278,7 +278,7 @@
   {
    "title": "Noise mimicked planets on long orbits",
    "src": "plots/p1-cal-null-independent-check.png",
-   "caption": "All 26 search flags had apparent periods of 309\u2013572 days. Fourteen had periods within 10% of Kepler\u2019s year. No vetting-survival rate yet."
+   "caption": "All 26 search flags had apparent periods of 309–572 days. Fourteen had periods within 10% of Kepler’s year. No vetting-survival rate yet."
   },
   {
    "title": "Practice signals can have sparse coverage too",
@@ -288,12 +288,12 @@
   {
    "title": "Repeated searches took longer",
    "src": "plots/p1-cal-reflected-pilot-timing.png",
-   "caption": "Each dot is a star in the earlier 32-record flipped-brightness pilot; the black lines show median worker time. These selected records do not predict the next pilot\u2019s runtime."
+   "caption": "Each dot is a star in the earlier 32-record flipped-brightness pilot; the black lines show median worker time. These selected records do not predict the next pilot’s runtime."
   },
   {
    "title": "How many alternating dips could Kepler see?",
    "src": "plots/pipe02-alternating-coverage.png",
-   "caption": "Each bar is one long-interval signal. For four of seven, one set of alternating dips has data in just one predicted window. A window with data isn\u2019t a confirmed dip."
+   "caption": "Each bar is one long-interval signal. For four of seven, one set of alternating dips has data in just one predicted window. A window with data isn’t a confirmed dip."
   },
   {
    "title": "Nine signals to check next",
@@ -351,7 +351,7 @@
    "caption": "Four Kepler image comparisons show changes during a possible event alongside changes outside it. No source is confirmed."
   },
   {
-   "title": "The halfway dip didn\u2019t repeat consistently",
+   "title": "The halfway dip didn’t repeat consistently",
    "src": "plots/p1-cal-individual-dips.png",
    "caption": "Primary and halfway depths shown separately by date. One primary window lacked enough data to measure; no signal passed full vetting."
   },
@@ -361,7 +361,7 @@
    "caption": "Halfway dip depth for four signals. One has a measurable dip in the stacked record. None has passed full vetting."
   },
   {
-   "title": "The 46 patterns don\u2019t match Kepler\u2019s archived events",
+   "title": "The 46 patterns don’t match Kepler’s archived events",
    "src": "plots/p1-cal-archive-history.png",
    "caption": "Each row is one Kepler star. Crosses are previously listed periods; dots are unvetted search peaks. The audit found no direct matches."
   },
@@ -381,12 +381,12 @@
    "caption": "First-pass noise check on 320 independent records; not a false-alarm estimate for the full search."
   },
   {
-   "title": "The years Kepler wasn\u2019t looking",
+   "title": "The years Kepler wasn’t looking",
    "src": "plots/p1-cal-1000-gaps.png",
    "caption": "Usable brightness measurements for two Kepler stars. The lower record has four observing quarters; the upper record has all eighteen. Blank intervals can hide planetary transits."
   },
   {
-   "title": "Years apart doesn\u2019t mean years of coverage",
+   "title": "Years apart doesn’t mean years of coverage",
    "src": "plots/p1-cal-0900-quarters.png",
    "caption": "Distinct Kepler observing quarters with usable data. One record falls below eight quarters and contains a practice planet. This chart measures coverage, not recovered planets."
   },
@@ -434,14 +434,14 @@
  },
  "phase1_step": "P1-CAL",
  "now": {
-  "title": "New plan from the science review: known planet systems first",
-  "detail": "An independent science review and a literature search agree that no published search has removed nearly all fake signals without also losing many real planets. So the first real search will cover the 3,521 stars already known to have planets, where new finds are most likely, and our filters now need checks aimed at instrument noise. The test campaign is about 90% done and should finish around 06:00 UTC.",
+  "title": "Test campaign finished: two checks pass, fake signals still too common",
+  "detail": "All 3,766 test searches finished with no failures. Two readiness checks now pass: recognising signals that are already known, and predicting when known planets will next cross their stars in 2027. Known planets are re-found 81% of the time (the goal is 85%), and about 1 in 130 empty stars still leaves a fake signal, roughly ten times too many. An independent science review set the plan to close that gap, starting with ignoring known planets' signals during the search and stricter rules for signals seen only three times.",
   "started": "2026-12-11"
  },
  "summary": [
   {
    "q": "Are we making progress?",
-   "a": "Yes. We are testing the search itself before trusting it. Planted test planets are found 90% of the time when their signal is really in the data, and a new filter removes most fake signals while keeping almost all real ones."
+   "a": "Yes. The test campaign is complete and scored. Planted test planets are found about 90% of the time when their signal is clearly in the data, two of the ten readiness checks now pass, and every remaining gap has a measured size and a plan."
   },
   {
    "q": "Have we found a new planet?",
@@ -449,25 +449,25 @@
   },
   {
    "q": "When does the real search start?",
-   "a": "Only when every check on our readiness list passes. The biggest one left: our search still turns up about 2 fake signals per 100 empty stars, and it must get under 1 in 1,000. Slower checks being built now have to close that gap."
+   "a": "Only when every readiness check passes. The biggest gap: about 1 in 130 empty stars still leaves a fake signal, and the target for the first search (stars already known to have planets) is about 1 in 3,000. The science review expects the fixes now planned to get most of the way, but not certainly all."
   },
   {
    "q": "What happens next?",
-   "a": "When the test campaign finishes, we score the remaining checks: rerunning to confirm identical results, matching against known signals, and predicting 2027 transit times for known planets."
+   "a": "The search will ignore known planets' signals (which today hide some planets and create fake ones), signals seen only three times will go on a separate lower-confidence list, and we will test the remaining filters on many more planted planets. A rerun to confirm identical results and a batch of known impostor signals are running now."
   }
  ],
  "readiness": {
   "R1": {
-   "state": "measuring",
-   "note": "Being measured on 246 stars with known planets in the test campaign."
+   "state": "work",
+   "note": "236 of 290 known planets re-found (81%; the goal is 85%). 25 of the misses look hidden by timing wobbles or by other planets' signals, which the search will now ignore; being checked."
   },
   "R2": {
-   "state": "measuring",
-   "note": "The test campaign plants 1,200 test planets; 800 more are still needed."
+   "state": "scoring",
+   "note": "Planted planets with a clear signal are found 89-94% of the time in every period range, with timing almost always right. 1,200 of the 2,000 required test planets done."
   },
   "R3": {
    "state": "work",
-   "note": "After the first check about 2 in 100 empty stars still leave a fake; slower checks are being built."
+   "note": "About 1 in 130 empty stars still leaves a fake signal after the first filter. Agreed fixes (stricter rules for signals seen only three times, and correctly classifying real stellar brightenings in the fake-data tests) bring the measured rate to about 1 in 500; the goal is about 1 in 3,000."
   },
   "R4": {
    "state": "work",
@@ -475,23 +475,25 @@
   },
   "R5": {
    "state": "work",
-   "note": "Four checks built. The newest locates the source of a dip and catches both known background-star impostors on the tuning stars while flagging 4 of 92 real planets; the target is 90% of impostors rejected on stars kept aside."
+   "note": "39 of 125 known impostor signals get through the search stage, so the filters must reject them; a batch of 400 more impostor stars is running to reach the 100 needed for a fair test."
   },
   "R6": {
-   "state": "scoring",
-   "note": "Rerun kit and fresh setup are ready; it runs when the test campaign finishes."
+   "state": "measuring",
+   "note": "Rerun of 500 test searches in a fresh setup is running (about a quarter done). Early results match exactly. A first attempt crashed on a setup problem, now fixed."
   },
   "R7": {
    "state": "measuring",
-   "note": "No failed jobs so far in the test campaign."
+   "note": "No failed jobs in 3,766 test searches; each takes 2.5 to 6.5 minutes. The full end-to-end timing waits for the finished filters."
   },
   "R8": {
-   "state": "scoring",
-   "note": "Matcher built against known-planet and eclipsing-star catalogues; scored when the campaign finishes."
+   "state": "met",
+   "note": "All 236 re-found known planets were recognised as already known, and none of 395 planted planets was mistaken for a known one.",
+   "receipt": "docs/reports/GATE-02/r8-novelty.json"
   },
   "R9": {
-   "state": "scoring",
-   "note": "Prediction code built and checked on one known planet so far (it agrees)."
+   "state": "met",
+   "note": "After refining each planet's timing, 226 of 236 predicted 2027 crossing times agree with published values (96%; the goal is 90%).",
+   "receipt": "docs/reports/GATE-14/r9-refined.json"
   },
   "R10": {
    "state": "work",

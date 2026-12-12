@@ -21,6 +21,11 @@ export PYTHONPATH=. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 N
 PY="$ENVDIR/bin/python"
 job() { mkdir -p "$OUT/$1"; [ -f "$OUT/$1/$2.json" ] || timeout 3600 "$PY" -X faulthandler -m src.calib_campaign "$1" "$2" --out "$OUT/$1/$2.json" > "$OUT/$1/$2.log" 2>&1; }
 export -f job; export OUT PY
+# Warm-up: one job alone first, so numba compiles and caches TLS/wotan kernels before 8 processes start at
+# once. A cold venv with 8 concurrent cache writers segfaulted 29 of 37 jobs (2026-12-12, docs/runs/R6.md).
+first=$(grep -v -f <(cd "$OUT" && ls */*.json 2>/dev/null | sed 's#/# #; s#\.json$##' | sed 's/^/^/; s/$/$/') "$JOBS" | head -1)
+[ -n "$first" ] && { job $first; set -- $first; [ -s "$OUT/$1/$2.json" ] || { echo "{\"reason\":\"warm-up job $first failed\"}" > "$OUT/HALT.json"; exit 1; }; }
+date -u +%FT%TZ > "$OUT/warmup-passed.txt"
 xargs -P 8 -L 1 bash -c 'job "$0" "$1"' < "$JOBS"
 "$PY" -m src.repro_check compare "$CALV" "$OUT" "$JOBS" docs/reports/R6/result.json
 rc=$?
