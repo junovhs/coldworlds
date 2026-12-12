@@ -1,5 +1,5 @@
 # CALV-W15: CAL-V searched again at a 1.5 d window, for DEC-27 Gate B (routed detrending)
-Tier: C (stage tune measured 7.0 h at 16 workers; whole run 17.3 h)    Status: stage tune running (captain, launched 2026-12-12)
+Tier: C (stage tune measured 7.0 h at 16 workers; whole run 17.3 h)    Status: stage tune running (captain, launched 2026-12-12 23:12 UTC; smoke passed 23:22 UTC)
 expected_hours: 7.5 (stage tune); 10.8 (stage hold)
 Approved by: captain (Claude), tier C sign-off under CLAUDE.md. Gate A of [DEC-27](../decisions/DEC-27.md) chose the routed design RT (`docs/reports/CAL-V/gate-a.md`).
 
@@ -34,5 +34,8 @@ Each job capped at 1 h. Halt by hand past 9.5 h wall for stage tune (13.5 h for 
 
 ## Success criteria / stop rule (10)
 Each stage: all jobs sealed, >= 98% ok/skipped. Stage tune then scored once for B1; the verdict line goes here before stage hold.
+
+## Progress
+- 2026-12-12 23:22 UTC: smoke passed (4/4, the four longest jobs, no tracebacks). Frozen-injection check on inject/8938210: period, epoch, radius ratio, a/R* and inclination identical to CAL-V's receipt, `frozen_from_receipt` true, wall 595 s.
 
 ## Incident log
