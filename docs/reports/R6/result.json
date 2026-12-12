@@ -1,0 +1,12 @@
+{
+ "n": 500,
+ "reproduced": 500,
+ "passes": true,
+ "max_dsde": 5.229695702269055e-06,
+ "max_dp_over_p": 0.0,
+ "thresholds": {
+  "dsde": 0.1,
+  "dp_over_p": 0.0001
+ },
+ "not_reproduced": []
+}
