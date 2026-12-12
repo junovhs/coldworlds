@@ -1,8 +1,8 @@
 {
  "version": 1,
  "project": "ColdWorlds",
- "observed_at": "2026-12-11T20:32:01Z",
- "valid_until": "2026-12-12T02:32:01Z",
+ "observed_at": "2026-12-12T01:05:00Z",
+ "valid_until": "2026-12-12T07:05:00Z",
  "state": "running",
  "active_agents": 0,
  "metrics": {
@@ -434,8 +434,8 @@
  },
  "phase1_step": "P1-CAL",
  "now": {
-  "title": "Test campaign over halfway; a size check now catches impostor stars",
-  "detail": "The test campaign is about 54% done and should finish around 05:30 UTC tomorrow. We added a third filter that uses each star's catalogued size to work out how big the transiting object must be; anything bigger than twice Jupiter is a star, not a planet. Together with the eclipse check it catches 6 of the 9 known impostors it may be tuned on, and none of 52 confirmed planets or 89 planted ones.",
+  "title": "Test campaign restarted after a computer reboot; about 76% done",
+  "detail": "The machine rebooted overnight; nothing was lost and the campaign restarted within minutes, now due around 06:30 UTC. We tested a check that watches whether a star's light shifts position during a dip, but it mostly reacts to how deep the dip is, so we are building a sharper image-based version. We also set aside 400 known impostor stars, chosen before seeing any results, so the impostor test will have enough cases to be convincing.",
   "started": "2026-12-11"
  },
  "summary": [

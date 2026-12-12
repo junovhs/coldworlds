@@ -16,6 +16,9 @@ threshold; a threshold of None switches that metric off:
                                                    star's own phase scan (VET-14, src.vetting_eb)
   vshape  veto if dchi2_v <= -t                    V-shaped primary: a V fits better than a flat bottom by
                                                    t in chi2 (VET-14, src.vetting_eb)
+  cent    veto if centroid_sigma >= t              in-transit flux-weighted centroid shift, combined per
+                                                   Kepler season (VET-17, src.vetting_centroid_offset; plain
+                                                   stars only: injections and nulls carry no pixel signal)
 
 Physical vetoes (not thresholds, so not among the 5; switched on with th["size"] = True):
   size    veto if size_veto                        implied companion radius at the host's lower 1-sigma
@@ -38,7 +41,7 @@ from pathlib import Path
 
 from src.vetting_v1 import YEAR_ZONE, in_band
 
-METRICS = ("nbr", "edge", "late", "arc", "detrend", "dur", "sec", "vshape")
+METRICS = ("nbr", "edge", "late", "arc", "detrend", "dur", "sec", "vshape", "cent")
 MAX_ACTIVE = 5
 EDGE_KEY = "frac_within_1.5d"
 MAX_INJ_LOSS = 0.05          # R5: at most 5% of recovered injections rejected
@@ -72,6 +75,9 @@ def vetoes(row, th):
     v = row.get("dchi2_v")
     if th.get("vshape") is not None and v is not None and v <= -th["vshape"]:
         out.append("vshape")
+    v = row.get("centroid_sigma")
+    if th.get("cent") is not None and v is not None and v >= th["cent"]:
+        out.append("cent")
     if th.get("size") and row.get("size_veto") is True:
         out.append("size")
     return out
@@ -126,7 +132,8 @@ def default_grid(rows):
             "detrend": [None, 0.3, 0.5, 0.7] if has("detrend_depth_ratio") else [None],
             "dur": [None, 0.3, 0.35, 0.4] if has("duration_ratio") else [None],
             "sec": [None, 10.0, 20.0, 50.0, 100.0] if has("sec_snr") else [None],
-            "vshape": [None, 25.0, 100.0, 400.0] if has("dchi2_v") else [None]}
+            "vshape": [None, 25.0, 100.0, 400.0] if has("dchi2_v") else [None],
+            "cent": [None, 3.0, 5.0, 10.0, 20.0] if has("centroid_sigma") else [None]}
 
 
 def tune(rows, null_curves, grid=None, max_inj_loss=MAX_INJ_LOSS):

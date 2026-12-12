@@ -1,5 +1,10 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-12T01:05:00Z — Computer restart recovered; centroid check built but it measures depth, not location; R5 sample fixed (captain)
+- Homebox rebooted at 00:35 UTC with 2,818 of 3,766 test-campaign jobs done. Two receipts being written were left empty and were moved aside to re-run; every other receipt is intact. Relaunched at 00:42 UTC with unchanged search code (16 workers), ETA about 06:30 UTC. [Incident](docs/runs/CAL-V.md#incident-log)
+- VET-17 ([report](docs/reports/CAL-V/vet17.md)): in-transit centroid shift from Kepler pixel files, tune side only. At ≥ 17σ it vetoes 5 false-positive KOIs and 0 of 81 confirmed-planet peaks, but all 5 are deep on-target binaries the size check already catches. The two KOIs flagged for a centroid offset (K03900.01, K04008.01) score 4.9σ and 3.3σ, inside the confirmed planets' spread. Location needs a difference-image fit: VET-18.
+- R5 needs ≥ 100 known false positives judged on untuned stars; the campaign will detect only about 38 (about 19 held out). An evaluation-only batch of 400 fresh false-positive hosts is frozen before any result ([DEC-22](docs/decisions/DEC-22.md), CAL-25), with a tier-B run plan ([CAL-FP](docs/runs/CAL-FP.md), about 2.4 h after the campaign). The 2,400-star fresh pool for the extra null and injection runs is frozen too (CAL-24).
+
 ## 2026-12-11T20:32:01Z — Third vetting stage: impostor stars caught by their size (captain)
 - VET-15 ([report](docs/reports/CAL-V/vet15.md), `src/vetting_size.py`): implied companion radius from the TLS depth and the host's Kepler DR25 radius (frozen, `controls/stellar/`), vetoed above 2 R_Jup at the host's lower 1σ radius. That is a physical bound, not a tuned threshold. Tune side: 5/9 false-positive KOIs vetoed (2 that VET-14 missed: K00145.01, K00259.01); 0/52 confirmed planets, 0/89 recovered injections, 0/40 null peaks; the largest confirmed planet is 1.10 R_J. Stages 2+3 together: 6/9. K00044.01 is still missed (transit 2.2× too long for its star, a candidate tuned threshold for VET-06). CAL-V: 2,050/3,766, no errors.
 
