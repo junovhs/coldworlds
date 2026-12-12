@@ -1,8 +1,8 @@
 {
  "version": 1,
  "project": "ColdWorlds",
- "observed_at": "2026-12-12T07:48:19Z",
- "valid_until": "2026-12-12T19:48:19Z",
+ "observed_at": "2026-12-12T08:45:00Z",
+ "valid_until": "2026-12-12T20:45:00Z",
  "state": "running",
  "active_agents": 0,
  "metrics": {
@@ -434,8 +434,8 @@
  },
  "phase1_step": "P1-CAL",
  "now": {
-  "title": "Test campaign finished: two checks pass, fake signals still too common",
-  "detail": "All 3,766 test searches finished with no failures. Two readiness checks now pass: recognising signals that are already known, and predicting when known planets will next cross their stars in 2027. Known planets are re-found 81% of the time (the goal is 85%), and about 1 in 130 empty stars still leaves a fake signal, roughly ten times too many. An independent science review set the plan to close that gap, starting with ignoring known planets' signals during the search and stricter rules for signals seen only three times.",
+  "title": "Stricter list rules built; ignoring known planets is next",
+  "detail": "Two agreed fixes are now built into the pipeline: a signal goes on the main list only if at least four separate transits each carry their share, and genuine stellar brightenings are no longer counted as fake signals. Together they cut fake signals to about 1 in 500 empty stars; the goal is about 1 in 3,000. The cost is that planets on orbits longer than about 490 days, which Kepler saw at most three times, can only reach the lower-confidence list. Code that ignores known planets' signals during the search is built and tested, and goes in once the two checks now running finish, in about three hours.",
   "started": "2026-12-11"
  },
  "summary": [
