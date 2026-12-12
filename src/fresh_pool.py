@@ -94,5 +94,45 @@ def freeze(path=OUT, size=POOL_SIZE):
     return _sha(path)
 
 
+
+# CAL-25: R5 needs >= 100 known false positives in the evaluation set; CAL-V yields about 38 detected (about 19
+# held-out). A fresh, evaluation-only batch of false-positive KOI hosts (never used for tuning), drawn by a fixed
+# hash order from every unused 30-730 d DR25-era FALSE POSITIVE host that hosts no confirmed planet.
+FP_KOI_CSV = "docs/reports/CAL-V/koi-30-730.csv"
+FP_OUT = "docs/reports/CAL-V/fp-batch.json"
+FP_SEED = "coldworlds-cal25-fp-v1"
+FP_SIZE = 400
+
+
+def fp_batch(size=FP_SIZE):
+    import csv
+    rows = list(csv.DictReader(open(FP_KOI_CSV)))
+    fp = {int(r["kepid"]) for r in rows if r["koi_disposition"] == "FALSE POSITIVE"}
+    conf = {int(r["kepid"]) for r in rows if r["koi_disposition"] == "CONFIRMED"}
+    used = set()
+    for p in PRIOR_LISTS:
+        if not p.endswith("koi-ids.csv.gz"):
+            used |= ids_in(p)
+    used |= set(json.loads(Path(OUT).read_text())["pool"])
+    eligible = sorted(fp - conf - used, key=lambda k: hashlib.sha256(f"{FP_SEED}:{k}".encode()).hexdigest())
+    if len(eligible) < size:
+        raise ValueError(f"only {len(eligible)} eligible false-positive hosts")
+    return {"schema": "coldworlds.fp-batch.v1", "issue": "CAL-25", "seed": FP_SEED, "size": size,
+            "use": "evaluation only (R5); never used to tune vetting", "eligible": len(eligible),
+            "koi_csv": {FP_KOI_CSV: _sha(FP_KOI_CSV)}, "prior_lists": {p: _sha(p) for p in PRIOR_LISTS},
+            "fresh_pool": {OUT: _sha(OUT)}, "hosts": eligible[:size]}
+
+
+def freeze_fp(path=FP_OUT, size=FP_SIZE):
+    path = Path(path)
+    if path.exists():
+        raise FileExistsError(f"{path} exists; the batch is frozen")
+    path.write_text(json.dumps(fp_batch(size), indent=0) + "\n")
+    return _sha(path)
+
+
 if __name__ == "__main__":
-    print(freeze(*(sys.argv[1:2] or [OUT])))
+    if sys.argv[1:2] == ["fp"]:
+        print(freeze_fp())
+    else:
+        print(freeze(*(sys.argv[1:2] or [OUT])))
