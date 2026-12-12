@@ -1,5 +1,11 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-12T15:20:00Z — Known-planet mask is net neutral; the missed planets are on noisy stars; a shorter smoothing window passes the bench (captain)
+- CAL-30: R1-MASK sealed 246/246, 0 failures. With the known-planet mask R1 is 237/290 against 236/290 without (6 gained, 5 lost; only Kepler-87 c clearly lost to clipping) ([report](docs/reports/R1-MASK/index.md)). The mask stays off (DEC-26).
+- CAL-26: every R1 miss now has a cause. Of the 25 that read far below their catalogue SNR, 2 show timing variations and none is clipped by masks; all 25 sit on stars with red-noise factor ≥ 1.9 after the 3.0 d detrending (median 2.6 vs 1.2) ([timing check](docs/reports/CAL-V/r1-ttv-check.md)).
+- Detrending probe, no search ([report](docs/reports/CAL-V/detrend-probe.md)): a 1.5 d window lifts 16 of those 25 above MES 10 with no loss among recovered planets; on 1,072 CAL-V planted planets, MES ≥ 10 rises 366 → 419 with gains in every period band.
+- Bench attempt 6 at 1.5 d (fresh blind search, sealed, scored once): **18/20**, same as v1 ([attempts](docs/reports/P1-CTRL-01/attempts.md)). Not adopted: R1-W15 ([plan](docs/runs/R1-W15.md), running since 15:09 UTC, about 1.6 h) and paired nulls R3-W15 ([plan](docs/runs/R3-W15.md), queued, about 2.2 h) come first; a Claude Science question is drafted ([draft](docs/runs/SCIENCE-QUESTION-W15.md)).
+
 ## 2026-12-12T12:10:00Z — Reproducibility met; enough impostors for the filter test; known-planet mask fails its bench test (captain)
 - R6 met: 500/500 CAL-V jobs reproduced in a clean pinned environment at 8 workers (max ΔSDE 5.2e-6, Δperiod 0; [receipt](docs/reports/R6/result.json), [report](docs/reports/GATE-02/index.md)). Same archive and machine, so this shows software determinism, not hardware independence.
 - CAL-FP sealed 400/400, 0 failures: 114 known false-positive KOIs reach the frozen rule at their own period ([receipt](docs/reports/CAL-V/fp-batch-detections.json)), enough for R5's held-out sample of 100. Not yet run through vetting; that happens once, at VET-06's held-out look.
