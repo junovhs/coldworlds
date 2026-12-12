@@ -49,7 +49,7 @@ def test_segment_context_records_detector_and_gaps(monkeypatch):
     seen = {}
     monkeypatch.setattr(cc, "_cached_lcs", lambda kic: lcs)
 
-    def fake_plain(kic):
+    def fake_plain(kic, mask=None):
         seen["lcs"] = list(bs.read_manifest_target("Kepler", kic, {}))
         return {"periodic": {"peaks": [{}]}}
     monkeypatch.setattr(cc, "run_plain", fake_plain)

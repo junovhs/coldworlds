@@ -46,7 +46,7 @@ def scramble_years(archive_id, quarters):
     return shifted, permutation
 
 
-def measure(archive_id, full=False, transform="reflect"):
+def measure(archive_id, full=False, transform="reflect", mask=None):
     import numpy as np
     from wotan import flatten
     from src.blind_search import read_manifest_target
@@ -54,7 +54,9 @@ def measure(archive_id, full=False, transform="reflect"):
 
     if transform not in ("reflect", "scramble_years"):
         raise ValueError("Unknown transform")
+    from src.known_mask import Tally
     started = time.monotonic()
+    tally = Tally(mask)          # PIPE-04: catalogued KOIs masked in original time, before reflect or scramble
     parts, quarters = [], []
     for key, lc in read_manifest_target("Kepler", archive_id, {}):
         if int(lc.meta["TARGETID"]) != archive_id:
@@ -64,6 +66,7 @@ def measure(archive_id, full=False, transform="reflect"):
         order = np.argsort(t[good])
         t, ix = np.unique(t[good][order], return_index=True)
         f = f[good][order][ix]
+        t, f = tally.apply(t, f)
         if len(t) < 30:
             continue
         t, f = _bin(t, f / np.median(f), TLS_BIN_DAYS)
@@ -103,7 +106,8 @@ def measure(archive_id, full=False, transform="reflect"):
         raise ValueError("No finite TLS score")
     return {"archive_id": archive_id, "transform": label, **metadata,
             "search": "full" if full else "first_pass",
-            "segments": len(parts), "periodic": result, "runtime_s": round(time.monotonic()-started, 1)}
+            "segments": len(parts), "periodic": result, "runtime_s": round(time.monotonic()-started, 1),
+            **({"known_mask": tally.receipt()} if mask else {})}
 
 
 def main():
