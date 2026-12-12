@@ -73,7 +73,19 @@ def _cached_lcs(kic):
     return list(read_manifest_target("Kepler", kic, {}))
 
 
-def run_inject(kic, lcs, mask=None):
+def frozen_injection(receipt):
+    """CAL-34: replant exactly the planet an earlier inject receipt planted (depth is solved from the scatter
+    after detrending, so a different window would otherwise plant a different planet)."""
+    if receipt.get("kind") != "inject" or not isinstance(receipt.get("injection"), dict):
+        raise ValueError("not an inject receipt")
+    return dict(receipt["injection"], frozen_from_receipt=True)
+
+
+def run_inject(kic, lcs, mask=None, truth=None):
+    """truth: a frozen injection (frozen_injection) to replant instead of planning one from this window's scatter."""
+    if truth is not None:
+        from src.control_bench import search_host
+        return {"injection": truth, **search_host("Kepler", kic, {}, inject=truth, mask=mask)}
     from wotan import flatten
     from src.control_bench import TLS_BIN_DAYS, _bin, search_host, wotan_window
     ts, fs = [], []
@@ -120,7 +132,7 @@ def segment_context(lcs):
     return out
 
 
-def run_job(kind, kic, mask=None):
+def run_job(kind, kic, mask=None, truth=None):
     """mask: optional src.known_mask.load_entries result (PIPE-04); None keeps CAL-V's unmasked search."""
     import src.blind_search as bs
     lcs = _cached_lcs(kic)
@@ -131,7 +143,7 @@ def run_job(kind, kic, mask=None):
             from src.sde_calibration import measure
             result = measure(kic, full=True, transform="reflect" if kind == "reflect" else "scramble_years", mask=mask)
         elif kind == "inject":
-            result = run_inject(kic, lcs, mask=mask)
+            result = run_inject(kic, lcs, mask=mask, truth=truth)
         elif kind == "plain":
             result = run_plain(kic, mask=mask)
         else:
@@ -152,14 +164,22 @@ def main():
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--known-mask", type=Path, help="frozen novelty catalogue: mask every KOI on the star (PIPE-04)")
     p.add_argument("--keep-koi", action="append", default=[], help="KOI left in the curve (R1 leave-one-out)")
+    p.add_argument("--injection-from", type=Path,
+                   help="inject only: replant the planet recorded in this earlier receipt (CAL-34, paired windows)")
     a = p.parse_args()
     started = time.monotonic()
+    truth = None
+    if a.injection_from:
+        src = json.loads(a.injection_from.read_text())
+        if a.kind != "inject" or int(src.get("archive_id", -1)) != a.kic:
+            raise SystemExit("--injection-from needs kind inject and a receipt for the same star")
+        truth = frozen_injection(src)
     mask = None
     if a.known_mask:
         from src.known_mask import load_entries
         mask = load_entries(a.known_mask, a.kic, keep_names=a.keep_koi)
     try:
-        result = {"status": "ok", "kind": a.kind, **run_job(a.kind, a.kic, mask=mask)}
+        result = {"status": "ok", "kind": a.kind, **run_job(a.kind, a.kic, mask=mask, truth=truth)}
     except Exception as exc:   # a refusal by the frozen pipeline is a skip; anything else re-raises
         if not any(m in str(exc) for m in SKIP_MARKERS):
             traceback.print_exc()

@@ -60,3 +60,18 @@ def test_segment_context_records_detector_and_gaps(monkeypatch):
     assert [c["channel"] for c in ctx] == [30, 44]
     assert len(ctx[0]["gaps"]) == 1 and ctx[0]["gaps"][0][0] < 110 < 111 <= ctx[0]["gaps"][0][1] + 1e-9
     assert ctx[1]["gaps"] == [] and ctx[1]["t_start"] == 130
+
+
+def test_frozen_injection_replants_the_recorded_planet(monkeypatch):
+    import pytest
+    import src.calib_campaign as cc
+    import src.control_bench as cb
+    truth = {"period_days": 323.99, "epoch": 410.55, "rp_over_rs": 0.0156, "a_over_rs": 198.5, "inc_deg": 89.93}
+    frozen = cc.frozen_injection({"kind": "inject", "injection": truth})
+    assert frozen == {**truth, "frozen_from_receipt": True}
+    with pytest.raises(ValueError):
+        cc.frozen_injection({"kind": "plain"})
+    seen = {}
+    monkeypatch.setattr(cb, "search_host", lambda *a, inject=None, mask=None: seen.setdefault("inject", inject) and {})
+    out = cc.run_inject(1, [], truth=frozen)          # no products needed: nothing is re-planned
+    assert out["injection"] is frozen and seen["inject"] is frozen
