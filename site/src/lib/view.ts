@@ -108,7 +108,7 @@ export function renderCounters(st: Status, score: Score | null): string {
 
 export function renderNow(st: Status): string {
   const at = stepStates(st.phase1_step).indexOf("now");
-  const started = st.now?.started ? new Date(st.now.started + "T00:00:00Z").toUTCString().slice(5, 16) : "—";
+  const started = st.now?.started ? fmtWhen(st.now.started) : "—";
   return `<div class="kicker row"><span><i class="sq"></i>RIGHT NOW</span><span>updated <span data-ago="${esc(st.observed_at ?? "")}">${ago(st.observed_at)}</span><span class="cur">▌</span></span></div>
 <p class="now-title">${esc(st.now?.title ?? "Status not reported.")}</p>
 <p class="now-detail">${esc(st.now?.detail ?? "")}</p>
@@ -208,11 +208,19 @@ export function parseLedger(md: string): LedgerEntry[] {
   return out;
 }
 
+const pacificDate = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "America/Los_Angeles", day: "2-digit", month: "short", year: "numeric",
+});
+const pacificTime = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/Los_Angeles", hour: "numeric", minute: "2-digit", timeZoneName: "short",
+});
+
 export function fmtWhen(when: string): string {
-  const d = new Date(when.length === 10 ? when + "T00:00:00Z" : when);
+  const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(when);
+  const d = new Date(when);
   if (Number.isNaN(d.getTime())) return when;
-  const day = d.toUTCString().slice(5, 16);
-  return when.length > 10 ? `${day} · ${d.toISOString().slice(11, 16)} UTC` : day;
+  if (dateOnly) return d.toUTCString().slice(5, 16);
+  return `${pacificDate.format(d)} · ${pacificTime.format(d)}`;
 }
 
 function href(url: string): string {
@@ -278,8 +286,12 @@ export function renderLive(live: Live | null, now = Date.now()): string {
   const one = unit === "tests" ? "test" : "star";
   if (live.state === "idle") return head("idle", "LIVE") + `<p class="live-line">No search running on our computer right now.</p>`;
   if (live.state === "running") {
+    const eta = Date.parse(live.eta ?? "");
+    const remaining = live.eta && eta > now
+      ? `, about ${duration(eta - now)} to go (estimated finish ${esc(fmtWhen(live.eta))})`
+      : "";
     const pace = live.rate_per_hour
-      ? `About ${Math.round(live.rate_per_hour)} ${unit} an hour${live.eta ? `, about ${duration(Date.parse(live.eta) - now)} to go` : ""}.`
+      ? `About ${Math.round(live.rate_per_hour)} ${unit} an hour${remaining}.`
       : "Measuring the pace…";
     return head("on", `LIVE · SEARCHING NOW · ${what}`)
       + `<p class="live-big"><b>${num(done.toLocaleString("en-US"), "src/live_feed.py → /live.json: receipts written so far")}</b> of ${total.toLocaleString("en-US")} ${unit === "tests" ? "tests done" : "stars searched"}</p>`

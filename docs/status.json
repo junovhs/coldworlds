@@ -435,7 +435,7 @@
  "phase1_step": "P1-CAL",
  "now": {
   "title": "Test campaign restarted after a computer reboot; about 76% done",
-  "detail": "The machine rebooted overnight; nothing was lost and the campaign restarted within minutes, now due around 06:30 UTC. We tested a check that watches whether a star's light shifts position during a dip, but it mostly reacts to how deep the dip is, so we are building a sharper image-based version. We also set aside 400 known impostor stars, chosen before seeing any results, so the impostor test will have enough cases to be convincing.",
+  "detail": "The machine rebooted and the campaign restarted within minutes. We tested a check that watches whether a star's light shifts position during a dip, but it mostly reacts to how deep the dip is, so we are building a sharper image-based version. We also set aside 400 known impostor stars, chosen before seeing any results, so the impostor test will have enough cases to be convincing.",
   "started": "2026-12-11"
  },
  "summary": [
@@ -453,7 +453,7 @@
   },
   {
    "q": "What happens next?",
-   "a": "The test campaign finishes early tomorrow (UTC). Then we score the remaining checks: rerunning to confirm identical results, matching against known signals, and predicting 2027 transit times for known planets."
+   "a": "When the test campaign finishes, we score the remaining checks: rerunning to confirm identical results, matching against known signals, and predicting 2027 transit times for known planets."
   }
  ],
  "readiness": {

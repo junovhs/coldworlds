@@ -1,12 +1,18 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { esc, inlineMd, parseLedger, renderGate, renderLedgerList, renderLive, renderPipe, stepStates, STEPS } from "./view";
+import { esc, fmtWhen, inlineMd, parseLedger, renderGate, renderLedgerList, renderLive, renderPipe, stepStates, STEPS } from "./view";
 
 const repo = new URL("../../../", import.meta.url);
 const ledgerMd = readFileSync(new URL("RESEARCH_LEDGER.md", repo), "utf-8");
 const status = JSON.parse(readFileSync(new URL("docs/status.json", repo), "utf-8"));
 
 describe("public site views", () => {
+  it("uses Pacific time across date and daylight saving boundaries", () => {
+    expect(fmtWhen("2026-12-12T06:30:00Z")).toBe("11 Dec 2026 · 10:30 PM PST");
+    expect(fmtWhen("2026-07-12T06:30:00Z")).toBe("11 Jul 2026 · 11:30 PM PDT");
+    expect(fmtWhen("2026-12-12")).toBe("12 Dec 2026");
+  });
+
   it("reads every dated heading of the real research ledger, newest first", () => {
     const entries = parseLedger(ledgerMd);
     const headings = ledgerMd.split("\n").filter((l) => /^## \S+\s+[—-]\s/.test(l));
@@ -59,6 +65,7 @@ describe("live run feed", () => {
     expect(html).toContain("SEARCHING NOW");
     expect(html).toContain('aria-valuenow="196"');
     expect(html).toContain("about 6 h 5 min to go");
+    expect(html).toContain("estimated finish 10 Dec 2026 · 10:04 AM PST");
   });
   it("says so plainly when idle or when the feed has gone quiet", () => {
     expect(renderLive({ ...base, state: "idle" }, now)).toContain("No search running");
