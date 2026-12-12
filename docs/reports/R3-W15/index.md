@@ -12,7 +12,7 @@ Same null curves, same transforms; only the detrending window differs. Produced 
 | reflect | 28/49 | 18/207 |
 | scramble | 2/14 | 10/193 |
 
-## After vetting v1 (added 2026-12-12 20:50 UTC)
+## After vetting v1 (added 2026-12-12 20:30 UTC)
 
 Vetting v1 rule 1 (`docs/reports/CAL-V/vetting-v1-rule-1.json`, tuned on CAL-V's tune half **at 3.0 d**) applied unchanged to the 1.5 d receipts, with the DEC-25 main-list tier (N_good >= 4) and mirrored-astrophysics accounting (`src.null_accounting`; noise features measured on 1.5 d curves by `src.vetting_noise measure` with `COLDWORLDS_WOTAN_WINDOW=1.5`: [noise-measure.json](noise-measure.json), 14 peaks, 0 errors; full table [null-accounting.md](null-accounting.md)). Counts are stars.
 

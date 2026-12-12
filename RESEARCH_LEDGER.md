@@ -1,6 +1,6 @@
 # ColdWorlds Research Ledger
 
-## 2026-12-12T20:55:00Z — Paired nulls at 1.5 d: more noise at search stage, none on the main list after vetting; window question ready for Claude Science (captain)
+## 2026-12-12T20:30:00Z — Paired nulls at 1.5 d: more noise at search stage, none on the main list after vetting; window question ready for Claude Science (captain)
 - R3-W15 sealed 463/463, 0 failures ([report](docs/reports/R3-W15/index.md)). Same tune-half null curves as CAL-V, window 1.5 d instead of 3.0 d. **Search stage: 9.4% of null curves pass DEC-14 vs 5.9% (ratio 1.58)**: 30/63 old passers persist, 28/400 sampled non-passers now pass, mostly at 300–700 d.
 - After vetting v1 unchanged (rule 1, tuned at 3.0 d; DEC-25 tiers and mirrored accounting): **main-list noise stars 0 vs 2** on the tune half (estimate; the 597 unsearched curves can't exclude a few), **low-list noise stars about 17 vs 8**, all at 370–770 d with 3–4 transits. Indicative only: thresholds would be re-tuned on a 1.5 d CAL-V before any held-out look.
 - The window question is complete and marked ready ([question](docs/runs/SCIENCE-QUESTION-W15.md)); waiting for the owner to send it. The window stays 3.0 d until the answer is verified. CAL-22/27/28 wait on it.

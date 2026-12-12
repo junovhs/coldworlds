@@ -1,6 +1,6 @@
 # CAL-31: Claude Science question on the detrending window (captain → owner, drafted 2026-12-12)
 
-Status: **READY TO PASTE (2026-12-12 20:50 UTC).** R1-W15 and R3-W15 are both sealed and scored; every number below is from their receipts (`docs/reports/R1-W15/index.md`, `docs/reports/R3-W15/index.md`). Owner: paste the quoted block into Claude Science and put the answer under `## Answer` at the bottom of this file.
+Status: **READY TO PASTE (2026-12-12 20:30 UTC).** R1-W15 and R3-W15 are both sealed and scored; every number below is from their receipts (`docs/reports/R1-W15/index.md`, `docs/reports/R3-W15/index.md`). Owner: paste the quoted block into Claude Science and put the answer under `## Answer` at the bottom of this file.
 
 ---
 
