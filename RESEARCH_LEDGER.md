@@ -1,5 +1,11 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-12T23:55:00Z — Science approves a discovery programme on the hosts; catalogue test redesigned (captain)
+- Claude Science answered the null-redesign question ([answer](docs/runs/SCIENCE-QUESTION-NULLS.md)); every table recomputed and confirmed; adopted as [DEC-29](docs/decisions/DEC-29.md).
+- **Discovery search may proceed** under a frozen pipeline and an individual evidence protocol (dossier, quantitative alias elimination with injection-measured detection probabilities, source checks, blind second review, timestamped prediction), disclosing that catalogue purity (R4) is not certified. R4 stays at its 95% standard for any catalogue release, never restated as a point estimate.
+- **Sealed test redesigned:** 3,000 distinct hosts × both null families, unit = host, pass only at zero surviving hosts (UL95 9.98e-4), or one randomized family per eligible host. Before it: freeze the real noise budget U ≤ (2Y − A)/3521 (our forecast code is noise-only; GATE-19) and the eligible host count (exposure manifest; GATE-20). At today's 2/1,060 the pass chance would be 0.35%, so it waits.
+- **Pilot moves to 1,000 matched non-host stars** with transferred host mask schedules (CAL-28). Long-period queues A (≥ 4 transits) and B (3 transits) approved; the alias-elimination engine is the top discovery priority (HOSTS-04). Detector-coincidence test bounded to one ~4 h experiment (VET-27).
+
 ## 2026-12-12T23:20:00Z — Window review adopted (routed design, Gate A passes); outside review voids CAL-16's stopping rule (captain)
 - Claude Science answered the window question ([answer](docs/runs/SCIENCE-QUESTION-W15.md)), verified and pre-registered as [DEC-27](docs/decisions/DEC-27.md) before computing. **Gate A** ([report](docs/reports/CAL-V/gate-a.md)): routed detrending (1.5 d below 300 d, 3.0 d above) gives R1 **258/290** at a search-stage null ratio of **1.07** (plain 1.5 d: 259/290 at 1.58; v1 236/290). The pre-registered bootstrap picks it in only 6.2% of resamples, so R1 is reported as selection-dependent and Gate C carries the claim. 300–730 d recovery is 11/17 under v1 and under the routed design.
 - Gate B launched: CALV-W15 stage tune (1,244 jobs at 1.5 d, inject jobs replant CAL-V's frozen planets; [plan](docs/runs/CALV-W15.md); ETA about 06:45 UTC). The 10.8 h hold stage starts only after the B1 verdict.

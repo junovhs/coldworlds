@@ -1,8 +1,8 @@
 {
  "version": 1,
  "project": "ColdWorlds",
- "observed_at": "2026-12-12T23:20:00Z",
- "valid_until": "2026-12-13T11:20:00Z",
+ "observed_at": "2026-12-12T23:55:00Z",
+ "valid_until": "2026-12-13T11:55:00Z",
  "state": "running",
  "active_agents": 0,
  "metrics": {
@@ -434,8 +434,8 @@
  },
  "phase1_step": "P1-CAL",
  "now": {
-  "title": "Science review adopted; an outside review caught a flaw in a planned test",
-  "detail": "The science review approved a split smoothing step (1.5 days for orbits under 300 days, 3 days above), which finds 258 of 290 known planets with almost no extra false alarms; a 7.5-hour rerun to confirm it on planted test planets started at 23:12 UTC. An outside review found that a planned large test of false alarms would have passed a pipeline that misses its own bar 7.6% of the time instead of 5%, and that there may not be enough independent stars to run it as designed. That test is on hold, and a question on how to redesign it is ready for the science review.",
+  "title": "New plan: hunt for individual long-period planets first, catalogue later",
+  "detail": "The science review approved searching the 3,521 stars already known to have planets for new ones, judging each signal on its own evidence: a full evidence file, a check of every possible orbit against dates when a transit should have been seen, an independent second look, and a published prediction of the next transit. The stricter test needed before we could publish a whole catalogue is kept, redesigned and done later. Meanwhile a 7.5-hour rerun confirming the new smoothing step on planted test planets is running (results about 07:00 UTC).",
   "started": "2026-12-12"
  },
  "summary": [
@@ -449,11 +449,11 @@
   },
   {
    "q": "When does the real search start?",
-   "a": "Only when every readiness check passes. The biggest gap: about 1 in 130 empty stars still leaves a fake signal, and the target for the first search (stars already known to have planets) is about 1 in 3,000. The science review expects the fixes now planned to get most of the way, but not certainly all."
+   "a": "The search of stars with known planets can start once the new smoothing step is confirmed, the tools to investigate each signal are built and tested, and a trial on 1,000 similar stars without known planets passes; the owner then gives the go. A catalogue-wide reliability claim needs a further test and comes later."
   },
   {
    "q": "What happens next?",
-   "a": "A rerun confirms the new smoothing step on planted test planets (results about 07:00 UTC). The large false-alarm test is being redesigned after an outside review found a statistical flaw; the redesign goes to the science review first. The first goal is now one well-documented new long-period planet around a star already known to have planets, not a big catalogue."
+   "a": "Confirm the new smoothing step (results about 07:00 UTC), build the tool that checks every possible orbit of a signal against Kepler's observing dates, and set the exact false-alarm budget the catalogue test must meet. The first goal is one well-documented new long-period planet around a star already known to have planets."
   }
  ],
  "readiness": {
