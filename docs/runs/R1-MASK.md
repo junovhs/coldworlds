@@ -1,5 +1,5 @@
 # R1-MASK: known-planet recovery with the known-planet mask (DEC-17 R1; CAL-26, PIPE-04/05)
-Tier: B    Status: running (captain, launched 2026-12-12 after bench attempt 5 was logged)
+Tier: B    Status: done (sealed 246/246 2026-12-12 13:56 UTC; scored as CAL-30: R1 237/290 masked vs 236/290 unmasked, docs/reports/R1-MASK/index.md)
 expected_hours: 1.5
 Approved by: captain (Claude). Tier B; no new target pool or method beyond PIPE-04's mask, which bench attempt 5 tests first.
 
