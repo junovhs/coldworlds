@@ -19,6 +19,9 @@ threshold; a threshold of None switches that metric off:
   cent    veto if centroid_sigma >= t              in-transit flux-weighted centroid shift, combined per
                                                    Kepler season (VET-17, src.vetting_centroid_offset; plain
                                                    stars only: injections and nulls carry no pixel signal)
+  dio     veto if dio_sigma >= t                   difference-image source offset from the out-of-transit
+                                                   image, Kepler PRF fits, combined on the sky over >= 3
+                                                   quarters (VET-18, src.vetting_dio; plain stars only)
 
 Physical vetoes (not thresholds, so not among the 5; switched on with th["size"] = True):
   size    veto if size_veto                        implied companion radius at the host's lower 1-sigma
@@ -41,7 +44,7 @@ from pathlib import Path
 
 from src.vetting_v1 import YEAR_ZONE, in_band
 
-METRICS = ("nbr", "edge", "late", "arc", "detrend", "dur", "sec", "vshape", "cent")
+METRICS = ("nbr", "edge", "late", "arc", "detrend", "dur", "sec", "vshape", "cent", "dio")
 MAX_ACTIVE = 5
 EDGE_KEY = "frac_within_1.5d"
 MAX_INJ_LOSS = 0.05          # R5: at most 5% of recovered injections rejected
@@ -78,6 +81,9 @@ def vetoes(row, th):
     v = row.get("centroid_sigma")
     if th.get("cent") is not None and v is not None and v >= th["cent"]:
         out.append("cent")
+    v = row.get("dio_sigma")
+    if th.get("dio") is not None and v is not None and v >= th["dio"]:
+        out.append("dio")
     if th.get("size") and row.get("size_veto") is True:
         out.append("size")
     return out
@@ -133,7 +139,8 @@ def default_grid(rows):
             "dur": [None, 0.3, 0.35, 0.4] if has("duration_ratio") else [None],
             "sec": [None, 10.0, 20.0, 50.0, 100.0] if has("sec_snr") else [None],
             "vshape": [None, 25.0, 100.0, 400.0] if has("dchi2_v") else [None],
-            "cent": [None, 3.0, 5.0, 10.0, 20.0] if has("centroid_sigma") else [None]}
+            "cent": [None, 3.0, 5.0, 10.0, 20.0] if has("centroid_sigma") else [None],
+            "dio": [None, 3.0, 4.0, 5.0] if has("dio_sigma") else [None]}
 
 
 def tune(rows, null_curves, grid=None, max_inj_loss=MAX_INJ_LOSS):
