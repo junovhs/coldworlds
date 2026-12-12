@@ -1,0 +1,375 @@
+{
+ "schema": "coldworlds.r10-drill.v1",
+ "baseline": {
+  "provisional": "search stage (DEC-14), built from CAL-V's tune half; rebuild with vetting v1 frozen",
+  "design_snr": 10.0,
+  "completeness": 0.5772870662460567,
+  "inject_n": 317,
+  "null_survival_rate": 0.059433962264150944,
+  "null_n": 1060,
+  "forecast_per_star": {
+   "real_new": 0.001,
+   "false_alarms": 0.055248618784530384
+  },
+  "plain_n": 181,
+  "controls": {
+   "2142501": [],
+   "2164169": [
+    {
+     "period_days": 32.31306745060178,
+     "sde": 59.99735157157908
+    }
+   ],
+   "2305819": [],
+   "2309719": [
+    {
+     "period_days": 54.35762291022956,
+     "sde": 115.71297220175421
+    }
+   ],
+   "2581316": [
+    {
+     "period_days": 217.84029147600495,
+     "sde": 123.56260387087089
+    }
+   ],
+   "2716853": [
+    {
+     "period_days": 37.654104195465855,
+     "sde": 46.626133479026876
+    },
+    {
+     "period_days": 37.654104195465855,
+     "sde": 52.787906864941355
+    },
+    {
+     "period_days": 68.83229239715861,
+     "sde": 14.435903897737013
+    }
+   ],
+   "2853093": [
+    {
+     "period_days": 161.52966971461402,
+     "sde": 81.8429558974265
+    }
+   ],
+   "2854914": [
+    {
+     "period_days": 83.44322678821764,
+     "sde": 40.61943031588736
+    },
+    {
+     "period_days": 51.86827051117137,
+     "sde": 48.37829950522454
+    },
+    {
+     "period_days": 51.86827051117137,
+     "sde": 54.18561666410004
+    }
+   ],
+   "3103227": [
+    {
+     "period_days": 225.59171926526844,
+     "sde": 26.20375533197067
+    }
+   ],
+   "3340313": [
+    {
+     "period_days": 30.55203926483586,
+     "sde": 83.90783442611719
+    },
+    {
+     "period_days": 30.55203926483586,
+     "sde": 42.789131600475336
+    }
+   ],
+   "3428359": [],
+   "3662838": [
+    {
+     "period_days": 49.71067906685858,
+     "sde": 32.43045438805863
+    },
+    {
+     "period_days": 49.70785888897374,
+     "sde": 29.418278250457185
+    },
+    {
+     "period_days": 43.95555058004422,
+     "sde": 12.196223990887216
+    }
+   ],
+   "3732035": [
+    {
+     "period_days": 138.94767744621598,
+     "sde": 43.99244482530992
+    }
+   ],
+   "3747817": [],
+   "3763724": [],
+   "3939150": [
+    {
+     "period_days": 33.00637956856245,
+     "sde": 32.85822577509685
+    },
+    {
+     "period_days": 34.64860857861306,
+     "sde": 31.18180837037278
+    },
+    {
+     "period_days": 34.64860857861306,
+     "sde": 32.181121919418835
+    }
+   ],
+   "4077526": [
+    {
+     "period_days": 40.10200830643452,
+     "sde": 26.964589030222218
+    },
+    {
+     "period_days": 31.147474382774817,
+     "sde": 26.509792591669
+    },
+    {
+     "period_days": 31.147474382774817,
+     "sde": 25.536703448266937
+    },
+    {
+     "period_days": 40.87510547260982,
+     "sde": 25.3666241243494
+    },
+    {
+     "period_days": 40.87267392022567,
+     "sde": 13.53104049080677
+    }
+   ],
+   "4139816": [
+    {
+     "period_days": 40.120985310941485,
+     "sde": 29.929254847890796
+    },
+    {
+     "period_days": 30.061479147891173,
+     "sde": 28.72779533303426
+    },
+    {
+     "period_days": 30.061479147891173,
+     "sde": 29.9951717294555
+    },
+    {
+     "period_days": 40.120985310941485,
+     "sde": 30.56578063428517
+    },
+    {
+     "period_days": 30.061479147891173,
+     "sde": 31.98574327622858
+    },
+    {
+     "period_days": 30.061479147891173,
+     "sde": 34.20538647496245
+    }
+   ],
+   "4144873": [],
+   "4150804": [
+    {
+     "period_days": 160.88642962819935,
+     "sde": 102.64901683853007
+    }
+   ]
+  }
+ },
+ "chunks": {
+  "clean": {
+   "stop": false,
+   "fired": [],
+   "expected": [],
+   "as_expected": true,
+   "rules": [
+    {
+     "rule": "S1",
+     "fired": false,
+     "why": "200/339 injections at SNR >= 10.0 recovered, baseline 0.58, p = 0.66",
+     "p": 0.6586064344175009
+    },
+    {
+     "rule": "S2",
+     "fired": false,
+     "why": "90/1126 null curves survive vetting, budget 0.059 per curve, p = 0.036",
+     "p": 0.03619067555352029
+    },
+    {
+     "rule": "S3",
+     "fired": false,
+     "why": "9 new candidates against 10.41 forecast, p = 0.71",
+     "p": 0.7109956489794662,
+     "expected": 10.40599447513812
+    },
+    {
+     "rule": "S4",
+     "fired": false,
+     "why": "9 new candidates so far against a cumulative real forecast of 0.18",
+     "forecast": 0.185
+    },
+    {
+     "rule": "S5",
+     "fired": false,
+     "why": "no clustering in epochs, aliases or channels"
+    },
+    {
+     "rule": "S6",
+     "fired": false,
+     "why": "0/20 controls differ from reference",
+     "controls": []
+    },
+    {
+     "rule": "S7",
+     "fired": false,
+     "why": "environment and data products match the frozen fingerprint"
+    }
+   ],
+   "summary": {
+    "inject_n": 339,
+    "inject_hit": 200,
+    "null_n": 1126,
+    "null_survive": 90,
+    "plain_n": 185,
+    "failed": 6
+   }
+  },
+  "window": {
+   "stop": true,
+   "fired": [
+    "S6",
+    "S7"
+   ],
+   "expected": [
+    "S6",
+    "S7"
+   ],
+   "as_expected": true,
+   "rules": [
+    {
+     "rule": "S1",
+     "fired": false,
+     "why": "200/339 injections at SNR >= 10.0 recovered, baseline 0.58, p = 0.66",
+     "p": 0.6586064344175009
+    },
+    {
+     "rule": "S2",
+     "fired": false,
+     "why": "90/1126 null curves survive vetting, budget 0.059 per curve, p = 0.036",
+     "p": 0.03619067555352029
+    },
+    {
+     "rule": "S3",
+     "fired": false,
+     "why": "2 new candidates against 6.97 forecast, p = 0.99",
+     "p": 0.9925425262146939,
+     "expected": 6.974828729281768
+    },
+    {
+     "rule": "S4",
+     "fired": false,
+     "why": "2 new candidates so far against a cumulative real forecast of 0.12",
+     "forecast": 0.124
+    },
+    {
+     "rule": "S5",
+     "fired": false,
+     "why": "no clustering in epochs, aliases or channels"
+    },
+    {
+     "rule": "S6",
+     "fired": true,
+     "why": "10/20 controls differ from reference: 2164169, 2581316, 2853093, 2854914, 3103227",
+     "controls": [
+      "2164169",
+      "2581316",
+      "2853093",
+      "2854914",
+      "3103227",
+      "3732035",
+      "3939150",
+      "4077526",
+      "4139816",
+      "4150804"
+     ]
+    },
+    {
+     "rule": "S7",
+     "fired": true,
+     "why": "2 different search fingerprints inside the chunk; search settings or library versions differ from the frozen fingerprint"
+    }
+   ],
+   "summary": {
+    "inject_n": 339,
+    "inject_hit": 200,
+    "null_n": 1126,
+    "null_survive": 90,
+    "plain_n": 124,
+    "failed": 6
+   }
+  },
+  "injector": {
+   "stop": true,
+   "fired": [
+    "S1"
+   ],
+   "expected": [
+    "S1"
+   ],
+   "as_expected": true,
+   "rules": [
+    {
+     "rule": "S1",
+     "fired": true,
+     "why": "104/339 injections at SNR >= 10.0 recovered, baseline 0.58, p = 2e-12",
+     "p": 1.9640950320784685e-12
+    },
+    {
+     "rule": "S2",
+     "fired": false,
+     "why": "90/1126 null curves survive vetting, budget 0.059 per curve, p = 0.036",
+     "p": 0.03619067555352029
+    },
+    {
+     "rule": "S3",
+     "fired": false,
+     "why": "9 new candidates against 10.41 forecast, p = 0.71",
+     "p": 0.7109956489794662,
+     "expected": 10.40599447513812
+    },
+    {
+     "rule": "S4",
+     "fired": false,
+     "why": "9 new candidates so far against a cumulative real forecast of 0.18",
+     "forecast": 0.185
+    },
+    {
+     "rule": "S5",
+     "fired": false,
+     "why": "no clustering in epochs, aliases or channels"
+    },
+    {
+     "rule": "S6",
+     "fired": false,
+     "why": "0/20 controls differ from reference",
+     "controls": []
+    },
+    {
+     "rule": "S7",
+     "fired": false,
+     "why": "environment and data products match the frozen fingerprint"
+    }
+   ],
+   "summary": {
+    "inject_n": 339,
+    "inject_hit": 104,
+    "null_n": 1126,
+    "null_survive": 90,
+    "plain_n": 185,
+    "failed": 6
+   }
+  }
+ },
+ "passed": true
+}

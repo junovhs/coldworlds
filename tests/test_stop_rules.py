@@ -91,3 +91,23 @@ def test_a_missing_or_failed_control_trips_determinism(tmp_path):
     d = chunk(tmp_path)
     (d / "control/9007.json").write_text(json.dumps({"status": "failed", "archive_id": 9007}))
     assert fired(check(d, BASE)) == {"S6"}
+
+
+def test_baseline_counts_absorb_sampling_noise(tmp_path):
+    """The R10 drill's clean chunk: 9 of 100 null curves pass against a baseline measured at 6/100 must not stop
+    the grind once the baseline's own counts are known, but a large excess still does."""
+    d = chunk(tmp_path, null_pass=9)
+    assert "S2" in fired(check(d, BASE))                                       # rate treated as exact
+    assert "S2" not in fired(check(d, {**BASE, "null_survival_rate": 0.06, "null_n": 100}))
+    (tmp_path / "b").mkdir()
+    d2 = chunk(tmp_path / "b", null_pass=30)
+    assert "S2" in fired(check(d2, {**BASE, "null_survival_rate": 0.06, "null_n": 100}))
+
+
+def test_channel_cluster_counts_stars_not_events(tmp_path):
+    base = {**BASE, "forecast_per_star": {"real_new": 2e-4, "false_alarms": 0.05}}
+    one_star = chunk(tmp_path, cands=[(61.0, 150.0, 4)])                       # 3 events, one star, channel 4
+    assert "S5" not in fired(check(one_star, base))
+    (tmp_path / "m").mkdir()
+    many = chunk(tmp_path / "m", cands=[(61.0 + 13 * i, 150.0 + 17 * i, 4) for i in range(5)])
+    assert "S5" in fired(check(many, base))

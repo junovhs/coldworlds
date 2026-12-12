@@ -5,13 +5,14 @@ fixed control stars. After every chunk, `check` compares the chunk's receipts wi
 from CAL-V and the frozen vetting rule) and the chunks before it, and says which rules fire:
 
   S1 completeness drift   injections at or above the design SNR are recovered less often than the baseline
-                          completeness (one-sided binomial, p < ALPHA)
-  S2 false-alarm budget   null curves survive vetting more often than the calibrated rate (binomial, p < ALPHA)
+                          completeness (one-sided Fisher exact against the baseline's counts, p < ALPHA;
+                          binomial on the rate if the baseline carries no counts)
+  S2 false-alarm budget   null curves survive vetting more often than the calibrated rate (as S1)
   S3 candidate excess     new candidates on plain stars exceed 3x the forecast, and the excess is not
                           chance (Poisson, p < ALPHA), so one stray candidate on a 0.2 forecast can't trip it
   S4 yield floor          zero new candidates once the cumulative forecast of real new ones reaches 5
   S5 clustering           candidate transit events shared across stars, periods at Kepler-year aliases, or
-                          one CCD channel holding far more candidate events than its share of the data
+                          one CCD channel holding far more candidate stars than its share of the data
   S6 control determinism  a control star's passing peaks differ from its reference (R6 tolerances:
                           same peaks, |dSDE| <= 0.1, |dP/P| <= 1e-4), or a control failed to run
   S7 environment change   search settings or library versions differ from the frozen fingerprint, or
@@ -28,7 +29,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from scipy.stats import binom, poisson
+from scipy.stats import binom, fisher_exact, poisson
 
 from src.transit_consistency import passes
 
@@ -117,16 +118,31 @@ def _fire(rule, fired, why, **stat):
     return {"rule": rule, "fired": bool(fired), "why": why, **stat}
 
 
+def _vs_baseline(k, n, K, N, alternative):
+    """One-sided Fisher exact test of the chunk's k/n against the baseline's K/N counts. The baseline rate is
+    itself a measurement, so treating it as exact (a plain binomial) fires on ordinary sampling differences:
+    the R10 drill's clean chunk tripped S2 that way (2026-12-12)."""
+    return float(fisher_exact([[k, n - k], [K, N - K]], alternative=alternative)[1])
+
+
 def s1(s, base):
     n, k, p0 = s["inject_n"], s["inject_hit"], base["completeness"]
-    p = float(binom.cdf(k, n, p0)) if n else 1.0
+    if n and base.get("inject_n"):
+        N = base["inject_n"]
+        p = _vs_baseline(k, n, round(p0 * N), N, "less")
+    else:
+        p = float(binom.cdf(k, n, p0)) if n else 1.0
     return _fire("S1", p < ALPHA, f"{k}/{n} injections at SNR >= {base['design_snr']} recovered, "
                  f"baseline {p0:.2f}, p = {p:.2g}", p=p)
 
 
 def s2(s, base):
     n, k, r0 = s["null_n"], s["null_survive"], base["null_survival_rate"]
-    p = float(binom.sf(k - 1, n, r0)) if n and k else 1.0
+    if n and k and base.get("null_n"):
+        N = base["null_n"]
+        p = _vs_baseline(k, n, round(r0 * N), N, "greater")
+    else:
+        p = float(binom.sf(k - 1, n, r0)) if n and k else 1.0
     return _fire("S2", p < ALPHA, f"{k}/{n} null curves survive vetting, budget {r0:.2g} per curve, p = {p:.2g}", p=p)
 
 
@@ -167,7 +183,9 @@ def _aliases(cands):
 
 
 def _channel_excess(s):
-    counts = Counter(ch for c in s["candidates"] for ch in c["channels"] if ch is not None)
+    # count candidate stars per channel, not events: one star's transits in the same season share a channel,
+    # so counting events made a single star look like a cluster (R10 drill, 2026-12-12)
+    counts = Counter(ch for c in s["candidates"] for ch in set(c["channels"]) if ch is not None)
     total = sum(counts.values())
     share = s["channel_share"]
     time = sum(share.values())
@@ -191,7 +209,7 @@ def s5(s, base):
     if alias >= MIN_CLUSTER and p_al < ALPHA:
         hits.append(f"{alias}/{len(cands)} periods at a Kepler-year alias (p = {p_al:.2g})")
     if k_ch >= MIN_CLUSTER and p_ch < ALPHA:
-        hits.append(f"channel {ch} holds {k_ch} candidate events (p = {p_ch:.2g}, Bonferroni)")
+        hits.append(f"channel {ch} holds {k_ch} candidate stars (p = {p_ch:.2g}, Bonferroni)")
     return _fire("S5", hits, "; ".join(hits) or "no clustering in epochs, aliases or channels")
 
 
