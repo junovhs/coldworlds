@@ -165,20 +165,26 @@ def search_host(mission, archive_id, tess_keys, inject=None, mask=None):
             **({"known_mask": tally.receipt()} if mask else {})}
 
 
-def _write_receipt(mission, archive_id, tess_keys, out):
-    receipt = search_host(mission, archive_id, tess_keys)
+def _write_receipt(mission, archive_id, tess_keys, out, known_mask=None, keep=()):
+    mask = None
+    if known_mask and mission == "Kepler":
+        from src.known_mask import load_entries
+        mask = load_entries(known_mask, archive_id, keep_names=keep)
+    receipt = search_host(mission, archive_id, tess_keys, mask=mask)
     path = Path(out) / f"{mission.lower()}-{archive_id}.json"
     path.write_text(json.dumps(receipt, allow_nan=False, indent=1))
     return receipt["runtime_s"]
 
 
-def _run_host_subprocess(mission, archive_id, tess_keys_path, out):
+def _run_host_subprocess(mission, archive_id, tess_keys_path, out, known_mask=None, keep=()):
     """One host per fresh interpreter: a crash (JAX/threads after fork) cannot sink the batch."""
     import subprocess
     env = {**os.environ, "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "PYTHONWARNINGS": "ignore",
            "XLA_FLAGS": "--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=1"}
     cmd = [sys.executable, "-m", "src.control_bench", "host", mission, str(archive_id),
            "--tess-keys", str(tess_keys_path), "--out", str(out)]
+    if known_mask:
+        cmd += ["--known-mask", str(known_mask)] + [x for k in keep for x in ("--keep-koi", k)]
     for _ in range(2):  # one retry: archive SSL resets and rare native crashes are transient
         r = subprocess.run(cmd, env=env, capture_output=True, text=True)
         if r.returncode == 0:
@@ -189,7 +195,8 @@ def _run_host_subprocess(mission, archive_id, tess_keys_path, out):
     return float(r.stdout.strip() or 0)
 
 
-def run_search(manifest, tess_keys_path, out, workers):
+def run_search(manifest, tess_keys_path, out, workers, known_mask=None, keep_map=None):
+    """known_mask/keep_map: PIPE-04 masking (every catalogued KOI except keep_map[str(archive_id)])."""
     from concurrent.futures import ThreadPoolExecutor
     from src.blind_search import load_targets
 
@@ -198,7 +205,8 @@ def run_search(manifest, tess_keys_path, out, workers):
     todo = [(m, a) for m, a in targets if not (out / f"{m.lower()}-{a}.json").exists()]
     failures = {}
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        futs = {pool.submit(_run_host_subprocess, m, a, tess_keys_path, out): (m, a) for m, a in todo}
+        futs = {pool.submit(_run_host_subprocess, m, a, tess_keys_path, out, known_mask,
+                           (keep_map or {}).get(str(a), [])): (m, a) for m, a in todo}
         for fut in as_completed(futs):
             m, a = futs[fut]
             try:
@@ -209,7 +217,8 @@ def run_search(manifest, tess_keys_path, out, workers):
     receipts = sorted(p for p in out.glob("*.json") if p.name != "sealed.json")
     seal = {"search_manifest_sha256": manifest_sha, "tess_keys_sha256": _digest(tess_keys_path),
             "sealed_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-            "receipts": {p.name: _digest(p) for p in receipts}, "failures": failures}
+            "receipts": {p.name: _digest(p) for p in receipts}, "failures": failures,
+            **({"known_mask_sha256": _digest(known_mask), "keep_map": keep_map or {}} if known_mask else {})}
     (out / "sealed.json").write_text(json.dumps(seal, indent=1))
     return seal
 
@@ -319,9 +328,12 @@ if __name__ == "__main__":
     s.add_argument("--tess-keys", type=Path, default=Path("docs/reports/PIPE-01/blind-tess-products.json"))
     s.add_argument("--out", type=Path, required=True)
     s.add_argument("--workers", type=int, default=16)
+    s.add_argument("--known-mask", type=Path, help="frozen novelty catalogue: mask catalogued KOIs (PIPE-04)")
+    s.add_argument("--keep-map", type=Path, help="JSON {archive_id: [KOI names kept in the curve]}")
     h = sub.add_parser("host", help="search one host (used by `search`)")
     h.add_argument("mission"); h.add_argument("archive_id", type=int)
     h.add_argument("--tess-keys", type=Path, required=True); h.add_argument("--out", type=Path, required=True)
+    h.add_argument("--known-mask", type=Path); h.add_argument("--keep-koi", action="append", default=[])
     c = sub.add_parser("score")
     c.add_argument("--receipts", type=Path, required=True)
     c.add_argument("--bench", type=Path, default=Path("controls/benchmark_v1.json"))
@@ -330,8 +342,10 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if a.cmd == "host":
         keys = json.loads(a.tess_keys.read_text())
-        print(_write_receipt(a.mission, a.archive_id, {str(a.archive_id): keys.get(str(a.archive_id), [])}, a.out))
+        print(_write_receipt(a.mission, a.archive_id, {str(a.archive_id): keys.get(str(a.archive_id), [])}, a.out,
+                             a.known_mask, a.keep_koi))
     elif a.cmd == "search":
-        print(json.dumps(run_search(a.manifest, a.tess_keys, a.out, a.workers), indent=1))
+        keep_map = json.loads(a.keep_map.read_text()) if a.keep_map else None
+        print(json.dumps(run_search(a.manifest, a.tess_keys, a.out, a.workers, a.known_mask, keep_map), indent=1))
     else:
         print(json.dumps(run_score(a.bench, a.receipts, a.inputs, a.targets), indent=1, allow_nan=False))
