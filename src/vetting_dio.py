@@ -199,7 +199,9 @@ def combine(quarters):
     return out
 
 
-def measure(receipt, peak, seed=0):
+def measure(receipt, peak, seed=0, epochs=None, sign=1):
+    """epochs: event centres in the target pixel files' own time (default: the peak's windows with data).
+    sign=-1 measures a brightening (reflected nulls, VET-25): the difference image is in-transit minus baseline."""
     from astropy.io import fits
     from lightkurve import KeplerTargetPixelFile
     from lightkurve.prf import KeplerPRF
@@ -207,7 +209,7 @@ def measure(receipt, peak, seed=0):
 
     kic = int(receipt["archive_id"])
     duration = float(peak["duration_days"])
-    epochs = peak_epochs(peak)
+    epochs = peak_epochs(peak) if epochs is None else [float(e) for e in epochs]
     rng = np.random.default_rng(seed)
     quarters, files = [], []
     for seg in receipt["segments"]:
@@ -227,7 +229,7 @@ def measure(receipt, peak, seed=0):
             files.append(key)
             if not imgs:
                 continue
-            diff = np.mean([x[0] for x in imgs], axis=0)
+            diff = sign * np.mean([x[0] for x in imgs], axis=0)
             oot = np.mean([x[1] for x in imgs], axis=0)
             var = np.sum([x[2] for x in imgs], axis=0) / len(imgs) ** 2
             ny, nx = diff.shape
