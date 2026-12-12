@@ -75,7 +75,7 @@ def _cached_lcs(kic):
 
 def run_inject(kic, lcs, mask=None):
     from wotan import flatten
-    from src.control_bench import TLS_BIN_DAYS, _bin, search_host
+    from src.control_bench import TLS_BIN_DAYS, _bin, search_host, wotan_window
     ts, fs = [], []
     for _, lc in lcs:
         t, f = np.asarray(lc.time.value, float), np.asarray(lc.flux.value, float)
@@ -84,7 +84,7 @@ def run_inject(kic, lcs, mask=None):
             continue
         t, f = t[good], f[good] / np.median(f[good])
         tb, fb = _bin(t, f, TLS_BIN_DAYS)
-        flat = flatten(tb, fb, method="biweight", window_length=3.0, break_tolerance=0.5)
+        flat = flatten(tb, fb, method="biweight", window_length=wotan_window(), break_tolerance=0.5)
         ts.append(tb)
         fs.append(flat)
     if not ts:

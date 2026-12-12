@@ -76,3 +76,11 @@ class SealTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_wotan_window_defaults_to_v1_and_is_recorded(monkeypatch):
+    from src import control_bench
+    monkeypatch.delenv("COLDWORLDS_WOTAN_WINDOW", raising=False)
+    assert control_bench.wotan_window() == 3.0 == control_bench.WOTAN_WINDOW_DAYS
+    monkeypatch.setenv("COLDWORLDS_WOTAN_WINDOW", "1.5")
+    assert control_bench.wotan_window() == 1.5

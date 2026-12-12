@@ -22,6 +22,7 @@ from pathlib import Path
 
 TLS_ITERATIONS = 6          # search, mask the best signal's transits, search again ...
                             # ... stopping at the first pass below TLS_SDE_MIN (attempt 2)
+WOTAN_WINDOW_DAYS = 3.0     # v1 biweight window. CAL-26 probe: 1.5 d lifts red-noise misses; a change needs a bench attempt
 TLS_SDE_MIN = 12.0          # READY-01: SDE 7 let 55/58 flipped (pure-noise) stars through; 12 + transit_consistency let 0/66
 TLS_BIN_DAYS = 0.0208333    # 30-min grid for the periodic pass (all controls > 3.5 h)
 DIP_SNR_MIN = 7.1           # single-dip credit threshold, fixed before first scoring
@@ -74,6 +75,12 @@ def _vetting_fields(r):
     return out
 
 
+def wotan_window():
+    """Detrending window in days: v1's 3.0 unless COLDWORLDS_WOTAN_WINDOW is set (CAL-26 experiments only).
+    Every receipt records the value used, so a run with a non-default window can never pass for v1."""
+    return float(os.environ.get("COLDWORLDS_WOTAN_WINDOW", WOTAN_WINDOW_DAYS))
+
+
 def periodic_search(t, f, *, max_passes=TLS_ITERATIONS):
     """Iterative TLS on a flattened, binned, gap-preserving light curve."""
     import numpy as np
@@ -104,7 +111,7 @@ def periodic_search(t, f, *, max_passes=TLS_ITERATIONS):
             break
     return {"cadences": int(len(t)),
             "settings": {"iterations": max_passes, "stop_below_sde": TLS_SDE_MIN, "period_days": [30, 1000], "n_transits_min": 2,
-                         "bin_days": TLS_BIN_DAYS, "wotan": {"method": "biweight", "window_length": 3.0,
+                         "bin_days": TLS_BIN_DAYS, "wotan": {"method": "biweight", "window_length": wotan_window(),
                                                              "break_tolerance": 0.5},
                          "mask_width": "2x duration"},
             "versions": {x: version(x) for x in ("wotan", "transitleastsquares", "lightkurve")},
@@ -151,7 +158,7 @@ def search_host(mission, archive_id, tess_keys, inject=None, mask=None):
             seg["dip_error"] = repr(exc)
             errors.append(key)
         segments.append(seg)
-        flat = flatten(tb, fb, method="biweight", window_length=3.0, break_tolerance=0.5)
+        flat = flatten(tb, fb, method="biweight", window_length=wotan_window(), break_tolerance=0.5)
         k = np.isfinite(flat) & (flat > 0)
         flat_t.append(tb[k]); flat_f.append(flat[k])
     if not segments:

@@ -50,7 +50,7 @@ def measure(archive_id, full=False, transform="reflect", mask=None):
     import numpy as np
     from wotan import flatten
     from src.blind_search import read_manifest_target
-    from src.control_bench import TLS_BIN_DAYS, TLS_ITERATIONS, _bin, periodic_search
+    from src.control_bench import TLS_BIN_DAYS, TLS_ITERATIONS, _bin, periodic_search, wotan_window
 
     if transform not in ("reflect", "scramble_years"):
         raise ValueError("Unknown transform")
@@ -70,7 +70,7 @@ def measure(archive_id, full=False, transform="reflect", mask=None):
         if len(t) < 30:
             continue
         t, f = _bin(t, f / np.median(f), TLS_BIN_DAYS)
-        f = flatten(t, f, method="biweight", window_length=3.0, break_tolerance=0.5)
+        f = flatten(t, f, method="biweight", window_length=wotan_window(), break_tolerance=0.5)
         good = np.isfinite(f) & (f > 0)
         parts.append((t[good], f[good]))
         if transform == "scramble_years" and np.count_nonzero(good) >= 30:
