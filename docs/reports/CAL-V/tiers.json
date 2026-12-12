@@ -1,0 +1,229 @@
+{
+ "schema": "coldworlds.calv-tiers.v1",
+ "rule": "main if N_good >= 4 (DEC-25)",
+ "vetoes_applied": false,
+ "host_yield_planning": [
+  2.0,
+  4.0
+ ],
+ "all": {
+  "bins": [
+   {
+    "period_bin": "30-100",
+    "n": 443,
+    "main": 160,
+    "low": 0,
+    "main_completeness": 0.3611738148984199,
+    "main_wilson95": [
+     0.3178135470442609,
+     0.4069211240338124
+    ],
+    "main_low_completeness": 0.3611738148984199,
+    "main_low_wilson95": [
+     0.3178135470442609,
+     0.4069211240338124
+    ],
+    "low_share_of_recovered": 0.0
+   },
+   {
+    "period_bin": "100-200",
+    "n": 250,
+    "main": 97,
+    "low": 0,
+    "main_completeness": 0.388,
+    "main_wilson95": [
+     0.32972419944620157,
+     0.44966578233771404
+    ],
+    "main_low_completeness": 0.388,
+    "main_low_wilson95": [
+     0.32972419944620157,
+     0.44966578233771404
+    ],
+    "low_share_of_recovered": 0.0
+   },
+   {
+    "period_bin": "200-300",
+    "n": 164,
+    "main": 59,
+    "low": 1,
+    "main_completeness": 0.3597560975609756,
+    "main_wilson95": [
+     0.2902873490000025,
+     0.4356447202843703
+    ],
+    "main_low_completeness": 0.36585365853658536,
+    "main_low_wilson95": [
+     0.29598838043988274,
+     0.4418596858321261
+    ],
+    "low_share_of_recovered": 0.016666666666666666
+   },
+   {
+    "period_bin": "300-490",
+    "n": 164,
+    "main": 37,
+    "low": 21,
+    "main_completeness": 0.22560975609756098,
+    "main_wilson95": [
+     0.16834285844184574,
+     0.29543727711453605
+    ],
+    "main_low_completeness": 0.35365853658536583,
+    "main_low_wilson95": [
+     0.28459871193505415,
+     0.42941736036168277
+    ],
+    "low_share_of_recovered": 0.3620689655172414
+   },
+   {
+    "period_bin": "490-730",
+    "n": 51,
+    "main": 0,
+    "low": 20,
+    "main_completeness": 0.0,
+    "main_wilson95": [
+     0.0,
+     0.07004901388726806
+    ],
+    "main_low_completeness": 0.39215686274509803,
+    "main_low_wilson95": [
+     0.27027144858027696,
+     0.5291508877483494
+    ],
+    "low_share_of_recovered": 1.0
+   }
+  ],
+  "injections": 1072,
+  "recovered": 395,
+  "low": 42,
+  "low_share": 0.10632911392405063,
+  "low_share_wilson95": [
+   0.0796310523746218,
+   0.14061076793700067
+  ],
+  "low_share_300_730": 0.5256410256410257,
+  "low_share_300_730_counts": [
+   41,
+   78
+  ],
+  "expected_real_moved_to_low": [
+   0.21265822784810126,
+   0.4253164556962025
+  ],
+  "expected_real_moved_if_all_300_730": [
+   1.0512820512820513,
+   2.1025641025641026
+  ]
+ },
+ "mes_ge_10": {
+  "bins": [
+   {
+    "period_bin": "30-100",
+    "n": 159,
+    "main": 141,
+    "low": 0,
+    "main_completeness": 0.8867924528301887,
+    "main_wilson95": [
+     0.8281539575341863,
+     0.9271812884963122
+    ],
+    "main_low_completeness": 0.8867924528301887,
+    "main_low_wilson95": [
+     0.8281539575341863,
+     0.9271812884963122
+    ],
+    "low_share_of_recovered": 0.0
+   },
+   {
+    "period_bin": "100-200",
+    "n": 88,
+    "main": 83,
+    "low": 0,
+    "main_completeness": 0.9431818181818182,
+    "main_wilson95": [
+     0.8737990064572213,
+     0.9754893334671705
+    ],
+    "main_low_completeness": 0.9431818181818182,
+    "main_low_wilson95": [
+     0.8737990064572213,
+     0.9754893334671705
+    ],
+    "low_share_of_recovered": 0.0
+   },
+   {
+    "period_bin": "200-300",
+    "n": 49,
+    "main": 43,
+    "low": 1,
+    "main_completeness": 0.8775510204081632,
+    "main_wilson95": [
+     0.7575533759811903,
+     0.9426525224019018
+    ],
+    "main_low_completeness": 0.8979591836734694,
+    "main_low_wilson95": [
+     0.7824337583502992,
+     0.9556211075129601
+    ],
+    "low_share_of_recovered": 0.022727272727272728
+   },
+   {
+    "period_bin": "300-490",
+    "n": 52,
+    "main": 30,
+    "low": 18,
+    "main_completeness": 0.5769230769230769,
+    "main_wilson95": [
+     0.4419408497943149,
+     0.7013215209113954
+    ],
+    "main_low_completeness": 0.9230769230769231,
+    "main_low_wilson95": [
+     0.8182618931787533,
+     0.9696811457026542
+    ],
+    "low_share_of_recovered": 0.375
+   },
+   {
+    "period_bin": "490-730",
+    "n": 18,
+    "main": 0,
+    "low": 18,
+    "main_completeness": 0.0,
+    "main_wilson95": [
+     0.0,
+     0.1758845505823749
+    ],
+    "main_low_completeness": 1.0,
+    "main_low_wilson95": [
+     0.8241154494176252,
+     1.0
+    ],
+    "low_share_of_recovered": 1.0
+   }
+  ],
+  "injections": 366,
+  "recovered": 334,
+  "low": 37,
+  "low_share": 0.11077844311377245,
+  "low_share_wilson95": [
+   0.08144473358243734,
+   0.14896383658772527
+  ],
+  "low_share_300_730": 0.5454545454545454,
+  "low_share_300_730_counts": [
+   36,
+   66
+  ],
+  "expected_real_moved_to_low": [
+   0.2215568862275449,
+   0.4431137724550898
+  ],
+  "expected_real_moved_if_all_300_730": [
+   1.0909090909090908,
+   2.1818181818181817
+  ]
+ }
+}
