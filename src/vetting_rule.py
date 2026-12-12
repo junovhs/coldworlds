@@ -29,6 +29,11 @@ Physical vetoes (not thresholds, so not among the 5; switched on with th["size"]
 
 At most MAX_ACTIVE (5) metrics may be switched on at once (Science Q1: at most 5 thresholds).
 
+Main-list tier (DEC-25, fixed, not a threshold, not among the 5): a peak that survives the vetoes goes to the
+main list only if N_good >= MAIN_MIN_GOOD (4), where N_good is the number of transits with data that each carry
+their share under DEC-14 (src.transit_consistency.consistency). N_good = 3 goes to the low-reliability list at
+any period 30-730 d. Rows must carry `n_good` (src.vetting_v1.features adds it); a row without it is refused.
+
 Inside the Kepler-year zone (335-410 d) the phase flag never vetoes. A zone peak that survives the vetoes
 goes to the main list only with extra evidence: the same-channel test actually ran and passed, and no event
 lies within 1.5 d of a data edge. Otherwise it goes to the low-reliability list (Science Q1). Season depth
@@ -47,6 +52,7 @@ from src.vetting_v1 import YEAR_ZONE, in_band
 METRICS = ("nbr", "edge", "late", "arc", "detrend", "dur", "sec", "vshape", "cent", "dio")
 MAX_ACTIVE = 5
 EDGE_KEY = "frac_within_1.5d"
+MAIN_MIN_GOOD = 4            # DEC-25: main list needs N_good >= 4 (fixed by Claude Science, never tuned)
 MAX_INJ_LOSS = 0.05          # R5: at most 5% of recovered injections rejected
 MIN_FP_REJECT = 0.90         # R5: at least 90% of known false positives rejected
 
@@ -93,6 +99,10 @@ def decide(row, th):
     """'veto', 'low' (low-reliability list) or 'main'."""
     if vetoes(row, th):
         return "veto"
+    if "n_good" not in row:
+        raise KeyError("row has no n_good; build rows with src.vetting_v1.features (DEC-25 tier)")
+    if row["n_good"] < MAIN_MIN_GOOD:
+        return "low"
     if YEAR_ZONE[0] <= row["period_days"] <= YEAR_ZONE[1]:
         nbr_ok = row.get("nbr_max_hit_fraction") is not None
         edge_ok = row.get("min_edge_days") is not None and row["min_edge_days"] >= 1.5

@@ -4,7 +4,7 @@ OFF = {"nbr": None, "edge": None, "late": None, "arc": None, "detrend": None, "d
 
 
 def r(label, period, kic, dur=0.9, kind="reflect"):
-    return {"label": label, "kind": kind, "kic": kic, "pass_number": 1, "period_days": period, "sde": 20.0,
+    return {"label": label, "kind": kind, "kic": kic, "pass_number": 1, "n_good": 4, "period_days": period, "sde": 20.0,
             "n_events": 3, "year_phase_arc": 0.5, "min_edge_days": 5.0, "frac_within_1.5d": 0.0,
             "duration_ratio": dur, "side": "hold"}
 

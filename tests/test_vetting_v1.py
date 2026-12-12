@@ -19,12 +19,14 @@ def test_phase_arc_is_small_for_year_period_and_large_otherwise():
 def test_features_from_receipt():
     peak = {"iteration": 2, "sde": 13.0, "period_days": 50.0,
             "windows": [{"epoch": 139.0, "cadences": 10}, {"epoch": 189.0, "cadences": 5},
-                        {"epoch": 239.0, "cadences": 0}, {"epoch": 260.0, "cadences": 9}]}
+                        {"epoch": 239.0, "cadences": 0}, {"epoch": 260.0, "cadences": 9}],
+            "vetting": {"snr_per_transit": [9.0, 8.0, 0.0, 2.0]}}
     f = features({"segment_context": SEGS}, peak)
     assert f["pass_number"] == 3 and f["n_events"] == 3 and not f["in_year_zone"]
     assert f["edge_days"] == [1.0, 1.0, 25.0]
     assert f["frac_within_1.5d"] == 2 / 3 and f["frac_within_0.5d"] == 0
     assert f["n_seasons"] == 2 and f["channels"] == [30, 44]
+    assert f["n_good"] == 2                       # DEC-25 count: 2 of 3 transits with data carry their share
 
 
 def test_scrambled_events_map_back_to_original_time():

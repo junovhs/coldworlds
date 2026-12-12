@@ -53,7 +53,7 @@ def test_later_pass_masked_only_at_a_different_period():
 def test_rule_engine_vetoes_secondary_and_v_shape_only_when_switched_on():
     from src.vetting_rule import METRICS, decide
     off = {m: None for m in METRICS}
-    base = {"label": "fp", "kind": "plain", "kic": 1, "side": "tune", "pass_number": 1, "period_days": 60.0,
+    base = {"label": "fp", "kind": "plain", "kic": 1, "side": "tune", "pass_number": 1, "n_good": 6, "period_days": 60.0,
             "sde": 30.0, "n_events": 20, "year_phase_arc": 0.9}
     eb = {**base, "sec_snr": 400.0, "dchi2_v": -5000.0}
     planet = {**base, "sec_snr": 3.0, "dchi2_v": 120.0}

@@ -33,7 +33,7 @@ def test_missing_star_or_depth_never_vetoes():
 def test_rule_engine_size_veto_is_physical_and_off_unless_switched_on():
     from src.vetting_rule import METRICS, decide
     off = {m: None for m in METRICS}
-    row = {"period_days": 66.0, "pass_number": 1, "sde": 40.0, "n_events": 20, "year_phase_arc": 1.0,
+    row = {"period_days": 66.0, "pass_number": 1, "n_good": 20, "sde": 40.0, "n_events": 20, "year_phase_arc": 1.0,
            "size_veto": True}
     assert "size" not in METRICS                            # not one of the 5 tuned thresholds
     assert decide(row, off) == "main"                       # frozen rules without the key are unchanged

@@ -106,7 +106,7 @@ def test_fewer_than_three_quarters_reports_but_never_vetoes():
 def test_rule_engine_dio_metric_is_switchable():
     from src.vetting_rule import METRICS, decide, default_grid
     off = {m: None for m in METRICS}
-    row = {"period_days": 120.0, "pass_number": 1, "sde": 30.0, "n_events": 8, "year_phase_arc": 1.0,
+    row = {"period_days": 120.0, "pass_number": 1, "n_good": 8, "sde": 30.0, "n_events": 8, "year_phase_arc": 1.0,
            "dio_sigma": 6.0}
     assert "dio" in METRICS
     assert decide(row, off) == "main"

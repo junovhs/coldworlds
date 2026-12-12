@@ -57,7 +57,7 @@ def test_no_events_is_not_a_veto_and_epochs_need_data():
 def test_rule_engine_centroid_metric_is_switchable():
     from src.vetting_rule import METRICS, decide, default_grid
     off = {m: None for m in METRICS}
-    row = {"period_days": 120.0, "pass_number": 1, "sde": 30.0, "n_events": 8, "year_phase_arc": 1.0,
+    row = {"period_days": 120.0, "pass_number": 1, "n_good": 8, "sde": 30.0, "n_events": 8, "year_phase_arc": 1.0,
            "centroid_sigma": 12.0}
     assert "cent" in METRICS
     assert decide(row, off) == "main"

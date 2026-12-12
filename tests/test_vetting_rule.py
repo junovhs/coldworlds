@@ -6,10 +6,11 @@ from src.vetting_rule import decide, evaluate_holdout, freeze, stats, tune
 
 
 def row(label, period, side="tune", kic=1, kind="reflect", sde=20.0, pass_number=1, nbr=0.0, edge=0.0,
-        min_edge=5.0, arc=0.5, n_events=3):
+        min_edge=5.0, arc=0.5, n_events=4, n_good=4):
     return {"label": label, "period_days": period, "side": side, "kic": kic, "kind": kind, "sde": sde,
             "pass_number": pass_number, "nbr_max_hit_fraction": nbr, "frac_within_1.5d": edge,
-            "min_edge_days": min_edge, "year_phase_arc": arc, "n_events": n_events}
+            "min_edge_days": min_edge, "year_phase_arc": arc, "n_events": n_events,
+            "n_good": n_good}
 
 
 OFF = {"nbr": None, "edge": None, "late": None, "arc": None, "detrend": None}
@@ -83,3 +84,13 @@ def test_short_duration_vetoes_and_tuner_caps_active_metrics_and_guards_known_pl
     big = {m: [None, 1.0] for m in ("nbr", "edge", "late", "arc", "detrend", "dur")}
     t = tune(nulls, null_curves=50, grid=big)
     assert sum(v is not None for v in t["thresholds"].values()) <= 5
+
+
+def test_dec25_main_list_needs_four_good_transits_at_any_period():
+    th = dict(OFF)
+    assert decide(row("null", 450.0, n_events=3, n_good=3), th) == "low"
+    assert decide(row("null", 60.0, n_events=12, n_good=3), th) == "low"     # no period cut
+    assert decide(row("null", 450.0, n_events=4, n_good=4), th) == "main"
+    assert decide(row("null", 450.0, edge=1.0, n_good=3), {**OFF, "edge": 0.5}) == "veto"  # vetoes come first
+    with pytest.raises(KeyError):
+        decide({k: v for k, v in row("null", 450.0).items() if k != "n_good"}, th)

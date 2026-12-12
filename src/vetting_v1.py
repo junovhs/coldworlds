@@ -82,6 +82,7 @@ def to_original_times(receipt, ts):
 
 
 def features(receipt, peak, near_days=(0.5, 1.0, 1.5)):
+    from src.transit_consistency import consistency
     segs = receipt.get("segment_context") or []
     ts = to_original_times(receipt, events(peak))
     dist = [edge_distance(t, segs) for t in ts] if segs else []
@@ -89,7 +90,8 @@ def features(receipt, peak, near_days=(0.5, 1.0, 1.5)):
     period = peak["period_days"]
     f = {"pass_number": peak["iteration"] + 1, "sde": peak["sde"], "period_days": period,
          "n_events": len(ts), "in_year_zone": YEAR_ZONE[0] <= period <= YEAR_ZONE[1],
-         "year_phase_arc": phase_arc(ts), "has_context": bool(segs), "duration_ratio": duration_ratio(peak)}
+         "year_phase_arc": phase_arc(ts), "has_context": bool(segs), "duration_ratio": duration_ratio(peak),
+         "n_good": consistency(peak)["good"]}
     if segs:
         f["edge_days"] = dist
         f["min_edge_days"] = min(dist) if dist else None
