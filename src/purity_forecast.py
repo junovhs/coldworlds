@@ -42,8 +42,10 @@ def curves_needed(rate, conf=CONF):
     return math.ceil(math.log(1 - conf) / math.log(1 - rate))
 
 
-def forecast(n_stars, null_survivors, null_curves, real_per_star):
-    """real_per_star: (low, high) per-star yield of real new planets in this scope."""
+def noise_only_forecast(n_stars, null_survivors, null_curves, real_per_star):
+    """LEGACY (GATE-10). Noise-only planning view; gives NO R4 verdict. R4 is judged only by noise_budget and
+    budget_verdicts (DEC-23 in full: surviving main-list yield and astrophysical term; DEC-30, GATE-21).
+    real_per_star: (low, high) per-star yield of real new planets in this scope."""
     rate = null_survivors / null_curves
     lo, hi = clopper_pearson(null_survivors, null_curves)
     up = upper_one_sided(null_survivors, null_curves)
@@ -61,7 +63,7 @@ def forecast(n_stars, null_survivors, null_curves, real_per_star):
         out[f"pass_upper_{name}"] = up <= be
         out[f"gap_point_{name}"] = rate / be if be else None
         out[f"curves_needed_at_zero_{name}"] = curves_needed(be) if 0 < be < 1 else None
-    out["r4_met"] = bool(out["pass_upper_low"])   # judged on the upper bound and the low yield
+    out["r4_verdict"] = "not assessed: noise-only view; use noise_budget/budget_verdicts (DEC-30)"
     return out
 
 
@@ -92,12 +94,28 @@ def budget_verdicts(u, eligible_hosts, n_hosts, conf=CONF):
             "C3_below_all_host_bound": u < best}
 
 
+def eligible_hosts(roster_json="shards/P1-HOSTS-targets.json", exclude=("docs/reports/CAL-V/known-targets.txt",
+                                                                       "docs/reports/CAL-V/fp-targets.txt")):
+    """Hosts in the frozen roster minus every development list given (GATE-21; GATE-20 adds more exclusions)."""
+    from pathlib import Path
+    hosts = set(json.loads(Path(roster_json).read_text())["host_ids"])
+    out = {"roster": len(hosts)}
+    left = set(hosts)
+    for path in exclude:
+        ids = set(map(int, Path(path).read_text().split()))
+        out[path] = {"listed": len(ids), "in_roster": len(hosts & ids)}
+        left -= ids
+    out["eligible"] = len(left)
+    return out
+
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--stars", type=int, required=True)
-    ap.add_argument("--survivors", type=int, required=True)
-    ap.add_argument("--curves", type=int, required=True)
-    ap.add_argument("--real-low", type=float, required=True)
-    ap.add_argument("--real-high", type=float, required=True)
+    ap = argparse.ArgumentParser(description="R4 noise budget (DEC-23 in full; the only R4 verdict path, DEC-30)")
+    ap.add_argument("--hosts", type=int, default=3521)
+    ap.add_argument("--y-main", type=float, required=True, help="expected real planets surviving to the main list")
+    ap.add_argument("--a-astro", type=float, required=True, help="expected surviving astrophysical false positives")
+    ap.add_argument("--eligible", type=int, help="independent eligible hosts (default: roster minus R1 and FP lists)")
     a = ap.parse_args()
-    print(json.dumps(forecast(a.stars, a.survivors, a.curves, (a.real_low, a.real_high)), indent=1))
+    elig = a.eligible if a.eligible is not None else eligible_hosts()["eligible"]
+    u = noise_budget(a.hosts, a.y_main, a.a_astro)
+    print(json.dumps({"eligible_hosts": elig, **budget_verdicts(u, elig, a.hosts)}, indent=1))

@@ -18,6 +18,8 @@ person = "junovhs"
 
 # DEC-30: R4 noise budget frozen as U <= (2Y - A)/3521; at the low planning yield the host-unit sealed test cannot demonstrate R4, so CAL-16 is deferred and the host search runs in the discovery-search release state
 
+> **Corrected 2026-12-13 (GATE-21, outside review [REVIEW-2026-12-13](../runs/REVIEW-2026-12-13.md), every figure reproduced):** (1) eligible hosts are at most **3,278** (235 of the 246 R1 hosts and 8 FP-control hosts are in the roster; computed by `purity_forecast.eligible_hosts`), not 3,275; the shortfall is 148 hosts and the verdict stands. (2) "Any A > 0 makes it impossible on all 3,521" is too strong: the limit is **A > 0.0835**. (3) Stated precisely: *under the frozen conservative yield and efficiency assumptions, the available independent-host design cannot demonstrate R4.* The yield's provenance (P1-HOSTS planning, judged on the low value per DEC-23 as implemented in GATE-10) and its meaning must be fixed in the re-derivation, and A = independent false-positive incidence × VET-06 survival. (4) The legacy noise-only forecast no longer emits an R4 verdict; `noise_budget`/`budget_verdicts` are the only R4 path.
+
 ## Context
 
 DEC-29 (2.1) required freezing R4's real noise budget, with DEC-23's astrophysical term and the surviving main-list yield, before choosing the sealed design. GATE-19 implemented it (docs/reports/GATE-03/r4-budget.md).

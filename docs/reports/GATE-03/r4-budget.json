@@ -1,7 +1,18 @@
 {
- "check": "GATE-19",
+ "check": "GATE-19/GATE-21",
  "n_hosts": 3521,
- "eligible_hosts_upper_bound": 3275,
+ "eligible": {
+  "roster": 3521,
+  "docs/reports/CAL-V/known-targets.txt": {
+   "listed": 246,
+   "in_roster": 235
+  },
+  "docs/reports/CAL-V/fp-targets.txt": {
+   "listed": 120,
+   "in_roster": 8
+  },
+  "eligible": 3278
+ },
  "completeness": 0.9,
  "rows": [
   {
@@ -292,5 +303,25 @@
    "C2": true,
    "C3": true
   }
- ]
+ ],
+ "sensitivity_injection_weighted": [
+  {
+   "case": "direct all-period injection weighting (297/366 to the main list)",
+   "Y": 1.542,
+   "U": 0.0008757757902235299,
+   "hosts_needed": 3420
+  },
+  {
+   "case": "long-period injections only (30/70)",
+   "Y": 0.814,
+   "U": 0.00046253093682801144,
+   "hosts_needed": 6476
+  }
+ ],
+ "min_initial_yield_to_clear_C2_at_eligible": {
+  "0.0": 2.09,
+  "0.5": 2.41,
+  "1.0": 2.74
+ },
+ "A_max_all_hosts_low_yield": 0.0835417774537679
 }
