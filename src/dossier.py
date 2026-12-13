@@ -25,7 +25,7 @@ from pathlib import Path
 
 import numpy as np
 
-DOSSIER_VERSION = "dossier v1 (HOSTS-03, 2026-12-13)"
+DOSSIER_VERSION = "dossier v1.1 (HOSTS-03 + CW-EO-002 Gaia, 2026-12-13)"
 CLASSES = ("search signal", "investigated signal", "planet candidate",
            "independently substantiated", "validated/confirmed")
 KEPLER_CADENCE_D = 0.020434
@@ -220,7 +220,36 @@ def _r(x, nd=2):
     return f"{x:.{nd}f}" if isinstance(x, float) else str(x)
 
 
-def build(kind, kic, run="docs/reports/CAL-V/run", search_pass=None, pixels=False):
+def _kic_coords(kic, tic_path="docs/reports/HOSTS-META/tic-match.json"):
+    """Return (ra, dec, gaia_id) from local tic-match.json, or query MAST TIC for non-host calibration stars."""
+    p = Path(tic_path)
+    if p.exists():
+        entry = json.loads(p.read_text()).get("hosts", {}).get(str(int(kic)))
+        if entry and entry.get("ra") is not None and entry.get("dec") is not None:
+            return float(entry["ra"]), float(entry["dec"]), entry.get("gaia")
+    from astroquery.mast import Catalogs
+    tab = Catalogs.query_criteria(catalog="Tic", KIC=int(kic))
+    if len(tab) == 0:
+        return None, None, None
+    r = tab[0]
+    gaia = str(r["GAIA"]) if r["GAIA"] not in (None, "", "--") and not np.ma.is_masked(r["GAIA"]) else None
+    return float(r["ra"]), float(r["dec"]), gaia
+
+
+def gaia_check(kic, tic_path="docs/reports/HOSTS-META/tic-match.json", cache_dir="docs/reports/CW-EO-002/cache"):
+    """Query and cache live ESA Gaia DR4 (or explicit DR3 fallback) astrometry, 30\" neighbours, and NSS."""
+    from src.gaia_dr4 import enrich_target
+    try:
+        ra, dec, gaia_id = _kic_coords(kic, tic_path=tic_path)
+    except Exception as e:
+        return {"status": "coord_error", "error": f"{type(e).__name__}: {e}"}
+    if ra is None or dec is None:
+        return {"status": "no_coordinates", "error": f"KIC {kic} coordinates not found"}
+    return enrich_target(ra, dec, kic=kic, expected_source_id=gaia_id, cache_dir=cache_dir)
+
+
+def build(kind, kic, run="docs/reports/CAL-V/run", search_pass=None, pixels=False,
+          gaia=False, gaia_cache="docs/reports/CW-EO-002/cache"):
     from src import event_archive as ea
     from src.alias_engine import judge, next_transits
     from src.novelty import load, match
@@ -265,6 +294,7 @@ def build(kind, kic, run="docs/reports/CAL-V/run", search_pass=None, pixels=Fals
     dip_epochs = [w["measured_mid"] for w in dips]
     c["alt_detrend"] = alt_detrend_check(curve, dip_epochs, hyp["duration_days"])
     c["joint_fit"] = joint_trapezoid_fit(curve, dip_epochs, hyp["duration_days"])
+    c["gaia"] = gaia_check(kic, cache_dir=gaia_cache) if gaia else {"status": "not run", "reason": "Gaia stage not run for this dossier"}
     comp = competing(c)
     disp = disposition(c, comp)
     key = {"kind": kind, "injection": rec.get("injection"), "transform": rec.get("transform")}
@@ -321,6 +351,15 @@ def render(d):
             L.append(f"| {a['period']:.2f} | {a['ln_bayes_factor']:.1f} | {a['diagnostic_status']} | {nx} |")
         if len(c["orbits"]["aliases"]) > 8:
             L.append(f"| … {len(c['orbits']['aliases']) - 8} more | | | |")
+    g = c.get("gaia") or {}
+    if g.get("status") == "ok":
+        t = g["target"]
+        L += ["", "## Gaia astrometry & NSS (CW-EO-002)", "",
+              f"- **Release:** `{g['release']}` (fallback: `{g['fallback_used']}`), `source_id`: `{g['source_id']}`, queried `{g['queried_utc']}`.",
+              f"- **Target:** G = `{_r(t.get('phot_g_mean_mag'))}`, parallax = `{_r(t.get('parallax'))}` mas, RUWE = `{_r(t.get('ruwe'))}`, excess noise = `{_r(t.get('astrometric_excess_noise'))}` mas.",
+              f"- **30\" neighbourhood:** `{g['n_neighbours_30arcsec']}` resolved neighbour(s); **NSS hit:** `{g['nss_hit']}` (`{g['nss_table_status']}`)."]
+    elif g:
+        L += ["", "## Gaia astrometry & NSS (CW-EO-002)", "", f"- Status: `{g.get('status')}` ({g.get('reason') or g.get('error') or ''})."]
     k = d["answer_key_development_only"]
     L += ["", "## Answer key (development only; not used above)", "",
           f"Kind `{k['kind']}`" + (f"; planted period {k['injection']['period_days']:.2f} d" if k.get("injection") else "")
@@ -337,9 +376,10 @@ def main(argv=None):
     ap.add_argument("--pass", dest="search_pass", type=int)
     ap.add_argument("--run", default="docs/reports/CAL-V/run")
     ap.add_argument("--pixels", action="store_true")
+    ap.add_argument("--gaia", action="store_true")
     ap.add_argument("--out", default="docs/reports/HOSTS-03")
     a = ap.parse_args(argv)
-    d = build(a.kind, a.kic, a.run, a.search_pass, a.pixels)
+    d = build(a.kind, a.kic, a.run, a.search_pass, a.pixels, gaia=a.gaia)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / f"{a.kind}-{a.kic}.json").write_text(dumps(d))

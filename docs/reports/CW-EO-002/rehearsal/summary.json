@@ -1,0 +1,56 @@
+[
+  {
+    "role": "known planet (K04385.02)",
+    "kind": "plain",
+    "kic": 3645438,
+    "gaia_status": "ok",
+    "release": "gaiadr4",
+    "fallback_used": false,
+    "source_id": "2052754540819149568",
+    "ruwe": 0.9973652,
+    "n_neighbours_30arcsec": 20,
+    "nss_hit": false,
+    "nss_table_status": {
+      "gaiadr4.nss_two_body_orbit": "ok",
+      "gaiadr4.nss_acceleration_astro": "ok",
+      "gaiadr4.nss_masses": "ok"
+    },
+    "disposition": "already catalogued, so not new: koi K04385.02 (CONFIRMED), P 386.370512"
+  },
+  {
+    "role": "known FP (K01175.03)",
+    "kind": "plain",
+    "kic": 10350571,
+    "gaia_status": "ok",
+    "release": "gaiadr4",
+    "fallback_used": false,
+    "source_id": "2080605823183999616",
+    "ruwe": 0.981386,
+    "n_neighbours_30arcsec": 13,
+    "nss_hit": false,
+    "nss_table_status": {
+      "gaiadr4.nss_two_body_orbit": "ok",
+      "gaiadr4.nss_acceleration_astro": "ok",
+      "gaiadr4.nss_masses": "ok"
+    },
+    "disposition": "already catalogued, so not new: koi K01175.03 (FALSE POSITIVE), P 93.881556"
+  },
+  {
+    "role": "null/ambiguous survivor",
+    "kind": "reflect",
+    "kic": 8934235,
+    "gaia_status": "ok",
+    "release": "gaiadr4",
+    "fallback_used": false,
+    "source_id": "2106991181668585728",
+    "ruwe": 0.9851388,
+    "n_neighbours_30arcsec": 10,
+    "nss_hit": false,
+    "nss_table_status": {
+      "gaiadr4.nss_two_body_orbit": "ok",
+      "gaiadr4.nss_acceleration_astro": "ok",
+      "gaiadr4.nss_masses": "ok"
+    },
+    "disposition": "unresolved; flagged by uncalibrated checks: eclipsing binary on the target"
+  }
+]

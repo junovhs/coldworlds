@@ -1,0 +1,140 @@
+{
+ "fallback_reason": null,
+ "fallback_used": false,
+ "n_neighbours_30arcsec": 10,
+ "neighbours_30arcsec": [
+  {
+   "delta_g": 6.614,
+   "parallax": 0.655101149498973,
+   "phot_g_mean_mag": 20.32193,
+   "pmdec": 11.973304608882867,
+   "pmra": -3.2611252297748248,
+   "ruwe": 1.1164013,
+   "sep_arcsec": 2.614,
+   "source_id": "2106991181668585600"
+  },
+  {
+   "delta_g": 6.286,
+   "parallax": 1.1584313164327191,
+   "phot_g_mean_mag": 19.993578,
+   "pmdec": 9.666600468200572,
+   "pmra": 0.19099108963538858,
+   "ruwe": 1.0289946,
+   "sep_arcsec": 5.805,
+   "source_id": "2106991181665007488"
+  },
+  {
+   "delta_g": 1.566,
+   "parallax": 1.3833513530987405,
+   "phot_g_mean_mag": 15.27391,
+   "pmdec": 9.915176865179417,
+   "pmra": 6.132451693602791,
+   "ruwe": "",
+   "sep_arcsec": 6.118,
+   "source_id": "2106991181668585344"
+  },
+  {
+   "delta_g": 6.097,
+   "parallax": -0.1219999038701195,
+   "phot_g_mean_mag": 19.804348,
+   "pmdec": -12.77965800809347,
+   "pmra": -6.658846319996849,
+   "ruwe": 1.2073114,
+   "sep_arcsec": 10.303,
+   "source_id": "2106991181668587648"
+  },
+  {
+   "delta_g": 4.172,
+   "parallax": 0.1488145864429299,
+   "phot_g_mean_mag": 17.879358,
+   "pmdec": -4.597189712301738,
+   "pmra": -2.970227637568884,
+   "ruwe": "",
+   "sep_arcsec": 10.556,
+   "source_id": "2106991181665009536"
+  },
+  {
+   "delta_g": 4.996,
+   "parallax": -0.019086480953411887,
+   "phot_g_mean_mag": 18.703663,
+   "pmdec": -4.23476022737818,
+   "pmra": -1.8551619179841792,
+   "ruwe": 1.0182321,
+   "sep_arcsec": 12.555,
+   "source_id": "2106991181668586752"
+  },
+  {
+   "delta_g": 6.884,
+   "parallax": 0.6055535270959013,
+   "phot_g_mean_mag": 20.591091,
+   "pmdec": -14.926685688177892,
+   "pmra": -1.846746129707034,
+   "ruwe": 1.0170099,
+   "sep_arcsec": 13.896,
+   "source_id": "2106991181665009408"
+  },
+  {
+   "delta_g": 4.845,
+   "parallax": 1.6399709131963924,
+   "phot_g_mean_mag": 18.552553,
+   "pmdec": -19.186752355585707,
+   "pmra": 17.549016495162768,
+   "ruwe": 0.96820986,
+   "sep_arcsec": 21.005,
+   "source_id": "2106991177369815552"
+  },
+  {
+   "delta_g": 5.41,
+   "parallax": 0.06916901091657533,
+   "phot_g_mean_mag": 19.117224,
+   "pmdec": -6.301687488144766,
+   "pmra": -4.466679087705817,
+   "ruwe": 0.98602176,
+   "sep_arcsec": 24.86,
+   "source_id": "2106991211729560320"
+  },
+  {
+   "delta_g": 2.209,
+   "parallax": 1.403959027071118,
+   "phot_g_mean_mag": 15.916156,
+   "pmdec": -14.117327268271934,
+   "pmra": -10.789993174446035,
+   "ruwe": 1.0433125,
+   "sep_arcsec": 28.46,
+   "source_id": "2106991181668583552"
+  }
+ ],
+ "nss": {
+  "gaiadr4.nss_acceleration_astro": [],
+  "gaiadr4.nss_masses": [],
+  "gaiadr4.nss_two_body_orbit": []
+ },
+ "nss_hit": false,
+ "nss_table_status": {
+  "gaiadr4.nss_acceleration_astro": "ok",
+  "gaiadr4.nss_masses": "ok",
+  "gaiadr4.nss_two_body_orbit": "ok"
+ },
+ "queried_utc": "2026-12-13T23:08:46Z",
+ "release": "gaiadr4",
+ "source_id": "2106991181668585728",
+ "status": "ok",
+ "tables_queried": [
+  "gaiadr4.gaia_source",
+  "gaiadr4.nss_two_body_orbit",
+  "gaiadr4.nss_acceleration_astro",
+  "gaiadr4.nss_masses"
+ ],
+ "target": {
+  "astrometric_excess_noise": 0.0,
+  "astrometric_excess_noise_sig": null,
+  "parallax": 1.2196212106928397,
+  "parallax_error": 0.0072599854,
+  "phot_g_mean_mag": 13.70756,
+  "pmdec": 11.897209664598956,
+  "pmra": -3.5073984216948766,
+  "ruwe": 0.9851388,
+  "sep_arcsec": 0.217,
+  "source_id": "2106991181668585728"
+ }
+}

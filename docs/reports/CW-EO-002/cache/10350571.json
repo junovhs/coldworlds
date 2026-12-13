@@ -1,0 +1,170 @@
+{
+ "fallback_reason": null,
+ "fallback_used": false,
+ "n_neighbours_30arcsec": 13,
+ "neighbours_30arcsec": [
+  {
+   "delta_g": 5.624,
+   "parallax": 0.2641172802883031,
+   "phot_g_mean_mag": 18.890562,
+   "pmdec": -6.811627499343221,
+   "pmra": -4.306824229878341,
+   "ruwe": 1.1142144,
+   "sep_arcsec": 10.973,
+   "source_id": "2080629286585577088"
+  },
+  {
+   "delta_g": 6.269,
+   "parallax": 0.2285633294009831,
+   "phot_g_mean_mag": 19.535126,
+   "pmdec": 0.6839500687308564,
+   "pmra": -2.5326766882516596,
+   "ruwe": 0.9857019,
+   "sep_arcsec": 14.31,
+   "source_id": "2080629290879768704"
+  },
+  {
+   "delta_g": 4.073,
+   "parallax": 0.21633796844963896,
+   "phot_g_mean_mag": 17.339544,
+   "pmdec": -2.9570920017997464,
+   "pmra": -2.6451987525159835,
+   "ruwe": 1.0489075,
+   "sep_arcsec": 16.658,
+   "source_id": "2080605823183995648"
+  },
+  {
+   "delta_g": 6.266,
+   "parallax": 0.4850436985611716,
+   "phot_g_mean_mag": 19.532433,
+   "pmdec": -6.1289971837288855,
+   "pmra": -2.862807426130661,
+   "ruwe": 1.0114179,
+   "sep_arcsec": 16.675,
+   "source_id": "2080605823178437376"
+  },
+  {
+   "delta_g": 6.176,
+   "parallax": 0.5962179422678489,
+   "phot_g_mean_mag": 19.44158,
+   "pmdec": -11.231806675480758,
+   "pmra": -3.6346877459986024,
+   "ruwe": 1.0446672,
+   "sep_arcsec": 19.769,
+   "source_id": "2080605818884264064"
+  },
+  {
+   "delta_g": 5.606,
+   "parallax": 0.7225026388727679,
+   "phot_g_mean_mag": 18.87159,
+   "pmdec": -9.411106008791048,
+   "pmra": -2.4118127099991287,
+   "ruwe": 0.9724555,
+   "sep_arcsec": 19.865,
+   "source_id": "2080605818884264320"
+  },
+  {
+   "delta_g": 5.664,
+   "parallax": 0.45780709213942833,
+   "phot_g_mean_mag": 18.93056,
+   "pmdec": -3.4119630725515897,
+   "pmra": -3.1870533209435585,
+   "ruwe": 1.017705,
+   "sep_arcsec": 19.98,
+   "source_id": "2080629286585883904"
+  },
+  {
+   "delta_g": 2.743,
+   "parallax": 0.3530268574854142,
+   "phot_g_mean_mag": 16.009018,
+   "pmdec": -9.344838145200693,
+   "pmra": -3.9537179074928437,
+   "ruwe": 0.98840946,
+   "sep_arcsec": 20.264,
+   "source_id": "2080605823184001152"
+  },
+  {
+   "delta_g": 7.431,
+   "parallax": -0.27476234797926463,
+   "phot_g_mean_mag": 20.696747,
+   "pmdec": -0.19452291904329527,
+   "pmra": -1.615282944033641,
+   "ruwe": 0.9889446,
+   "sep_arcsec": 20.836,
+   "source_id": "2080605823185643392"
+  },
+  {
+   "delta_g": 5.069,
+   "parallax": 0.1273775938826101,
+   "phot_g_mean_mag": 18.334957,
+   "pmdec": -5.784834029933277,
+   "pmra": -1.753139728012748,
+   "ruwe": 1.0413625,
+   "sep_arcsec": 21.526,
+   "source_id": "2080629286585578368"
+  },
+  {
+   "delta_g": 6.789,
+   "parallax": 0.5258470973910198,
+   "phot_g_mean_mag": 20.055454,
+   "pmdec": -7.465098273370755,
+   "pmra": -4.298813277873982,
+   "ruwe": 0.9736591,
+   "sep_arcsec": 23.199,
+   "source_id": "2080629290879776000"
+  },
+  {
+   "delta_g": 4.439,
+   "parallax": 0.33607839287808183,
+   "phot_g_mean_mag": 17.705254,
+   "pmdec": -8.061502283515672,
+   "pmra": -1.6419258620869033,
+   "ruwe": 1.0047408,
+   "sep_arcsec": 24.923,
+   "source_id": "2080629290885311744"
+  },
+  {
+   "delta_g": 7.324,
+   "parallax": 0.5982289123897875,
+   "phot_g_mean_mag": 20.590464,
+   "pmdec": -1.4210126998326365,
+   "pmra": 2.10579758187913,
+   "ruwe": 1.2696314,
+   "sep_arcsec": 26.879,
+   "source_id": "2080605823183998336"
+  }
+ ],
+ "nss": {
+  "gaiadr4.nss_acceleration_astro": [],
+  "gaiadr4.nss_masses": [],
+  "gaiadr4.nss_two_body_orbit": []
+ },
+ "nss_hit": false,
+ "nss_table_status": {
+  "gaiadr4.nss_acceleration_astro": "ok",
+  "gaiadr4.nss_masses": "ok",
+  "gaiadr4.nss_two_body_orbit": "ok"
+ },
+ "queried_utc": "2026-12-13T23:07:59Z",
+ "release": "gaiadr4",
+ "source_id": "2080605823183999616",
+ "status": "ok",
+ "tables_queried": [
+  "gaiadr4.gaia_source",
+  "gaiadr4.nss_two_body_orbit",
+  "gaiadr4.nss_acceleration_astro",
+  "gaiadr4.nss_masses"
+ ],
+ "target": {
+  "astrometric_excess_noise": 0.0,
+  "astrometric_excess_noise_sig": null,
+  "parallax": 0.7394439781701095,
+  "parallax_error": 0.006120367,
+  "phot_g_mean_mag": 13.266074,
+  "pmdec": -1.088211636076799,
+  "pmra": 2.650045566362767,
+  "ruwe": 0.981386,
+  "sep_arcsec": 0.049,
+  "source_id": "2080605823183999616"
+ }
+}

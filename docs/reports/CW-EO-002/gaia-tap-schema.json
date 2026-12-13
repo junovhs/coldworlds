@@ -1,0 +1,110 @@
+{
+  "queried_utc": "2026-12-13T23:02:40Z",
+  "gaiadr4": {
+    "n_tables": 120,
+    "has_gaia_source": true,
+    "nss_tables": [
+      "gaiadr4.nss_acceleration_astro",
+      "gaiadr4.nss_acceleration_astro_supp",
+      "gaiadr4.nss_masses",
+      "gaiadr4.nss_masses_supp",
+      "gaiadr4.nss_multiple_orbits",
+      "gaiadr4.nss_multiple_orbits_supp",
+      "gaiadr4.nss_multiplicity",
+      "gaiadr4.nss_non_linear_spectro",
+      "gaiadr4.nss_orbital_alternative_validation_criteria_k1_a0",
+      "gaiadr4.nss_orbital_alternative_validation_criteria_k1_a23",
+      "gaiadr4.nss_orbital_alternative_validation_criteria_k2_a0",
+      "gaiadr4.nss_resolved_pair",
+      "gaiadr4.nss_resolved_pair_supp",
+      "gaiadr4.nss_two_body_orbit",
+      "gaiadr4.nss_two_body_orbit_supp",
+      "gaiadr4.nss_vim_fl"
+    ],
+    "epoch_tables": [
+      "gaiadr4.all_source_astrometry",
+      "gaiadr4.ap_rvs_epoch",
+      "gaiadr4.ap_xp_epoch",
+      "gaiadr4.astrometric_satellite_detections",
+      "gaiadr4.astrometric_satellite_phys_model",
+      "gaiadr4.bright_source_astrometry"
+    ],
+    "sample_tables": [
+      "gaiadr4.alerts_mixedin_sourceids",
+      "gaiadr4.all_source_astrometry",
+      "gaiadr4.all_source_flags",
+      "gaiadr4.all_source_match",
+      "gaiadr4.all_source_photometry",
+      "gaiadr4.all_source_rvs",
+      "gaiadr4.ap_chem",
+      "gaiadr4.ap_class",
+      "gaiadr4.ap_class_ir",
+      "gaiadr4.ap_emission",
+      "gaiadr4.ap_hot",
+      "gaiadr4.ap_rvs",
+      "gaiadr4.ap_rvs_epoch",
+      "gaiadr4.ap_xp",
+      "gaiadr4.ap_xp_epoch"
+    ]
+  },
+  "gaiadr3": {
+    "n_tables": 91,
+    "has_gaia_source": true,
+    "nss_tables": [
+      "gaiadr3.nss_acceleration_astro",
+      "gaiadr3.nss_non_linear_spectro",
+      "gaiadr3.nss_two_body_orbit",
+      "gaiadr3.nss_vim_fl"
+    ],
+    "epoch_tables": [
+      "gaiadr3.vari_epoch_radial_velocity"
+    ],
+    "sample_tables": [
+      "gaiadr3.agn_cross_id",
+      "gaiadr3.alerts_mixedin_sourceids",
+      "gaiadr3.allwise_best_neighbour",
+      "gaiadr3.allwise_neighbourhood",
+      "gaiadr3.apassdr9_best_neighbour",
+      "gaiadr3.apassdr9_join",
+      "gaiadr3.apassdr9_neighbourhood",
+      "gaiadr3.astrophysical_parameters",
+      "gaiadr3.astrophysical_parameters_supp",
+      "gaiadr3.binary_masses",
+      "gaiadr3.chemical_cartography",
+      "gaiadr3.commanded_scan_law",
+      "gaiadr3.dr2_neighbourhood",
+      "gaiadr3.frame_rotator_source",
+      "gaiadr3.gaia_crf3_xm"
+    ]
+  },
+  "table_columns": {
+    "gaiadr4.gaia_source": {
+      "available": false,
+      "error": "503 Server Error: 503 for url: https://gea.esac.esa.int/tap-server/tap/sync"
+    },
+    "gaiadr4.nss_two_body_orbit": {
+      "available": true,
+      "n_cols": 114
+    },
+    "gaiadr4.nss_acceleration_astro": {
+      "available": false,
+      "error": "503 Server Error: 503 for url: https://gea.esac.esa.int/tap-server/tap/sync"
+    },
+    "gaiadr4.nss_masses": {
+      "available": true,
+      "n_cols": 17
+    },
+    "gaiadr3.gaia_source": {
+      "available": true,
+      "n_cols": 152
+    },
+    "gaiadr3.nss_two_body_orbit": {
+      "available": true,
+      "n_cols": 77
+    },
+    "gaiadr3.nss_acceleration_astro": {
+      "available": true,
+      "n_cols": 29
+    }
+  }
+}
