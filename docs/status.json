@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-13T14:40:00Z",
-  "valid_until": "2026-12-13T20:00:00Z",
+  "observed_at": "2026-12-13T17:50:00Z",
+  "valid_until": "2026-12-14T06:00:00Z",
   "state": "running",
   "active_agents": 0,
   "metrics": {
@@ -434,7 +434,7 @@
   },
   "now": {
     "title": "Testing a better way to clean the data",
-    "detail": "The gentler way to clean the data has now passed its second planned test as well. After our checks for false alarms, it still puts 207 of 580 planted test planets on the main list, against 159 for the current method, and no false alarms from our noise-only test curves reach that list. The final check, on test data held back until now, is about half done and should finish this evening (UTC); before it is scored, the project's scientific lead is being asked to fix the pass mark.",
+    "detail": "The gentler way to clean the data has passed its first two planned tests. The final test, on data held back until now, has finished running and its results are sealed but not yet looked at; it will be scored once, after the project's scientific lead fixes the pass mark. Meanwhile we have listed which TESS observations already cover each of the 3,521 host stars, which helps pick the first 500 stars to search.",
     "started": "2026-12-12"
   },
   "readiness": {
@@ -585,7 +585,7 @@
   },
   "launch": [
     {
-      "label": "Choose how to clean the data (a full test is running)",
+      "label": "Choose how to clean the data (final test finished, waiting to be scored)",
       "state": "doing"
     },
     {
