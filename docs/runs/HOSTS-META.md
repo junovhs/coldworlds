@@ -1,6 +1,6 @@
 # Run plan: HOSTS-META (per-host observing metadata for the 500-host selection)
 
-Status: **pilot pending** (written 2026-12-13). Tier B on the measured pilot rate (see §6). The Execution Lead launches tier B with a passing pilot (docs/runs/README.md). This is selection *preparation*, authorized by the Captain's Ruling [CW-CR-002](../orders/CW-CR-002.md) order 1. It is not a search, and no science review is needed beyond the approved method ([DEC-33](../decisions/DEC-33.md)).
+Status: **RUNNING** since 2026-12-13 07:13 UTC (pilot passed 07:12 UTC; ETA about 09:30 UTC). Tier B on the measured pilot rate (see §6). The Execution Lead launches tier B with a passing pilot (docs/runs/README.md). This is selection *preparation*, authorized by the Captain's Ruling [CW-CR-002](../orders/CW-CR-002.md) order 1. It is not a search, and no science review is needed beyond the approved method ([DEC-33](../decisions/DEC-33.md)).
 
 ## 1. Purpose and value
 It feeds the frozen v1 selection's `kepler_window3` (35% weight) and `tess_followup` (15%, conditional on the Kepler window). It also feeds L5 roster verification (crowding, usable cadences) and the audit's detector-history table. Without it, the selection can't execute. The success criterion is complete coverage of the roster, not a yield. If more than 2% of hosts can't be read, report it to the Captain before any selection.
@@ -41,6 +41,12 @@ Not applicable: search code is untouched.
 ## 9. Success and stop
 - **Success:** DONE with 3,521/3,521, or HALT listing ≤ 2% failures. Those hosts are then re-run alone once (DEC-16 style, into `run-recovery/`). Any that still fail are recorded as "unreadable" eligibility rejections in L5, never imputed.
 - **Stop and reconsider:** more than 2% unreadable, or a systematic failure (same error on many hosts).
+
+## Pilot result (2026-12-13 07:12 UTC)
+32/32 valid receipts in 74 s at 8 workers, under CALV-W15 hold's 16 search workers (load about 24): 2.3 s per host of pool time, 25.5 KB per receipt. The seal tested on a copy gave DONE with 32/32. Real window scores: a full 18-quarter host scores 0.94 at 300-450 d, 0.62 at 450-600 d and 0.16 at 600-730 d; a 14-quarter host scores 0.003 at 600-730 d. **Go.** Full ETA = 3,521 × 74/32 ≈ 8,140 s ≈ 2.3 h.
+
+## Launch
+2026-12-13 07:13 UTC: `setsid nohup scripts/run_hostmeta.sh > docs/reports/HOSTS-META/run.log`, from the main checkout, 8 workers, reusing the 32 pilot receipts. The output folder is git-ignored while live via `.git/info/exclude`. Seal and window scores: HOSTS-16.
 
 ## Incident log
 (none)

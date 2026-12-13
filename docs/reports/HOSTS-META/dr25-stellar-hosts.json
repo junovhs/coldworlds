@@ -1,0 +1,11 @@
+{
+ "query": "select kepid,kepmag,radius,teff,logg,rrmscdpp06p0,rrmscdpp12p0 from keplerstellar where st_delivname='q1_q17_dr25_stellar' order by kepid",
+ "service": "NASA Exoplanet Archive TAP (sync, csv)",
+ "fetched_utc": "2026-12-13T07:12Z",
+ "full_response_rows": 200038,
+ "full_response_sha256": "6481d616268df1b162537a12e2d0ba29a4c7fbbfe5adc1e8a1a6962dd9ddaca0",
+ "roster_rows": 3521,
+ "roster_hosts_missing": 0,
+ "roster_missing_cdpp12": 0,
+ "subset_sha256": "95dfc3d4c8815a53b27322c075f79e9f45a3f355098ef4abbcac9d62198b8723"
+}
