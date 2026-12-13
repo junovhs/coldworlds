@@ -1,4 +1,4 @@
-# Draft scheduled-task prompt: ColdWorlds Execution Lead heartbeat (replaces "coldworlds-captain-heartbeat")
+# Scheduled-task prompt: ColdWorlds Execution Lead heartbeat (INSTALLED by the owner 2026-12-13; replaced "coldworlds-captain-heartbeat")
 
 Why: CW-EO-001 (adopted 2026-12-13) appoints ChatGPT as Project Captain and Claude as Execution Lead (§2.2–2.3). The old prompt says "You are Claude, captain", so it would now give Claude authority it no longer holds. Drafted by Claude at the owner's request; the owner installs it (suggested task name: `coldworlds-execution-lead-heartbeat`).
 
