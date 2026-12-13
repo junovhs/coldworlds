@@ -1,0 +1,44 @@
+{
+ "check": "DEC-27 Gate B1",
+ "side": "tune",
+ "expected_jobs": 580,
+ "planted": {
+  "30-100": 228,
+  "300-730": 151,
+  "100-300": 201
+ },
+ "planted_total": 580,
+ "excluded": {},
+ "excluded_kics": {},
+ "recovered": {
+  "v1": {
+   "30-100": 77,
+   "300-730": 39,
+   "100-300": 72
+  },
+  "W15": {
+   "30-100": 103,
+   "300-730": 46,
+   "100-300": 94
+  },
+  "RT": {
+   "30-100": 103,
+   "300-730": 39,
+   "100-300": 94
+  }
+ },
+ "recovered_total": {
+  "v1": 188,
+  "W15": 243,
+  "RT": 236
+ },
+ "net_rt_minus_v1": 48,
+ "long_band_rt_minus_v1": 0,
+ "bars": {
+  "net_min": 20,
+  "long_min": -2
+ },
+ "b1_pass": true,
+ "accounting_problems": [],
+ "verdict": "PASS"
+}
