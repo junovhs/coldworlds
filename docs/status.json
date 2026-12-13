@@ -1,12 +1,12 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-13T23:25:00Z",
+  "observed_at": "2026-12-13T23:45:00Z",
   "valid_until": "2026-12-14T06:00:00Z",
   "state": "running",
   "active_agents": 0,
   "metrics": {
-    "stars_processed": 0,
+    "stars_processed": 50,
     "shards_verified": 1,
     "shards_total_phase1": 10,
     "controls_frozen": 20,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Searching Batch 1 of the first 500 planet-host stars",
-    "detail": "The Project Captain recommended launch and the owner gave final approval. Batch 1 (50 monitored stars plus 5 hidden test planets) passed its 4-star smoke check and is actively running right now on the locked 3-day software. In parallel, live ESA Gaia DR4 astrometry has been wired into our investigation dossiers so any real signal gets immediate star-motion and companion checks.",
+    "title": "Batch 1 (50 stars) finished; paused before Batch 2 for Captain check",
+    "detail": "Batch 1 of the 500-star search finished in 39 minutes with 50 of 50 stars completed cleanly, 46 known planets re-found, and zero unexplained long-period signals. We caught 3 of 5 hidden test planets against our safety bar of 4 of 5 because two test planets were planted too shallow for stars with slow brightness drift. Following our rules, we paused before Batch 2 and sent the health report to the Project Captain to clear Batches 2–6.",
     "started": "2026-12-13"
   },
   "readiness": {
