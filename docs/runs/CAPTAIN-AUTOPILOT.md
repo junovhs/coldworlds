@@ -2,6 +2,12 @@
 
 > **Governing order: [CW-EO-001](../orders/CW-EO-001.md)** (adopted 2026-12-13, [DEC-31](../decisions/DEC-31.md)). Since adoption, **Claude is Execution Lead** and **ChatGPT is Project Captain**; the Captain's rulings are in [CAPTAIN-QUEUE.md](CAPTAIN-QUEUE.md). This file keeps its name for history and stays the working runbook, progress log and lessons. Text below that calls Claude "the captain" predates the order; read it as "Execution Lead", with tier C sign-off moved to the Captain. The current goal is **launch readiness for the first 500-host campaign** ([launch conditions](../orders/LAUNCH-CONDITIONS.md)), not the earlier R1–R10 "ready to grind" gate, which now governs only catalogue claims (DEC-29, DEC-30).
 
+## Custody checks every heartbeat (until CALV-W15 is sealed)
+- `docs/reports/CALV-W15/tune/` has neither DONE nor HALT.json and no `calib_campaign` processes (host reboot): relaunch `STAGE=tune setsid nohup scripts/run_calvw15.sh > docs/reports/CALV-W15/tune.log 2>&1 &` (it skips finished jobs and the passed smoke test), then re-arm `setsid nohup scripts/calvw15_chain.sh &`.
+- The chain isn't running (`pgrep -f calvw15_chain`) and tune has no DONE yet: re-arm it as above.
+- Tune DONE exists but `docs/runs/CALV-W15.md` has no `B1 verdict:` line: run `scripts/calvw15_chain.sh` once (it returns at once). It launches hold only on a valid PASS (CW-CR-001 Q1).
+- A verdict line exists: commit it with `b1.json`, `b1.md` and `tune-seal.json` (CAL-35). If PASS, confirm `hold/` is filling. If FAIL, run the DEC-27 fallback and queue the 3.0 d readiness request for the Captain. If INVALID, diagnose and launch nothing.
+
 ## Current sequence (CW-EO-001 §3 and Appendix A, from 2026-12-13; supersedes the DEC-29 sequence below where they differ)
 1. **DEC-27 Gates B and C in registered order** (§3.1): B1 at CALV-W15 tune DONE (CAL-35); stage hold per Captain queue Q1; B2 re-tune; Gate C (R6 new path, R1 re-measure with 300–730 d separate, held-out look).
 2. **Discovery preparation** (§3.2): roster verification (overlap, usable cadences, known-system handling), eligibility audit (GATE-20), the event archive on development records (§5), the 500-host manifest and selection code (400 ranked + 100 seeded random, §4.2), matched controls, the blind review packet, a costed 50-host pilot.
