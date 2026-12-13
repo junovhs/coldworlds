@@ -10,8 +10,8 @@ STAGE=${STAGE:?set STAGE=tune or STAGE=hold}
 OUT=docs/reports/CALV-W15/$STAGE
 J=docs/reports/CALV-W15/jobs-$STAGE.txt
 [ -f "$J" ] || { echo "no job list $J" >&2; exit 1; }
-if [ "$STAGE" = hold ] && ! grep -q "^B1 verdict:" docs/runs/CALV-W15.md; then
-  echo "refusing: write the Gate B1 verdict line in docs/runs/CALV-W15.md first" >&2; exit 1
+if [ "$STAGE" = hold ] && ! grep -q "^B1 verdict: PASS" docs/runs/CALV-W15.md; then
+  echo "refusing: stage hold needs an affirmative 'B1 verdict: PASS' line in docs/runs/CALV-W15.md (CW-CR-001 Q1)" >&2; exit 1
 fi
 mkdir -p "$OUT/reflect" "$OUT/scramble" "$OUT/inject" "$OUT/plain"
 [ -e "$OUT/DONE" ] || [ -e "$OUT/HALT.json" ] && { echo "Final marker exists in $OUT" >&2; exit 1; }

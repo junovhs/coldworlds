@@ -37,8 +37,11 @@ def score_job(r30, r15):
     """(planted period, {config: recovered}) or (None, reason)."""
     if r30 is None or r15 is None:
         return None, "missing"
-    if r30.get("status") != "ok" or r15.get("status") != "ok":
-        return None, "skipped"
+    s30, s15 = r30.get("status"), r15.get("status")
+    if s30 != "ok" and s15 != "ok":
+        return None, "skipped both"          # the same frozen refusal on both windows: a legitimate skip
+    if s30 != "ok" or s15 != "ok":
+        return None, "skipped one side"      # unexplained: makes the accounting invalid (CW-CR-001 Q1)
     a, b = r30["injection"], r15["injection"]
     if any(not math.isclose(a[k], b[k], rel_tol=1e-9, abs_tol=1e-12) for k in SAME):
         return None, "different planet"
@@ -47,18 +50,26 @@ def score_job(r30, r15):
     return per, {"v1": hit(lo, per), "W15": hit(sh, per), "RT": hit(routed(sh, lo, CUT_DAYS), per)}
 
 
-def score(calv_run, w15_inject, side_name="tune"):
+INVALIDATING = ("missing", "different planet", "skipped one side")
+
+
+def score(calv_run, w15_inject, side_name="tune", jobs_file=None):
+    """jobs_file: the stage's frozen job list; its inject KICs must equal the CAL-V tune-side inject set."""
     from src.vetting_tune import side
     counts = {c: {} for c in ("v1", "W15", "RT")}
-    excluded, n = {}, {}
-    for p in sorted(Path(calv_run, "inject").glob("*.json")):
-        kic = int(p.stem)
-        if side(kic) != side_name:
-            continue
+    excluded, n, listed = {}, {}, {}
+    calv = {int(p.stem): p for p in Path(calv_run, "inject").glob("*.json") if side(int(p.stem)) == side_name}
+    expected = None
+    if jobs_file:
+        expected = {int(k) for kind, k in (l.split() for l in Path(jobs_file).read_text().splitlines() if l.strip())
+                    if kind == "inject"}
+    for kic in sorted(calv):
+        p = calv[kic]
         q = Path(w15_inject) / p.name
         per, res = score_job(json.loads(p.read_text()), json.loads(q.read_text()) if q.exists() else None)
         if per is None:
             excluded[res] = excluded.get(res, 0) + 1
+            listed.setdefault(res, []).append(kic)
             continue
         b = band_of(per)
         n[b] = n.get(b, 0) + 1
@@ -68,10 +79,19 @@ def score(calv_run, w15_inject, side_name="tune"):
     long_b = band_of(400.0)
     net = tot["RT"] - tot["v1"]
     long_d = counts["RT"].get(long_b, 0) - counts["v1"].get(long_b, 0)
-    return {"check": "DEC-27 Gate B1", "side": side_name, "planted": n, "planted_total": sum(n.values()),
-            "excluded": excluded, "recovered": counts, "recovered_total": tot, "net_rt_minus_v1": net,
+    b1_pass = net >= NET_MIN and long_d >= LONG_MIN
+    problems = [f"{k}: {len(listed[k])} ({listed[k][:10]})" for k in INVALIDATING if listed.get(k)]
+    if expected is not None and expected != set(calv):
+        problems.append(f"job list inject set ({len(expected)}) != CAL-V {side_name}-side inject set ({len(calv)})")
+    accounted = sum(n.values()) + sum(excluded.values())
+    if accounted != len(calv):
+        problems.append(f"accounted {accounted} != expected {len(calv)}")
+    verdict = "INVALID" if problems else ("PASS" if b1_pass else "FAIL")
+    return {"check": "DEC-27 Gate B1", "side": side_name, "expected_jobs": len(calv), "planted": n,
+            "planted_total": sum(n.values()), "excluded": excluded, "excluded_kics": listed,
+            "recovered": counts, "recovered_total": tot, "net_rt_minus_v1": net,
             "long_band_rt_minus_v1": long_d, "bars": {"net_min": NET_MIN, "long_min": LONG_MIN},
-            "b1_pass": net >= NET_MIN and long_d >= LONG_MIN}
+            "b1_pass": b1_pass, "accounting_problems": problems, "verdict": verdict}
 
 
 def render(s):
@@ -85,9 +105,11 @@ def render(s):
     for c in ("v1", "W15", "RT"):
         L.append(f"| {c} | " + " | ".join(str(s["recovered"][c].get(b, 0)) for b in bands)
                  + f" | {s['recovered_total'][c]} |")
-    L += ["", f"Excluded: {s['excluded'] or 'none'}.", "",
+    L += ["", f"Accounting (CW-CR-001 Q1): expected {s['expected_jobs']} tune-side injection jobs; scored "
+          f"{s['planted_total']}; excluded {s['excluded'] or 'none'} (KICs: {s['excluded_kics'] or 'none'}). "
+          f"Problems: {s['accounting_problems'] or 'none'}.", "",
           f"**B1: RT - v1 = {s['net_rt_minus_v1']:+d} (bar >= +{NET_MIN}); 300-730 d {s['long_band_rt_minus_v1']:+d} "
-          f"(bar >= {LONG_MIN}): {'PASS' if s['b1_pass'] else 'FAIL'}.**"]
+          f"(bar >= {LONG_MIN}). Verdict: {s['verdict']}.**"]
     return "\n".join(L) + "\n"
 
 
@@ -97,12 +119,14 @@ def main(argv=None):
     ap.add_argument("w15_inject")
     ap.add_argument("out")
     ap.add_argument("--md")
+    ap.add_argument("--jobs", help="the stage's frozen job list (required for a launch verdict)")
     a = ap.parse_args(argv)
-    s = score(a.calv_run, a.w15_inject)
+    s = score(a.calv_run, a.w15_inject, jobs_file=a.jobs)
     Path(a.out).write_text(json.dumps(s, indent=1) + "\n")
     if a.md:
         Path(a.md).write_text(render(s))
     print(render(s))
+    return s
 
 
 if __name__ == "__main__":

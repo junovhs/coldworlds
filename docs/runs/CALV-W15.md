@@ -1,7 +1,7 @@
 # CALV-W15: CAL-V searched again at a 1.5 d window, for DEC-27 Gate B (routed detrending)
 Tier: C (stage tune measured 7.0 h at 16 workers; whole run 17.3 h)    Status: stage tune running (captain, launched 2026-12-12 23:12 UTC; smoke passed 23:22 UTC)
 expected_hours: 7.5 (stage tune); 10.8 (stage hold)
-Approved by: captain (Claude), tier C sign-off under CLAUDE.md. Gate A of [DEC-27](../decisions/DEC-27.md) chose the routed design RT (`docs/reports/CAL-V/gate-a.md`).
+Approved by: captain (Claude), tier C sign-off under CLAUDE.md (2026-12-12); **reaffirmed by the Project Captain, CW-CR-001 §Q1 (2026-12-13), below.** Gate A of [DEC-27](../decisions/DEC-27.md) chose the routed design RT (`docs/reports/CAL-V/gate-a.md`).
 
 ## Purpose and value (1)
 RT keeps 1.5 d peaks below 300 d and 3.0 d peaks above. Gate A was computed from existing receipts; Gate B needs every CAL-V job also searched at 1.5 d, so that planted-planet recovery (B1) and re-tuned vetting (B2) can be measured on the tune half, and later the one held-out look (Gate C). Is it worth 17 h? Yes if RT is adopted: without it there is no calibrated v2 and R1 stays failed under DEC-25. The stage split makes the waste case cheap: B1 is judged on the tune half alone, so if it fails the 10.8 h hold stage never runs.
@@ -15,7 +15,11 @@ RT keeps 1.5 d peaks below 300 d and 3.0 d peaks above. Gate A was computed from
 
 ## Thresholds (4)
 Gate B1, fixed in DEC-27 before launch: on the tune half, RT's net search-stage recovery of planted planets over v1 (3.0 d) >= +20, with 300-730 d no worse than -2 (RT is unchanged there by construction). A planted planet counts as recovered when a DEC-14-passing accepted peak is within 1% of its period (the CAL-V count).
-**The hold stage starts only after a line beginning `B1 verdict:` is written in this file** (the launcher refuses otherwise). B1 fails: stop, revert to 3.0 d per DEC-27, report.
+**The hold stage starts only after a line beginning `B1 verdict: PASS` is written in this file** (the launcher refuses anything else, CW-CR-001 Q1). `scripts/calvw15_chain.sh` waits for stage tune's DONE, checks the seal (1,244/1,244 valid), scores B1 with strict paired-injection accounting (`--jobs`: all 580 tune-side injection jobs reconciled; a missing receipt, a different planet or a one-sided skip makes the verdict INVALID; skips on both windows are listed), appends the verdict line, and launches stage hold only on PASS. FAIL: stop, revert to 3.0 d per DEC-27 and report (DEC-27 fallback, CW-CR-001 Q2). INVALID: no launch; the Execution Lead investigates.
+
+> **Captain approval, 2026-12-13, CW-CR-001 §Q1:** CALV-W15 stage hold authorized under CW-EO-001 §10.1, conditional on sealed tune completion, valid paired-injection accounting and recorded affirmative DEC-27 B1 PASS. Existing resource limits and tripwires apply. Held-out scientific evaluation remains protected until Gate C.
+
+Held-out receipts are computed by stage hold but **not inspected or scored** before Gate C's single look; B2 uses the tune half only.
 
 ## Benchmark (5)
 Bench attempt 6 at 1.5 d scored 18/20, the same as v1 (logged). RT's 3.0 d leg is v1.
