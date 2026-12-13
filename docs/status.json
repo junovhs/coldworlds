@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-13T18:45:00Z",
+  "observed_at": "2026-12-13T19:00:00Z",
   "valid_until": "2026-12-14T06:00:00Z",
   "state": "running",
   "active_agents": 0,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "3-day search method approved and locked; finishing 500-star selection",
-    "detail": "The project's scientific lead approved keeping the 3-day data-cleaning method for the first 500-star search, and the search software, vetting rule, package lock file, and compute cache are now hashed and locked so nothing can drift mid-run. Work is now focused on finishing the star-selection inputs, freezing the 500-star list, and completing the rehearsal and launch record.",
+    "title": "Pre-launch work complete; awaiting final sign-off to start the 500-star search",
+    "detail": "All technical preparations for the first 500-star search are finished: the 3-day search software is locked, the 500 stars (400 ranked plus 100 random) are frozen in six blocks, and the event archive, dossier rehearsal, and launch record are complete. No production star has been searched yet. Launch now awaits one final readiness sign-off from the scientific lead and the owner's written approval.",
     "started": "2026-12-13"
   },
   "readiness": {
@@ -593,20 +593,20 @@
       "state": "done"
     },
     {
-      "label": "Pick the 500 stars, publishing the selection rules first",
+      "label": "Pick the 500 stars, publishing the selection rules first (frozen, audit queued)",
+      "state": "done"
+    },
+    {
+      "label": "Practise a full investigation on test cases (v1 rehearsed on 5 planted + 5 nulls)",
+      "state": "done"
+    },
+    {
+      "label": "Set up an independent second reviewer (blind packet ready; owner to name reviewer)",
       "state": "doing"
     },
     {
-      "label": "Practise a full investigation on test cases (first three done)",
+      "label": "Get final approval to start (launch record complete, queued in Q11)",
       "state": "doing"
-    },
-    {
-      "label": "Set up an independent second reviewer",
-      "state": "todo"
-    },
-    {
-      "label": "Get final approval to start",
-      "state": "todo"
     }
   ]
 }
