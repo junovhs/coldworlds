@@ -40,5 +40,5 @@
 ## 5. Blind Second Reviewer & Launch Authorizations (L13, L18, L19)
 - **Blind second reviewer packet (protocol frozen in `src/dossier.py` v1):** `.blind.json` strips `answer_key_development_only`, `disposition`, `kind`, `source_receipt`, and `selection_arm`, and records CW-CR-001 Q5's five fields (`reviewer_class`, `strongest_alternative`, `decisive_next_test`, `confidence`, `blocking_objections`).
 - **L13 — Owner-designated blind second reviewer:** `[PENDING OWNER DESIGNATION]` (acceptable per CW-CR-001 Q5: another model family, a qualified astronomer, or a fresh Claude Science session with disclosure).
-- **L18 — Project Captain launch-readiness recommendation:** `[PENDING CAPTAIN RULING ON Q11]`.
+- **L18 — Project Captain launch-readiness recommendation:** **MET — RECOMMENDED APPROVAL FOR LAUNCH** ([CW-CR-005](CW-CR-005.md), 2026-12-13: L7 audit accepted, L14/L15 approved, Block 1 control manifest to be hashed before launch).
 - **L19 — Owner written approval of production launch:** `[PENDING OWNER APPROVAL]`.

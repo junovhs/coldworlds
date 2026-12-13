@@ -53,8 +53,10 @@ excluded from the look; that is why the look starts at index 1.
 ## 5. Pass rule (whole system per decision, both strata pooled and also reported apart)
 1. **True-period retention:** at most **one** evaluable system in which the true period is lost (not enumerated
    within 1%, or enumerated and disfavoured). 1/500 gives a 95% upper limit of 0.95%.
-2. **Wrong-alias elimination (bar proposed, Captain to set):** among wrong aliases with at least one predicted epoch
-   with data, the engine disfavours at least **50%**. An engine that keeps everything scores 0% and fails.
+2. **Wrong-alias elimination (frozen by Captain's Ruling [CW-CR-005](CW-CR-005.md) Q12, 2026-12-13):**
+   - **Pooled bar:** disfavour **≥ 50%** of testable wrong aliases across the synthetic (`≥ 500` evaluable) and real-noise (`≥ 250` evaluable) strata combined.
+   - **Per-stratum floor (anti-masking guard):** disfavour **≥ 40%** of testable wrong aliases in **each stratum separately**.
+   - **Engine-independent denominator (anti-gaming guard):** a testable wrong alias (≥ 1 covered predicted epoch) is defined strictly by the evaluation harness's physical data-coverage rule (e.g., ≥ 50% of in-transit cadences present), never by the candidate engine's internal coverage mask.
    (For scale only: on the development split v2 disfavours 85% and v1 97%.)
 
 ## 6. Reported, no bar (CW-CR-001)
