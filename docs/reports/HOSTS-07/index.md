@@ -27,8 +27,9 @@ Each record also carries detector context (quarter, season, channel, module, out
 
 **First thing the archive shows:** the search's per-transit SNRs gave the scrambled null KIC 8547972 four "good" transits, but measured in the flux with red-noise-aware noise, none of its windows holds an individually measurable event. Every planted planet's covered windows do. Per-window flux evidence separates this noise survivor from real signals. It isn't a vetting rule yet: any use as one goes through DEC-25's adoption rule (planted-planet loss measured first). The two main-list null survivors still show 3–4 measured events each, so they need the dossier checks (detector coincidence, pixels).
 
-**Limits of v0:**
-- Product checksums aren't in the receipts (`product_sha256: null` until re-streamed with hashing).
-- Box shape stands in for a transit fit.
-- The weak predicted transits of *known* planets the search missed (like K01353.03) aren't archived yet: that needs the known-planet ephemerides as extra hypotheses (next).
-- Pixel data and neighbour checks are linked in the dossier step (HOSTS-03), not stored here.
+**Limits of v0 (resolved in v1, HOSTS-10, 2026-12-13):**
+- **Schema freeze:** `schema: "coldworlds.event-archive.v1"`, `archive_version: "event-archive v1 (HOSTS-10, 2026-12-13)"`. All v0 fields are preserved; v1 adds `source` (`"tls_peak" | "catalogue_koi" | "isolated_pair"`) on every hypothesis.
+- **Known-planet catalogue ephemerides (§5.3):** `--koi-ephem controls/ephemeris/koi-ephem.json` adds every known KOI's catalogue ephemeris as a `source: "catalogue_koi"` hypothesis (`queue: "catalogue"`) so weak predicted transits of missed planets (e.g., K01353.03 at 330.07 d on KIC 7303287) are measured and retained.
+- **Product checksums:** `--hash-products` streams each FITS product via `src.archive_stream.open_fits` and records its exact `product_sha256` (non-null).
+- **Isolated two-event pairs (§5.2 queue C):** pairs from `isolated_dips` separated by `30–730 d` are preserved as `source: "isolated_pair"`, `queue: "C"`.
+- **Remaining scope note:** box shape stands in for a joint transit fit in the archive; full transit fits, pixel diagnostics, and neighbour checks live in the dossier stage (`HOSTS-03`).

@@ -1,7 +1,8 @@
-"""HOSTS-07 (CW-EO-001 §5): the unexplained-event archive, v0.
+"""HOSTS-10 (CW-EO-001 §5): the unexplained-event archive, v1 (production schema freeze).
 
-One JSON record per searched star: every search hypothesis (each TLS pass's peak, with its rule outcome and
-queue) and every transit window it predicts, kept in four distinct states that are never merged (§5.1):
+One JSON record per searched star: every search hypothesis (each TLS pass's peak, known KOI catalogue
+ephemerides, and two-event pairs from isolated-dip search) and every transit window it predicts, kept
+in four distinct states that are never merged (§5.1):
 
   predicted window   the hypothesis says a transit falls here; nothing was measured (receipt-only build)
   gap                measured from the flux: too little data in the window to say anything
@@ -13,16 +14,19 @@ A predicted window with cadences is never an observed transit by definition: wit
 stays "predicted window", whatever its cadence count. Measurements use src.alias_engine.Local (box depth over
 a timing grid, noise from same-width box means in the surrounding data, so red noise counts).
 
-Queues (§5.2): A = passes DEC-14 with N_good >= 4; B = passes with N_good = 3; C = a hypothesis with exactly two
-windows with data (pair preserved; systematic pairing needs its own approved experiment); otherwise "below rule".
+Queues (§5.2): A = passes DEC-14 with N_good >= 4; B = passes with N_good = 3; C = two-event pair (from a
+TLS peak with two windows or an isolated-dip pair, 30-730 d); "catalogue" = known KOI catalogue ephemeris
+archived for weak-transit evidence (§5.3); otherwise "below rule".
 
-Provenance per record: source receipt path and sha256, product keys, time standard (BKJD, BJD - 2454833),
-detrending window, archive version. Product file checksums aren't in the receipts, so `product_sha256` stays
-null until the products are re-streamed (stated, not invented). Scrambled-null windows carry both the searched
-(shifted) time and the original detector time (src.vetting_v1.to_original_times).
+v0 -> v1 migration (HOSTS-10): adds `schema: "coldworlds.event-archive.v1"`, `source` on every hypothesis
+(`"tls_peak" | "catalogue_koi" | "isolated_pair"`), catalogue KOI ephemeris hypotheses, non-null
+`product_sha256` when streamed/hashed, and `isolated_pair` queue-C hypotheses. All v0 fields preserved.
 
-  python -m src.event_archive build KIND KIC [--run docs/reports/CAL-V/run] [--measure] [--out DIR]
+  python -m src.event_archive build KIND KIC [--run docs/reports/CAL-V/run] [--measure]
+      [--koi-ephem controls/ephemeris/koi-ephem.json] [--hash-products] [--out DIR]
 """
+import argparse
+import csv
 import hashlib
 import json
 import math
@@ -30,9 +34,12 @@ from pathlib import Path
 
 import numpy as np
 
-ARCHIVE_VERSION = "event-archive v0 (HOSTS-07, 2026-12-13)"
+SCHEMA = "coldworlds.event-archive.v1"
+ARCHIVE_VERSION = "event-archive v1 (HOSTS-10, 2026-12-13)"
 MEASURED_SNR = 3.0
 TIME_STANDARD = "BKJD (BJD_TDB - 2454833)"
+DEFAULT_KOI_DUR_D = 0.35
+PAIR_MIN_D, PAIR_MAX_D = 30.0, 730.0
 
 
 def queue_of(passes_rule, n_good, n_windows_with_data):
@@ -52,13 +59,55 @@ def _segment(receipt, t_orig):
     return None
 
 
+def load_koi_ephemerides(path, kic):
+    """Load catalogue KOI ephemerides for one KIC from koi-ephem.json or a KOI CSV."""
+    p = Path(path)
+    if not p.exists():
+        return []
+    kic = int(kic)
+    if p.suffix == ".json":
+        rows = json.loads(p.read_text()).get("rows", [])
+    else:
+        with open(p, encoding="utf-8") as fh:
+            rows = list(csv.DictReader(ln for ln in fh if not ln.startswith("#")))
+    out = []
+    for r in rows:
+        if int(r["kepid"]) != kic:
+            continue
+        per = float(r["koi_period"])
+        t0 = float(r["koi_time0bk"])
+        dur_h = r.get("koi_duration")
+        dur_d = float(dur_h) / 24.0 if dur_h not in (None, "") else DEFAULT_KOI_DUR_D
+        out.append({
+            "koi_name": r["kepoi_name"],
+            "kepler_name": r.get("kepler_name"),
+            "koi_disposition": r.get("koi_disposition"),
+            "period_days": per,
+            "epoch": t0,
+            "duration_days": dur_d,
+        })
+    return sorted(out, key=lambda x: x["koi_name"])
+
+
+def hash_streamed_products(keys):
+    """Stream each archive FITS key via src.archive_stream.open_fits and return {key: sha256}."""
+    from src.archive_stream import open_fits
+    out = {}
+    for k in keys:
+        if not k or k in out:
+            continue
+        with open_fits(k) as buf:
+            out[k] = hashlib.sha256(buf.getvalue()).hexdigest()
+    return out
+
+
 def measure_window(t, f, centre, duration, tol):
     """State, signed depth, SNR and fitted mid-time for one window (Local box measurements)."""
     from src.alias_engine import BIN_DAYS, Local
     loc = Local(t, f, centre, duration, max(tol, duration))
     if loc.sig is None or loc.depth(centre) is None:
         return {"state": "gap"}
-    half = max(tol, duration)          # fit where the dip is, not only inside the hypothesis' timing tolerance
+    half = max(tol, duration)
     grid = np.arange(centre - half, centre + half + 1e-9, max(duration / 16, BIN_DAYS))
     ds = [(c, loc.depth(c)) for c in grid]
     ds = [(c, d) for c, d in ds if d is not None]
@@ -70,20 +119,64 @@ def measure_window(t, f, centre, duration, tol):
            "coverage_points": int((np.abs(loc.t - centre) <= duration / 2).sum()),
            "expected_points": round(duration / BIN_DAYS, 1)}
     if abs(snr_best) >= MEASURED_SNR:
-        # mid-time uncertainty: half-width of the offsets whose depth is within one noise unit of the best
         near = cs[np.abs(dd - dd[i]) <= loc.sig]
         out.update(state="measured event", sign="dip" if snr_best > 0 else "brightening",
                    measured_mid=float(cs[i]), offset_from_prediction=float(cs[i] - centre),
                    within_timing_tolerance=bool(abs(cs[i] - centre) <= tol),
-                   fit_at_window_edge=bool(i in (0, len(cs) - 1)), measured_mid_err=float(max((near.max() - near.min()) / 2,
-                                                                         BIN_DAYS / 2)),
+                   fit_at_window_edge=bool(i in (0, len(cs) - 1)),
+                   measured_mid_err=float(max((near.max() - near.min()) / 2, BIN_DAYS / 2)),
                    depth=float(dd[i]), depth_err=float(loc.sig), snr=snr_best)
     else:
         out.update(state="weak measurement", depth=at, depth_err=float(loc.sig), snr=at / loc.sig)
     return out
 
 
-def build(receipt_path, curve=None, window_days=None):
+def _predicted_epochs(t0, period, t_min, t_max):
+    k0 = math.ceil((t_min - t0) / period)
+    k1 = math.floor((t_max - t0) / period)
+    return [float(t0 + k * period) for k in range(k0, k1 + 1)]
+
+
+def _isolated_pair_hypotheses(kind, kic, rec, dips, curve, to_orig):
+    """Build queue-C hypotheses from pairs of isolated dips separated by PAIR_MIN_D..PAIR_MAX_D."""
+    dips = sorted(dips, key=lambda d: float(d["epoch"]))
+    hyps = []
+    idx = 0
+    for i in range(len(dips)):
+        for j in range(i + 1, len(dips)):
+            t1, t2 = float(dips[i]["epoch"]), float(dips[j]["epoch"])
+            dt = t2 - t1
+            if not (PAIR_MIN_D <= dt <= PAIR_MAX_D):
+                continue
+            dur = float(0.5 * (float(dips[i].get("duration_days", DEFAULT_KOI_DUR_D))
+                               + float(dips[j].get("duration_days", DEFAULT_KOI_DUR_D))))
+            tol = 0.25 * dur + 0.1
+            hyp_id = f"{kind}-{kic}-pair{idx}"
+            idx += 1
+            windows = []
+            for wj, ts in enumerate((t1, t2)):
+                t_orig = to_orig(rec, [ts])[0]
+                row = {"window_id": f"{hyp_id}-w{wj}", "predicted_mid_search_time": ts,
+                       "predicted_mid_original_time": t_orig, "receipt_cadences": None,
+                       "detector": _segment(rec, t_orig)}
+                if curve is None:
+                    row["state"] = "predicted window"
+                else:
+                    row.update(measure_window(curve[0], curve[1], ts, dur, tol))
+                windows.append(row)
+            hyps.append({
+                "hypothesis_id": hyp_id, "source": "isolated_pair", "search_pass": None,
+                "period_days": dt, "epoch": t1, "duration_days": dur, "sde": None,
+                "passes_dec14": False, "n_good": 0, "windows_with_data": 2, "queue": "C",
+                "disposition": "two-event pair preserved (queue C; no periodic claim)",
+                "disposition_reason": "isolated-dip pair preserved per CW-EO-001 §5.2",
+                "windows": windows,
+            })
+    return hyps
+
+
+def build(receipt_path, curve=None, window_days=None, koi_ephem_path=None,
+          product_checksums=None, isolated_dips=None):
     """Archive record for one receipt; curve = (t, f) of the searched curve to measure windows, else receipt-only."""
     from src.transit_consistency import consistency, passes
     from src.vetting_v1 import to_original_times
@@ -93,7 +186,7 @@ def build(receipt_path, curve=None, window_days=None):
     if curve is not None:
         t, f = (np.asarray(x, float) for x in curve)
         o = np.argsort(t)
-        t, f = t[o], f[o]
+        curve = (t[o], f[o])
     hyps = []
     for pk in (rec.get("periodic") or {}).get("peaks", []):
         it = int(pk["iteration"])
@@ -114,21 +207,64 @@ def build(receipt_path, curve=None, window_days=None):
             if curve is None:
                 row["state"] = "predicted window"
             else:
-                row.update(measure_window(t, f, t_search, dur, tol))
+                row.update(measure_window(curve[0], curve[1], t_search, dur, tol))
             windows.append(row)
-        hyps.append({"hypothesis_id": hyp_id, "search_pass": it + 1, "period_days": float(pk["period_days"]),
-                     "epoch": float(pk["epoch"]), "duration_days": dur, "sde": float(pk["sde"]),
+        hyps.append({"hypothesis_id": hyp_id, "source": "tls_peak", "search_pass": it + 1,
+                     "period_days": float(pk["period_days"]), "epoch": float(pk["epoch"]),
+                     "duration_days": dur, "sde": float(pk["sde"]),
                      "passes_dec14": ok, "n_good": n_good, "windows_with_data": with_data,
                      "queue": queue_of(ok, n_good, with_data),
                      "disposition": "search signal (no planetary claim)" if ok else "below the periodic rule",
-                     "disposition_reason": "DEC-14 rule outcome at search stage; no vetting applied in v0",
+                     "disposition_reason": "DEC-14 rule outcome at search stage; no vetting applied in archive",
                      "windows": windows})
-    return {"archive_version": ARCHIVE_VERSION, "kic": kic, "kind": kind, "time_standard": TIME_STANDARD,
-            "source_receipt": str(receipt_path), "receipt_sha256": hashlib.sha256(raw).hexdigest(),
+
+    # Catalogue KOI hypotheses (CW-EO-001 §5.3: weak predicted transits of known planets archived as evidence)
+    segs = rec.get("segment_context") or []
+    if koi_ephem_path and kind == "plain" and segs:
+        t_min = min(float(s["t_start"]) for s in segs)
+        t_max = max(float(s["t_end"]) for s in segs)
+        for koi in load_koi_ephemerides(koi_ephem_path, kic):
+            dur = koi["duration_days"]
+            tol = 0.25 * dur + 0.1
+            epochs = _predicted_epochs(koi["epoch"], koi["period_days"], t_min, t_max)
+            hyp_id = f"{kind}-{kic}-koi-{koi['koi_name']}"
+            windows = []
+            for j, ts in enumerate(epochs):
+                row = {"window_id": f"{hyp_id}-w{j}", "predicted_mid_search_time": ts,
+                       "predicted_mid_original_time": ts, "receipt_cadences": None,
+                       "detector": _segment(rec, ts)}
+                if curve is None:
+                    row["state"] = "predicted window"
+                else:
+                    row.update(measure_window(curve[0], curve[1], ts, dur, tol))
+                windows.append(row)
+            hyps.append({
+                "hypothesis_id": hyp_id, "source": "catalogue_koi", "koi_name": koi["koi_name"],
+                "kepler_name": koi["kepler_name"], "koi_disposition": koi["koi_disposition"],
+                "search_pass": None, "period_days": koi["period_days"], "epoch": koi["epoch"],
+                "duration_days": dur, "sde": None, "passes_dec14": False, "n_good": 0,
+                "windows_with_data": sum(w["state"] in ("measured event", "weak measurement")
+                                         for w in windows) if curve is not None else len(windows),
+                "queue": "catalogue",
+                "disposition": "catalogue KOI ephemeris (evidence record)",
+                "disposition_reason": "archived per CW-EO-001 §5.3 so weak predicted transits are retained",
+                "windows": windows,
+            })
+
+    # Two-event pairs from isolated-dip search (CW-EO-001 §5.2 queue C)
+    dips = isolated_dips if isolated_dips is not None else (rec.get("isolated_dips") or [])
+    if dips:
+        hyps.extend(_isolated_pair_hypotheses(kind, kic, rec, dips, curve, to_original_times))
+
+    checksums = product_checksums or {}
+    return {"schema": SCHEMA, "archive_version": ARCHIVE_VERSION, "kic": kic, "kind": kind,
+            "time_standard": TIME_STANDARD, "source_receipt": str(receipt_path),
+            "receipt_sha256": hashlib.sha256(raw).hexdigest(),
             "detrending_window_days": window_days if window_days is not None else rec.get("wotan_window_days", 3.0),
             "transform": rec.get("transform"), "injection": rec.get("injection"),
-            "products": [{"key": s.get("key"), "quarter": s.get("quarter"), "product_sha256": None}
-                         for s in rec.get("segment_context") or []],
+            "products": [{"key": s.get("key"), "quarter": s.get("quarter"),
+                          "product_sha256": checksums.get(s.get("key"))}
+                         for s in segs],
             "measured": curve is not None, "hypotheses": hyps}
 
 
@@ -161,22 +297,31 @@ def dumps(record):
 
 
 def main(argv=None):
-    import argparse
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["build"])
-    ap.add_argument("kind")
-    ap.add_argument("kic", type=int)
-    ap.add_argument("--run", default="docs/reports/CAL-V/run")
-    ap.add_argument("--measure", action="store_true", help="stream the products and measure every window")
-    ap.add_argument("--out", default="docs/reports/HOSTS-07/archive")
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    b = sub.add_parser("build")
+    b.add_argument("kind")
+    b.add_argument("kic", type=int)
+    b.add_argument("--run", default="docs/reports/CAL-V/run")
+    b.add_argument("--measure", action="store_true")
+    b.add_argument("--koi-ephem", default="controls/ephemeris/koi-ephem.json")
+    b.add_argument("--hash-products", action="store_true")
+    b.add_argument("--out", default="docs/reports/HOSTS-07/archive")
     a = ap.parse_args(argv)
-    path = Path(a.run, a.kind, f"{a.kic}.json")
-    rec = json.loads(path.read_text())
-    curve = searched_curve(a.kind, rec) if a.measure else None
-    out = Path(a.out, f"{a.kind}-{a.kic}.json")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(dumps(build(path, curve, window_days=3.0)))
-    print(out)
+    rp = Path(a.run) / a.kind / f"{a.kic}.json"
+    rec_raw = json.loads(rp.read_text())
+    curve = searched_curve(a.kind, rec_raw) if a.measure else None
+    checksums = None
+    if a.hash_products:
+        keys = [s.get("key") for s in rec_raw.get("segment_context") or [] if s.get("key")]
+        checksums = hash_streamed_products(keys)
+    doc = build(rp, curve=curve, koi_ephem_path=a.koi_ephem, product_checksums=checksums)
+    Path(a.out).mkdir(parents=True, exist_ok=True)
+    out_path = Path(a.out) / f"{a.kind}-{a.kic}.json"
+    out_path.write_text(dumps(doc))
+    print(json.dumps({"written": str(out_path), "schema": doc["schema"],
+                      "hypotheses": len(doc["hypotheses"]),
+                      "products_hashed": sum(p["product_sha256"] is not None for p in doc["products"])}, indent=1))
 
 
 if __name__ == "__main__":
