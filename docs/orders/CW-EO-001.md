@@ -2,7 +2,7 @@
 
 **CW-EO-001 · Version 1.0 · 13 December 2026 UTC.** Issued by the ColdWorlds Project Captain at the owner's direction. Adopted by the owner on 2026-12-13 as the founding strategic directive ([adoption record](ADOPTION-CW-EO-001.md), [DEC-31](../decisions/DEC-31.md)).
 
-Text transcribed from the issued PDF ([CW-EO-001.pdf](CW-EO-001.pdf), sha256 `a70d9700cbbf73acf2f51357b97e78589c0752252ada38331d4f8f40edc8f303`). The PDF is controlling if they differ. Reference clauses as "CW-EO-001 §6.4". Amendments follow §10.4 and are listed at the end.
+Text transcribed from the issued PDF ([CW-EO-001.pdf](CW-EO-001.pdf), sha256 `a70d9700cbbf73acf2f51357b97e78589c0752252ada38331d4f8f40edc8f303`). The PDF is controlling if they differ. Reference clauses as "CW-EO-001 §6.4". Amendments follow §10.4 and are listed at the end. Supplemented by [CW-EO-002](CW-EO-002.md) (Gaia DR4 dossier integration & Campaign 2 scoping, 2026-12-13; does not amend CW-EO-001).
 
 ---
 

@@ -7,7 +7,7 @@
 **Live dashboard:** https://coldworlds.strangesystems.dev
 
 ## How the project runs ([CW-EO-001](docs/orders/CW-EO-001.md), adopted 2026-12-13; DEC-31)
-**Founding strategic directive: [Executive Order CW-EO-001, "The first discovery"](docs/orders/CW-EO-001.md).** It governs strategy and roles; owner directives prevail; registered experiments keep their original rules.
+**Founding strategic directive: [Executive Order CW-EO-001, "The first discovery"](docs/orders/CW-EO-001.md)** (supplemented by [CW-EO-002](docs/orders/CW-EO-002.md), Gaia DR4 dossier integration & Campaign 2 scoping). It governs strategy and roles; owner directives prevail; registered experiments keep their original rules.
 - **The owner** holds final authority over mission, resources, appointments and release.
 - **The Project Captain** (ChatGPT) sets priorities, resolves conflicts, commissions tests, reviews evidence and signs off tier C runs. Its rulings go in `docs/runs/CAPTAIN-QUEUE.md`.
 - **The Execution Lead** (Claude) runs the work: live runs, implementation, recovery, tests, provenance and handovers, following `CLAUDE.md` and the working runbook `docs/runs/CAPTAIN-AUTOPILOT.md`.

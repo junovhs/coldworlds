@@ -1,6 +1,6 @@
 # Launch Record — First 500-Host Discovery Campaign (CW-EO-001 §4.3, L16)
 
-**Status:** Pre-launch record complete at commit `73773a47f37a1004061174cea0d9227ab6134e32` (Execution Lead deliverables L1–L12, L14–L17 complete; awaiting Owner L13 blind-reviewer designation, Captain L18 launch-readiness recommendation, and Owner L19 written launch approval). **No production host has been searched.**
+**Status:** **AUTHORIZED FOR LAUNCH** (2026-12-13 UTC: all 19 launch conditions **L1–L19 MET**; Captain recommended approval in [CW-CR-005](CW-CR-005.md), Owner designated an independent AI model family for L13 blind review and issued L19 written launch approval). Block 1 (`50` monitored hosts + `5` frozen embedded controls) cleared to launch.
 
 ---
 
@@ -39,6 +39,6 @@
 
 ## 5. Blind Second Reviewer & Launch Authorizations (L13, L18, L19)
 - **Blind second reviewer packet (protocol frozen in `src/dossier.py` v1):** `.blind.json` strips `answer_key_development_only`, `disposition`, `kind`, `source_receipt`, and `selection_arm`, and records CW-CR-001 Q5's five fields (`reviewer_class`, `strongest_alternative`, `decisive_next_test`, `confidence`, `blocking_objections`).
-- **L13 — Owner-designated blind second reviewer:** `[PENDING OWNER DESIGNATION]` (acceptable per CW-CR-001 Q5: another model family, a qualified astronomer, or a fresh Claude Science session with disclosure).
-- **L18 — Project Captain launch-readiness recommendation:** **MET — RECOMMENDED APPROVAL FOR LAUNCH** ([CW-CR-005](CW-CR-005.md), 2026-12-13: L7 audit accepted, L14/L15 approved, Block 1 control manifest to be hashed before launch).
-- **L19 — Owner written approval of production launch:** `[PENDING OWNER APPROVAL]`.
+- **L13 — Owner-designated blind second reviewer:** **MET** (2026-12-13 UTC, Owner designation): **another independent AI model family** (fresh blind session of an independent AI model receiving only the stripped `.blind.json` packet, per CW-CR-001 Q5; AI agreement remains distinct from an independent telescope observation per CW-EO-001 §2.4).
+- **L18 — Project Captain launch-readiness recommendation:** **MET — RECOMMENDED APPROVAL FOR LAUNCH** ([CW-CR-005](CW-CR-005.md), 2026-12-13: L7 audit accepted, L14/L15 approved, Block 1 control manifest frozen in `docs/reports/HOSTS-500/block-1-controls.json`).
+- **L19 — Owner written approval of production launch:** **MET — APPROVED TO LAUNCH** (2026-12-13 UTC, Owner written directive).

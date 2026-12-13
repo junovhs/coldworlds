@@ -1,0 +1,56 @@
+{
+  "authority": "CW-CR-005 \u00a72 / HOSTS-500.md \u00a73 (frozen before Block 1 launch)",
+  "block": 1,
+  "controls": [
+    {
+      "arm": "ranked",
+      "band": "300-730",
+      "impact": 0.3095,
+      "kic": 7449136,
+      "period_days": 543.299856,
+      "seed": "coldworlds-calv-inject-v1",
+      "target_snr": 17.2321
+    },
+    {
+      "arm": "ranked",
+      "band": "300-730",
+      "impact": 0.4974,
+      "kic": 7762723,
+      "period_days": 385.416373,
+      "seed": "coldworlds-calv-inject-v1",
+      "target_snr": 16.4012
+    },
+    {
+      "arm": "ranked",
+      "band": "30-300",
+      "impact": 0.7801,
+      "kic": 3632089,
+      "period_days": 148.469421,
+      "seed": "coldworlds-calv-inject-v1",
+      "target_snr": 21.5155
+    },
+    {
+      "arm": "ranked",
+      "band": "30-300",
+      "impact": 0.4545,
+      "kic": 3442055,
+      "period_days": 52.64394,
+      "seed": "coldworlds-calv-inject-v1",
+      "target_snr": 20.2331
+    },
+    {
+      "arm": "random",
+      "band": "30-300",
+      "impact": 0.5597,
+      "kic": 4857213,
+      "period_days": 115.106985,
+      "seed": "coldworlds-calv-inject-v1",
+      "target_snr": 21.2704
+    }
+  ],
+  "n_controls": 5,
+  "n_hosts": 50,
+  "pass_bar_min_recovered": 4,
+  "schema": "coldworlds.hosts500-controls.v1",
+  "selection_frozen_sha256": "a58b912f67826530ececbabb7033bc1c9d75c3e50a283c5f2cc3a1415e42e6ed"
+}
