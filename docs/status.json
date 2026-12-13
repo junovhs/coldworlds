@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-13T20:50:00Z",
+  "observed_at": "2026-12-13T23:25:00Z",
   "valid_until": "2026-12-14T06:00:00Z",
   "state": "running",
   "active_agents": 0,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Pre-launch work complete; awaiting final sign-off to start the 500-star search",
-    "detail": "All technical preparations for the first 500-star search are finished, and no production star has been searched yet. Launch now awaits one final readiness sign-off from the scientific lead and the owner's written approval. Meanwhile we started testing the tool that decides which orbital period a few faint dips belong to: on 251 simulated faint planets it wrongly ruled out the true period 8 times, far more than our limit of 1 in 500, so it stays advisory only while we fix it.",
+    "title": "Searching Batch 1 of the first 500 planet-host stars",
+    "detail": "The Project Captain recommended launch and the owner gave final approval. Batch 1 (50 monitored stars plus 5 hidden test planets) passed its 4-star smoke check and is actively running right now on the locked 3-day software. In parallel, live ESA Gaia DR4 astrometry has been wired into our investigation dossiers so any real signal gets immediate star-motion and companion checks.",
     "started": "2026-12-13"
   },
   "readiness": {
@@ -569,7 +569,7 @@
   },
   "discovery_stage": {
     "order": "CW-EO-001",
-    "stage": "preparation",
+    "stage": "authorized run",
     "stages": [
       "preparation",
       "prepared search",
@@ -577,11 +577,11 @@
       "investigated signal",
       "independently supported result"
     ],
-    "prepared_searches": 0,
-    "authorized_runs": 0,
+    "prepared_searches": 1,
+    "authorized_runs": 1,
     "investigated_signals": 0,
     "independently_supported_results": 0,
-    "note": "No search is prepared or authorized yet; no signal has been investigated. Launch conditions: docs/orders/LAUNCH-CONDITIONS.md"
+    "note": "First 500-host discovery campaign authorized (CW-CR-005 + Owner L13/L19). Block 1 (50 monitored hosts + 5 embedded controls) is running now."
   },
   "launch": [
     {
@@ -601,12 +601,12 @@
       "state": "done"
     },
     {
-      "label": "Set up an independent second reviewer (blind packet ready; owner to name reviewer)",
-      "state": "doing"
+      "label": "Set up an independent second reviewer (independent AI model family designated)",
+      "state": "done"
     },
     {
-      "label": "Get final approval to start (launch record complete, queued in Q11)",
-      "state": "doing"
+      "label": "Get final approval to start (approved; Batch 1 of 6 running now)",
+      "state": "done"
     }
   ]
 }

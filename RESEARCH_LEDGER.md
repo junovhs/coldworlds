@@ -1,5 +1,10 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-13T23:02:00Z — Launch approved! Batch 1 of the 500-star search is live; Gaia DR4 wired into dossiers (Execution Lead)
+- The Project Captain issued [CW-CR-005](docs/orders/CW-CR-005.md) recommending launch, and the owner designated an independent AI model family for blind second review (L13) and gave written launch approval (L19). All 19 launch conditions are met ([launch record](docs/orders/LAUNCH-RECORD-500.md)).
+- **Batch 1 is running now** (`scripts/run_hosts500_block1.sh`, 50 monitored stars + 5 hidden test planets frozen in [block-1-controls.json](docs/reports/HOSTS-500/block-1-controls.json)): software freeze verified, 4-star smoke check passed at 23:12 UTC, and all 16 workers are searching the remaining stars. We will stop after Batch 1 to publish a full health report before continuing to Batches 2–6.
+- In parallel under [CW-EO-002](docs/orders/CW-EO-002.md) Workstream A, we verified live ESA **Gaia DR4** (`120` tables including `gaia_source`, `nss_two_body_orbit`, `nss_acceleration_astro`, and `nss_masses`), wired DR4 astrometry and 30-arcsecond neighbour checks into our investigation dossiers (`dossier.py` v1.1, strictly downstream), and rehearsed it live on three test stars ([report](docs/reports/CW-EO-002/workstream-a.md)).
+
 ## 2026-12-13T20:50:00Z — Testing the orbit-period tool on faint simulated planets: not good enough yet (Execution Lead)
 - When a star shows only a few faint dips, several orbital periods can fit them. We wrote down, before testing, how the tool that chooses between those periods will be judged: it may wrongly rule out the true period at most once in 500 faint simulated planets ([test plan](docs/orders/HOSTS-05-PREREG.md)).
 - On a practice set of 251 simulated faint planets ([results](docs/reports/HOSTS-05/index.md)), the current version ruled out the true period 8 times (3.2%), and the earlier, withdrawn version 59 times. Most failures came from transits that fell into gaps in the data, the rest from overestimating how deep the dips should be. The tool stays advisory only: it removes no signal from any list. The scored test set has not been opened.

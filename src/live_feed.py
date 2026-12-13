@@ -59,7 +59,10 @@ CAMPAIGNS = [{"run": "the big test campaign", "dir": "docs/reports/CAL-V/run", "
              {"run": "a test of the gentler cleaning step (part 1 of 2)", "dir": "docs/reports/CALV-W15/tune",
               "queue": "docs/reports/CALV-W15/jobs-tune.txt", "launcher": "scripts/run_calvw15.sh", "unit": "tests"},
              {"run": "a test of the gentler cleaning step (part 2 of 2)", "dir": "docs/reports/CALV-W15/hold",
-              "queue": "docs/reports/CALV-W15/jobs-hold.txt", "launcher": "scripts/run_calvw15.sh", "unit": "tests"}]
+              "queue": "docs/reports/CALV-W15/jobs-hold.txt", "launcher": "scripts/run_calvw15.sh", "unit": "tests"},
+             # First 500-host discovery campaign (CW-EO-001 / CW-CR-005, docs/runs/HOSTS-500.md)
+             {"run": "the first 500-star planet search (Batch 1 of 6)", "dir": "docs/reports/HOSTS-500/block-1",
+              "queue": "docs/reports/HOSTS-500/jobs-block-1.txt", "launcher": "scripts/run_hosts500_block1.sh", "unit": "stars"}]
 
 
 def _launcher_pid(script):
