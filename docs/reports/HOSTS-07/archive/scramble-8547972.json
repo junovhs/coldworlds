@@ -1,0 +1,366 @@
+{
+ "archive_version": "event-archive v0 (HOSTS-07, 2026-12-13)",
+ "detrending_window_days": 3.0,
+ "hypotheses": [
+  {
+   "disposition": "search signal (no planetary claim)",
+   "disposition_reason": "DEC-14 rule outcome at search stage; no vetting applied in v0",
+   "duration_days": 0.344589789,
+   "epoch": 228.274549539,
+   "hypothesis_id": "scramble-8547972-p0",
+   "n_good": 4,
+   "passes_dec14": true,
+   "period_days": 370.896801076,
+   "queue": "A",
+   "sde": 12.192166166,
+   "search_pass": 1,
+   "windows": [
+    {
+     "coverage_points": 17,
+     "depth": 0.000325817,
+     "depth_at_prediction": 0.000325817,
+     "depth_err": 0.000137279,
+     "detector": {
+      "channel": 58,
+      "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2011271113734_llc.fits",
+      "module": 17,
+      "output": 2,
+      "quarter": 10,
+      "season": 0
+     },
+     "expected_points": 16.9,
+     "noise_box": 0.000137279,
+     "predicted_mid_original_time": 973.334549539,
+     "predicted_mid_search_time": 228.274549539,
+     "receipt_cadences": 17,
+     "snr": 2.373388701,
+     "snr_at_prediction": 2.373388701,
+     "state": "weak measurement",
+     "window_id": "scramble-8547972-p0-w0"
+    },
+    {
+     "coverage_points": 15,
+     "depth": 0.000284592,
+     "depth_at_prediction": 0.000284592,
+     "depth_err": 0.000122463,
+     "detector": {
+      "channel": 58,
+      "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2009259160929_llc.fits",
+      "module": 17,
+      "output": 2,
+      "quarter": 2,
+      "season": 0
+     },
+     "expected_points": 16.9,
+     "noise_box": 0.000122463,
+     "predicted_mid_original_time": 226.641350615,
+     "predicted_mid_search_time": 599.171350615,
+     "receipt_cadences": 15,
+     "snr": 2.323907945,
+     "snr_at_prediction": 2.323907945,
+     "state": "weak measurement",
+     "window_id": "scramble-8547972-p0-w1"
+    },
+    {
+     "coverage_points": 17,
+     "depth": 0.000289617,
+     "depth_at_prediction": 0.000289617,
+     "depth_err": 0.000133753,
+     "detector": {
+      "channel": 58,
+      "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2012277125453_llc.fits",
+      "module": 17,
+      "output": 2,
+      "quarter": 14,
+      "season": 0
+     },
+     "expected_points": 16.9,
+     "noise_box": 0.000133753,
+     "predicted_mid_original_time": 1342.598151691,
+     "predicted_mid_search_time": 970.068151691,
+     "receipt_cadences": 17,
+     "snr": 2.16530443,
+     "snr_at_prediction": 2.16530443,
+     "state": "weak measurement",
+     "window_id": "scramble-8547972-p0-w2"
+    },
+    {
+     "detector": {
+      "channel": 58,
+      "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2012277125453_llc.fits",
+      "module": 17,
+      "output": 2,
+      "quarter": 14,
+      "season": 0
+     },
+     "predicted_mid_original_time": 1340.964952767,
+     "predicted_mid_search_time": 1340.964952767,
+     "receipt_cadences": 0,
+     "state": "gap",
+     "window_id": "scramble-8547972-p0-w3"
+    },
+    {
+     "coverage_points": 17,
+     "depth": 0.000382347,
+     "depth_at_prediction": 0.000382347,
+     "depth_err": 0.000217045,
+     "detector": {
+      "channel": 58,
+      "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2010265121752_llc.fits",
+      "module": 17,
+      "output": 2,
+      "quarter": 6,
+      "season": 0
+     },
+     "expected_points": 16.9,
+     "noise_box": 0.000217045,
+     "predicted_mid_original_time": 594.271753843,
+     "predicted_mid_search_time": 1711.861753843,
+     "receipt_cadences": 17,
+     "snr": 1.761602813,
+     "snr_at_prediction": 1.761602813,
+     "state": "weak measurement",
+     "window_id": "scramble-8547972-p0-w4"
+    }
+   ],
+   "windows_with_data": 4
+  },
+  {
+   "disposition": "below the periodic rule",
+   "disposition_reason": "DEC-14 rule outcome at search stage; no vetting applied in v0",
+   "duration_days": 0.287158158,
+   "epoch": 194.280974087,
+   "hypothesis_id": "scramble-8547972-p1",
+   "n_good": 3,
+   "passes_dec14": false,
+   "period_days": 307.856928254,
+   "queue": "below rule",
+   "sde": 8.467882629,
+   "search_pass": 2,
+   "windows": [
+    {
+     "coverage_points": 14,
+     "depth": 0.000392329,
+     "depth_at_prediction": 0.000365328,
+     "depth_err": 9.8688e-05,
+     "detector": {
+      "channel": 58,
+      "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2011271113734_llc.fits",
+      "module": 17,
+      "output": 2,
+      "quarter": 10,
+      "season": 0
+     },
+     "expected_points": 14.1,
+     "fit_at_window_edge": false,
+     "measured_mid": 194.259015929,
+     "measured_mid_err": 0.0918,
+     "noise_box": 9.8688e-05,
+     "offset_from_prediction": -0.021958158,
+     "predicted_mid_original_time": 939.340974087,
+     "predicted_mid_search_time": 194.280974087,
+     "receipt_cadences": 14,
+     "sign": "dip",
+     "snr": 3.975450454,
+     "snr_at_prediction": 3.701850746,
+     "state": "measured event",
+     "window_id": "scramble-8547972-p1-w0",
+     "within_timing_tolerance": true
+    },
+    {
+     "detector": {
+      "channel": 18,
+      "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2010174085026_llc.fits",
+      "module": 7,
+      "output": 2,
+      "quarter": 5,
+      "season": 3
+     },
+     "predicted_mid_original_time": 502.137902341,
+     "predicted_mid_search_time": 502.137902341,
+     "receipt_cadences": 0,
+     "state": "gap",
+     "window_id": "scramble-8547972-p1-w1"
+    },
+    {
+     "detector": {
+      "channel": 18,
+      "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2012179063303_llc.fits",
+      "module": 7,
+      "output": 2,
+      "quarter": 13,
+      "season": 3
+     },
+     "predicted_mid_original_time": 1182.524830595,
+     "predicted_mid_search_time": 809.994830595,
+     "receipt_cadences": 0,
+     "state": "gap",
+     "window_id": "scramble-8547972-p1-w2"
+    },
+    {
+     "coverage_points": 14,
+     "depth": 0.000489964,
+     "depth_at_prediction": 0.000489964,
+     "depth_err": 0.000145961,
+     "detector": {
+      "channel": 26,
+      "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2013098041711_llc.fits",
+      "module": 9,
+      "output": 2,
+      "quarter": 16,
+      "season": 2
+     },
+     "expected_points": 14.1,
+     "fit_at_window_edge": false,
+     "measured_mid": 1117.850200692,
+     "measured_mid_err": 0.2244,
+     "noise_box": 0.000145961,
+     "offset_from_prediction": -0.001558158,
+     "predicted_mid_original_time": 1490.38175885,
+     "predicted_mid_search_time": 1117.85175885,
+     "receipt_cadences": 14,
+     "sign": "dip",
+     "snr": 3.356824552,
+     "snr_at_prediction": 3.356824552,
+     "state": "measured event",
+     "window_id": "scramble-8547972-p1-w3",
+     "within_timing_tolerance": true
+    },
+    {
+     "detector": {
+      "channel": 66,
+      "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2013011073258_llc.fits",
+      "module": 19,
+      "output": 2,
+      "quarter": 15,
+      "season": 1
+     },
+     "predicted_mid_original_time": 1425.708687104,
+     "predicted_mid_search_time": 1425.708687104,
+     "receipt_cadences": 0,
+     "state": "gap",
+     "window_id": "scramble-8547972-p1-w4"
+    },
+    {
+     "coverage_points": 14,
+     "depth": 0.000228434,
+     "depth_at_prediction": 0.000228434,
+     "depth_err": 9.8327e-05,
+     "detector": {
+      "channel": 58,
+      "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2010265121752_llc.fits",
+      "module": 17,
+      "output": 2,
+      "quarter": 6,
+      "season": 0
+     },
+     "expected_points": 14.1,
+     "noise_box": 9.8327e-05,
+     "predicted_mid_original_time": 615.975615358,
+     "predicted_mid_search_time": 1733.565615358,
+     "receipt_cadences": 14,
+     "snr": 2.323212842,
+     "snr_at_prediction": 2.323212842,
+     "state": "weak measurement",
+     "window_id": "scramble-8547972-p1-w5"
+    }
+   ],
+   "windows_with_data": 3
+  }
+ ],
+ "injection": null,
+ "kic": 8547972,
+ "kind": "scramble",
+ "measured": true,
+ "products": [
+  {
+   "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2009166043257_llc.fits",
+   "product_sha256": null,
+   "quarter": 1
+  },
+  {
+   "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2009259160929_llc.fits",
+   "product_sha256": null,
+   "quarter": 2
+  },
+  {
+   "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2009350155506_llc.fits",
+   "product_sha256": null,
+   "quarter": 3
+  },
+  {
+   "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2010078095331_llc.fits",
+   "product_sha256": null,
+   "quarter": 4
+  },
+  {
+   "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2010174085026_llc.fits",
+   "product_sha256": null,
+   "quarter": 5
+  },
+  {
+   "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2010265121752_llc.fits",
+   "product_sha256": null,
+   "quarter": 6
+  },
+  {
+   "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2010355172524_llc.fits",
+   "product_sha256": null,
+   "quarter": 7
+  },
+  {
+   "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2011073133259_llc.fits",
+   "product_sha256": null,
+   "quarter": 8
+  },
+  {
+   "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2011177032512_llc.fits",
+   "product_sha256": null,
+   "quarter": 9
+  },
+  {
+   "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2011271113734_llc.fits",
+   "product_sha256": null,
+   "quarter": 10
+  },
+  {
+   "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2012004120508_llc.fits",
+   "product_sha256": null,
+   "quarter": 11
+  },
+  {
+   "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2012088054726_llc.fits",
+   "product_sha256": null,
+   "quarter": 12
+  },
+  {
+   "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2012179063303_llc.fits",
+   "product_sha256": null,
+   "quarter": 13
+  },
+  {
+   "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2012277125453_llc.fits",
+   "product_sha256": null,
+   "quarter": 14
+  },
+  {
+   "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2013011073258_llc.fits",
+   "product_sha256": null,
+   "quarter": 15
+  },
+  {
+   "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2013098041711_llc.fits",
+   "product_sha256": null,
+   "quarter": 16
+  },
+  {
+   "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2013131215648_llc.fits",
+   "product_sha256": null,
+   "quarter": 17
+  }
+ ],
+ "receipt_sha256": "74231d037a97f11375cfeda308d56b704b4f272d58c93cd5386dafa5b2d36d77",
+ "source_receipt": "docs/reports/CAL-V/run/scramble/8547972.json",
+ "time_standard": "BKJD (BJD_TDB - 2454833)",
+ "transform": "season_preserving_year_block_derangement"
+}
