@@ -1,6 +1,11 @@
 # ColdWorlds Research Ledger
 
-## 2026-12-12T23:55:00Z — Science approves a discovery programme on the hosts; catalogue test redesigned (captain)
+## 2026-12-13T00:00:00Z — Catalogue purity not demonstrable in the host scope; orbit checker works on planted planets (captain)
+- GATE-19 ([report](docs/reports/GATE-03/r4-budget.md)): with DEC-23 in full, R4 needs U ≤ (2Y − A)/3,521. At the low planning yield (2 new planets; surviving main-list Y = 1.54) U ≤ 8.74e-4 even with no astrophysical contamination, needing 3,426 clean eligible hosts; at most 3,275 exist. [DEC-30](docs/decisions/DEC-30.md): catalogue purity is not demonstrable in the host scope, so CAL-16 is deferred and the host search runs as a discovery search with that disclosed. One re-derivation is allowed, from an independent yield estimate and measured contamination, before any production result.
+- HOSTS-04 ([report](docs/reports/HOSTS-04/index.md)): the alias-elimination engine kept the true period on **12/12** recovered planted planets with 3–5 transits, ruled out a wrong alias on 12/12 using predicted transits that Kepler should have seen, and left a single period on 12/12. Near-threshold validation and TESS coverage next (HOSTS-05).
+- CALV-W15 stage tune healthy (60 receipts at 00:00 UTC, longest jobs first, no errors).
+
+## 2026-12-12T23:50:00Z — Science approves a discovery programme on the hosts; catalogue test redesigned (captain)
 - Claude Science answered the null-redesign question ([answer](docs/runs/SCIENCE-QUESTION-NULLS.md)); every table recomputed and confirmed; adopted as [DEC-29](docs/decisions/DEC-29.md).
 - **Discovery search may proceed** under a frozen pipeline and an individual evidence protocol (dossier, quantitative alias elimination with injection-measured detection probabilities, source checks, blind second review, timestamped prediction), disclosing that catalogue purity (R4) is not certified. R4 stays at its 95% standard for any catalogue release, never restated as a point estimate.
 - **Sealed test redesigned:** 3,000 distinct hosts × both null families, unit = host, pass only at zero surviving hosts (UL95 9.98e-4), or one randomized family per eligible host. Before it: freeze the real noise budget U ≤ (2Y − A)/3521 (our forecast code is noise-only; GATE-19) and the eligible host count (exposure manifest; GATE-20). At today's 2/1,060 the pass chance would be 0.35%, so it waits.
