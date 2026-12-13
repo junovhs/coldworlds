@@ -1,5 +1,9 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-13T11:45:00Z — Kepler coverage recorded for all 3,521 host stars (Execution Lead)
+- The data-collection run finished in 2.2 hours with a clean record for every one of the 3,521 host stars and no failures. A separate check re-read every record and confirmed it matches the run's sealed fingerprints ([seal](docs/reports/HOSTS-META/seal.json)).
+- From those records we worked out, for each star, how likely Kepler's usable data are to contain three transits of a planet with a 300 to 730 day orbit ([table](docs/reports/HOSTS-META/windows.json)). The typical star has a 93% chance at 300 to 450 days, 60% at 450 to 600 days and 15% at 600 to 730 days; 73 stars have no chance at the longest orbits. This feeds the approved rule for choosing the first 500 stars, which has not been run yet.
+
 ## 2026-12-13T07:20:00Z — Star-selection rule approved; collecting the data it needs (Execution Lead)
 - The project's scientific lead approved the revised rule for choosing the first 500 stars, with its weights frozen ([ruling](docs/orders/CW-CR-002.md)). It will run once, after the input data are complete and the list of eligible stars is frozen.
 - Collection started. For each of the 3,521 host stars, a run records when Kepler had usable data, which camera chip saw the star, and how crowded its field is. It doesn't look at the brightness measurements. A 32-star trial finished cleanly in 74 seconds, and the full run should take about 2.3 hours. Kepler noise levels are now on file for all 3,521 stars, with none missing.

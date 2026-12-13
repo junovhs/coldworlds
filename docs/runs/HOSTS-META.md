@@ -48,5 +48,10 @@ Not applicable: search code is untouched.
 ## Launch
 2026-12-13 07:13 UTC: `setsid nohup scripts/run_hostmeta.sh > docs/reports/HOSTS-META/run.log`, from the main checkout, 8 workers, reusing the 32 pilot receipts. The output folder is git-ignored while live via `.git/info/exclude`. Seal and window scores: HOSTS-16.
 
+## Result (2026-12-13, HOSTS-16)
+Finished 09:26:43 UTC (started 07:12:42 UTC, 2.2 h against the 2.3 h ETA). **DONE: 3,521/3,521 valid receipts, 0 bad, no recovery needed.** Independently re-checked by `src.host_windows` (queue equals the frozen roster, queue digest and all 3,521 receipt SHA-256s match the seal, every receipt valid). The seal is committed as `docs/reports/HOSTS-META/seal.json` (byte copy of `run/DONE`); the receipts themselves (about 90 MB) stay in the git-ignored `run/` folder on Homebox and can be rebuilt from the archive, whose product SHA-256s they record.
+
+Window table `docs/reports/HOSTS-META/windows.json` (`python -m src.host_windows docs/reports/HOSTS-META/run shards/P1-HOSTS-targets.json docs/reports/HOSTS-META/windows.json`, 67 s, single process): one row per roster host (3,521, none missing) with its receipt digest, quarters, cadences, `kepler_window3` and the three band values from the frozen v1 function; rows digest `4caf4c86…6e46`. Distribution: `kepler_window3` median 0.651 (10th percentile 0.404, minimum 0.019); 300-450 d median 0.934; 450-600 d median 0.601 (one host 0); 600-730 d median 0.150, 73 hosts at 0. Every host has at least 8 quarters (median 17). These are selection inputs only; the selection is not executed until the rest of the metadata and the L5 eligibility list are frozen (DEC-33).
+
 ## Incident log
 (none)

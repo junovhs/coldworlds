@@ -9,3 +9,5 @@ docs/reports/P1-KEP-*/injections/
 docs/reports/*/*.log
 docs/reports/*/progress.json
 docs/reports/*/progress.tmp
+# HOSTS-META receipts (about 90 MB) stay on Homebox; their SHA-256 seal is docs/reports/HOSTS-META/seal.json
+docs/reports/HOSTS-META/run/
