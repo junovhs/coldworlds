@@ -60,9 +60,19 @@ CAMPAIGNS = [{"run": "the big test campaign", "dir": "docs/reports/CAL-V/run", "
               "queue": "docs/reports/CALV-W15/jobs-tune.txt", "launcher": "scripts/run_calvw15.sh", "unit": "tests"},
              {"run": "a test of the gentler cleaning step (part 2 of 2)", "dir": "docs/reports/CALV-W15/hold",
               "queue": "docs/reports/CALV-W15/jobs-hold.txt", "launcher": "scripts/run_calvw15.sh", "unit": "tests"},
-             # First 500-host discovery campaign (CW-EO-001 / CW-CR-005, docs/runs/HOSTS-500.md)
+             # First 500-host discovery campaign (CW-EO-001 / CW-CR-005 / CW-CR-006, docs/runs/HOSTS-500.md)
              {"run": "the first 500-star planet search (Batch 1 of 6)", "dir": "docs/reports/HOSTS-500/block-1",
-              "queue": "docs/reports/HOSTS-500/jobs-block-1.txt", "launcher": "scripts/run_hosts500_block1.sh", "unit": "stars"}]
+              "queue": "docs/reports/HOSTS-500/jobs-block-1.txt", "launcher": "scripts/run_hosts500_block1.sh", "unit": "stars"},
+             {"run": "the first 500-star planet search (Batch 2 of 6)", "dir": "docs/reports/HOSTS-500/block-2",
+              "queue": "docs/reports/HOSTS-500/jobs-block-2.txt", "launcher": "scripts/run_hosts500_blocks2_6.sh", "unit": "stars"},
+             {"run": "the first 500-star planet search (Batch 3 of 6)", "dir": "docs/reports/HOSTS-500/block-3",
+              "queue": "docs/reports/HOSTS-500/jobs-block-3.txt", "launcher": "scripts/run_hosts500_blocks2_6.sh", "unit": "stars"},
+             {"run": "the first 500-star planet search (Batch 4 of 6)", "dir": "docs/reports/HOSTS-500/block-4",
+              "queue": "docs/reports/HOSTS-500/jobs-block-4.txt", "launcher": "scripts/run_hosts500_blocks2_6.sh", "unit": "stars"},
+             {"run": "the first 500-star planet search (Batch 5 of 6)", "dir": "docs/reports/HOSTS-500/block-5",
+              "queue": "docs/reports/HOSTS-500/jobs-block-5.txt", "launcher": "scripts/run_hosts500_blocks2_6.sh", "unit": "stars"},
+             {"run": "the first 500-star planet search (Batch 6 of 6)", "dir": "docs/reports/HOSTS-500/block-6",
+              "queue": "docs/reports/HOSTS-500/jobs-block-6.txt", "launcher": "scripts/run_hosts500_blocks2_6.sh", "unit": "stars"}]
 
 
 def _launcher_pid(script):

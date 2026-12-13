@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-13T23:45:00Z",
+  "observed_at": "2026-12-13T23:55:00Z",
   "valid_until": "2026-12-14T06:00:00Z",
   "state": "running",
   "active_agents": 0,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Batch 1 (50 stars) finished; paused before Batch 2 for Captain check",
-    "detail": "Batch 1 of the 500-star search finished in 39 minutes with 50 of 50 stars completed cleanly, 46 known planets re-found, and zero unexplained long-period signals. We caught 3 of 5 hidden test planets against our safety bar of 4 of 5 because two test planets were planted too shallow for stars with slow brightness drift. Following our rules, we paused before Batch 2 and sent the health report to the Project Captain to clear Batches 2–6.",
+    "title": "Searching Batches 2–6 of the first 500 planet-host stars",
+    "detail": "The Project Captain reviewed Batch 1 (50 of 50 stars clean, 46 known planets re-found, zero false-alarm surge) and cleared Batches 2 through 6 (the remaining 450 stars plus 45 calibrated liveness test planets, ~3.2 hours straight through) under the locked 3-day software. Every batch is automatically checked against our safety bars before moving to the next, and any novel signal gets an immediate live Gaia DR4 investigation dossier.",
     "started": "2026-12-13"
   },
   "readiness": {

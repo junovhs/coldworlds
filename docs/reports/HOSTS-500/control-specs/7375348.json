@@ -1,0 +1,19 @@
+{
+  "archive_id": 7375348,
+  "injection": {
+    "a_over_rs": 202.746636,
+    "capped": false,
+    "depth_approx": 0.00017665,
+    "dr25_cdpp12_ppm": 22.02,
+    "duration_hours": 12.0831,
+    "epoch": 153.979219,
+    "impact": 0.327381,
+    "inc_deg": 89.907483,
+    "period_days": 334.404512,
+    "rp_over_rs": 0.013291,
+    "seed": "CW-HOSTS500-LIVENESS-B2-6-v1",
+    "target_red_mes": 18.0,
+    "transits_with_data": 5
+  },
+  "kind": "inject"
+}
