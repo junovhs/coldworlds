@@ -1,10 +1,10 @@
 {
- "check": "HOSTS-04 planted",
+ "check": "HOSTS-06 planted, one transit withheld",
  "n": 12,
  "true_period_survives": 12,
  "true_period_enumerated": 12,
  "planets_with_an_alias_ruled_out": 12,
- "planets_with_unique_period": 12,
+ "planets_with_unique_period": 6,
  "rows": [
   {
    "kic": 5394235,
@@ -12,97 +12,136 @@
    "events": [
     428.88149001643933,
     740.2739490560164,
-    1051.6664080955934,
-    1363.0588671351702
+    1051.6664080955934
    ],
+   "withheld": 1363.0588671351702,
    "duration": 0.5300493732921868,
-   "depth": 0.00035915777437003915,
-   "depth_err": 7.183155487400784e-05,
    "n_aliases": 10,
    "true_alias_found": true,
    "true_alias_status": "surviving",
+   "true_ln_bf": 38.946908537327964,
    "n_disfavoured": 9,
    "n_surviving": 1,
    "aliases": [
     {
      "period": 311.39245903957703,
      "status": "surviving",
-     "p_no_detections": 1.0,
+     "ln_bayes_factor": 38.946908537327964,
      "n_absent": 0,
-     "n_present": 0,
-     "n_no_data": 0
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      311.15994669625394,
+      311.6249713829001
+     ]
     },
     {
-     "period": 155.69622951978843,
+     "period": 155.69622951978852,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -46.59119037426665,
      "n_absent": 5,
-     "n_present": 0,
-     "n_no_data": 0
-    },
-    {
-     "period": 103.79748634652564,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 9,
      "n_present": 1,
-     "n_no_data": 0
+     "n_no_data": 0,
+     "period_range": [
+      155.57997334812697,
+      155.81248569145006
+     ]
     },
     {
-     "period": 77.84811475989427,
+     "period": 103.79748634652567,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 12,
+     "ln_bayes_factor": -163.8273084838337,
+     "n_absent": 10,
      "n_present": 1,
-     "n_no_data": 1
+     "n_no_data": 0,
+     "period_range": [
+      103.71998223208465,
+      103.87499046096671
+     ]
     },
     {
-     "period": 62.278491807915415,
+     "period": 77.84811475989426,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 17,
+     "ln_bayes_factor": -166.9918025545592,
+     "n_absent": 13,
      "n_present": 1,
-     "n_no_data": 1
+     "n_no_data": 1,
+     "period_range": [
+      77.78998667406348,
+      77.90624284572503
+     ]
     },
     {
-     "period": 51.89874317326283,
+     "period": 62.27849180791541,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 20,
-     "n_present": 2,
-     "n_no_data": 2
-    },
-    {
-     "period": 44.48463700565387,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 27,
+     "ln_bayes_factor": -249.99004688230232,
+     "n_absent": 18,
      "n_present": 1,
-     "n_no_data": 1
+     "n_no_data": 1,
+     "period_range": [
+      62.23198933925079,
+      62.32499427658003
+     ]
     },
     {
-     "period": 38.9240573799471,
+     "period": 51.89874317326284,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 29,
-     "n_present": 2,
-     "n_no_data": 2
+     "ln_bayes_factor": -349.6122859604812,
+     "n_absent": 23,
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      51.85999111604232,
+      51.93749523048336
+     ]
+    },
+    {
+     "period": 44.48463700565386,
+     "status": "disfavoured",
+     "ln_bayes_factor": -399.9907051642047,
+     "n_absent": 28,
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      44.451420956607706,
+      44.51785305470002
+     ]
+    },
+    {
+     "period": 38.92405737994713,
+     "status": "disfavoured",
+     "ln_bayes_factor": -478.5204268251831,
+     "n_absent": 31,
+     "n_present": 1,
+     "n_no_data": 2,
+     "period_range": [
+      38.89499333703174,
+      38.953121422862516
+     ]
     },
     {
      "period": 34.59916211550856,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 34,
-     "n_present": 2,
-     "n_no_data": 2
+     "ln_bayes_factor": -619.628385590109,
+     "n_absent": 37,
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      34.57332741069488,
+      34.62499682032224
+     ]
     },
     {
      "period": 31.139245903957704,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 40,
+     "ln_bayes_factor": -582.2376626974049,
+     "n_absent": 41,
      "n_present": 1,
-     "n_no_data": 2
+     "n_no_data": 2,
+     "period_range": [
+      31.115994669625394,
+      31.162497138290014
+     ]
     }
    ]
   },
@@ -111,105 +150,436 @@
    "planted_period": 352.08713553886844,
    "events": [
     451.62187902223417,
-    1155.7880021188066,
     1507.8710636670928
    ],
+   "withheld": 1155.7880021188066,
    "duration": 0.3620308690148433,
-   "depth": 0.001156526561977289,
-   "depth_err": 0.00023130531239545782,
-   "n_aliases": 11,
+   "n_aliases": 35,
    "true_alias_found": true,
    "true_alias_status": "surviving",
-   "n_disfavoured": 10,
-   "n_surviving": 1,
+   "true_ln_bf": 29.3963189078931,
+   "n_disfavoured": 33,
+   "n_surviving": 2,
    "aliases": [
     {
-     "period": 352.08306154828637,
+     "period": 1056.2491846448586,
      "status": "surviving",
-     "p_no_detections": 1.0,
+     "ln_bayes_factor": 0.0,
      "n_absent": 0,
      "n_present": 0,
-     "n_no_data": 1
+     "n_no_data": 0,
+     "period_range": [
+      1055.8681692103512,
+      1056.630200079366
+     ]
     },
     {
-     "period": 176.04153077414313,
+     "period": 528.1245923224293,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -105.1248930513598,
+     "n_absent": 1,
+     "n_present": 0,
+     "n_no_data": 0,
+     "period_range": [
+      527.9340846051756,
+      528.315100039683
+     ]
+    },
+    {
+     "period": 352.0830615482862,
+     "status": "surviving",
+     "ln_bayes_factor": 29.3963189078931,
+     "n_absent": 0,
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      351.9560564034504,
+      352.210066693122
+     ]
+    },
+    {
+     "period": 264.06229616121465,
+     "status": "disfavoured",
+     "ln_bayes_factor": -238.04386547890536,
      "n_absent": 4,
      "n_present": 0,
-     "n_no_data": 1
+     "n_no_data": 0,
+     "period_range": [
+      263.9670423025878,
+      264.1575500198415
+     ]
     },
     {
-     "period": 117.36102051609541,
+     "period": 211.24983692897172,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 7,
+     "ln_bayes_factor": -351.49425548583133,
+     "n_absent": 5,
+     "n_present": 0,
+     "n_no_data": 0,
+     "period_range": [
+      211.17363384207025,
+      211.3260400158732
+     ]
+    },
+    {
+     "period": 176.0415307741431,
+     "status": "disfavoured",
+     "ln_bayes_factor": -437.11997432585065,
+     "n_absent": 4,
      "n_present": 1,
-     "n_no_data": 1
+     "n_no_data": 1,
+     "period_range": [
+      175.9780282017252,
+      176.105033346561
+     ]
     },
     {
-     "period": 88.02076538707153,
+     "period": 150.89274066355122,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -497.21553074653997,
+     "n_absent": 8,
+     "n_present": 0,
+     "n_no_data": 0,
+     "period_range": [
+      150.83830988719302,
+      150.94717143990943
+     ]
+    },
+    {
+     "period": 132.03114808060732,
+     "status": "disfavoured",
+     "ln_bayes_factor": -440.34203785974967,
+     "n_absent": 9,
+     "n_present": 0,
+     "n_no_data": 0,
+     "period_range": [
+      131.9835211512939,
+      132.07877500992075
+     ]
+    },
+    {
+     "period": 117.3610205160954,
+     "status": "disfavoured",
+     "ln_bayes_factor": -649.3660369160854,
+     "n_absent": 8,
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      117.3186854678168,
+      117.403355564374
+     ]
+    },
+    {
+     "period": 105.62491846448586,
+     "status": "disfavoured",
+     "ln_bayes_factor": -1081.087365784068,
      "n_absent": 12,
      "n_present": 0,
-     "n_no_data": 1
+     "n_no_data": 0,
+     "period_range": [
+      105.58681692103512,
+      105.6630200079366
+     ]
     },
     {
-     "period": 70.41661230965717,
+     "period": 96.0226531495326,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 15,
+     "ln_bayes_factor": -791.56095189237,
+     "n_absent": 12,
+     "n_present": 0,
+     "n_no_data": 1,
+     "period_range": [
+      95.9880153827592,
+      96.057290916306
+     ]
+    },
+    {
+     "period": 88.02076538707155,
+     "status": "disfavoured",
+     "ln_bayes_factor": -1172.6130268159975,
+     "n_absent": 12,
      "n_present": 1,
-     "n_no_data": 2
+     "n_no_data": 1,
+     "period_range": [
+      87.9890141008626,
+      88.0525166732805
+     ]
     },
     {
-     "period": 58.68051025804767,
+     "period": 81.24993728037374,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -921.5096844425972,
+     "n_absent": 16,
+     "n_present": 0,
+     "n_no_data": 0,
+     "period_range": [
+      81.22062840079624,
+      81.27924615995123
+     ]
+    },
+    {
+     "period": 75.44637033177561,
+     "status": "disfavoured",
+     "ln_bayes_factor": -1145.003258721979,
+     "n_absent": 17,
+     "n_present": 0,
+     "n_no_data": 1,
+     "period_range": [
+      75.41915494359651,
+      75.47358571995471
+     ]
+    },
+    {
+     "period": 70.41661230965724,
+     "status": "disfavoured",
+     "ln_bayes_factor": -968.0681624781678,
+     "n_absent": 16,
+     "n_present": 1,
+     "n_no_data": 2,
+     "period_range": [
+      70.39121128069009,
+      70.44201333862439
+     ]
+    },
+    {
+     "period": 66.01557404030366,
+     "status": "disfavoured",
+     "ln_bayes_factor": -1049.0747545184631,
      "n_absent": 20,
-     "n_present": 1,
-     "n_no_data": 1
+     "n_present": 0,
+     "n_no_data": 0,
+     "period_range": [
+      65.99176057564695,
+      66.03938750496037
+     ]
     },
     {
-     "period": 50.29758022118378,
+     "period": 62.13230497910933,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -1441.3872659009207,
+     "n_absent": 21,
+     "n_present": 0,
+     "n_no_data": 1,
+     "period_range": [
+      62.10989230649125,
+      62.15471765172741
+     ]
+    },
+    {
+     "period": 58.6805102580477,
+     "status": "disfavoured",
+     "ln_bayes_factor": -1631.103147606899,
+     "n_absent": 21,
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      58.6593427339084,
+      58.701677782187
+     ]
+    },
+    {
+     "period": 55.592062349729396,
+     "status": "disfavoured",
+     "ln_bayes_factor": -2510.3171509350836,
      "n_absent": 23,
      "n_present": 0,
-     "n_no_data": 3
+     "n_no_data": 1,
+     "period_range": [
+      55.572008905807955,
+      55.612115793650844
+     ]
     },
     {
-     "period": 44.01038269353578,
+     "period": 52.81245923224293,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 29,
+     "ln_bayes_factor": -1852.127324289752,
+     "n_absent": 24,
      "n_present": 0,
-     "n_no_data": 1
+     "n_no_data": 2,
+     "period_range": [
+      52.79340846051756,
+      52.8315100039683
+     ]
     },
     {
-     "period": 39.12034017203182,
+     "period": 50.29758022118374,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 30,
+     "ln_bayes_factor": -1623.184001745356,
+     "n_absent": 24,
      "n_present": 1,
-     "n_no_data": 4
+     "n_no_data": 2,
+     "period_range": [
+      50.27943662906434,
+      50.315723813303144
+     ]
+    },
+    {
+     "period": 48.0113265747663,
+     "status": "disfavoured",
+     "ln_bayes_factor": -1625.2683235300276,
+     "n_absent": 27,
+     "n_present": 0,
+     "n_no_data": 1,
+     "period_range": [
+      47.9940076913796,
+      48.028645458153
+     ]
+    },
+    {
+     "period": 45.92387759325472,
+     "status": "disfavoured",
+     "ln_bayes_factor": -1790.2351969426256,
+     "n_absent": 27,
+     "n_present": 0,
+     "n_no_data": 2,
+     "period_range": [
+      45.90731170479788,
+      45.94044348171156
+     ]
+    },
+    {
+     "period": 44.010382693535774,
+     "status": "disfavoured",
+     "ln_bayes_factor": -1918.1280822204033,
+     "n_absent": 29,
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      43.9945070504313,
+      44.02625833664025
+     ]
+    },
+    {
+     "period": 42.24996738579434,
+     "status": "disfavoured",
+     "ln_bayes_factor": -1911.9375428860908,
+     "n_absent": 31,
+     "n_present": 0,
+     "n_no_data": 1,
+     "period_range": [
+      42.23472676841405,
+      42.26520800317464
+     ]
+    },
+    {
+     "period": 40.62496864018687,
+     "status": "disfavoured",
+     "ln_bayes_factor": -1751.8521955847616,
+     "n_absent": 33,
+     "n_present": 0,
+     "n_no_data": 1,
+     "period_range": [
+      40.61031420039812,
+      40.639623079975614
+     ]
+    },
+    {
+     "period": 39.1203401720318,
+     "status": "disfavoured",
+     "ln_bayes_factor": -2684.7388771126653,
+     "n_absent": 32,
+     "n_present": 1,
+     "n_no_data": 3,
+     "period_range": [
+      39.10622848927227,
+      39.13445185479133
+     ]
+    },
+    {
+     "period": 37.723185165887806,
+     "status": "disfavoured",
+     "ln_bayes_factor": -2124.255055644341,
+     "n_absent": 36,
+     "n_present": 0,
+     "n_no_data": 1,
+     "period_range": [
+      37.709577471798255,
+      37.736792859977356
+     ]
+    },
+    {
+     "period": 36.42238567740892,
+     "status": "disfavoured",
+     "ln_bayes_factor": -2362.6331045684715,
+     "n_absent": 37,
+     "n_present": 0,
+     "n_no_data": 1,
+     "period_range": [
+      36.40924721415004,
+      36.435524140667795
+     ]
     },
     {
      "period": 35.20830615482862,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 36,
+     "ln_bayes_factor": -2691.7712990216924,
+     "n_absent": 37,
      "n_present": 1,
-     "n_no_data": 2
+     "n_no_data": 2,
+     "period_range": [
+      35.19560564034504,
+      35.221006669312196
+     ]
     },
     {
-     "period": 32.007551049844174,
+     "period": 34.072554343382535,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -2124.546600883559,
      "n_absent": 39,
-     "n_present": 2,
-     "n_no_data": 2
+     "n_present": 0,
+     "n_no_data": 2,
+     "period_range": [
+      34.06026352291455,
+      34.08484516385052
+     ]
+    },
+    {
+     "period": 33.00778702015183,
+     "status": "disfavoured",
+     "ln_bayes_factor": -2955.7240600273853,
+     "n_absent": 42,
+     "n_present": 0,
+     "n_no_data": 0,
+     "period_range": [
+      32.995880287823475,
+      33.01969375248019
+     ]
+    },
+    {
+     "period": 32.0075510498442,
+     "status": "disfavoured",
+     "ln_bayes_factor": -6764.538907800615,
+     "n_absent": 41,
+     "n_present": 1,
+     "n_no_data": 2,
+     "period_range": [
+      31.9960051275864,
+      32.019096972102
+     ]
+    },
+    {
+     "period": 31.066152489554664,
+     "status": "disfavoured",
+     "ln_bayes_factor": -2887.317222084511,
+     "n_absent": 41,
+     "n_present": 0,
+     "n_no_data": 4,
+     "period_range": [
+      31.054946153245623,
+      31.077358825863705
+     ]
+    },
+    {
+     "period": 30.178548132710244,
+     "status": "disfavoured",
+     "ln_bayes_factor": -3075.933803219792,
+     "n_absent": 44,
+     "n_present": 0,
+     "n_no_data": 2,
+     "period_range": [
+      30.167661977438605,
+      30.189434287981886
+     ]
     }
    ]
   },
@@ -218,145 +588,208 @@
    "planted_period": 494.09619510168534,
    "events": [
     379.9695982203499,
-    874.0937458809271,
-    1368.2178935415045
+    874.0937458809271
    ],
+   "withheld": 1368.2178935415045,
    "duration": 0.5309785934787137,
-   "depth": 0.000858035584422101,
-   "depth_err": 0.00017160711688442022,
    "n_aliases": 16,
    "true_alias_found": true,
    "true_alias_status": "surviving",
+   "true_ln_bf": 69.7361017011547,
    "n_disfavoured": 15,
    "n_surviving": 1,
    "aliases": [
     {
-     "period": 494.1241476605774,
+     "period": 494.12414766057725,
      "status": "surviving",
-     "p_no_detections": 1.0,
+     "ln_bayes_factor": 69.7361017011547,
      "n_absent": 0,
-     "n_present": 0,
-     "n_no_data": 0
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      493.65865836383784,
+      494.58963695731666
+     ]
     },
     {
-     "period": 247.06207383028865,
+     "period": 247.06207383028863,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -250.82754709861615,
      "n_absent": 3,
-     "n_present": 0,
-     "n_no_data": 0
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      246.82932918191892,
+      247.29481847865833
+     ]
     },
     {
-     "period": 164.7080492201925,
+     "period": 164.7080492201924,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -248.37100204065896,
      "n_absent": 6,
-     "n_present": 0,
-     "n_no_data": 0
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      164.55288612127927,
+      164.86321231910554
+     ]
     },
     {
-     "period": 123.5310369151444,
+     "period": 123.53103691514431,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -455.5004884717387,
      "n_absent": 9,
-     "n_present": 0,
-     "n_no_data": 0
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      123.41466459095946,
+      123.64740923932916
+     ]
     },
     {
-     "period": 98.82482953211547,
+     "period": 98.82482953211544,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -586.8821203982983,
      "n_absent": 10,
-     "n_present": 0,
-     "n_no_data": 2
-    },
-    {
-     "period": 82.35402461009625,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 15,
-     "n_present": 0,
-     "n_no_data": 0
-    },
-    {
-     "period": 70.58916395151108,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 15,
-     "n_present": 0,
-     "n_no_data": 3
-    },
-    {
-     "period": 61.76551845757221,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 20,
      "n_present": 1,
-     "n_no_data": 0
+     "n_no_data": 2,
+     "period_range": [
+      98.73173167276757,
+      98.91792739146334
+     ]
     },
     {
-     "period": 54.90268307339749,
+     "period": 82.3540246100962,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 22,
+     "ln_bayes_factor": -649.3938761027842,
+     "n_absent": 15,
      "n_present": 1,
-     "n_no_data": 1
+     "n_no_data": 0,
+     "period_range": [
+      82.27644306063964,
+      82.43160615955277
+     ]
     },
     {
-     "period": 49.41241476605777,
+     "period": 70.58916395151104,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -417.5574039357879,
+     "n_absent": 15,
+     "n_present": 1,
+     "n_no_data": 3,
+     "period_range": [
+      70.52266548054827,
+      70.65566242247381
+     ]
+    },
+    {
+     "period": 61.765518457572156,
+     "status": "disfavoured",
+     "ln_bayes_factor": -903.5766440994815,
+     "n_absent": 21,
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      61.70733229547973,
+      61.82370461966458
+     ]
+    },
+    {
+     "period": 54.90268307339747,
+     "status": "disfavoured",
+     "ln_bayes_factor": -769.8835848220797,
      "n_absent": 23,
-     "n_present": 0,
-     "n_no_data": 4
-    },
-    {
-     "period": 44.92037706005249,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 27,
-     "n_present": 0,
-     "n_no_data": 2
-    },
-    {
-     "period": 41.17701230504812,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 31,
      "n_present": 1,
-     "n_no_data": 1
+     "n_no_data": 1,
+     "period_range": [
+      54.850962040426424,
+      54.954404106368514
+     ]
     },
     {
-     "period": 38.00954982004443,
+     "period": 49.41241476605772,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 30,
+     "ln_bayes_factor": -1163.6341913191025,
+     "n_absent": 24,
      "n_present": 1,
-     "n_no_data": 4
+     "n_no_data": 3,
+     "period_range": [
+      49.36586583638378,
+      49.45896369573167
+     ]
     },
     {
-     "period": 35.29458197575553,
+     "period": 44.92037706005248,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -983.2973663728694,
+     "n_absent": 29,
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      44.87805985125799,
+      44.96269426884697
+     ]
+    },
+    {
+     "period": 41.1770123050481,
+     "status": "disfavoured",
+     "ln_bayes_factor": -1211.0659595388333,
+     "n_absent": 32,
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      41.13822153031982,
+      41.215803079776386
+     ]
+    },
+    {
+     "period": 38.009549820044406,
+     "status": "disfavoured",
+     "ln_bayes_factor": -902.5619092854463,
+     "n_absent": 32,
+     "n_present": 1,
+     "n_no_data": 3,
+     "period_range": [
+      37.97374295106445,
+      38.04535668902436
+     ]
+    },
+    {
+     "period": 35.29458197575552,
+     "status": "disfavoured",
+     "ln_bayes_factor": -1263.7456745437378,
      "n_absent": 36,
-     "n_present": 0,
-     "n_no_data": 3
+     "n_present": 1,
+     "n_no_data": 3,
+     "period_range": [
+      35.261332740274135,
+      35.327831211236905
+     ]
     },
     {
      "period": 32.94160984403848,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 37,
+     "ln_bayes_factor": -2138.518859561316,
+     "n_absent": 39,
      "n_present": 1,
-     "n_no_data": 3
+     "n_no_data": 2,
+     "period_range": [
+      32.91057722425585,
+      32.97264246382111
+     ]
     },
     {
-     "period": 30.88275922878608,
+     "period": 30.882759228786078,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 41,
-     "n_present": 3,
-     "n_no_data": 1
+     "ln_bayes_factor": -1500.1761758752752,
+     "n_absent": 43,
+     "n_present": 2,
+     "n_no_data": 1,
+     "period_range": [
+      30.853666147739865,
+      30.91185230983229
+     ]
     }
    ]
   },
@@ -367,89 +800,124 @@
     401.9347063689033,
     687.4419486155231,
     972.9491908621428,
-    1258.4564331087627,
-    1543.9636753553825
+    1258.4564331087627
    ],
+   "withheld": 1543.9636753553825,
    "duration": 0.5658075428837616,
-   "depth": 0.0002476458263659831,
-   "depth_err": 4.952916527319662e-05,
    "n_aliases": 9,
    "true_alias_found": true,
    "true_alias_status": "surviving",
+   "true_ln_bf": 19.82340576619523,
    "n_disfavoured": 8,
    "n_surviving": 1,
    "aliases": [
     {
-     "period": 285.50724224661985,
+     "period": 285.5072422466198,
      "status": "surviving",
-     "p_no_detections": 1.0,
+     "ln_bayes_factor": 19.82340576619523,
      "n_absent": 0,
-     "n_present": 0,
-     "n_no_data": 0
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      285.34627432280587,
+      285.6682101704337
+     ]
     },
     {
-     "period": 142.75362112330998,
+     "period": 142.7536211233099,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -59.29576698030662,
      "n_absent": 4,
-     "n_present": 0,
-     "n_no_data": 1
-    },
-    {
-     "period": 95.1690807488733,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 8,
      "n_present": 1,
-     "n_no_data": 1
+     "n_no_data": 1,
+     "period_range": [
+      142.67313716140293,
+      142.83410508521686
+     ]
     },
     {
-     "period": 71.37681056165498,
+     "period": 95.16908074887326,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -111.22452573276945,
+     "n_absent": 9,
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      95.11542477426863,
+      95.22273672347791
+     ]
+    },
+    {
+     "period": 71.37681056165495,
+     "status": "disfavoured",
+     "ln_bayes_factor": -176.9969858126842,
      "n_absent": 14,
-     "n_present": 0,
-     "n_no_data": 1
-    },
-    {
-     "period": 57.10144844932396,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 17,
-     "n_present": 0,
-     "n_no_data": 3
-    },
-    {
-     "period": 47.58454037443666,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 21,
      "n_present": 1,
-     "n_no_data": 3
+     "n_no_data": 1,
+     "period_range": [
+      71.33656858070147,
+      71.41705254260843
+     ]
     },
     {
-     "period": 40.78674889237428,
+     "period": 57.101448449323954,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 26,
-     "n_present": 2,
-     "n_no_data": 3
-    },
-    {
-     "period": 35.68840528082748,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 31,
+     "ln_bayes_factor": -261.5934186432787,
+     "n_absent": 18,
      "n_present": 1,
-     "n_no_data": 4
+     "n_no_data": 2,
+     "period_range": [
+      57.06925486456118,
+      57.13364203408675
+     ]
     },
     {
-     "period": 31.723026916291094,
+     "period": 47.58454037443663,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 35,
+     "ln_bayes_factor": -294.3443053304979,
+     "n_absent": 22,
+     "n_present": 1,
+     "n_no_data": 3,
+     "period_range": [
+      47.557712387134316,
+      47.611368361738954
+     ]
+    },
+    {
+     "period": 40.786748892374256,
+     "status": "disfavoured",
+     "ln_bayes_factor": -296.3736084377428,
+     "n_absent": 28,
+     "n_present": 1,
+     "n_no_data": 3,
+     "period_range": [
+      40.76375347468655,
+      40.809744310061966
+     ]
+    },
+    {
+     "period": 35.688405280827475,
+     "status": "disfavoured",
+     "ln_bayes_factor": -424.1507176469466,
+     "n_absent": 32,
      "n_present": 2,
-     "n_no_data": 4
+     "n_no_data": 3,
+     "period_range": [
+      35.668284290350734,
+      35.708526271304216
+     ]
+    },
+    {
+     "period": 31.723026916291087,
+     "status": "disfavoured",
+     "ln_bayes_factor": -447.8080719952446,
+     "n_absent": 37,
+     "n_present": 1,
+     "n_no_data": 4,
+     "period_range": [
+      31.705141591422876,
+      31.740912241159304
+     ]
     }
    ]
   },
@@ -458,169 +926,244 @@
    "planted_period": 580.8401214062727,
    "events": [
     218.25017807517577,
-    799.0979832614028,
-    1379.9457884476296
+    799.0979832614028
    ],
+   "withheld": 1379.9457884476296,
    "duration": 0.642484088620103,
-   "depth": 0.000691982296561755,
-   "depth_err": 0.000138396459312351,
    "n_aliases": 19,
    "true_alias_found": true,
    "true_alias_status": "surviving",
-   "n_disfavoured": 18,
-   "n_surviving": 1,
+   "true_ln_bf": 165.0808143719838,
+   "n_disfavoured": 17,
+   "n_surviving": 2,
    "aliases": [
     {
-     "period": 580.8478051862269,
+     "period": 580.847805186227,
      "status": "surviving",
-     "p_no_detections": 1.0,
+     "ln_bayes_factor": 165.0808143719838,
      "n_absent": 0,
-     "n_present": 0,
-     "n_no_data": 0
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      580.326563141917,
+      581.369047230537
+     ]
     },
     {
-     "period": 290.4239025931134,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "period": 290.4239025931135,
+     "status": "surviving",
+     "ln_bayes_factor": 16.58529464860598,
      "n_absent": 2,
-     "n_present": 0,
-     "n_no_data": 0
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      290.1632815709585,
+      290.6845236152685
+     ]
     },
     {
      "period": 193.61593506207566,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -56.37927592589478,
      "n_absent": 5,
-     "n_present": 0,
-     "n_no_data": 0
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      193.44218771397232,
+      193.789682410179
+     ]
     },
     {
-     "period": 145.21195129655678,
+     "period": 145.21195129655675,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -77.13293082090055,
      "n_absent": 7,
-     "n_present": 0,
-     "n_no_data": 0
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      145.08164078547924,
+      145.34226180763426
+     ]
     },
     {
-     "period": 116.16956103724537,
+     "period": 116.1695610372454,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -201.81007868751996,
      "n_absent": 9,
-     "n_present": 0,
-     "n_no_data": 0
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      116.0653126283834,
+      116.2738094461074
+     ]
     },
     {
      "period": 96.80796753103783,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -323.4228746404828,
      "n_absent": 12,
-     "n_present": 0,
-     "n_no_data": 0
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      96.72109385698616,
+      96.8948412050895
+     ]
     },
     {
      "period": 82.9782578837467,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -354.0563214835699,
      "n_absent": 15,
-     "n_present": 0,
-     "n_no_data": 0
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      82.90379473455957,
+      83.05272103293386
+     ]
     },
     {
-     "period": 72.60597564827839,
+     "period": 72.60597564827837,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 14,
-     "n_present": 0,
-     "n_no_data": 3
+     "ln_bayes_factor": -475.93301005631196,
+     "n_absent": 15,
+     "n_present": 1,
+     "n_no_data": 2,
+     "period_range": [
+      72.54082039273962,
+      72.67113090381713
+     ]
     },
     {
-     "period": 64.53864502069187,
+     "period": 64.53864502069189,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 18,
-     "n_present": 0,
-     "n_no_data": 2
+     "ln_bayes_factor": -581.4104428391098,
+     "n_absent": 19,
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      64.48072923799077,
+      64.596560803393
+     ]
     },
     {
-     "period": 58.08478051862275,
+     "period": 58.0847805186227,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -695.5297931364953,
      "n_absent": 22,
-     "n_present": 0,
-     "n_no_data": 0
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      58.0326563141917,
+      58.1369047230537
+     ]
     },
     {
      "period": 52.80434592602064,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 22,
-     "n_present": 0,
-     "n_no_data": 2
+     "ln_bayes_factor": -901.5933232168318,
+     "n_absent": 23,
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      52.756960285628814,
+      52.85173156641246
+     ]
     },
     {
-     "period": 48.4039837655189,
+     "period": 48.403983765518916,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -729.3198825618616,
      "n_absent": 27,
-     "n_present": 0,
-     "n_no_data": 0
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      48.36054692849308,
+      48.44742060254475
+     ]
     },
     {
-     "period": 44.68060039894055,
+     "period": 44.68060039894054,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 27,
-     "n_present": 0,
-     "n_no_data": 2
+     "ln_bayes_factor": -858.0656801771021,
+     "n_absent": 28,
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      44.64050485707053,
+      44.72069594081054
+     ]
     },
     {
-     "period": 41.489128941873346,
+     "period": 41.48912894187335,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -1290.7220858565906,
      "n_absent": 32,
-     "n_present": 0,
-     "n_no_data": 1
-    },
-    {
-     "period": 38.723187012415124,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 33,
      "n_present": 1,
-     "n_no_data": 1
+     "n_no_data": 1,
+     "period_range": [
+      41.451897367279784,
+      41.52636051646693
+     ]
     },
     {
-     "period": 36.30298782413918,
+     "period": 38.72318701241513,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 30,
-     "n_present": 0,
-     "n_no_data": 7
-    },
-    {
-     "period": 34.16751795213101,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -1067.980407026904,
      "n_absent": 34,
-     "n_present": 2,
-     "n_no_data": 4
-    },
-    {
-     "period": 32.26932251034593,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 39,
      "n_present": 1,
-     "n_no_data": 2
+     "n_no_data": 1,
+     "period_range": [
+      38.68843754279446,
+      38.7579364820358
+     ]
     },
     {
-     "period": 30.57093711506458,
+     "period": 36.30298782413919,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 43,
-     "n_present": 0,
-     "n_no_data": 1
+     "ln_bayes_factor": -1464.6720183637003,
+     "n_absent": 32,
+     "n_present": 1,
+     "n_no_data": 5,
+     "period_range": [
+      36.27041019636981,
+      36.335565451908565
+     ]
+    },
+    {
+     "period": 34.167517952131,
+     "status": "disfavoured",
+     "ln_bayes_factor": -1194.076918006662,
+     "n_absent": 36,
+     "n_present": 1,
+     "n_no_data": 4,
+     "period_range": [
+      34.13685665540688,
+      34.19817924885512
+     ]
+    },
+    {
+     "period": 32.269322510345944,
+     "status": "disfavoured",
+     "ln_bayes_factor": -1581.6090164529285,
+     "n_absent": 41,
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      32.240364618995386,
+      32.2982804016965
+     ]
+    },
+    {
+     "period": 30.570937115064577,
+     "status": "disfavoured",
+     "ln_bayes_factor": -1490.0711099140572,
+     "n_absent": 44,
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      30.543503323258786,
+      30.59837090687037
+     ]
     }
    ]
   },
@@ -629,121 +1172,172 @@
    "planted_period": 402.6233850742109,
    "events": [
     524.4492408289511,
-    927.0360055010892,
-    1329.6227701732273
+    927.0360055010892
    ],
+   "withheld": 1329.6227701732273,
    "duration": 0.6424841374071678,
-   "depth": 0.00040856017766270164,
-   "depth_err": 8.171203553254032e-05,
    "n_aliases": 13,
    "true_alias_found": true,
    "true_alias_status": "surviving",
-   "n_disfavoured": 12,
-   "n_surviving": 1,
+   "true_ln_bf": 48.84584582336753,
+   "n_disfavoured": 11,
+   "n_surviving": 2,
    "aliases": [
     {
-     "period": 402.58676467213786,
+     "period": 402.5867646721381,
      "status": "surviving",
-     "p_no_detections": 1.0,
+     "ln_bayes_factor": 48.84584582336753,
      "n_absent": 0,
-     "n_present": 0,
-     "n_no_data": 0
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      402.0655226034346,
+      403.1080067408416
+     ]
     },
     {
-     "period": 201.29338233606896,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "period": 201.29338233606904,
+     "status": "surviving",
+     "ln_bayes_factor": 5.333407615112593,
      "n_absent": 2,
-     "n_present": 0,
-     "n_no_data": 2
+     "n_present": 2,
+     "n_no_data": 1,
+     "period_range": [
+      201.0327613017173,
+      201.5540033704208
+     ]
     },
     {
      "period": 134.19558822404602,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 6,
-     "n_present": 0,
-     "n_no_data": 1
+     "ln_bayes_factor": -8.388489665370969,
+     "n_absent": 7,
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      134.02184086781153,
+      134.36933558028053
+     ]
     },
     {
      "period": 100.64669116803452,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -23.16149803142721,
      "n_absent": 9,
-     "n_present": 0,
-     "n_no_data": 2
+     "n_present": 2,
+     "n_no_data": 1,
+     "period_range": [
+      100.51638065085865,
+      100.7770016852104
+     ]
     },
     {
-     "period": 80.51735293442754,
+     "period": 80.51735293442762,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 13,
+     "ln_bayes_factor": -23.844790926299257,
+     "n_absent": 14,
      "n_present": 2,
-     "n_no_data": 0
+     "n_no_data": 0,
+     "period_range": [
+      80.41310452068691,
+      80.62160134816831
+     ]
     },
     {
      "period": 67.09779411202301,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 15,
-     "n_present": 0,
-     "n_no_data": 3
-    },
-    {
-     "period": 57.51239495316258,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 20,
-     "n_present": 1,
-     "n_no_data": 1
-    },
-    {
-     "period": 50.32334558401729,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 23,
-     "n_present": 0,
-     "n_no_data": 3
-    },
-    {
-     "period": 44.73186274134866,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 25,
+     "ln_bayes_factor": -57.91339389410638,
+     "n_absent": 16,
      "n_present": 2,
-     "n_no_data": 2
+     "n_no_data": 1,
+     "period_range": [
+      67.01092043390577,
+      67.18466779014027
+     ]
     },
     {
-     "period": 40.258676467213824,
+     "period": 57.512394953162584,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -68.05369970526179,
+     "n_absent": 21,
+     "n_present": 2,
+     "n_no_data": 0,
+     "period_range": [
+      57.43793180049066,
+      57.58685810583451
+     ]
+    },
+    {
+     "period": 50.32334558401726,
+     "status": "disfavoured",
+     "ln_bayes_factor": -63.15457926549433,
+     "n_absent": 23,
+     "n_present": 2,
+     "n_no_data": 2,
+     "period_range": [
+      50.258190325429325,
+      50.3885008426052
+     ]
+    },
+    {
+     "period": 44.73186274134868,
+     "status": "disfavoured",
+     "ln_bayes_factor": -70.53222243825297,
      "n_absent": 27,
-     "n_present": 3,
-     "n_no_data": 3
+     "n_present": 2,
+     "n_no_data": 1,
+     "period_range": [
+      44.673946955937176,
+      44.78977852676017
+     ]
     },
     {
-     "period": 36.59879678837617,
+     "period": 40.25867646721381,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 32,
-     "n_present": 3,
-     "n_no_data": 2
-    },
-    {
-     "period": 33.54889705601149,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 34,
-     "n_present": 1,
-     "n_no_data": 5
-    },
-    {
-     "period": 30.968212667087535,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 37,
+     "ln_bayes_factor": -74.89230881307466,
+     "n_absent": 28,
      "n_present": 4,
-     "n_no_data": 3
+     "n_no_data": 2,
+     "period_range": [
+      40.20655226034346,
+      40.310800674084156
+     ]
+    },
+    {
+     "period": 36.59879678837619,
+     "status": "disfavoured",
+     "ln_bayes_factor": -127.4162674160255,
+     "n_absent": 35,
+     "n_present": 2,
+     "n_no_data": 1,
+     "period_range": [
+      36.551411145766785,
+      36.6461824309856
+     ]
+    },
+    {
+     "period": 33.548897056011505,
+     "status": "disfavoured",
+     "ln_bayes_factor": -118.49706911709936,
+     "n_absent": 36,
+     "n_present": 3,
+     "n_no_data": 2,
+     "period_range": [
+      33.50546021695288,
+      33.592333895070134
+     ]
+    },
+    {
+     "period": 30.968212667087545,
+     "status": "disfavoured",
+     "ln_bayes_factor": -211.60240580298418,
+     "n_absent": 42,
+     "n_present": 1,
+     "n_no_data": 2,
+     "period_range": [
+      30.928117123341124,
+      31.008308210833967
+     ]
     }
    ]
   },
@@ -752,161 +1346,460 @@
    "planted_period": 568.6677074875789,
    "events": [
     207.01693106038798,
-    775.733177354924,
     1344.4494236494602
    ],
+   "withheld": 775.733177354924,
    "duration": 0.5840764621780411,
-   "depth": 0.0007061924769519908,
-   "depth_err": 0.00014123849539039816,
-   "n_aliases": 18,
+   "n_aliases": 37,
    "true_alias_found": true,
    "true_alias_status": "surviving",
-   "n_disfavoured": 17,
-   "n_surviving": 1,
+   "true_ln_bf": 7.761171349748987,
+   "n_disfavoured": 35,
+   "n_surviving": 2,
    "aliases": [
     {
-     "period": 568.7162462945362,
+     "period": 1137.4324925890721,
      "status": "surviving",
-     "p_no_detections": 1.0,
+     "ln_bayes_factor": 0.0,
      "n_absent": 0,
      "n_present": 0,
-     "n_no_data": 0
+     "n_no_data": 0,
+     "period_range": [
+      1136.9404543579833,
+      1137.9245308201612
+     ]
     },
     {
-     "period": 284.3581231472679,
+     "period": 568.7162462945361,
+     "status": "surviving",
+     "ln_bayes_factor": 7.761171349748987,
+     "n_absent": 0,
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      568.4702271789916,
+      568.9622654100806
+     ]
+    },
+    {
+     "period": 379.1441641963574,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -15.246436704008214,
      "n_absent": 2,
      "n_present": 0,
-     "n_no_data": 0
+     "n_no_data": 0,
+     "period_range": [
+      378.9801514526611,
+      379.3081769400537
+     ]
     },
     {
-     "period": 189.57208209817875,
+     "period": 284.35812314726803,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -9.09089048693054,
+     "n_absent": 2,
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      284.2351135894958,
+      284.4811327050403
+     ]
+    },
+    {
+     "period": 227.48649851781443,
+     "status": "disfavoured",
+     "ln_bayes_factor": -18.09269868476919,
      "n_absent": 5,
      "n_present": 0,
-     "n_no_data": 0
+     "n_no_data": 0,
+     "period_range": [
+      227.38809087159666,
+      227.58490616403225
+     ]
     },
     {
-     "period": 142.17906157363407,
+     "period": 189.5720820981787,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -13.288335058244279,
+     "n_absent": 5,
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      189.49007572633056,
+      189.65408847002686
+     ]
+    },
+    {
+     "period": 162.49035608415315,
+     "status": "disfavoured",
+     "ln_bayes_factor": -16.483622251908354,
      "n_absent": 6,
-     "n_present": 0,
-     "n_no_data": 1
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      162.42006490828334,
+      162.56064726002302
+     ]
     },
     {
-     "period": 113.7432492589072,
+     "period": 142.17906157363402,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -10.905191656610436,
+     "n_absent": 6,
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      142.1175567947479,
+      142.24056635252015
+     ]
+    },
+    {
+     "period": 126.38138806545246,
+     "status": "disfavoured",
+     "ln_bayes_factor": -17.365308953153843,
      "n_absent": 9,
      "n_present": 0,
-     "n_no_data": 1
+     "n_no_data": 0,
+     "period_range": [
+      126.32671715088703,
+      126.4360589800179
+     ]
     },
     {
-     "period": 94.78604104908938,
+     "period": 113.74324925890721,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 12,
-     "n_present": 0,
-     "n_no_data": 0
-    },
-    {
-     "period": 81.24517804207662,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 13,
+     "ln_bayes_factor": -20.93510662099028,
+     "n_absent": 10,
      "n_present": 1,
-     "n_no_data": 1
+     "n_no_data": 0,
+     "period_range": [
+      113.69404543579833,
+      113.79245308201612
+     ]
     },
     {
-     "period": 71.08953078681704,
+     "period": 103.40295387173383,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 15,
+     "ln_bayes_factor": -18.861199073048677,
+     "n_absent": 11,
      "n_present": 0,
-     "n_no_data": 3
+     "n_no_data": 1,
+     "period_range": [
+      103.35822312345303,
+      103.44768462001466
+     ]
+    },
+    {
+     "period": 94.78604104908935,
+     "status": "disfavoured",
+     "ln_bayes_factor": -18.06717541268654,
+     "n_absent": 12,
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      94.74503786316528,
+      94.82704423501343
+     ]
+    },
+    {
+     "period": 87.49480712223632,
+     "status": "disfavoured",
+     "ln_bayes_factor": -22.09319574891475,
+     "n_absent": 13,
+     "n_present": 0,
+     "n_no_data": 1,
+     "period_range": [
+      87.45695802753718,
+      87.53265621693548
+     ]
+    },
+    {
+     "period": 81.24517804207657,
+     "status": "disfavoured",
+     "ln_bayes_factor": -13.240961586491325,
+     "n_absent": 13,
+     "n_present": 2,
+     "n_no_data": 1,
+     "period_range": [
+      81.21003245414167,
+      81.28032363001151
+     ]
+    },
+    {
+     "period": 75.82883283927147,
+     "status": "disfavoured",
+     "ln_bayes_factor": -20.9478447855556,
+     "n_absent": 17,
+     "n_present": 0,
+     "n_no_data": 0,
+     "period_range": [
+      75.79603029053222,
+      75.86163538801074
+     ]
+    },
+    {
+     "period": 71.08953078681701,
+     "status": "disfavoured",
+     "ln_bayes_factor": -14.57010068070524,
+     "n_absent": 16,
+     "n_present": 1,
+     "n_no_data": 2,
+     "period_range": [
+      71.05877839737396,
+      71.12028317626007
+     ]
+    },
+    {
+     "period": 66.90779368171013,
+     "status": "disfavoured",
+     "ln_bayes_factor": -21.595955827297377,
+     "n_absent": 19,
+     "n_present": 0,
+     "n_no_data": 1,
+     "period_range": [
+      66.87885025635195,
+      66.93673710706831
+     ]
     },
     {
      "period": 63.19069403272623,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -22.65267422616837,
      "n_absent": 20,
-     "n_present": 0,
-     "n_no_data": 0
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      63.16335857544352,
+      63.21802949000895
+     ]
     },
     {
-     "period": 56.87162462945364,
+     "period": 59.864868031003795,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -20.35088843902704,
+     "n_absent": 19,
+     "n_present": 2,
+     "n_no_data": 2,
+     "period_range": [
+      59.83897128199912,
+      59.89076478000848
+     ]
+    },
+    {
+     "period": 56.871624629453606,
+     "status": "disfavoured",
+     "ln_bayes_factor": -19.44997085856279,
      "n_absent": 22,
-     "n_present": 0,
-     "n_no_data": 1
+     "n_present": 2,
+     "n_no_data": 0,
+     "period_range": [
+      56.847022717899165,
+      56.89622654100806
+     ]
     },
     {
-     "period": 51.70147693586691,
+     "period": 54.163452028051054,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 22,
-     "n_present": 0,
-     "n_no_data": 3
+     "ln_bayes_factor": -18.689279405348852,
+     "n_absent": 21,
+     "n_present": 2,
+     "n_no_data": 2,
+     "period_range": [
+      54.140021636094446,
+      54.18688242000768
+     ]
     },
     {
-     "period": 47.39302052454466,
+     "period": 51.701476935866914,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 25,
+     "ln_bayes_factor": -22.36497447139246,
+     "n_absent": 23,
+     "n_present": 1,
+     "n_no_data": 2,
+     "period_range": [
+      51.679111561726515,
+      51.72384231000733
+     ]
+    },
+    {
+     "period": 49.453586634307484,
+     "status": "disfavoured",
+     "ln_bayes_factor": -23.885489039885012,
+     "n_absent": 26,
      "n_present": 0,
-     "n_no_data": 3
+     "n_no_data": 1,
+     "period_range": [
+      49.4321936677384,
+      49.47497960087657
+     ]
+    },
+    {
+     "period": 47.393020524544674,
+     "status": "disfavoured",
+     "ln_bayes_factor": -17.981876262412253,
+     "n_absent": 24,
+     "n_present": 2,
+     "n_no_data": 3,
+     "period_range": [
+      47.37251893158264,
+      47.413522117506716
+     ]
+    },
+    {
+     "period": 45.49729970356289,
+     "status": "disfavoured",
+     "ln_bayes_factor": -24.450220258088052,
+     "n_absent": 27,
+     "n_present": 0,
+     "n_no_data": 3,
+     "period_range": [
+      45.47761817431933,
+      45.516981232806444
+     ]
     },
     {
      "period": 43.74740356111816,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 28,
+     "ln_bayes_factor": -21.069555089507034,
+     "n_absent": 29,
      "n_present": 1,
-     "n_no_data": 1
+     "n_no_data": 1,
+     "period_range": [
+      43.72847901376859,
+      43.76632810846774
+     ]
+    },
+    {
+     "period": 42.12712935515082,
+     "status": "disfavoured",
+     "ln_bayes_factor": -20.852035336935867,
+     "n_absent": 32,
+     "n_present": 0,
+     "n_no_data": 0,
+     "period_range": [
+      42.10890571696235,
+      42.1453529933393
+     ]
     },
     {
      "period": 40.62258902103829,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 29,
-     "n_present": 1,
-     "n_no_data": 3
+     "ln_bayes_factor": -12.888058748956713,
+     "n_absent": 28,
+     "n_present": 3,
+     "n_no_data": 3,
+     "period_range": [
+      40.605016227070834,
+      40.640161815005754
+     ]
+    },
+    {
+     "period": 39.22181008927835,
+     "status": "disfavoured",
+     "ln_bayes_factor": -23.426310799496175,
+     "n_absent": 34,
+     "n_present": 0,
+     "n_no_data": 1,
+     "period_range": [
+      39.20484325372356,
+      39.23877692483315
+     ]
     },
     {
      "period": 37.914416419635735,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -23.18028442632367,
      "n_absent": 33,
-     "n_present": 0,
-     "n_no_data": 2
+     "n_present": 2,
+     "n_no_data": 1,
+     "period_range": [
+      37.89801514526611,
+      37.93081769400537
+     ]
     },
     {
-     "period": 35.5447653934085,
+     "period": 36.69137072867974,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 35,
-     "n_present": 0,
-     "n_no_data": 3
+     "ln_bayes_factor": -15.421537011947107,
+     "n_absent": 33,
+     "n_present": 2,
+     "n_no_data": 3,
+     "period_range": [
+      36.67549852767688,
+      36.70724292968262
+     ]
     },
     {
-     "period": 33.45389684085508,
+     "period": 35.544765393408504,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -21.57086325913139,
+     "n_absent": 36,
+     "n_present": 1,
+     "n_no_data": 2,
+     "period_range": [
+      35.52938919868698,
+      35.56014158813004
+     ]
+    },
+    {
+     "period": 34.46765129057794,
+     "status": "disfavoured",
+     "ln_bayes_factor": -18.24847422216555,
+     "n_absent": 36,
+     "n_present": 1,
+     "n_no_data": 4,
+     "period_range": [
+      34.45274104115101,
+      34.48256154000489
+     ]
+    },
+    {
+     "period": 33.453896840855066,
+     "status": "disfavoured",
+     "ln_bayes_factor": -24.92373263807277,
      "n_absent": 40,
-     "n_present": 0,
-     "n_no_data": 1
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      33.43942512817598,
+      33.468368553534155
+     ]
     },
     {
-     "period": 31.595347016363103,
+     "period": 32.49807121683063,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -21.34461966675955,
+     "n_absent": 41,
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      32.48401298165667,
+      32.51212945200461
+     ]
+    },
+    {
+     "period": 31.595347016363114,
+     "status": "disfavoured",
+     "ln_bayes_factor": -25.21126867156301,
      "n_absent": 42,
-     "n_present": 0,
-     "n_no_data": 1
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      31.58167928772176,
+      31.609014745004476
+     ]
+    },
+    {
+     "period": 30.74141871862357,
+     "status": "disfavoured",
+     "ln_bayes_factor": -19.194609097750615,
+     "n_absent": 43,
+     "n_present": 1,
+     "n_no_data": 2,
+     "period_range": [
+      30.728120388053604,
+      30.754717049193545
+     ]
     }
    ]
   },
@@ -915,185 +1808,268 @@
    "planted_period": 655.4633459483354,
    "events": [
     279.1282137967072,
-    934.5866911704015,
-    1590.0451685440958
+    934.5866911704015
    ],
+   "withheld": null,
    "duration": 0.6424841024959004,
-   "depth": 0.000596593607712137,
-   "depth_err": 0.0001193187215424274,
    "n_aliases": 21,
    "true_alias_found": true,
    "true_alias_status": "surviving",
+   "true_ln_bf": 0.0,
    "n_disfavoured": 20,
    "n_surviving": 1,
    "aliases": [
     {
-     "period": 655.4584773736941,
+     "period": 655.4584773736943,
      "status": "surviving",
-     "p_no_detections": 1.0,
+     "ln_bayes_factor": 0.0,
      "n_absent": 0,
      "n_present": 0,
-     "n_no_data": 0
+     "n_no_data": 1,
+     "period_range": [
+      654.9372353224464,
+      655.9797194249422
+     ]
     },
     {
-     "period": 327.72923868684705,
+     "period": 327.72923868684717,
      "status": "disfavoured",
-     "p_no_detections": 2.5000000000000737e-302,
+     "ln_bayes_factor": -69.44561601121632,
      "n_absent": 2,
      "n_present": 0,
-     "n_no_data": 0
+     "n_no_data": 1,
+     "period_range": [
+      327.4686176612232,
+      327.9898597124711
+     ]
     },
     {
-     "period": 218.48615912456484,
+     "period": 218.48615912456478,
      "status": "disfavoured",
-     "p_no_detections": 3.740000000000123e-302,
-     "n_absent": 3,
-     "n_present": 1,
-     "n_no_data": 0
+     "ln_bayes_factor": -134.83733463912438,
+     "n_absent": 4,
+     "n_present": 0,
+     "n_no_data": 1,
+     "period_range": [
+      218.3124117741488,
+      218.65990647498074
+     ]
     },
     {
-     "period": 163.8646193434236,
+     "period": 163.86461934342358,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -159.1484770169349,
      "n_absent": 5,
      "n_present": 0,
-     "n_no_data": 1
+     "n_no_data": 2,
+     "period_range": [
+      163.7343088306116,
+      163.99492985623556
+     ]
     },
     {
      "period": 131.09169547473886,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -230.6552183424512,
      "n_absent": 8,
      "n_present": 0,
-     "n_no_data": 1
+     "n_no_data": 2,
+     "period_range": [
+      130.9874470644893,
+      131.19594388498845
+     ]
     },
     {
      "period": 109.24307956228239,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 9,
-     "n_present": 1,
-     "n_no_data": 1
+     "ln_bayes_factor": -342.4700141213847,
+     "n_absent": 10,
+     "n_present": 0,
+     "n_no_data": 2,
+     "period_range": [
+      109.1562058870744,
+      109.32995323749037
+     ]
     },
     {
-     "period": 93.63692533909922,
+     "period": 93.6369253390992,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 9,
-     "n_present": 3,
-     "n_no_data": 1
+     "ln_bayes_factor": -189.8835198589979,
+     "n_absent": 11,
+     "n_present": 2,
+     "n_no_data": 1,
+     "period_range": [
+      93.56246218892092,
+      93.71138848927747
+     ]
     },
     {
-     "period": 81.93230967171182,
+     "period": 81.93230967171179,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -321.07415134516816,
      "n_absent": 14,
      "n_present": 0,
-     "n_no_data": 1
+     "n_no_data": 2,
+     "period_range": [
+      81.8671544153058,
+      81.99746492811778
+     ]
     },
     {
-     "period": 72.82871970818823,
+     "period": 72.82871970818826,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -334.6806073392195,
      "n_absent": 16,
      "n_present": 1,
-     "n_no_data": 1
+     "n_no_data": 2,
+     "period_range": [
+      72.77080392471628,
+      72.88663549166024
+     ]
     },
     {
-     "period": 65.54584773736947,
+     "period": 65.54584773736943,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -466.03388454547337,
      "n_absent": 18,
      "n_present": 0,
-     "n_no_data": 2
+     "n_no_data": 3,
+     "period_range": [
+      65.49372353224464,
+      65.59797194249423
+     ]
     },
     {
-     "period": 59.58713430669949,
+     "period": 59.58713430669948,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -446.87138241349675,
      "n_absent": 20,
      "n_present": 0,
-     "n_no_data": 2
+     "n_no_data": 3,
+     "period_range": [
+      59.539748665676946,
+      59.63451994772202
+     ]
     },
     {
-     "period": 54.62153978114117,
+     "period": 54.621539781141195,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 19,
-     "n_present": 3,
-     "n_no_data": 2
+     "ln_bayes_factor": -579.8761526071409,
+     "n_absent": 21,
+     "n_present": 1,
+     "n_no_data": 3,
+     "period_range": [
+      54.5781029435372,
+      54.664976618745186
+     ]
     },
     {
-     "period": 50.41988287489957,
+     "period": 50.419882874899564,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -408.52741625433333,
      "n_absent": 24,
      "n_present": 1,
-     "n_no_data": 1
+     "n_no_data": 2,
+     "period_range": [
+      50.37978733249588,
+      50.45997841730325
+     ]
     },
     {
-     "period": 46.81846266954958,
+     "period": 46.8184626695496,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 25,
-     "n_present": 3,
-     "n_no_data": 1
-    },
-    {
-     "period": 43.69723182491295,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -585.9503941873472,
      "n_absent": 27,
-     "n_present": 1,
-     "n_no_data": 3
+     "n_present": 2,
+     "n_no_data": 1,
+     "period_range": [
+      46.78123109446046,
+      46.855694244638734
+     ]
     },
     {
-     "period": 40.96615483585588,
+     "period": 43.697231824912954,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -551.1520895642605,
+     "n_absent": 28,
+     "n_present": 0,
+     "n_no_data": 4,
+     "period_range": [
+      43.66248235482976,
+      43.731981294996146
+     ]
+    },
+    {
+     "period": 40.966154835855896,
+     "status": "disfavoured",
+     "ln_bayes_factor": -623.0438772765399,
      "n_absent": 31,
      "n_present": 0,
-     "n_no_data": 2
+     "n_no_data": 3,
+     "period_range": [
+      40.9335772076529,
+      40.99873246405889
+     ]
     },
     {
-     "period": 38.55638102198203,
+     "period": 38.55638102198202,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -483.1793442915659,
      "n_absent": 33,
-     "n_present": 1,
-     "n_no_data": 1
+     "n_present": 2,
+     "n_no_data": 1,
+     "period_range": [
+      38.52571972484979,
+      38.587042319114246
+     ]
     },
     {
-     "period": 36.414359854094116,
+     "period": 36.41435985409413,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -695.2689882070474,
      "n_absent": 34,
      "n_present": 2,
-     "n_no_data": 2
+     "n_no_data": 3,
+     "period_range": [
+      36.38540196235814,
+      36.44331774583012
+     ]
     },
     {
      "period": 34.49781459861549,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -665.0301655906876,
      "n_absent": 34,
      "n_present": 2,
-     "n_no_data": 4
+     "n_no_data": 5,
+     "period_range": [
+      34.47038080644455,
+      34.52524839078643
+     ]
     },
     {
-     "period": 32.77292386868473,
+     "period": 32.772923868684714,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -855.7914963034345,
      "n_absent": 37,
      "n_present": 0,
-     "n_no_data": 5
+     "n_no_data": 6,
+     "period_range": [
+      32.74686176612232,
+      32.79898597124711
+     ]
     },
     {
-     "period": 31.212308446366407,
+     "period": 31.212308446366396,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 36,
-     "n_present": 6,
-     "n_no_data": 2
+     "ln_bayes_factor": -756.7800079447343,
+     "n_absent": 41,
+     "n_present": 3,
+     "n_no_data": 1,
+     "period_range": [
+      31.187487396306974,
+      31.23712949642582
+     ]
     }
    ]
   },
@@ -1103,121 +2079,172 @@
    "events": [
     202.75544091831927,
     600.0499730724277,
-    997.3445052265363,
     1394.6390373806448
    ],
+   "withheld": 997.3445052265363,
    "duration": 0.36203088363282443,
-   "depth": 0.0005907875005727037,
-   "depth_err": 0.00011815750011454074,
    "n_aliases": 13,
    "true_alias_found": true,
    "true_alias_status": "surviving",
+   "true_ln_bf": 52.36790634110282,
    "n_disfavoured": 12,
    "n_surviving": 1,
    "aliases": [
     {
-     "period": 397.2945321541086,
+     "period": 397.29453215410854,
      "status": "surviving",
-     "p_no_detections": 1.0,
+     "ln_bayes_factor": 52.36790634110282,
      "n_absent": 0,
-     "n_present": 0,
-     "n_no_data": 0
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      397.16752700683634,
+      397.4215373013806
+     ]
     },
     {
-     "period": 198.6472660770542,
+     "period": 198.64726607705427,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -22.34838982564315,
      "n_absent": 3,
-     "n_present": 0,
-     "n_no_data": 0
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      198.58376350341817,
+      198.7107686506903
+     ]
     },
     {
      "period": 132.43151071803618,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 5,
+     "ln_bayes_factor": -41.717712537463896,
+     "n_absent": 6,
      "n_present": 1,
-     "n_no_data": 1
+     "n_no_data": 1,
+     "period_range": [
+      132.38917566894546,
+      132.47384576712687
+     ]
     },
     {
-     "period": 99.32363303852716,
+     "period": 99.32363303852713,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -107.53137925597125,
      "n_absent": 9,
-     "n_present": 0,
-     "n_no_data": 1
-    },
-    {
-     "period": 79.45890643082173,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 13,
      "n_present": 1,
-     "n_no_data": 0
+     "n_no_data": 1,
+     "period_range": [
+      99.29188175170908,
+      99.35538432534516
+     ]
     },
     {
-     "period": 66.21575535901808,
+     "period": 79.45890643082171,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 15,
+     "ln_bayes_factor": -205.12087774902403,
+     "n_absent": 14,
      "n_present": 1,
-     "n_no_data": 2
+     "n_no_data": 0,
+     "period_range": [
+      79.43350540136727,
+      79.48430746027613
+     ]
     },
     {
-     "period": 56.756361736301244,
+     "period": 66.21575535901809,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -198.62808883538924,
+     "n_absent": 16,
+     "n_present": 1,
+     "n_no_data": 2,
+     "period_range": [
+      66.19458783447273,
+      66.23692288356344
+     ]
+    },
+    {
+     "period": 56.75636173630122,
+     "status": "disfavoured",
+     "ln_bayes_factor": -305.95231269652925,
      "n_absent": 21,
-     "n_present": 0,
-     "n_no_data": 1
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      56.73821814383376,
+      56.77450532876866
+     ]
     },
     {
-     "period": 49.661816519263546,
+     "period": 49.66181651926357,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 22,
-     "n_present": 0,
-     "n_no_data": 3
+     "ln_bayes_factor": -287.7860564516086,
+     "n_absent": 23,
+     "n_present": 1,
+     "n_no_data": 2,
+     "period_range": [
+      49.64594087585454,
+      49.67769216267258
+     ]
     },
     {
-     "period": 44.14383690601208,
+     "period": 44.14383690601206,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 24,
-     "n_present": 2,
-     "n_no_data": 3
+     "ln_bayes_factor": -374.2218192450168,
+     "n_absent": 26,
+     "n_present": 1,
+     "n_no_data": 3,
+     "period_range": [
+      44.12972522298182,
+      44.15794858904229
+     ]
     },
     {
      "period": 39.72945321541086,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 29,
-     "n_present": 2,
-     "n_no_data": 1
-    },
-    {
-     "period": 36.11768474128258,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 35,
-     "n_present": 0,
-     "n_no_data": 1
-    },
-    {
-     "period": 33.10787767950904,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 34,
+     "ln_bayes_factor": -422.9837968948106,
+     "n_absent": 31,
      "n_present": 1,
-     "n_no_data": 5
+     "n_no_data": 1,
+     "period_range": [
+      39.716752700683635,
+      39.742153730138064
+     ]
     },
     {
-     "period": 30.561117858008355,
+     "period": 36.117684741282595,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 36,
-     "n_present": 5,
-     "n_no_data": 3
+     "ln_bayes_factor": -518.0028624132846,
+     "n_absent": 35,
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      36.1061388188033,
+      36.129230663761874
+     ]
+    },
+    {
+     "period": 33.107877679509045,
+     "status": "disfavoured",
+     "ln_bayes_factor": -525.3149704988253,
+     "n_absent": 35,
+     "n_present": 1,
+     "n_no_data": 5,
+     "period_range": [
+      33.097293917236364,
+      33.11846144178172
+     ]
+    },
+    {
+     "period": 30.56111785800835,
+     "status": "disfavoured",
+     "ln_bayes_factor": -625.5019493477478,
+     "n_absent": 40,
+     "n_present": 2,
+     "n_no_data": 3,
+     "period_range": [
+      30.551348231295105,
+      30.570887484721588
+     ]
     }
    ]
   },
@@ -1227,98 +2254,137 @@
    "events": [
     324.4319783407511,
     638.648117398433,
-    952.8642564561148,
     1267.0803955137967,
     1581.2965345714786
    ],
+   "withheld": 952.8642564561148,
    "duration": 0.5643965991358931,
-   "depth": 0.00031494408184522537,
-   "depth_err": 6.298881636904508e-05,
    "n_aliases": 10,
    "true_alias_found": true,
    "true_alias_status": "surviving",
-   "n_disfavoured": 9,
-   "n_surviving": 1,
+   "true_ln_bf": 109.0713718309448,
+   "n_disfavoured": 8,
+   "n_surviving": 2,
    "aliases": [
     {
-     "period": 314.2161390576819,
+     "period": 314.21613905768186,
      "status": "surviving",
-     "p_no_detections": 1.0,
+     "ln_bayes_factor": 109.0713718309448,
      "n_absent": 0,
-     "n_present": 0,
-     "n_no_data": 0
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      314.0955894827899,
+      314.3366886325739
+     ]
     },
     {
-     "period": 157.108069528841,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "period": 157.10806952884093,
+     "status": "surviving",
+     "ln_bayes_factor": 26.023032744200826,
      "n_absent": 4,
-     "n_present": 0,
-     "n_no_data": 1
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      157.04779474139494,
+      157.16834431628695
+     ]
     },
     {
-     "period": 104.73871301922726,
+     "period": 104.73871301922729,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -46.1975923239924,
      "n_absent": 7,
-     "n_present": 0,
-     "n_no_data": 2
+     "n_present": 1,
+     "n_no_data": 2,
+     "period_range": [
+      104.69852982759663,
+      104.77889621085797
+     ]
     },
     {
-     "period": 78.55403476442048,
+     "period": 78.55403476442046,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -120.92719573932982,
      "n_absent": 13,
-     "n_present": 0,
-     "n_no_data": 1
-    },
-    {
-     "period": 62.84322781153638,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 18,
      "n_present": 1,
-     "n_no_data": 0
+     "n_no_data": 1,
+     "period_range": [
+      78.52389737069747,
+      78.58417215814347
+     ]
     },
     {
-     "period": 52.36935650961366,
+     "period": 62.84322781153637,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -246.29934085639115,
+     "n_absent": 19,
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      62.81911789655798,
+      62.867337726514776
+     ]
+    },
+    {
+     "period": 52.369356509613645,
+     "status": "disfavoured",
+     "ln_bayes_factor": -219.55052957126284,
      "n_absent": 20,
-     "n_present": 0,
-     "n_no_data": 3
+     "n_present": 1,
+     "n_no_data": 3,
+     "period_range": [
+      52.349264913798315,
+      52.38944810542898
+     ]
     },
     {
-     "period": 44.88801986538315,
+     "period": 44.88801986538312,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -543.3518032693015,
      "n_absent": 27,
-     "n_present": 0,
-     "n_no_data": 1
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      44.87079849754141,
+      44.90524123322484
+     ]
     },
     {
-     "period": 39.27701738221024,
+     "period": 39.27701738221023,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -457.2829399176344,
      "n_absent": 29,
-     "n_present": 1,
-     "n_no_data": 2
-    },
-    {
-     "period": 34.91290433974241,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 33,
-     "n_present": 1,
-     "n_no_data": 3
-    },
-    {
-     "period": 31.421613905768194,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 37,
      "n_present": 2,
-     "n_no_data": 3
+     "n_no_data": 2,
+     "period_range": [
+      39.261948685348735,
+      39.29208607907174
+     ]
+    },
+    {
+     "period": 34.912904339742425,
+     "status": "disfavoured",
+     "ln_bayes_factor": -458.8712495862238,
+     "n_absent": 34,
+     "n_present": 2,
+     "n_no_data": 2,
+     "period_range": [
+      34.899509942532205,
+      34.92629873695265
+     ]
+    },
+    {
+     "period": 31.421613905768186,
+     "status": "disfavoured",
+     "ln_bayes_factor": -587.5369928251578,
+     "n_absent": 39,
+     "n_present": 1,
+     "n_no_data": 3,
+     "period_range": [
+      31.40955894827899,
+      31.433668863257388
+     ]
     }
    ]
   },
@@ -1327,137 +2393,388 @@
    "planted_period": 467.9992337676285,
    "events": [
     161.9469026179463,
-    1097.9593822027746,
-    1565.9656219951885
+    1097.9593822027746
    ],
+   "withheld": 1565.9656219951885,
    "duration": 0.362935931013439,
-   "depth": 0.00031114174269849154,
-   "depth_err": 6.222834853969831e-05,
-   "n_aliases": 15,
+   "n_aliases": 31,
    "true_alias_found": true,
    "true_alias_status": "surviving",
-   "n_disfavoured": 14,
-   "n_surviving": 1,
+   "true_ln_bf": 62.612226088641236,
+   "n_disfavoured": 29,
+   "n_surviving": 2,
    "aliases": [
     {
-     "period": 468.00623979241436,
+     "period": 936.0124795848283,
      "status": "surviving",
-     "p_no_detections": 1.0,
+     "ln_bayes_factor": 0.0,
      "n_absent": 0,
      "n_present": 0,
-     "n_no_data": 1
+     "n_no_data": 0,
+     "period_range": [
+      935.6310116193216,
+      936.3939475503349
+     ]
+    },
+    {
+     "period": 468.00623979241414,
+     "status": "surviving",
+     "ln_bayes_factor": 62.612226088641236,
+     "n_absent": 0,
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      467.8155058096608,
+      468.19697377516746
+     ]
+    },
+    {
+     "period": 312.0041598616094,
+     "status": "disfavoured",
+     "ln_bayes_factor": -51.231881782627,
+     "n_absent": 3,
+     "n_present": 0,
+     "n_no_data": 0,
+     "period_range": [
+      311.8770038731072,
+      312.13131585011166
+     ]
     },
     {
      "period": 234.00311989620707,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -21.50311778821418,
      "n_absent": 3,
-     "n_present": 0,
-     "n_no_data": 1
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      233.9077529048304,
+      234.09848688758373
+     ]
     },
     {
-     "period": 156.00207993080468,
+     "period": 187.20249591696566,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 6,
+     "ln_bayes_factor": -45.56361630264418,
+     "n_absent": 5,
      "n_present": 0,
-     "n_no_data": 1
+     "n_no_data": 1,
+     "period_range": [
+      187.12620232386433,
+      187.27878951006699
+     ]
+    },
+    {
+     "period": 156.0020799308047,
+     "status": "disfavoured",
+     "ln_bayes_factor": -42.048678921783726,
+     "n_absent": 6,
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      155.9385019365536,
+      156.06565792505583
+     ]
+    },
+    {
+     "period": 133.7160685121183,
+     "status": "disfavoured",
+     "ln_bayes_factor": -89.7214020195315,
+     "n_absent": 9,
+     "n_present": 0,
+     "n_no_data": 0,
+     "period_range": [
+      133.6615730884745,
+      133.77056393576214
+     ]
     },
     {
      "period": 117.00155994810353,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -104.41696329918433,
      "n_absent": 9,
-     "n_present": 0,
-     "n_no_data": 1
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      116.9538764524152,
+      117.04924344379187
+     ]
     },
     {
-     "period": 93.60124795848277,
+     "period": 104.00138662053648,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -145.1897351690483,
+     "n_absent": 12,
+     "n_present": 0,
+     "n_no_data": 0,
+     "period_range": [
+      103.95900129103573,
+      104.04377195003721
+     ]
+    },
+    {
+     "period": 93.60124795848283,
+     "status": "disfavoured",
+     "ln_bayes_factor": -24.474649028319266,
      "n_absent": 10,
+     "n_present": 1,
+     "n_no_data": 3,
+     "period_range": [
+      93.56310116193217,
+      93.63939475503349
+     ]
+    },
+    {
+     "period": 85.09204359862075,
+     "status": "disfavoured",
+     "ln_bayes_factor": -180.63336576807066,
+     "n_absent": 15,
      "n_present": 0,
-     "n_no_data": 3
+     "n_no_data": 0,
+     "period_range": [
+      85.0573646926656,
+      85.12672250457591
+     ]
     },
     {
-     "period": 78.00103996540231,
+     "period": 78.00103996540236,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 13,
+     "ln_bayes_factor": -116.66780488184271,
+     "n_absent": 14,
      "n_present": 1,
-     "n_no_data": 2
+     "n_no_data": 2,
+     "period_range": [
+      77.9692509682768,
+      78.03282896252792
+     ]
     },
     {
-     "period": 66.85803425605917,
+     "period": 72.00095996806371,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 16,
+     "ln_bayes_factor": -169.9653651891905,
+     "n_absent": 18,
+     "n_present": 0,
+     "n_no_data": 0,
+     "period_range": [
+      71.97161627840936,
+      72.03030365771806
+     ]
+    },
+    {
+     "period": 66.85803425605916,
+     "status": "disfavoured",
+     "ln_bayes_factor": -135.65267672820076,
+     "n_absent": 18,
      "n_present": 1,
-     "n_no_data": 2
+     "n_no_data": 1,
+     "period_range": [
+      66.83078654423726,
+      66.88528196788107
+     ]
     },
     {
-     "period": 58.500779974051774,
+     "period": 62.40083197232188,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -217.70272022370477,
      "n_absent": 19,
      "n_present": 0,
-     "n_no_data": 3
+     "n_no_data": 2,
+     "period_range": [
+      62.37540077462144,
+      62.42626317002233
+     ]
     },
     {
-     "period": 52.000693310268254,
+     "period": 58.50077997405177,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 21,
+     "ln_bayes_factor": -218.8096688840773,
+     "n_absent": 20,
      "n_present": 1,
-     "n_no_data": 3
+     "n_no_data": 2,
+     "period_range": [
+      58.4769382262076,
+      58.52462172189593
+     ]
+    },
+    {
+     "period": 55.05955762263696,
+     "status": "disfavoured",
+     "ln_bayes_factor": -289.84089338043066,
+     "n_absent": 23,
+     "n_present": 0,
+     "n_no_data": 1,
+     "period_range": [
+      55.03711833054833,
+      55.081996914725586
+     ]
+    },
+    {
+     "period": 52.00069331026824,
+     "status": "disfavoured",
+     "ln_bayes_factor": -262.4138581588367,
+     "n_absent": 23,
+     "n_present": 1,
+     "n_no_data": 2,
+     "period_range": [
+      51.97950064551787,
+      52.021885975018606
+     ]
+    },
+    {
+     "period": 49.263814714990964,
+     "status": "disfavoured",
+     "ln_bayes_factor": -286.7303911160211,
+     "n_absent": 27,
+     "n_present": 0,
+     "n_no_data": 1,
+     "period_range": [
+      49.24373745364851,
+      49.283891976333415
+     ]
     },
     {
      "period": 46.800623979241415,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 24,
+     "ln_bayes_factor": -211.3993766087108,
+     "n_absent": 25,
      "n_present": 1,
-     "n_no_data": 3
+     "n_no_data": 3,
+     "period_range": [
+      46.78155058096608,
+      46.819697377516746
+     ]
     },
     {
-     "period": 42.54602179931034,
+     "period": 44.57202283737278,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 26,
-     "n_present": 3,
-     "n_no_data": 2
-    },
-    {
-     "period": 39.000519982701164,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -361.61658603172737,
      "n_absent": 31,
-     "n_present": 1,
-     "n_no_data": 3
+     "n_present": 0,
+     "n_no_data": 0,
+     "period_range": [
+      44.553857696158175,
+      44.59018797858738
+     ]
     },
     {
-     "period": 36.00047998403187,
+     "period": 42.546021799310374,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 35,
+     "ln_bayes_factor": -291.7823583282326,
+     "n_absent": 28,
      "n_present": 2,
-     "n_no_data": 1
+     "n_no_data": 2,
+     "period_range": [
+      42.5286823463328,
+      42.563361252287955
+     ]
+    },
+    {
+     "period": 40.69619476455775,
+     "status": "disfavoured",
+     "ln_bayes_factor": -455.2500212432062,
+     "n_absent": 34,
+     "n_present": 0,
+     "n_no_data": 1,
+     "period_range": [
+      40.67960920084007,
+      40.71278032827543
+     ]
+    },
+    {
+     "period": 39.00051998270118,
+     "status": "disfavoured",
+     "ln_bayes_factor": -322.27709565153157,
+     "n_absent": 32,
+     "n_present": 1,
+     "n_no_data": 3,
+     "period_range": [
+      38.9846254841384,
+      39.01641448126396
+     ]
+    },
+    {
+     "period": 37.44049918339313,
+     "status": "disfavoured",
+     "ln_bayes_factor": -376.3695604183616,
+     "n_absent": 36,
+     "n_present": 0,
+     "n_no_data": 2,
+     "period_range": [
+      37.42524046477286,
+      37.455757902013396
+     ]
+    },
+    {
+     "period": 36.000479984031855,
+     "status": "disfavoured",
+     "ln_bayes_factor": -273.8959053003105,
+     "n_absent": 37,
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      35.98580813920468,
+      36.01515182885903
+     ]
+    },
+    {
+     "period": 34.667128873512155,
+     "status": "disfavoured",
+     "ln_bayes_factor": -381.2270046033756,
+     "n_absent": 38,
+     "n_present": 1,
+     "n_no_data": 2,
+     "period_range": [
+      34.653000430345244,
+      34.68125731667907
+     ]
     },
     {
      "period": 33.42901712802958,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 36,
-     "n_present": 2,
-     "n_no_data": 3
+     "ln_bayes_factor": -369.2450448698932,
+     "n_absent": 39,
+     "n_present": 1,
+     "n_no_data": 2,
+     "period_range": [
+      33.41539327211863,
+      33.442640983940535
+     ]
     },
     {
-     "period": 31.200415986160948,
+     "period": 32.27629239947684,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 38,
+     "ln_bayes_factor": -522.1059843336125,
+     "n_absent": 39,
+     "n_present": 0,
+     "n_no_data": 5,
+     "period_range": [
+      32.263138331700745,
+      32.28944646725293
+     ]
+    },
+    {
+     "period": 31.20041598616094,
+     "status": "disfavoured",
+     "ln_bayes_factor": -376.17769940199486,
+     "n_absent": 39,
      "n_present": 1,
-     "n_no_data": 5
+     "n_no_data": 5,
+     "period_range": [
+      31.18770038731072,
+      31.213131585011165
+     ]
+    },
+    {
+     "period": 30.193950954349297,
+     "status": "disfavoured",
+     "ln_bayes_factor": -544.231906008125,
+     "n_absent": 47,
+     "n_present": 0,
+     "n_no_data": 0,
+     "period_range": [
+      30.181645536107148,
+      30.20625637259145
+     ]
     }
    ]
   },
@@ -1465,107 +2782,150 @@
    "kic": 5034722,
    "planted_period": 346.636730602006,
    "events": [
-    214.1928574974927,
     560.836818085932,
     907.4807786743712,
     1254.1247392628104
    ],
+   "withheld": 214.1928574974927,
    "duration": 0.5300493728090128,
-   "depth": 0.0006951395623666923,
-   "depth_err": 0.00013902791247333846,
    "n_aliases": 11,
    "true_alias_found": true,
    "true_alias_status": "surviving",
+   "true_ln_bf": 19.74098464829648,
    "n_disfavoured": 10,
    "n_surviving": 1,
    "aliases": [
     {
-     "period": 346.64396058843914,
+     "period": 346.6439605884392,
      "status": "surviving",
-     "p_no_detections": 1.0,
+     "ln_bayes_factor": 19.74098464829648,
      "n_absent": 0,
-     "n_present": 0,
-     "n_no_data": 0
+     "n_present": 1,
+     "n_no_data": 0,
+     "period_range": [
+      346.41144824523695,
+      346.87647293164144
+     ]
     },
     {
-     "period": 173.32198029421954,
+     "period": 173.3219802942196,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -62.02206542653886,
      "n_absent": 3,
-     "n_present": 0,
-     "n_no_data": 1
-    },
-    {
-     "period": 115.54798686281308,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 6,
      "n_present": 1,
-     "n_no_data": 1
+     "n_no_data": 1,
+     "period_range": [
+      173.20572412261848,
+      173.43823646582072
+     ]
     },
     {
-     "period": 86.66099014710984,
+     "period": 115.54798686281306,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -210.3108442438834,
+     "n_absent": 7,
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      115.47048274841232,
+      115.62549097721381
+     ]
+    },
+    {
+     "period": 86.6609901471098,
+     "status": "disfavoured",
+     "ln_bayes_factor": -257.3916251964307,
      "n_absent": 11,
-     "n_present": 0,
-     "n_no_data": 1
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      86.60286206130924,
+      86.71911823291036
+     ]
     },
     {
-     "period": 69.32879211768787,
+     "period": 69.32879211768784,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -362.95549250585003,
      "n_absent": 17,
-     "n_present": 0,
-     "n_no_data": 0
-    },
-    {
-     "period": 57.77399343140654,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 18,
      "n_present": 1,
-     "n_no_data": 2
+     "n_no_data": 0,
+     "period_range": [
+      69.28228964904739,
+      69.3752945863283
+     ]
     },
     {
-     "period": 49.520565798348464,
+     "period": 57.77399343140653,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -410.40660318029234,
+     "n_absent": 19,
+     "n_present": 1,
+     "n_no_data": 2,
+     "period_range": [
+      57.73524137420616,
+      57.81274548860691
+     ]
+    },
+    {
+     "period": 49.52056579834846,
+     "status": "disfavoured",
+     "ln_bayes_factor": -454.4073637280056,
      "n_absent": 25,
-     "n_present": 0,
-     "n_no_data": 0
-    },
-    {
-     "period": 43.330495073554886,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 27,
-     "n_present": 0,
-     "n_no_data": 2
-    },
-    {
-     "period": 38.51599562093771,
-     "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 31,
      "n_present": 1,
-     "n_no_data": 2
+     "n_no_data": 0,
+     "period_range": [
+      49.48734974931956,
+      49.55378184737735
+     ]
     },
     {
-     "period": 34.664396058843934,
+     "period": 43.3304950735549,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
+     "ln_bayes_factor": -444.237186213555,
+     "n_absent": 28,
+     "n_present": 1,
+     "n_no_data": 1,
+     "period_range": [
+      43.30143103065462,
+      43.35955911645518
+     ]
+    },
+    {
+     "period": 38.51599562093769,
+     "status": "disfavoured",
+     "ln_bayes_factor": -621.7763912691911,
+     "n_absent": 32,
+     "n_present": 1,
+     "n_no_data": 2,
+     "period_range": [
+      38.49016091613744,
+      38.54183032573794
+     ]
+    },
+    {
+     "period": 34.66439605884392,
+     "status": "disfavoured",
+     "ln_bayes_factor": -651.433380588564,
      "n_absent": 36,
-     "n_present": 0,
-     "n_no_data": 2
+     "n_present": 1,
+     "n_no_data": 2,
+     "period_range": [
+      34.64114482452369,
+      34.68764729316415
+     ]
     },
     {
-     "period": 31.513087326221736,
+     "period": 31.513087326221747,
      "status": "disfavoured",
-     "p_no_detections": 0.0,
-     "n_absent": 40,
+     "ln_bayes_factor": -729.0358732061055,
+     "n_absent": 41,
      "n_present": 1,
-     "n_no_data": 1
+     "n_no_data": 1,
+     "period_range": [
+      31.491949840476085,
+      31.534224811967405
+     ]
     }
    ]
   }

@@ -1,0 +1,26 @@
+{
+ "check": "HOSTS-06 withheld fourth transit",
+ "rows": [
+  {
+   "snr": 3.0,
+   "trials": 1500,
+   "fourth_reads_against": 245,
+   "true_disfavoured": 5,
+   "fraction": 0.0033333333333333335
+  },
+  {
+   "snr": 4.0,
+   "trials": 1500,
+   "fourth_reads_against": 113,
+   "true_disfavoured": 1,
+   "fraction": 0.0006666666666666666
+  },
+  {
+   "snr": 5.0,
+   "trials": 1500,
+   "fourth_reads_against": 34,
+   "true_disfavoured": 1,
+   "fraction": 0.0006666666666666666
+  }
+ ]
+}
