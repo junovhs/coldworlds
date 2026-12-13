@@ -53,5 +53,8 @@ Finished 09:26:43 UTC (started 07:12:42 UTC, 2.2 h against the 2.3 h ETA). **DON
 
 Window table `docs/reports/HOSTS-META/windows.json` (`python -m src.host_windows docs/reports/HOSTS-META/run shards/P1-HOSTS-targets.json docs/reports/HOSTS-META/windows.json`, 67 s, single process): one row per roster host (3,521, none missing) with its receipt digest, quarters, cadences, `kepler_window3` and the three band values from the frozen v1 function; rows digest `4caf4c86…6e46`. Distribution: `kepler_window3` median 0.651 (10th percentile 0.404, minimum 0.019); 300-450 d median 0.934; 450-600 d median 0.601 (one host 0); 600-730 d median 0.150, 73 hosts at 0. Every host has at least 8 quarters (median 17). These are selection inputs only; the selection is not executed until the rest of the metadata and the L5 eligibility list are frozen (DEC-33).
 
+## TIC match (2026-12-13, HOSTS-19)
+`python -m src.host_tic shards/P1-HOSTS-targets.json docs/reports/HOSTS-META/tic-match.json` (MAST TIC v8.2 by its KIC column, 12 queries, 5.4 min, fetched 11:38 UTC; raw rows kept and hashed, `rows_sha256` 66714fa4…b946). **All 3,521 hosts have exactly one usable TIC row; none unmatched or ambiguous.** 58 are TIC "SPLIT" rows (a 2MASS source resolved into several Gaia stars): matched, but flagged because their photometry and contamination may describe a blend. Tmag median 14.10 (range 6.32–18.15). **TIC gives no contamination ratio for 2,742 of the 3,521 (78%)** (TIC v8 computes it mainly for Candidate Target List stars), so HOSTS-17's dilution step needs a written policy for those hosts before any SNR is computed: an unknown stays unknown, never zero.
+
 ## Incident log
 (none)
