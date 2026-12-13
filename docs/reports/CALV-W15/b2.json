@@ -1,0 +1,394 @@
+{
+ "check": "DEC-27 Gate B2",
+ "side": "tune",
+ "verdict": "PASS",
+ "checks": {
+  "noise_main": true,
+  "noise_low": true,
+  "planted_main": true
+ },
+ "bars": {
+  "noise_main_max": 2,
+  "noise_low_max": 12,
+  "planted_main_min": 174
+ },
+ "rt_retuned": {
+  "planted_main": 207,
+  "main": 0,
+  "low": 9
+ },
+ "v1_baseline_3p0": {
+  "planted_main": 159,
+  "main": 2,
+  "low": 8
+ },
+ "rt_with_v1_thresholds": {
+  "planted_main": 207,
+  "main": 0,
+  "low": 8
+ },
+ "thresholds": {
+  "nbr": null,
+  "edge": 0.67,
+  "late": 18.0,
+  "arc": null,
+  "detrend": null,
+  "dur": 0.35,
+  "sec": null,
+  "vshape": null,
+  "cent": null,
+  "dio": null
+ },
+ "v1_thresholds": {
+  "arc": null,
+  "detrend": null,
+  "dur": 0.4,
+  "edge": 0.67,
+  "late": 13.0,
+  "nbr": null
+ },
+ "rule_file": "docs/reports/CALV-W15/vetting-rt-rule-1.json",
+ "rule_sha256": "717affb997a39cbef7b84c10b9f54716610b9e0a3fda32ee583998a03cefd64e",
+ "tune_stats": {
+  "null_curves": 1060,
+  "null": {
+   "n": 79,
+   "veto": 57,
+   "low": 10,
+   "main": 12
+  },
+  "inj_recovered": {
+   "n": 236,
+   "veto": 0,
+   "low": 29,
+   "main": 207
+  },
+  "known": {
+   "n": 122,
+   "veto": 4,
+   "low": 4,
+   "main": 114
+  },
+  "fp": {
+   "n": 26,
+   "veto": 0,
+   "low": 4,
+   "main": 22
+  },
+  "null_mirrored_peaks": 12,
+  "null_main_stars": 0,
+  "null_main_stars_300_700": 0,
+  "null_low_stars": 9,
+  "null_low_stars_300_700": 7,
+  "inj_loss": 0.0,
+  "fp_reject": 0.0,
+  "known_loss": 0.03278688524590164,
+  "null_kill": 0.7215189873417721,
+  "null_main_rate": 0.0
+ },
+ "null_curves": {
+  "reflect": 576,
+  "scramble": 484
+ },
+ "accounting": {
+  "inject": {
+   "jobs": 580,
+   "ok_both": 580,
+   "skipped_both": 0
+  },
+  "reflect": {
+   "jobs": 580,
+   "ok_both": 576,
+   "skipped_both": 4
+  },
+  "scramble": {
+   "jobs": 488,
+   "ok_both": 484,
+   "skipped_both": 4
+  },
+  "plain": {
+   "jobs": 181,
+   "ok_both": 181,
+   "skipped_both": 0
+  }
+ },
+ "problems": [],
+ "unmeasured_survivor_peaks": 2,
+ "survivors": [
+  {
+   "kind": "reflect",
+   "kic": 10229903,
+   "window": "1.5",
+   "pass_number": 1,
+   "period_days": 30.078,
+   "n_good": 37,
+   "list": "main",
+   "measured": true,
+   "class": "mirrored"
+  },
+  {
+   "kind": "reflect",
+   "kic": 10229903,
+   "window": "1.5",
+   "pass_number": 2,
+   "period_days": 30.078,
+   "n_good": 33,
+   "list": "main",
+   "measured": true,
+   "class": "mirrored"
+  },
+  {
+   "kind": "reflect",
+   "kic": 10229903,
+   "window": "1.5",
+   "pass_number": 3,
+   "period_days": 30.078,
+   "n_good": 36,
+   "list": "main",
+   "measured": true,
+   "class": "mirrored"
+  },
+  {
+   "kind": "reflect",
+   "kic": 10229903,
+   "window": "1.5",
+   "pass_number": 4,
+   "period_days": 30.08,
+   "n_good": 34,
+   "list": "main",
+   "measured": true,
+   "class": "mirrored"
+  },
+  {
+   "kind": "reflect",
+   "kic": 10229903,
+   "window": "1.5",
+   "pass_number": 5,
+   "period_days": 30.078,
+   "n_good": 31,
+   "list": "main",
+   "measured": true,
+   "class": "mirrored"
+  },
+  {
+   "kind": "reflect",
+   "kic": 10229903,
+   "window": "1.5",
+   "pass_number": 6,
+   "period_days": 30.08,
+   "n_good": 35,
+   "list": "main",
+   "measured": true,
+   "class": "mirrored"
+  },
+  {
+   "kind": "reflect",
+   "kic": 10934543,
+   "window": "1.5",
+   "pass_number": 1,
+   "period_days": 31.268,
+   "n_good": 36,
+   "list": "main",
+   "measured": true,
+   "class": "mirrored"
+  },
+  {
+   "kind": "reflect",
+   "kic": 10934543,
+   "window": "1.5",
+   "pass_number": 2,
+   "period_days": 33.874,
+   "n_good": 33,
+   "list": "main",
+   "measured": true,
+   "class": "mirrored"
+  },
+  {
+   "kind": "reflect",
+   "kic": 10934543,
+   "window": "1.5",
+   "pass_number": 3,
+   "period_days": 31.27,
+   "n_good": 35,
+   "list": "main",
+   "measured": true,
+   "class": "mirrored"
+  },
+  {
+   "kind": "reflect",
+   "kic": 10934543,
+   "window": "1.5",
+   "pass_number": 4,
+   "period_days": 31.268,
+   "n_good": 35,
+   "list": "main",
+   "measured": true,
+   "class": "mirrored"
+  },
+  {
+   "kind": "reflect",
+   "kic": 10934543,
+   "window": "1.5",
+   "pass_number": 5,
+   "period_days": 33.876,
+   "n_good": 31,
+   "list": "main",
+   "measured": true,
+   "class": "mirrored"
+  },
+  {
+   "kind": "reflect",
+   "kic": 10934543,
+   "window": "1.5",
+   "pass_number": 6,
+   "period_days": 31.268,
+   "n_good": 34,
+   "list": "main",
+   "measured": true,
+   "class": "mirrored"
+  },
+  {
+   "kind": "reflect",
+   "kic": 11072105,
+   "window": "3.0",
+   "pass_number": 1,
+   "period_days": 377.927,
+   "n_good": 3,
+   "list": "low",
+   "measured": true,
+   "class": "noise"
+  },
+  {
+   "kind": "reflect",
+   "kic": 9033300,
+   "window": "3.0",
+   "pass_number": 2,
+   "period_days": 398.406,
+   "n_good": 3,
+   "list": "low",
+   "measured": false,
+   "class": "noise"
+  },
+  {
+   "kind": "scramble",
+   "kic": 5522802,
+   "window": "3.0",
+   "pass_number": 1,
+   "period_days": 348.753,
+   "n_good": 3,
+   "list": "low",
+   "measured": true,
+   "class": "noise"
+  },
+  {
+   "kind": "scramble",
+   "kic": 5808867,
+   "window": "3.0",
+   "pass_number": 1,
+   "period_days": 674.096,
+   "n_good": 3,
+   "list": "low",
+   "measured": true,
+   "class": "noise"
+  },
+  {
+   "kind": "scramble",
+   "kic": 7175289,
+   "window": "3.0",
+   "pass_number": 1,
+   "period_days": 622.505,
+   "n_good": 3,
+   "list": "low",
+   "measured": true,
+   "class": "noise"
+  },
+  {
+   "kind": "scramble",
+   "kic": 7256866,
+   "window": "1.5",
+   "pass_number": 2,
+   "period_days": 262.117,
+   "n_good": 3,
+   "list": "low",
+   "measured": false,
+   "class": "noise"
+  },
+  {
+   "kind": "scramble",
+   "kic": 8547972,
+   "window": "3.0",
+   "pass_number": 1,
+   "period_days": 370.897,
+   "n_good": 4,
+   "list": "low",
+   "measured": true,
+   "class": "noise"
+  },
+  {
+   "kind": "scramble",
+   "kic": 8748991,
+   "window": "3.0",
+   "pass_number": 2,
+   "period_days": 817.551,
+   "n_good": 3,
+   "list": "low",
+   "measured": true,
+   "class": "noise"
+  },
+  {
+   "kind": "scramble",
+   "kic": 8937786,
+   "window": "3.0",
+   "pass_number": 1,
+   "period_days": 372.355,
+   "n_good": 3,
+   "list": "low",
+   "measured": true,
+   "class": "noise"
+  },
+  {
+   "kind": "scramble",
+   "kic": 8937786,
+   "window": "3.0",
+   "pass_number": 2,
+   "period_days": 739.549,
+   "n_good": 3,
+   "list": "low",
+   "measured": true,
+   "class": "noise"
+  }
+ ],
+ "families": {
+  "reflect": {
+   "curves": 576,
+   "noise_main_stars": 0,
+   "noise_low_stars": 2,
+   "mirrored_only_stars": 2,
+   "main_kics": [],
+   "low_kics": [
+    9033300,
+    11072105
+   ]
+  },
+  "scramble": {
+   "curves": 484,
+   "noise_main_stars": 0,
+   "noise_low_stars": 7,
+   "mirrored_only_stars": 0,
+   "main_kics": [],
+   "low_kics": [
+    5522802,
+    5808867,
+    7175289,
+    7256866,
+    8547972,
+    8748991,
+    8937786
+   ]
+  }
+ },
+ "n_rows": {
+  "rt": 463,
+  "v1": 395
+ }
+}

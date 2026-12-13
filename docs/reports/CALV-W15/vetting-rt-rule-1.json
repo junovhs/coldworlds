@@ -1,0 +1,94 @@
+{
+  "grid": {
+    "arc": [
+      null,
+      0.05,
+      0.1,
+      0.15,
+      0.25
+    ],
+    "detrend": [
+      null
+    ],
+    "dur": [
+      null,
+      0.3,
+      0.35,
+      0.4
+    ],
+    "edge": [
+      null,
+      0.34,
+      0.5,
+      0.67,
+      1.0
+    ],
+    "late": [
+      null,
+      13.0,
+      14.0,
+      15.0,
+      16.0,
+      18.0
+    ],
+    "nbr": [
+      null,
+      0.25,
+      0.375,
+      0.5,
+      0.75
+    ]
+  },
+  "max_inj_loss": 0.05,
+  "n_tune_rows": 463,
+  "thresholds": {
+    "arc": null,
+    "cent": null,
+    "detrend": null,
+    "dio": null,
+    "dur": 0.35,
+    "edge": 0.67,
+    "late": 18.0,
+    "nbr": null,
+    "sec": null,
+    "vshape": null
+  },
+  "tune_stats": {
+    "fp": {
+      "low": 4,
+      "main": 22,
+      "n": 26,
+      "veto": 0
+    },
+    "fp_reject": 0.0,
+    "inj_loss": 0.0,
+    "inj_recovered": {
+      "low": 29,
+      "main": 207,
+      "n": 236,
+      "veto": 0
+    },
+    "known": {
+      "low": 4,
+      "main": 114,
+      "n": 122,
+      "veto": 4
+    },
+    "known_loss": 0.03278688524590164,
+    "null": {
+      "low": 10,
+      "main": 12,
+      "n": 79,
+      "veto": 57
+    },
+    "null_curves": 1060,
+    "null_kill": 0.7215189873417721,
+    "null_low_stars": 9,
+    "null_low_stars_300_700": 7,
+    "null_main_rate": 0.0,
+    "null_main_stars": 0,
+    "null_main_stars_300_700": 0,
+    "null_mirrored_peaks": 12
+  },
+  "tune_table_sha256": "d5c0ef5dfeaf37e49e83d58fa1cdfa36a47ea5e80e892b91afef7b97420c7afe"
+}

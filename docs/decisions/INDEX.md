@@ -37,3 +37,4 @@ Decisions record registered rules; run receipts record results. Strategy and rol
 | [DEC-31](DEC-31.md) | Adopt CW-EO-001 as the founding strategic directive; ChatGPT Project Captain, Claude Execution Lead | accepted | 2026-12-13 |
 | [DEC-32](DEC-32.md) | Captain's Ruling CW-CR-001 is the controlling interpretation (Q1-Q7) | accepted | 2026-12-13 |
 | [DEC-33](DEC-33.md) | 500-host selection method v1 (commit 42ed456) approved by the Captain (CW-CR-002) with frozen weights 35/30/20/15 and the committed seed; execute once after metadata, L5 and GATE-20 are frozen; audit flags go to review, never to replacements or reweighting | accepted | 2026-12-13 |
+| [DEC-34](DEC-34.md) | DEC-27 Gate B2 passed on the tune half (main-list noise 0, low 9, planted main 207 vs 159); vetting rule RT-1 (dur 0.35, edge 0.67, late 18) frozen before the held-out half is read | accepted | 2026-12-13 |

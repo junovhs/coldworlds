@@ -1,5 +1,10 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-13T14:40:00Z — Data-cleaning test: second stage passed (Execution Lead)
+- The gentler data-cleaning design had to show that its extra planet finds survive our false-alarm checks. We re-tuned those checks on the first half of the test data only, using the same tuning tool and limits as before, and froze the result before looking at the held-back half ([report](docs/reports/CALV-W15/b2.md), [frozen rule](docs/reports/CALV-W15/vetting-rt-rule-1.json)).
+- Result: 207 of 580 planted test planets reach the main list, against 159 for the current method (it needed at least 174). From 1,060 noise-only test curves, none reach the main list (limit 2) and 9 reach the lower-confidence list (limit 12). The checks reject none of the planted planets, but they remove 4 of 122 known planets (within the 5% allowed) and none of 26 known false signals, so later checks still have to catch those.
+- Next: the held-back half finishes this evening (UTC). It will be scored once with the frozen rule, after the project's scientific lead sets the pass mark.
+
 ## 2026-12-13T11:45:00Z — Kepler coverage recorded for all 3,521 host stars (Execution Lead)
 - The data-collection run finished in 2.2 hours with a clean record for every one of the 3,521 host stars and no failures. A separate check re-read every record and confirmed it matches the run's sealed fingerprints ([seal](docs/reports/HOSTS-META/seal.json)).
 - From those records we worked out, for each star, how likely Kepler's usable data are to contain three transits of a planet with a 300 to 730 day orbit ([table](docs/reports/HOSTS-META/windows.json)). The typical star has a 93% chance at 300 to 450 days, 60% at 450 to 600 days and 15% at 600 to 730 days; 73 stars have no chance at the longest orbits. This feeds the approved rule for choosing the first 500 stars, which has not been run yet.
