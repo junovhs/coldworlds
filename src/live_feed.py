@@ -54,7 +54,12 @@ def find_progress(roots):
 
 # Campaigns that write one receipt per job instead of a progress.json (CAL-V, run by its own launcher).
 CAMPAIGNS = [{"run": "CAL-V", "dir": "docs/reports/CAL-V/run", "queue": "docs/reports/CAL-V/queue.txt",
-              "launcher": "scripts/run_calv.sh", "unit": "tests"}]
+              "launcher": "scripts/run_calv.sh", "unit": "tests"},
+             # DEC-27 Gate B: CAL-V's jobs again at a 1.5 d window, two sealed stages (docs/runs/CALV-W15.md)
+             {"run": "CALV-W15 (tune half)", "dir": "docs/reports/CALV-W15/tune",
+              "queue": "docs/reports/CALV-W15/jobs-tune.txt", "launcher": "scripts/run_calvw15.sh", "unit": "tests"},
+             {"run": "CALV-W15 (held-out half)", "dir": "docs/reports/CALV-W15/hold",
+              "queue": "docs/reports/CALV-W15/jobs-hold.txt", "launcher": "scripts/run_calvw15.sh", "unit": "tests"}]
 
 
 def _launcher_pid(script):
@@ -72,7 +77,10 @@ def campaign_progress(root, c, launcher_pid=_launcher_pid):
     d, q = Path(root) / c["dir"], Path(root) / c["queue"]
     if not (d / "started.txt").exists() or not q.exists():
         return None
-    started = (d / "started.txt").read_text().strip()
+    lines = [x for x in (d / "started.txt").read_text().splitlines() if x.strip()]
+    if not lines:
+        return None
+    started = lines[-1].strip()       # some launchers append one line per (re)launch: the latest counts
     t0 = _ts(started)
     times = [p.stat().st_mtime for p in d.glob("*/*.json")]
     before = sum(t < t0 for t in times)

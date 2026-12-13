@@ -61,3 +61,15 @@ def test_receipt_campaign_counts_this_launch_and_reports_running(tmp_path):
     assert summarize(newest_progress([tmp_path], [c], launcher_pid=lambda s: None), NOW)["state"] == "stopped"
     (tmp_path / "run" / "PAUSED.json").write_text("{}")
     assert summarize(newest_progress([tmp_path], [c], launcher_pid=lambda s: None), NOW)["state"] == "halted"
+
+
+def test_campaign_with_relaunch_lines_uses_the_latest_start(tmp_path):
+    from src.live_feed import campaign_progress
+    d = tmp_path / "run"
+    (d / "inject").mkdir(parents=True)
+    (d / "started.txt").write_text("2026-12-12T23:12:22Z\n2026-12-13T02:00:00Z\n")
+    (d / "inject" / "1.json").write_text("{}")
+    (tmp_path / "jobs.txt").write_text("inject 1\ninject 2\n")
+    c = {"run": "X", "dir": "run", "queue": "jobs.txt", "launcher": "scripts/none.sh", "unit": "tests"}
+    p = campaign_progress(tmp_path, c, launcher_pid=lambda s: 1)
+    assert p["started_at"] == "2026-12-13T02:00:00Z" and p["stars_total"] == 2 and p["state"] == "running"
