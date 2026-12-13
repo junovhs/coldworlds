@@ -1,0 +1,1573 @@
+{
+ "check": "HOSTS-04 planted",
+ "n": 12,
+ "true_period_survives": 12,
+ "true_period_enumerated": 12,
+ "planets_with_an_alias_ruled_out": 12,
+ "planets_with_unique_period": 12,
+ "rows": [
+  {
+   "kic": 5394235,
+   "planted_period": 311.4132628054831,
+   "events": [
+    428.88149001643933,
+    740.2739490560164,
+    1051.6664080955934,
+    1363.0588671351702
+   ],
+   "duration": 0.5300493732921868,
+   "depth": 0.00035915777437003915,
+   "depth_err": 7.183155487400784e-05,
+   "n_aliases": 10,
+   "true_alias_found": true,
+   "true_alias_status": "surviving",
+   "n_disfavoured": 9,
+   "n_surviving": 1,
+   "aliases": [
+    {
+     "period": 311.39245903957703,
+     "status": "surviving",
+     "p_no_detections": 1.0,
+     "n_absent": 0,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 155.69622951978843,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 5,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 103.79748634652564,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 9,
+     "n_present": 1,
+     "n_no_data": 0
+    },
+    {
+     "period": 77.84811475989427,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 12,
+     "n_present": 1,
+     "n_no_data": 1
+    },
+    {
+     "period": 62.278491807915415,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 17,
+     "n_present": 1,
+     "n_no_data": 1
+    },
+    {
+     "period": 51.89874317326283,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 20,
+     "n_present": 2,
+     "n_no_data": 2
+    },
+    {
+     "period": 44.48463700565387,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 27,
+     "n_present": 1,
+     "n_no_data": 1
+    },
+    {
+     "period": 38.9240573799471,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 29,
+     "n_present": 2,
+     "n_no_data": 2
+    },
+    {
+     "period": 34.59916211550856,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 34,
+     "n_present": 2,
+     "n_no_data": 2
+    },
+    {
+     "period": 31.139245903957704,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 40,
+     "n_present": 1,
+     "n_no_data": 2
+    }
+   ]
+  },
+  {
+   "kic": 8098396,
+   "planted_period": 352.08713553886844,
+   "events": [
+    451.62187902223417,
+    1155.7880021188066,
+    1507.8710636670928
+   ],
+   "duration": 0.3620308690148433,
+   "depth": 0.001156526561977289,
+   "depth_err": 0.00023130531239545782,
+   "n_aliases": 11,
+   "true_alias_found": true,
+   "true_alias_status": "surviving",
+   "n_disfavoured": 10,
+   "n_surviving": 1,
+   "aliases": [
+    {
+     "period": 352.08306154828637,
+     "status": "surviving",
+     "p_no_detections": 1.0,
+     "n_absent": 0,
+     "n_present": 0,
+     "n_no_data": 1
+    },
+    {
+     "period": 176.04153077414313,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 4,
+     "n_present": 0,
+     "n_no_data": 1
+    },
+    {
+     "period": 117.36102051609541,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 7,
+     "n_present": 1,
+     "n_no_data": 1
+    },
+    {
+     "period": 88.02076538707153,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 12,
+     "n_present": 0,
+     "n_no_data": 1
+    },
+    {
+     "period": 70.41661230965717,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 15,
+     "n_present": 1,
+     "n_no_data": 2
+    },
+    {
+     "period": 58.68051025804767,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 20,
+     "n_present": 1,
+     "n_no_data": 1
+    },
+    {
+     "period": 50.29758022118378,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 23,
+     "n_present": 0,
+     "n_no_data": 3
+    },
+    {
+     "period": 44.01038269353578,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 29,
+     "n_present": 0,
+     "n_no_data": 1
+    },
+    {
+     "period": 39.12034017203182,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 30,
+     "n_present": 1,
+     "n_no_data": 4
+    },
+    {
+     "period": 35.20830615482862,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 36,
+     "n_present": 1,
+     "n_no_data": 2
+    },
+    {
+     "period": 32.007551049844174,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 39,
+     "n_present": 2,
+     "n_no_data": 2
+    }
+   ]
+  },
+  {
+   "kic": 6544944,
+   "planted_period": 494.09619510168534,
+   "events": [
+    379.9695982203499,
+    874.0937458809271,
+    1368.2178935415045
+   ],
+   "duration": 0.5309785934787137,
+   "depth": 0.000858035584422101,
+   "depth_err": 0.00017160711688442022,
+   "n_aliases": 16,
+   "true_alias_found": true,
+   "true_alias_status": "surviving",
+   "n_disfavoured": 15,
+   "n_surviving": 1,
+   "aliases": [
+    {
+     "period": 494.1241476605774,
+     "status": "surviving",
+     "p_no_detections": 1.0,
+     "n_absent": 0,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 247.06207383028865,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 3,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 164.7080492201925,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 6,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 123.5310369151444,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 9,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 98.82482953211547,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 10,
+     "n_present": 0,
+     "n_no_data": 2
+    },
+    {
+     "period": 82.35402461009625,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 15,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 70.58916395151108,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 15,
+     "n_present": 0,
+     "n_no_data": 3
+    },
+    {
+     "period": 61.76551845757221,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 20,
+     "n_present": 1,
+     "n_no_data": 0
+    },
+    {
+     "period": 54.90268307339749,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 22,
+     "n_present": 1,
+     "n_no_data": 1
+    },
+    {
+     "period": 49.41241476605777,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 23,
+     "n_present": 0,
+     "n_no_data": 4
+    },
+    {
+     "period": 44.92037706005249,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 27,
+     "n_present": 0,
+     "n_no_data": 2
+    },
+    {
+     "period": 41.17701230504812,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 31,
+     "n_present": 1,
+     "n_no_data": 1
+    },
+    {
+     "period": 38.00954982004443,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 30,
+     "n_present": 1,
+     "n_no_data": 4
+    },
+    {
+     "period": 35.29458197575553,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 36,
+     "n_present": 0,
+     "n_no_data": 3
+    },
+    {
+     "period": 32.94160984403848,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 37,
+     "n_present": 1,
+     "n_no_data": 3
+    },
+    {
+     "period": 30.88275922878608,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 41,
+     "n_present": 3,
+     "n_no_data": 1
+    }
+   ]
+  },
+  {
+   "kic": 3838436,
+   "planted_period": 285.53436768713493,
+   "events": [
+    401.9347063689033,
+    687.4419486155231,
+    972.9491908621428,
+    1258.4564331087627,
+    1543.9636753553825
+   ],
+   "duration": 0.5658075428837616,
+   "depth": 0.0002476458263659831,
+   "depth_err": 4.952916527319662e-05,
+   "n_aliases": 9,
+   "true_alias_found": true,
+   "true_alias_status": "surviving",
+   "n_disfavoured": 8,
+   "n_surviving": 1,
+   "aliases": [
+    {
+     "period": 285.50724224661985,
+     "status": "surviving",
+     "p_no_detections": 1.0,
+     "n_absent": 0,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 142.75362112330998,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 4,
+     "n_present": 0,
+     "n_no_data": 1
+    },
+    {
+     "period": 95.1690807488733,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 8,
+     "n_present": 1,
+     "n_no_data": 1
+    },
+    {
+     "period": 71.37681056165498,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 14,
+     "n_present": 0,
+     "n_no_data": 1
+    },
+    {
+     "period": 57.10144844932396,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 17,
+     "n_present": 0,
+     "n_no_data": 3
+    },
+    {
+     "period": 47.58454037443666,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 21,
+     "n_present": 1,
+     "n_no_data": 3
+    },
+    {
+     "period": 40.78674889237428,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 26,
+     "n_present": 2,
+     "n_no_data": 3
+    },
+    {
+     "period": 35.68840528082748,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 31,
+     "n_present": 1,
+     "n_no_data": 4
+    },
+    {
+     "period": 31.723026916291094,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 35,
+     "n_present": 2,
+     "n_no_data": 4
+    }
+   ]
+  },
+  {
+   "kic": 5212888,
+   "planted_period": 580.8401214062727,
+   "events": [
+    218.25017807517577,
+    799.0979832614028,
+    1379.9457884476296
+   ],
+   "duration": 0.642484088620103,
+   "depth": 0.000691982296561755,
+   "depth_err": 0.000138396459312351,
+   "n_aliases": 19,
+   "true_alias_found": true,
+   "true_alias_status": "surviving",
+   "n_disfavoured": 18,
+   "n_surviving": 1,
+   "aliases": [
+    {
+     "period": 580.8478051862269,
+     "status": "surviving",
+     "p_no_detections": 1.0,
+     "n_absent": 0,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 290.4239025931134,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 2,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 193.61593506207566,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 5,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 145.21195129655678,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 7,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 116.16956103724537,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 9,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 96.80796753103783,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 12,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 82.9782578837467,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 15,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 72.60597564827839,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 14,
+     "n_present": 0,
+     "n_no_data": 3
+    },
+    {
+     "period": 64.53864502069187,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 18,
+     "n_present": 0,
+     "n_no_data": 2
+    },
+    {
+     "period": 58.08478051862275,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 22,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 52.80434592602064,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 22,
+     "n_present": 0,
+     "n_no_data": 2
+    },
+    {
+     "period": 48.4039837655189,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 27,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 44.68060039894055,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 27,
+     "n_present": 0,
+     "n_no_data": 2
+    },
+    {
+     "period": 41.489128941873346,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 32,
+     "n_present": 0,
+     "n_no_data": 1
+    },
+    {
+     "period": 38.723187012415124,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 33,
+     "n_present": 1,
+     "n_no_data": 1
+    },
+    {
+     "period": 36.30298782413918,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 30,
+     "n_present": 0,
+     "n_no_data": 7
+    },
+    {
+     "period": 34.16751795213101,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 34,
+     "n_present": 2,
+     "n_no_data": 4
+    },
+    {
+     "period": 32.26932251034593,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 39,
+     "n_present": 1,
+     "n_no_data": 2
+    },
+    {
+     "period": 30.57093711506458,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 43,
+     "n_present": 0,
+     "n_no_data": 1
+    }
+   ]
+  },
+  {
+   "kic": 9822811,
+   "planted_period": 402.6233850742109,
+   "events": [
+    524.4492408289511,
+    927.0360055010892,
+    1329.6227701732273
+   ],
+   "duration": 0.6424841374071678,
+   "depth": 0.00040856017766270164,
+   "depth_err": 8.171203553254032e-05,
+   "n_aliases": 13,
+   "true_alias_found": true,
+   "true_alias_status": "surviving",
+   "n_disfavoured": 12,
+   "n_surviving": 1,
+   "aliases": [
+    {
+     "period": 402.58676467213786,
+     "status": "surviving",
+     "p_no_detections": 1.0,
+     "n_absent": 0,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 201.29338233606896,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 2,
+     "n_present": 0,
+     "n_no_data": 2
+    },
+    {
+     "period": 134.19558822404602,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 6,
+     "n_present": 0,
+     "n_no_data": 1
+    },
+    {
+     "period": 100.64669116803452,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 9,
+     "n_present": 0,
+     "n_no_data": 2
+    },
+    {
+     "period": 80.51735293442754,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 13,
+     "n_present": 2,
+     "n_no_data": 0
+    },
+    {
+     "period": 67.09779411202301,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 15,
+     "n_present": 0,
+     "n_no_data": 3
+    },
+    {
+     "period": 57.51239495316258,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 20,
+     "n_present": 1,
+     "n_no_data": 1
+    },
+    {
+     "period": 50.32334558401729,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 23,
+     "n_present": 0,
+     "n_no_data": 3
+    },
+    {
+     "period": 44.73186274134866,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 25,
+     "n_present": 2,
+     "n_no_data": 2
+    },
+    {
+     "period": 40.258676467213824,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 27,
+     "n_present": 3,
+     "n_no_data": 3
+    },
+    {
+     "period": 36.59879678837617,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 32,
+     "n_present": 3,
+     "n_no_data": 2
+    },
+    {
+     "period": 33.54889705601149,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 34,
+     "n_present": 1,
+     "n_no_data": 5
+    },
+    {
+     "period": 30.968212667087535,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 37,
+     "n_present": 4,
+     "n_no_data": 3
+    }
+   ]
+  },
+  {
+   "kic": 7286273,
+   "planted_period": 568.6677074875789,
+   "events": [
+    207.01693106038798,
+    775.733177354924,
+    1344.4494236494602
+   ],
+   "duration": 0.5840764621780411,
+   "depth": 0.0007061924769519908,
+   "depth_err": 0.00014123849539039816,
+   "n_aliases": 18,
+   "true_alias_found": true,
+   "true_alias_status": "surviving",
+   "n_disfavoured": 17,
+   "n_surviving": 1,
+   "aliases": [
+    {
+     "period": 568.7162462945362,
+     "status": "surviving",
+     "p_no_detections": 1.0,
+     "n_absent": 0,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 284.3581231472679,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 2,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 189.57208209817875,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 5,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 142.17906157363407,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 6,
+     "n_present": 0,
+     "n_no_data": 1
+    },
+    {
+     "period": 113.7432492589072,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 9,
+     "n_present": 0,
+     "n_no_data": 1
+    },
+    {
+     "period": 94.78604104908938,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 12,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 81.24517804207662,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 13,
+     "n_present": 1,
+     "n_no_data": 1
+    },
+    {
+     "period": 71.08953078681704,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 15,
+     "n_present": 0,
+     "n_no_data": 3
+    },
+    {
+     "period": 63.19069403272623,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 20,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 56.87162462945364,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 22,
+     "n_present": 0,
+     "n_no_data": 1
+    },
+    {
+     "period": 51.70147693586691,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 22,
+     "n_present": 0,
+     "n_no_data": 3
+    },
+    {
+     "period": 47.39302052454466,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 25,
+     "n_present": 0,
+     "n_no_data": 3
+    },
+    {
+     "period": 43.74740356111816,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 28,
+     "n_present": 1,
+     "n_no_data": 1
+    },
+    {
+     "period": 40.62258902103829,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 29,
+     "n_present": 1,
+     "n_no_data": 3
+    },
+    {
+     "period": 37.914416419635735,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 33,
+     "n_present": 0,
+     "n_no_data": 2
+    },
+    {
+     "period": 35.5447653934085,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 35,
+     "n_present": 0,
+     "n_no_data": 3
+    },
+    {
+     "period": 33.45389684085508,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 40,
+     "n_present": 0,
+     "n_no_data": 1
+    },
+    {
+     "period": 31.595347016363103,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 42,
+     "n_present": 0,
+     "n_no_data": 1
+    }
+   ]
+  },
+  {
+   "kic": 5263687,
+   "planted_period": 655.4633459483354,
+   "events": [
+    279.1282137967072,
+    934.5866911704015,
+    1590.0451685440958
+   ],
+   "duration": 0.6424841024959004,
+   "depth": 0.000596593607712137,
+   "depth_err": 0.0001193187215424274,
+   "n_aliases": 21,
+   "true_alias_found": true,
+   "true_alias_status": "surviving",
+   "n_disfavoured": 20,
+   "n_surviving": 1,
+   "aliases": [
+    {
+     "period": 655.4584773736941,
+     "status": "surviving",
+     "p_no_detections": 1.0,
+     "n_absent": 0,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 327.72923868684705,
+     "status": "disfavoured",
+     "p_no_detections": 2.5000000000000737e-302,
+     "n_absent": 2,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 218.48615912456484,
+     "status": "disfavoured",
+     "p_no_detections": 3.740000000000123e-302,
+     "n_absent": 3,
+     "n_present": 1,
+     "n_no_data": 0
+    },
+    {
+     "period": 163.8646193434236,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 5,
+     "n_present": 0,
+     "n_no_data": 1
+    },
+    {
+     "period": 131.09169547473886,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 8,
+     "n_present": 0,
+     "n_no_data": 1
+    },
+    {
+     "period": 109.24307956228239,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 9,
+     "n_present": 1,
+     "n_no_data": 1
+    },
+    {
+     "period": 93.63692533909922,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 9,
+     "n_present": 3,
+     "n_no_data": 1
+    },
+    {
+     "period": 81.93230967171182,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 14,
+     "n_present": 0,
+     "n_no_data": 1
+    },
+    {
+     "period": 72.82871970818823,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 16,
+     "n_present": 1,
+     "n_no_data": 1
+    },
+    {
+     "period": 65.54584773736947,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 18,
+     "n_present": 0,
+     "n_no_data": 2
+    },
+    {
+     "period": 59.58713430669949,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 20,
+     "n_present": 0,
+     "n_no_data": 2
+    },
+    {
+     "period": 54.62153978114117,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 19,
+     "n_present": 3,
+     "n_no_data": 2
+    },
+    {
+     "period": 50.41988287489957,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 24,
+     "n_present": 1,
+     "n_no_data": 1
+    },
+    {
+     "period": 46.81846266954958,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 25,
+     "n_present": 3,
+     "n_no_data": 1
+    },
+    {
+     "period": 43.69723182491295,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 27,
+     "n_present": 1,
+     "n_no_data": 3
+    },
+    {
+     "period": 40.96615483585588,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 31,
+     "n_present": 0,
+     "n_no_data": 2
+    },
+    {
+     "period": 38.55638102198203,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 33,
+     "n_present": 1,
+     "n_no_data": 1
+    },
+    {
+     "period": 36.414359854094116,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 34,
+     "n_present": 2,
+     "n_no_data": 2
+    },
+    {
+     "period": 34.49781459861549,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 34,
+     "n_present": 2,
+     "n_no_data": 4
+    },
+    {
+     "period": 32.77292386868473,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 37,
+     "n_present": 0,
+     "n_no_data": 5
+    },
+    {
+     "period": 31.212308446366407,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 36,
+     "n_present": 6,
+     "n_no_data": 2
+    }
+   ]
+  },
+  {
+   "kic": 11413595,
+   "planted_period": 397.3128182718596,
+   "events": [
+    202.75544091831927,
+    600.0499730724277,
+    997.3445052265363,
+    1394.6390373806448
+   ],
+   "duration": 0.36203088363282443,
+   "depth": 0.0005907875005727037,
+   "depth_err": 0.00011815750011454074,
+   "n_aliases": 13,
+   "true_alias_found": true,
+   "true_alias_status": "surviving",
+   "n_disfavoured": 12,
+   "n_surviving": 1,
+   "aliases": [
+    {
+     "period": 397.2945321541086,
+     "status": "surviving",
+     "p_no_detections": 1.0,
+     "n_absent": 0,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 198.6472660770542,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 3,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 132.43151071803618,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 5,
+     "n_present": 1,
+     "n_no_data": 1
+    },
+    {
+     "period": 99.32363303852716,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 9,
+     "n_present": 0,
+     "n_no_data": 1
+    },
+    {
+     "period": 79.45890643082173,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 13,
+     "n_present": 1,
+     "n_no_data": 0
+    },
+    {
+     "period": 66.21575535901808,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 15,
+     "n_present": 1,
+     "n_no_data": 2
+    },
+    {
+     "period": 56.756361736301244,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 21,
+     "n_present": 0,
+     "n_no_data": 1
+    },
+    {
+     "period": 49.661816519263546,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 22,
+     "n_present": 0,
+     "n_no_data": 3
+    },
+    {
+     "period": 44.14383690601208,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 24,
+     "n_present": 2,
+     "n_no_data": 3
+    },
+    {
+     "period": 39.72945321541086,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 29,
+     "n_present": 2,
+     "n_no_data": 1
+    },
+    {
+     "period": 36.11768474128258,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 35,
+     "n_present": 0,
+     "n_no_data": 1
+    },
+    {
+     "period": 33.10787767950904,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 34,
+     "n_present": 1,
+     "n_no_data": 5
+    },
+    {
+     "period": 30.561117858008355,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 36,
+     "n_present": 5,
+     "n_no_data": 3
+    }
+   ]
+  },
+  {
+   "kic": 8694209,
+   "planted_period": 314.2218855239452,
+   "events": [
+    324.4319783407511,
+    638.648117398433,
+    952.8642564561148,
+    1267.0803955137967,
+    1581.2965345714786
+   ],
+   "duration": 0.5643965991358931,
+   "depth": 0.00031494408184522537,
+   "depth_err": 6.298881636904508e-05,
+   "n_aliases": 10,
+   "true_alias_found": true,
+   "true_alias_status": "surviving",
+   "n_disfavoured": 9,
+   "n_surviving": 1,
+   "aliases": [
+    {
+     "period": 314.2161390576819,
+     "status": "surviving",
+     "p_no_detections": 1.0,
+     "n_absent": 0,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 157.108069528841,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 4,
+     "n_present": 0,
+     "n_no_data": 1
+    },
+    {
+     "period": 104.73871301922726,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 7,
+     "n_present": 0,
+     "n_no_data": 2
+    },
+    {
+     "period": 78.55403476442048,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 13,
+     "n_present": 0,
+     "n_no_data": 1
+    },
+    {
+     "period": 62.84322781153638,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 18,
+     "n_present": 1,
+     "n_no_data": 0
+    },
+    {
+     "period": 52.36935650961366,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 20,
+     "n_present": 0,
+     "n_no_data": 3
+    },
+    {
+     "period": 44.88801986538315,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 27,
+     "n_present": 0,
+     "n_no_data": 1
+    },
+    {
+     "period": 39.27701738221024,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 29,
+     "n_present": 1,
+     "n_no_data": 2
+    },
+    {
+     "period": 34.91290433974241,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 33,
+     "n_present": 1,
+     "n_no_data": 3
+    },
+    {
+     "period": 31.421613905768194,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 37,
+     "n_present": 2,
+     "n_no_data": 3
+    }
+   ]
+  },
+  {
+   "kic": 9517722,
+   "planted_period": 467.9992337676285,
+   "events": [
+    161.9469026179463,
+    1097.9593822027746,
+    1565.9656219951885
+   ],
+   "duration": 0.362935931013439,
+   "depth": 0.00031114174269849154,
+   "depth_err": 6.222834853969831e-05,
+   "n_aliases": 15,
+   "true_alias_found": true,
+   "true_alias_status": "surviving",
+   "n_disfavoured": 14,
+   "n_surviving": 1,
+   "aliases": [
+    {
+     "period": 468.00623979241436,
+     "status": "surviving",
+     "p_no_detections": 1.0,
+     "n_absent": 0,
+     "n_present": 0,
+     "n_no_data": 1
+    },
+    {
+     "period": 234.00311989620707,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 3,
+     "n_present": 0,
+     "n_no_data": 1
+    },
+    {
+     "period": 156.00207993080468,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 6,
+     "n_present": 0,
+     "n_no_data": 1
+    },
+    {
+     "period": 117.00155994810353,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 9,
+     "n_present": 0,
+     "n_no_data": 1
+    },
+    {
+     "period": 93.60124795848277,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 10,
+     "n_present": 0,
+     "n_no_data": 3
+    },
+    {
+     "period": 78.00103996540231,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 13,
+     "n_present": 1,
+     "n_no_data": 2
+    },
+    {
+     "period": 66.85803425605917,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 16,
+     "n_present": 1,
+     "n_no_data": 2
+    },
+    {
+     "period": 58.500779974051774,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 19,
+     "n_present": 0,
+     "n_no_data": 3
+    },
+    {
+     "period": 52.000693310268254,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 21,
+     "n_present": 1,
+     "n_no_data": 3
+    },
+    {
+     "period": 46.800623979241415,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 24,
+     "n_present": 1,
+     "n_no_data": 3
+    },
+    {
+     "period": 42.54602179931034,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 26,
+     "n_present": 3,
+     "n_no_data": 2
+    },
+    {
+     "period": 39.000519982701164,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 31,
+     "n_present": 1,
+     "n_no_data": 3
+    },
+    {
+     "period": 36.00047998403187,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 35,
+     "n_present": 2,
+     "n_no_data": 1
+    },
+    {
+     "period": 33.42901712802958,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 36,
+     "n_present": 2,
+     "n_no_data": 3
+    },
+    {
+     "period": 31.200415986160948,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 38,
+     "n_present": 1,
+     "n_no_data": 5
+    }
+   ]
+  },
+  {
+   "kic": 5034722,
+   "planted_period": 346.636730602006,
+   "events": [
+    214.1928574974927,
+    560.836818085932,
+    907.4807786743712,
+    1254.1247392628104
+   ],
+   "duration": 0.5300493728090128,
+   "depth": 0.0006951395623666923,
+   "depth_err": 0.00013902791247333846,
+   "n_aliases": 11,
+   "true_alias_found": true,
+   "true_alias_status": "surviving",
+   "n_disfavoured": 10,
+   "n_surviving": 1,
+   "aliases": [
+    {
+     "period": 346.64396058843914,
+     "status": "surviving",
+     "p_no_detections": 1.0,
+     "n_absent": 0,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 173.32198029421954,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 3,
+     "n_present": 0,
+     "n_no_data": 1
+    },
+    {
+     "period": 115.54798686281308,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 6,
+     "n_present": 1,
+     "n_no_data": 1
+    },
+    {
+     "period": 86.66099014710984,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 11,
+     "n_present": 0,
+     "n_no_data": 1
+    },
+    {
+     "period": 69.32879211768787,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 17,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 57.77399343140654,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 18,
+     "n_present": 1,
+     "n_no_data": 2
+    },
+    {
+     "period": 49.520565798348464,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 25,
+     "n_present": 0,
+     "n_no_data": 0
+    },
+    {
+     "period": 43.330495073554886,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 27,
+     "n_present": 0,
+     "n_no_data": 2
+    },
+    {
+     "period": 38.51599562093771,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 31,
+     "n_present": 1,
+     "n_no_data": 2
+    },
+    {
+     "period": 34.664396058843934,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 36,
+     "n_present": 0,
+     "n_no_data": 2
+    },
+    {
+     "period": 31.513087326221736,
+     "status": "disfavoured",
+     "p_no_detections": 0.0,
+     "n_absent": 40,
+     "n_present": 1,
+     "n_no_data": 1
+    }
+   ]
+  }
+ ]
+}
