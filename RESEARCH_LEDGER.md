@@ -1,5 +1,10 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-13T00:49:00Z — Captain's Ruling CW-CR-001 filed and applied (Execution Lead)
+- The Project Captain answered Q1–Q7 ([ruling](docs/orders/CW-CR-001.md), [DEC-32](docs/decisions/DEC-32.md)). **Q1:** CALV-W15's 10.8 h hold stage is authorized to launch automatically on a valid B1 PASS. **Q2:** discovery launch conditions confirmed; a failed routed experiment leads to the registered 3.0 d fallback, not the end of discovery. **Q3:** DEC-30's pre-outcome option closed; CAL-16 stays deferred. **Q4:** the targeted selection needs independent science review first. **Q5:** ChatGPT outputs are Captain outputs; the blind second reviewer is owner-designated. **Q7:** DEC-27 to DEC-30 ratified.
+- Q1 safeguards built and armed (CAL-37): the B1 scorer reconciles all 580 tune-side injection jobs (missing, different-planet or one-sided-skip → INVALID), the hold launcher needs an affirmative PASS, and `scripts/calvw15_chain.sh` waits for stage tune's DONE, scores, records the verdict and launches only on PASS.
+- Launch register updated (L1–L4 two paths, L17 met). HOSTS-05 gains the paired v1/v2 cost comparison; HOSTS-08 the review sequence and block design.
+
 ## 2026-12-13T00:30:00Z — CW-EO-001 adopted: founding strategic directive; new roles (Execution Lead)
 - The owner adopted **[Executive Order CW-EO-001, "The first discovery"](docs/orders/CW-EO-001.md)** v1.0 ([adoption record](docs/orders/ADOPTION-CW-EO-001.md), [DEC-31](docs/decisions/DEC-31.md)). Mission: one previously unreported long-period planet around a known Kepler system, with source attribution, an explanation, a testable prediction and an independent observation able to prove it wrong. Roles: **ChatGPT Project Captain**, **Claude Execution Lead**, Claude Science independent review; the Dot stays stood down.
 - Appendix A.1 done: active job custodian named (Execution Lead; CALV-W15 tune healthy at 103/1,244); one list of 19 launch conditions with owners and evidence ([list](docs/orders/LAUNCH-CONDITIONS.md)); open review findings reconciled with completed work ([table](docs/orders/REVIEW-RECONCILIATION.md)).

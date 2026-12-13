@@ -186,4 +186,4 @@ Freeze inputs, code, randomness, thresholds, stop rules, compute limits and succ
 ---
 
 ## Amendments
-None.
+None. Interpretations: [CW-CR-001](CW-CR-001.md) (Captain's Ruling 001, 2026-12-13; DEC-32) is the controlling interpretation where earlier sequencing or role language conflicts.

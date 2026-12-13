@@ -1,8 +1,8 @@
 {
  "version": 1,
  "project": "ColdWorlds",
- "observed_at": "2026-12-13T00:30:00Z",
- "valid_until": "2026-12-13T12:30:00Z",
+ "observed_at": "2026-12-13T00:49:00Z",
+ "valid_until": "2026-12-13T12:49:00Z",
  "state": "running",
  "active_agents": 0,
  "metrics": {
@@ -435,7 +435,7 @@
  "phase1_step": "P1-CAL",
  "now": {
   "title": "New founding plan: one well-evidenced long-period planet first",
-  "detail": "The owner adopted Executive Order 001, which points ColdWorlds at a single goal: find one previously unknown long-period planet around a star already known to have planets, show which star dimmed and why, and predict its next transit so an independent observation could prove us wrong. The first search will cover 500 such stars (400 chosen as most promising, 100 at random as a check), after the open launch conditions are met and the owner approves. Meanwhile the 7.5-hour confirmation run of the new smoothing step is going (results about 07:00 UTC).",
+  "detail": "The owner adopted Executive Order 001, which points ColdWorlds at one goal: find one previously unknown long-period planet around a star already known to have planets, show which star dimmed and why, and predict its next transit so an independent observation could prove us wrong. The Captain has ruled on the open questions: the confirmation run of the new smoothing step continues automatically if its first check passes (about 07:00 UTC), and the 500-star target list must pass an independent science review before it is drawn. No search of real target stars is authorized yet.",
   "started": "2026-12-13"
  },
  "summary": [
