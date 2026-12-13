@@ -1,6 +1,6 @@
 # 500-host selection method: v1 (PROPOSED, not executed)
 
-Status: **v1, revised after independent science review; awaiting the Captain's approval** (CW-CR-001 Q4.5 step 4). **No selection has been run on the real roster.** It runs once, after approval (step 5). Then the roster and block order are frozen (step 6).
+Status: **v1, APPROVED by the Captain on 2026-12-13 ([CW-CR-002](CW-CR-002.md), [DEC-33](../decisions/DEC-33.md)) at commit `42ed456`. The weights are frozen.** **No selection has been run on the real roster.** It runs once, after approval (step 5). Then the roster and block order are frozen (step 6).
 
 History: v0 (2026-12-13 05:50 UTC, commit `387cfc6`) went to Claude Science. The review ([answer](../runs/SCIENCE-QUESTION-HOSTS-SELECTION.md#answer)) kept the 400 ranked + 100 random design and the random-first draw. It raised three material objections: the Kepler coverage measure, the TESS measure and the concentration diagnostic. v1 resolves each one (table in §9).
 

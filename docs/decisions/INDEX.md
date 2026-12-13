@@ -36,3 +36,4 @@ Decisions record registered rules; run receipts record results. Strategy and rol
 | [DEC-30](DEC-30.md) | R4 noise budget frozen as U <= (2Y - A)/3521; at the low planning yield the host-unit sealed test cannot demonstrate R4, so CAL-16 is deferred and the host search runs in the discovery-search release state | accepted | 2026-12-12 |
 | [DEC-31](DEC-31.md) | Adopt CW-EO-001 as the founding strategic directive; ChatGPT Project Captain, Claude Execution Lead | accepted | 2026-12-13 |
 | [DEC-32](DEC-32.md) | Captain's Ruling CW-CR-001 is the controlling interpretation (Q1-Q7) | accepted | 2026-12-13 |
+| [DEC-33](DEC-33.md) | 500-host selection method v1 (commit 42ed456) approved by the Captain (CW-CR-002) with frozen weights 35/30/20/15 and the committed seed; execute once after metadata, L5 and GATE-20 are frozen; audit flags go to review, never to replacements or reweighting | accepted | 2026-12-13 |
