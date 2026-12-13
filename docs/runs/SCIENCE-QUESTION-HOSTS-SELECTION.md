@@ -1,6 +1,6 @@
 # Claude Science question: the 500-host selection design (L8)
 
-Status: **READY for the owner to send** (drafted 2026-12-13 by the Execution Lead; CW-CR-001 Q4 asked for it). Paste everything below the line into a fresh Claude Science session. Paste the answer back under `## Answer`.
+Status: **ANSWERED 2026-12-13** (pasted by the owner): material revisions required before selection; design kept. Applied as method v1 ([HOSTS-500-SELECTION.md](../orders/HOSTS-500-SELECTION.md)). The question was drafted 2026-12-13 by the Execution Lead, as CW-CR-001 Q4 asked. Paste everything below the line into a fresh Claude Science session. Paste the answer back under `## Answer`.
 
 ---
 
@@ -29,4 +29,22 @@ You are reviewing a target-selection design for a search for long-period transit
 ---
 
 ## Answer
-(pending)
+Claude Science, 2026-12-13, pasted by the owner. Summary of the review as recorded. The full text is in the owner's session; the binding points are below.
+
+**Verdict: revise before approval. Keep the 400 ranked + 100 random design.** Not a waste. There is no evidence that previous searches exhausted the favourable systems, or that a random sample would find as much. **Do not simplify to a random 500.**
+
+Material objections:
+1. **Kepler coverage.** Counting usable quarters is weak near the three-transit edge. With continuous coverage over B = 1,470 d, a randomly phased planet shows ≥ 3 transits with probability W₃(P) = max(0, min(1, B/P − 2)): 100% to 490 d, 94% at 500 d, 67% at 550, 45% at 600, 26% at 650, 10% at 700, 1.4% at 730, and 0 from 735 d. Replace it with a cadence-derived window: valid-cadence mask, a frozen 300–730 d grid, uniform phases, the detector's observed-transit definition, a log-uniform period weighting, and sub-bands 300–450, 450–600 and 600–730 published.
+2. **TESS.** SNR summed over sectors rewards sensitivity, not opportunity. One 27.4 d sector catches a 500 d transit about 5.5% of the time. Score the conditional probability F = Σ w K·T / Σ w K of a usable later transit, given the Kepler three-transit window. The 1,000 ppm, 12 h reference event is acceptable if it is judged per event, with dilution and noise where available, SPOC/FFI deduplicated, archived vs scheduled kept apart, and never used as an orbit exclusion. Otherwise demote it; don't keep 25% on the v0 metric.
+3. **Concentration.** Equal bounded weights help but aren't enough, because correlated components (CDPP, TESS and brightness) vote twice. `concentration()` broke component ties by KIC, which gives false reassurance for discrete attributes (required fix). Report the seeded overlap, the expected/min/max under boundary ties, and category enrichment. Thresholds (engineering judgements): < 60% acceptable, 60–75% investigate, 75–85% material concern, > 85% strong objection; independent reference 400/3,178 = 12.6%. Also leave-one-component-out (> 40% replaced: investigate), rank correlations, and the overlap with a CDPP+TESS-only ranking. Specify them before selection and compute them once; never use them to iterate weights.
+
+Other points:
+- **Multiplicity:** keep it positive, but reduce and cap it (1 / 2 / 3+). Don't reverse it or replace it with dynamical room.
+- **Prior-search exposure:** a diagnostic, in four classes (documented, probable, unlikely, unknown). Reconstruct Hansen & Dittmann's probable membership from their published selection (Holczer catalogue; the six-day cut, with both readings recorded). Add a penalty only with evidence about remaining recovery prospects.
+- **Comparison integrity:** the random-first draw, seed and blocks are sound. Add: eligibility frozen independently of the draw, identical rules for both arms, arm membership hidden from reviewers where practical, every assigned star retained with no discretionary replacements. The random arm describes the eligible population and common outcomes. It cannot establish a rare-yield advantage: with 3 discoverable systems in 3,278, P(none in the random 100) = 91.1%, and 0/100 gives a 95% upper bound of 2.95%. Arm differences are not causal occurrence effects.
+- **Missing values:** verified absence is a physical zero, and unknown gets a flagged neutral value. Missing Kepler cadence and multiplicity are resolved during verification; missing CDPP is recovered or gets a frozen fallback. Report missingness by population and by combination. Triggers: > 5% in a principal Kepler component, > 10% in an optional one, a ranked rate > 2× the pool's with a substantial difference. Triggers investigate; they don't eject stars.
+- **Recommended v1 weights:** multiplicity (cap 3) 20%, CDPP12 30%, three-transit window 35%, conditional TESS 15%; exposure diagnostic. These are reasoned, not optimized. Make the audit mandatory, with categorical tables. Keep the seed.
+- **Disposition:** material revisions required before selection. Executing v0 is on hold.
+
+### Execution Lead verification (2026-12-13 07:00 UTC)
+Every number was recomputed: W₃ at 300/400/490/500/550/600/650/700/730/735 d = 100/100/100/94.0/67.3/45.0/26.2/10.0/1.4/0%. P(none of 3 in 100 of 3,278) = 0.9112. 400/3,178 = 0.1259. 1 − 0.05^(1/100) = 0.0295. 27.4/500 = 0.0548. Eligible pool 3,278 (`purity_forecast.eligible_hosts`). The KIC-ordered tie in v0's `concentration()` was confirmed in the code. **All review requirements are applied in v1** (method §9). v1 goes to the Captain for approval (CAPTAIN-QUEUE Q8). I can't give independent sign-off on a method I built (§2.2), so the review stands as the independent check.
