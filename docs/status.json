@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-13T19:00:00Z",
+  "observed_at": "2026-12-13T20:50:00Z",
   "valid_until": "2026-12-14T06:00:00Z",
   "state": "running",
   "active_agents": 0,
@@ -434,7 +434,7 @@
   },
   "now": {
     "title": "Pre-launch work complete; awaiting final sign-off to start the 500-star search",
-    "detail": "All technical preparations for the first 500-star search are finished: the 3-day search software is locked, the 500 stars (400 ranked plus 100 random) are frozen in six blocks, and the event archive, dossier rehearsal, and launch record are complete. No production star has been searched yet. Launch now awaits one final readiness sign-off from the scientific lead and the owner's written approval.",
+    "detail": "All technical preparations for the first 500-star search are finished, and no production star has been searched yet. Launch now awaits one final readiness sign-off from the scientific lead and the owner's written approval. Meanwhile we started testing the tool that decides which orbital period a few faint dips belong to: on 251 simulated faint planets it wrongly ruled out the true period 8 times, far more than our limit of 1 in 500, so it stays advisory only while we fix it.",
     "started": "2026-12-13"
   },
   "readiness": {
