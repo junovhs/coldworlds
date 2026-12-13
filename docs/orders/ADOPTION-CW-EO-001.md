@@ -1,0 +1,17 @@
+# Adoption record: CW-EO-001 (CW-EO-001 B.4 and A.1)
+
+| Field | Value |
+|---|---|
+| Order | CW-EO-001 "The first discovery", **version 1.0**, dated 13 December 2026 UTC; [text](CW-EO-001.md), [PDF](CW-EO-001.pdf) sha256 `a70d9700cbbf73acf2f51357b97e78589c0752252ada38331d4f8f40edc8f303` |
+| Owner direction | The owner, in a live session on 2026-12-13 at about 00:25 UTC: *"Adopt CW-EO-001 as the founding strategic directive of ColdWorlds. Read it in full. Reconcile the repository's governing documents, standing orders, decision records, operational priorities and outstanding work with its provisions. Preserve scientific history, protected experiments and existing owner restrictions. Execute Appendix A, beginning with the first 48 hours. Report any substantive conflict to the Project Captain with evidence and a recommended resolution. Continue independent cleared work while awaiting decisions."* |
+| Adoption commit | The GOV-01 commit that adds this file (`git log --diff-filter=A -- docs/orders/ADOPTION-CW-EO-001.md`) |
+| Decision | [DEC-31](../decisions/DEC-31.md) |
+| Roles | Owner: final authority (§2.1). Project Captain: ChatGPT (§2.2). Execution Lead: Claude (§2.3). Independent science review: Claude Science, run by the owner (§2.4). Blind second candidate reviewer: **not yet named** (launch condition L13, Captain queue Q5). |
+| Reviewer disclosures (§2.4) | The outside reviews of 2026-12-12 and 2026-12-13 and this order appear to come from the same AI system as the Captain (ChatGPT); unverified. From adoption, ChatGPT reviews count as Captain reviews, not independent ones. Claude Science and the Execution Lead are both Claude models; shared model family is disclosed. The Execution Lead wrote the alias engine and can't give it independent sign-off. |
+| Active job custodian (A.1) | **Claude (Execution Lead)**: CALV-W15 stage tune (1,244 jobs, 16 workers, launched 2026-12-12 23:12 UTC, 103 receipts and no errors at 00:23 UTC, ETA about 07:00 UTC; output `docs/reports/CALV-W15/tune/`). No other campaign is live. |
+| Live campaign check (A.1) | CALV-W15 tune: alive (32 processes for 16 jobs), smoke passed 23:22 UTC, the frozen-injection check matched CAL-V exactly, no tracebacks, no HALT. Stage hold gated on the B1 verdict (Captain queue Q1). |
+| Active holds | CAL-16 deferred (DEC-30, §1.4). CAL-V held-out half protected (VET-06's one look). CALV-W15 stage hold waits for the B1 verdict line. Alias-engine exclusions diagnostic only (§6.4). Hourly Dot stood down (AGENTS.md §0, §2.5). No host star spent on exploratory null work (DEC-29). No public "planet candidate" without §7 and the owner's approval; no announcements (DEC-05). |
+| Owner restrictions preserved | Every owner restriction in AGENTS.md §0, CLAUDE.md, DEC-05, DEC-17 (tier D needs the owner's go) and run-readiness tier D stands. |
+| Review dates (Appendix A) | Day 7: **2026-12-20** (A.2). Day 14: **2026-12-27** (A.3). Day 30: **2027-01-12** (A.4). |
+| First outputs | [Launch conditions](LAUNCH-CONDITIONS.md) · [review reconciliation](REVIEW-RECONCILIATION.md) · [B.4 evidence and the independent §6.1 reproduction](evidence/README.md) · conflicts in [CAPTAIN-QUEUE](../runs/CAPTAIN-QUEUE.md) (Q1–Q7) |
+| Project status stages (B.4) | `docs/status.json` gains `discovery_stage`: prepared search → authorized run → investigated signal → independently supported result. Today: **preparation** (no search prepared, none authorized, no signal investigated). |

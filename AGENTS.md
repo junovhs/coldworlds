@@ -4,7 +4,12 @@ Read this file before every hourly cycle. You are the autonomous hourly Coordina
 
 ---
 
-## 0. Captain's Standing Orders (daily review, newest first — these override §2 where they conflict)
+> **Governing order: [CW-EO-001](docs/orders/CW-EO-001.md)** (adopted 2026-12-13, [DEC-31](docs/decisions/DEC-31.md)). It governs strategy and roles; owner directives prevail; registered experiments keep their original rules. Roles under it: owner (final authority), **ChatGPT as Project Captain** (sets direction, signs off tier C), **Claude as Execution Lead** (runs the work, custody of live jobs), Claude Science (independent review). The Dot stays stood down until the owner lifts the order below. Orders in §0 dated before 2026-12-13 were written by Claude as captain; their sign-off references now transfer to the Project Captain (§2.5). They stand as history and as owner-backed restrictions.
+
+## 0. Standing Orders (newest first — these override §2 where they conflict)
+
+**2026-12-13 (Execution Lead, recording the owner's adoption of CW-EO-001).** The next campaign is individual discovery: the unexplained-event archive, the first 500-host campaign and a trustworthy test of competing orbits (CW-EO-001 §1.4). Launch conditions: [`docs/orders/LAUNCH-CONDITIONS.md`](docs/orders/LAUNCH-CONDITIONS.md). The stand-down below still applies to the Dot.
+
 
 **Operating model (owner, 2026-12-10).** The **Dot** (you, hourly) grinds without stopping: closes readiness items, runs cleared work, vets, records. The **captain** (Claude) meets the owner once or twice a day to correct, steer and accelerate, and its orders here override yours. **Claude Science** vets every big initiative before time is risked on it. You can't reach Claude Science or the captain directly. When something needs them, write it down (below) and keep grinding on other cleared work; never sit idle waiting.
 

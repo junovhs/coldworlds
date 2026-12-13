@@ -1,5 +1,7 @@
 # Run readiness: how ColdWorlds decides a long run is worth starting
 
+> Governing order: [CW-EO-001](../orders/CW-EO-001.md) §10.1 (run discipline). Roles: Project Captain (ChatGPT) signs tier C; owner signs tier D and the first production launch; Execution Lead (Claude) runs.
+
 **Principle (owner, 2026-12-10):** work from a plan, deterministically, and never waste a run. Failures will happen, but "we should have checked X first" must never be the reason a run was wasted. For long runs, up to **half the run's measured duration** may be spent on preparation.
 
 A "run" is any batch computation: a shard, a calibration sweep, a re-search. Its tier comes from its **measured** wall time, the pilot's `projected_full_shard_hours` on this machine under real load. Never use an estimate. If no measurement exists yet, the run is tier B until a pilot measures it.
@@ -8,7 +10,7 @@ A "run" is any batch computation: a shard, a calibration sweep, a re-search. Its
 |---|---|---|---|
 | A | < 1 h | Ledger line saying what and why | Dot |
 | B | 1–6 h | Run plan (template below) + passing pilot (`src.pilot_check` → `go: true`) | Dot |
-| C | 6–24 h | Tier B + every readiness item ticked with evidence + **Claude Science review** + captain review recorded in the plan | Dot, after the captain signs |
+| C | 6–24 h | Tier B + every readiness item ticked with evidence + **independent science review** (Claude Science or owner-designated substitute) + **Project Captain** sign-off recorded in the plan (CW-EO-001 §10.1) | Execution Lead, after the Captain signs |
 | D | > 24 h | Tier C + **owner approval** written in the plan | Dot, after the owner signs |
 
 **Any new initiative** (new target pool, method or phase), whatever its length, also needs a Claude Science review of the plan before its first run. The Dot writes the question under `## Science review question` and sets `Status: awaiting-science-review`; the owner runs it and pastes the answer under `## Science review answer`. A good question gives the goal, the plan, the numbers, and asks what would make the plan a waste (see `docs/reports/STRATEGY-01/yield-review.md` for the first one).
@@ -40,7 +42,7 @@ The runner checks these after every finished star. If one trips, it stops dispat
 
 1. **Runner trips** → `HALT.json`, and the run stops by itself.
 2. **The Dot's next cycle** sets `docs/status.json` `state: "blocked"`, files an Ishoo issue labeled `urgent` quoting `HALT.json`, and **does not restart**. A restart needs a root cause and fix written into the run plan's incident log.
-3. **The captain's daily review** diagnoses, fixes, and decides whether to restart (tiers B and C).
+3. **The Execution Lead** diagnoses and fixes; a restart that changes the science, a protected boundary or substantial resources goes to the **Project Captain** first (CW-EO-001 §2.3).
 4. **Tier D, or any run where the fix changes settings, targets or purpose,** goes back to the owner with a one-paragraph summary: what happened, what it cost, what changes, and the new ETA.
 
 ## Run plan template (`docs/runs/<RUN-ID>.md`)
@@ -49,7 +51,7 @@ The runner checks these after every finished star. If one trips, it stops dispat
 # <RUN-ID>: <one line>
 Tier: <A|B|C|D>    Status: draft | awaiting-science-review | approved | running | done | halted
 expected_hours: <measured, from pilot-check.json>
-Approved by: <captain/owner + date>     (C needs the captain, D needs the owner)
+Approved by: <Captain/owner + date>     (C needs the Project Captain + science review, D needs the owner in writing; CW-EO-001 §10.1)
 
 ## Purpose and value (1)
 ## Inputs (2)        targets sha256 · code sha · settings · versions

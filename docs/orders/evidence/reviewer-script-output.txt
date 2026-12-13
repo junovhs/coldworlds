@@ -1,0 +1,13 @@
+NumPy 2.2.6 alias_engine SHA256 d581f13bb7bab41220be8b976f489efb9604f38038e6bc4706f3a9be163eb8be
+known listed 246 overlap 235 remaining if excluded cumulatively 3286
+fp listed 120 overlap 8 remaining if excluded cumulatively 3278
+panel listed 1200 overlap 0 remaining if excluded cumulatively 3278
+Budget rows reproduced 24
+Maximum A at 3521 for Y=1.539 0.0835417774537679
+True aliases 12 extra absent/present/no data [0, 0, 2]
+Wrong aliases 154 with zero reported miss probability 152
+Feasible P=400, epoch=100.175, max residual=0.175 d, tolerance=0.2 d.
+Enumerated periods []
+Nominal SNR 3.0 trials 1500 fourth missed 654 true period disfavoured 77 fraction 0.051333333333333335
+Nominal SNR 4.0 trials 1500 fourth missed 291 true period disfavoured 125 fraction 0.08333333333333333
+Nominal SNR 5.0 trials 1500 fourth missed 101 true period disfavoured 69 fraction 0.046

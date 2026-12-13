@@ -6,16 +6,20 @@
 
 **Live dashboard:** https://coldworlds.strangesystems.dev
 
-## How the project runs (DEC-09)
-- **The Dot** (ChatGPT, hourly) grinds, following `AGENTS.md`.
-- **The captain** (Claude) reviews once or twice a day with the owner, following `CLAUDE.md`.
-- **Claude Science** vets every big initiative before compute is spent.
+## How the project runs ([CW-EO-001](docs/orders/CW-EO-001.md), adopted 2026-12-13; DEC-31)
+**Founding strategic directive: [Executive Order CW-EO-001, "The first discovery"](docs/orders/CW-EO-001.md).** It governs strategy and roles; owner directives prevail; registered experiments keep their original rules.
+- **The owner** holds final authority over mission, resources, appointments and release.
+- **The Project Captain** (ChatGPT) sets priorities, resolves conflicts, commissions tests, reviews evidence and signs off tier C runs. Its rulings go in `docs/runs/CAPTAIN-QUEUE.md`.
+- **The Execution Lead** (Claude) runs the work: live runs, implementation, recovery, tests, provenance and handovers, following `CLAUDE.md` and the working runbook `docs/runs/CAPTAIN-AUTOPILOT.md`.
+- **Claude Science** (or an owner-designated substitute) independently reviews new initiatives and tier C/D runs.
+- **The Dot** (hourly) is stood down until the owner lifts that order; `AGENTS.md` is its runbook. (Before 2026-12-13 Claude held the captain role; older records use that name.)
 
 ## Repository Map
-- `AGENTS.md`: the Dot's hourly runbook, the captain's standing orders (§0), and the Phase 1 plan and gate (§3, rewritten 2026-12-10, DEC-07).
-- `CLAUDE.md`: the captain's role and review routine (imports `AGENTS.md`).
-- `docs/runs/README.md`: run-readiness tiers, checklist, tripwires and escalation (DEC-08). `docs/runs/CAPTAIN-QUEUE.md` holds the Dot's questions for the captain.
-- `docs/decisions/`: decision records DEC-01 to DEC-11. `docs/rules/`: active rules by area.
+- `docs/orders/`: **CW-EO-001** (the governing order, its PDF, adoption record, launch conditions, review reconciliation and evidence).
+- `AGENTS.md`: the Dot's hourly runbook, standing orders (§0) and the Phase 1 plan (§3).
+- `CLAUDE.md`: the Execution Lead's role and routine (imports `AGENTS.md`).
+- `docs/runs/README.md`: run-readiness tiers, checklist, tripwires and escalation (DEC-08). `docs/runs/CAPTAIN-QUEUE.md` holds decisions and conflicts for the Project Captain.
+- `docs/decisions/`: decision records, indexed in [`docs/decisions/INDEX.md`](docs/decisions/INDEX.md). `docs/rules/`: active rules by area.
 - `RESEARCH_LEDGER.md`: chronological research ledger (newest at top).
 - `docs/status.json`: live machine-readable status feed for the dashboard.
 - `controls/benchmark_v1.json`: frozen 20-planet blind control bench (SHA-256 verified). Results and every scored attempt are in `docs/reports/P1-CTRL-01/` (DEC-10).

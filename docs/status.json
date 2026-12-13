@@ -1,8 +1,8 @@
 {
  "version": 1,
  "project": "ColdWorlds",
- "observed_at": "2026-12-13T00:20:00Z",
- "valid_until": "2026-12-13T12:20:00Z",
+ "observed_at": "2026-12-13T00:30:00Z",
+ "valid_until": "2026-12-13T12:30:00Z",
  "state": "running",
  "active_agents": 0,
  "metrics": {
@@ -434,9 +434,9 @@
  },
  "phase1_step": "P1-CAL",
  "now": {
-  "title": "New plan: hunt for individual long-period planets first, catalogue later",
-  "detail": "The science review approved searching the 3,521 stars already known to have planets for new ones, judging each signal on its own evidence: a full evidence file, a check of every possible orbit against dates when a transit should have been seen, an independent second look, and a published prediction of the next transit. The stricter test needed before we could publish a whole catalogue is kept, redesigned and done later. Meanwhile a 7.5-hour rerun confirming the new smoothing step on planted test planets is running (results about 07:00 UTC).",
-  "started": "2026-12-12"
+  "title": "New founding plan: one well-evidenced long-period planet first",
+  "detail": "The owner adopted Executive Order 001, which points ColdWorlds at a single goal: find one previously unknown long-period planet around a star already known to have planets, show which star dimmed and why, and predict its next transit so an independent observation could prove us wrong. The first search will cover 500 such stars (400 chosen as most promising, 100 at random as a check), after the open launch conditions are met and the owner approves. Meanwhile the 7.5-hour confirmation run of the new smoothing step is going (results about 07:00 UTC).",
+  "started": "2026-12-13"
  },
  "summary": [
   {
@@ -449,7 +449,7 @@
   },
   {
    "q": "When does the real search start?",
-   "a": "The search of stars with known planets can start once the new smoothing step is confirmed, the tools to investigate each signal are built and tested, and a trial on 1,000 similar stars without known planets passes; the owner then gives the go. A catalogue-wide reliability claim needs a further test and comes later."
+   "a": "After the open launch conditions are met: the smoothing step settled, the target list of 500 stars frozen with its selection rules published first, a full trial of the investigation process on known examples, a written launch record, the Captain's recommendation and the owner's approval. The first 50 stars are a monitored block before the rest."
   },
   {
    "q": "What happens next?",
@@ -585,5 +585,21 @@
   "metadata_qualified_hosts": 3521,
   "usable_cadences_verified": false,
   "prior_search_overlap_resolved": false
+ },
+ "discovery_stage": {
+  "order": "CW-EO-001",
+  "stage": "preparation",
+  "stages": [
+   "preparation",
+   "prepared search",
+   "authorized run",
+   "investigated signal",
+   "independently supported result"
+  ],
+  "prepared_searches": 0,
+  "authorized_runs": 0,
+  "investigated_signals": 0,
+  "independently_supported_results": 0,
+  "note": "No search is prepared or authorized yet; no signal has been investigated. Launch conditions: docs/orders/LAUNCH-CONDITIONS.md"
  }
 }

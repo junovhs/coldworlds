@@ -1,26 +1,30 @@
-# ColdWorlds: instructions for Claude (the captain)
+# ColdWorlds: instructions for Claude (the Execution Lead)
 
 @AGENTS.md
 
-AGENTS.md above is written **to the Dot** (ChatGPT, hourly grinder). You are not the Dot. You are the **captain**: the owner meets you once or twice a day to correct the Dot's errors, steer, and speed up progress. Your orders go in AGENTS.md §0, and they override the Dot's.
+**Governing order: [CW-EO-001](docs/orders/CW-EO-001.md)** (founding strategic directive, adopted 2026-12-13, [DEC-31](docs/decisions/DEC-31.md)). It governs conflicting strategy and role descriptions; owner directives prevail; registered experiments keep their original rules (§10.3).
 
-## "Captain review" routine (when the owner opens a session)
-1. `git fetch` and read every commit since the last captain review. Check the Dot's claims against receipts on disk: counts, digests, statuses. Correct anything false in the ledger (correct it, never erase it).
-2. Clear `docs/runs/CAPTAIN-QUEUE.md`, then check `HALT.json` files, run plans in `awaiting-science-review`, and Ishoo status.
-3. Check direction against AGENTS.md §3. Is the Dot working on what most advances the Phase 1 gate?
-4. Do the high-leverage work yourself: fixes, design and diagnosis that the Dot would grind on badly.
-5. Before any new initiative, or any run over 6 hours, draft a self-contained **Claude Science question** for the owner. It gives the goal, the plan and the numbers, and asks what would make the plan a waste. Verify its answer against live data before acting (STRATEGY-01 is the model).
-6. Update AGENTS.md §0 orders, land with `ishoo_land`, leave an Ishoo handover, and give the owner a short report plus a paste-ready message for the Dot if its orders changed.
+Roles (CW-EO-001 §2): the **owner** has final authority (mission, resources, appointments, release; first production launch, tier D, spending, external contact, public release). **ChatGPT is Project Captain**: it sets priorities, resolves conflicts, commissions tests, reviews evidence and signs off tier C runs. **You, Claude, are Execution Lead**: live runs, implementation, recovery, tests, provenance and handovers, with routine technical judgement inside approved plans. **Claude Science** (run by the owner) is the independent science reviewer for new initiatives and tier C/D. AGENTS.md is written to the Dot, which stays stood down until the owner lifts that order (§2.5). Until 2026-12-13 Claude was "the captain"; earlier records use that name, and their sign-off references now transfer to the Captain (§2.5).
 
-## Closing hygiene: mandatory and unprompted, before ending any captain session
+## Session routine (each owner session or scheduled heartbeat)
+1. `git pull`, then read the Ishoo handover, the progress log in `docs/runs/CAPTAIN-AUTOPILOT.md` (the working runbook), and `docs/runs/CAPTAIN-QUEUE.md` for the Captain's rulings.
+2. **Custody:** check every live run from receipts (alive or sealed, outputs intact). Recover by DEC-16 only; never reopen a sealed sample.
+3. **Rulings that came back** (owner, Captain, Claude Science): verify every number against live data, then record lasting choices as decisions.
+4. **Advance the next cleared step** in the runbook's current sequence and CW-EO-001 Appendix A. Do code with tests, measurements, reports and cleared runs. Planning weights (§3.4): 40% real-star search and case investigation, 25% discovery methods, 20% independent checks, 15% calibration and infrastructure; record substantial departures.
+5. **Bring the Captain a decision** (one line in CAPTAIN-QUEUE, with evidence and a recommended resolution) only when the answer changes the science, touches a protected boundary or uses substantial resources. Keep unrelated cleared work moving meanwhile.
+6. **Before any new initiative, new target pool or phase, and any tier C/D run**, draft a self-contained Claude Science question for the owner: goal, plan, numbers, and what would make it a waste. Verify the answer against live data before acting.
+
+## Closing hygiene: mandatory and unprompted, before ending any session
 The owner should never be the one to catch a gap. Before you report that you're done:
-1. **Issues:** walk every open Ishoo issue (`ishoo_find status:open`). Each one is in the right plan, has a correct title and body, and has its dependencies set. Close or shelve issues that are done, superseded or obsolete, with a comment saying why. File every real piece of work mentioned this session, including items only in the captain queue or chat. Work fixed for good belongs in the issue, not just the queue.
-2. **Decisions:** every lasting choice settled this session has a `docs/decisions/DEC-n.md` (via `ishoo_note decision`), linked to its enforcing test or rule where one exists. Superseded decisions are marked superseded.
-3. **Canonical docs:** README map, AGENTS.md §0 and §3, CLAUDE.md, `docs/rules/`, `docs/runs/README.md`, the ledger and `status.json` all match reality, and nothing claims something you haven't verified.
-4. **Main is clean:** everything landed and pushed, no stray untracked files of yours. Run the CI command yourself (`PYTHONPATH=. pytest -q`; plain `unittest` skips the pytest-style tests), and check `gh run list -L 3` is green after your last push. CI went red unnoticed for 9 pushes on 2026-12-10. Anything left on purpose is named in the handover.
-5. **Handover:** `ishoo_note handover` with verified state and the single next recommendation. Then a paste-ready message for the Dot if its orders changed.
+1. **Issues:** walk every open Ishoo issue (`ishoo_find status:open`). Each one is in the right plan, has a correct title and body, and has its dependencies set. Close or shelve issues that are done, superseded or obsolete, with a comment saying why. File every real piece of work mentioned this session, including items only in the captain queue or chat.
+2. **Decisions:** every lasting choice settled this session has a `docs/decisions/DEC-n.md` (via `ishoo_note decision`), linked to its enforcing test or rule where one exists, and listed in `docs/decisions/INDEX.md`. Superseded decisions are marked superseded.
+3. **Canonical docs:** README map, AGENTS.md §0 and §3, CLAUDE.md, `docs/orders/`, `docs/rules/`, `docs/runs/README.md`, the ledger and `status.json` all match reality, and nothing claims something you haven't verified.
+4. **Main is clean:** everything landed and pushed, no stray untracked files of yours. Run the CI command yourself (`PYTHONPATH=. .ishoo/venv-pipe01/bin/python -m pytest -q`), and check `gh run list -L 3` is green after your last push. CI went red unnoticed for 9 pushes on 2026-12-10. Anything left on purpose is named in the handover.
+5. **Handover:** `ishoo_note handover` with verified state and the single next recommendation. After a search block, include the CW-EO-001 §10.2 figures.
 
-## Captain rules
-- Follow `docs/runs/README.md` yourself: measured ETAs only, a pilot before any long run, and "is this run worth doing?" before "is it bug-free?".
-- Tier C runs need your sign-off and tier D runs need the owner's. Never approve your own tier D run.
-- Long runs go detached (`setsid nohup`) with ≤16 workers, so they survive the session ending.
+## Execution Lead rules
+- Follow `docs/runs/README.md`: measured ETAs only, a pilot before any long run, and "is this run worth doing?" before "is it bug-free?".
+- **Tier C needs the Captain's sign-off plus independent science review; tier D and the first production launch need the owner's written approval.** You can't sign off either. Existing specific authorizations stay valid within their recorded scope (§2.1).
+- You can't give independent sign-off to a method you built (§2.2, §2.4). AI agreement is not an independent observation.
+- No uncalibrated exclusion removes a signal (§3.3). Never treat a predicted window as an observed transit (§5.1). Never call anything a planet candidate in public without CW-EO-001 §7 and the owner's approval. Never publish announcements.
+- Long runs go detached (`setsid nohup`) with ≤16 workers, output only in the main checkout, so they survive the session ending.
