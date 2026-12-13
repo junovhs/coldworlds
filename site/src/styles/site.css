@@ -321,3 +321,12 @@ h1, h2, .h-page, .brand { padding-bottom: 0.14em; font-family: var(--display); f
   .two.flip > figure { order: 2; }
   .results { grid-template-columns: minmax(0, 1fr); }
 }
+/* phone: the road becomes a vertical list (after the base .road rules so it wins) */
+@media (max-width: 760px) {
+  .road { grid-template-columns: 1fr; gap: 0; margin-top: 18px; }
+  .road::before { left: 9px; right: auto; top: 10px; bottom: 10px; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--faint) 0 5px, transparent 5px 10px); }
+  .road::after { display: none; }
+  .road li { padding: 4px 0 12px 34px; text-align: left; }
+  .road .pin { left: 0; top: 4px; margin-left: 0; }
+  .road .you { margin-top: 2px; }
+}
