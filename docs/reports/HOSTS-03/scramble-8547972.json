@@ -1,0 +1,228 @@
+{
+ "answer_key_development_only": {
+  "injection": null,
+  "kind": "scramble",
+  "transform": "season_preserving_year_block_derangement"
+ },
+ "checks": {
+  "binary": {
+   "dchi2_v": 3.102809786,
+   "odd_even_mismatch": 0.2363819,
+   "primary_depth": 0.000382502,
+   "sec_depth": 0.000147718,
+   "sec_over_primary": 0.386188212,
+   "sec_snr": 3.631084977
+  },
+  "consistency": {
+   "depth_chi2r": 0.251337261,
+   "drop_frac": 0.808574649,
+   "drop_snr": 5.93403463,
+   "max_event_snr": 4.385801726,
+   "n_events": 4,
+   "recur": 0,
+   "sigma_dur": 8.112e-05,
+   "single_share": 0.597611627,
+   "snr": 7.338882857
+  },
+  "events": {
+   "gaps": 1,
+   "measured_brightenings": 0,
+   "measured_dips": 0,
+   "weak": 4,
+   "windows": 5
+  },
+  "novelty": {
+   "entry": null,
+   "matched_events": 0,
+   "n_events": 4,
+   "status": "new"
+  },
+  "orbits": {
+   "aliases": [],
+   "status": "diagnostic only (HOSTS-05 gate not passed); no period is removed"
+  },
+  "pixels": {
+   "dio_offset_arcsec": 2.994727086,
+   "dio_quarters": 4,
+   "dio_sigma": 4.202308403,
+   "status": "measured",
+   "unmapped_events": []
+  },
+  "size": {
+   "dur_ratio": 0.773628995,
+   "rp_rjup": 0.149701781,
+   "rp_rjup_lo": 0.138980951,
+   "rstar": 0.768,
+   "size_veto": false
+  }
+ },
+ "competing_explanations": [
+  {
+   "evidence": "0 windows hold an individually measured dip; single-event share 0.60, SNR left after dropping the strongest event 0.81 of the total",
+   "explanation": "Noise or a single excursion, not a repeating signal",
+   "status": "favoured"
+  },
+  {
+   "evidence": "secondary/primary depth 0.39 (secondary SNR 3.63), V-vs-flat shape preference 3.10, odd/even mismatch 0.24 sigma, implied companion radius lower bound 0.14 R_J",
+   "explanation": "Eclipsing binary on the target",
+   "status": "flagged (uncalibrated check)"
+  },
+  {
+   "evidence": "difference-image offset 2.99 arcsec at 4.20 sigma over 4 quarters",
+   "explanation": "Light from another star (background or neighbour blend)",
+   "status": "flagged (uncalibrated check)"
+  },
+  {
+   "evidence": "detector-coincidence test (VET-27) not yet built; detector and season per event are recorded",
+   "explanation": "Instrumental systematic shared across the detector (e.g. rolling band, Kepler-year)",
+   "status": "unresolved"
+  },
+  {
+   "evidence": "catalogue match: new",
+   "explanation": "Already-known object (KOI, TCE or eclipsing binary)",
+   "status": "disfavoured"
+  }
+ ],
+ "disposition": {
+  "class": "search signal",
+  "decisive_next_test": "measure the predicted windows at the surviving periods in an independent extraction; a real signal repeats there",
+  "missing_evidence": [
+   "blind second review (owner-designated reviewer, CW-CR-001 Q5)",
+   "alternative extraction (SAP flux or a different detrending) and a joint transit fit with long-cadence integration",
+   "checkable timestamped prediction approved for release",
+   "TESS coverage of each surviving period (HOSTS-05)"
+  ],
+  "planet_candidate": false,
+  "strongest_alternative": "Noise or a single excursion, not a repeating signal",
+  "verdict": "not a planet: noise or a single excursion, not a repeating signal",
+  "why_not_candidate": "a planet candidate needs a blind second review, a checkable prediction and the owner's approval (CW-EO-001 \u00a77.1)"
+ },
+ "dossier_version": "dossier v0 (HOSTS-03, 2026-12-13)",
+ "hypothesis": {
+  "disposition": "search signal (no planetary claim)",
+  "disposition_reason": "DEC-14 rule outcome at search stage; no vetting applied in v0",
+  "duration_days": 0.344589789,
+  "epoch": 228.274549539,
+  "hypothesis_id": "scramble-8547972-p0",
+  "n_good": 4,
+  "passes_dec14": true,
+  "period_days": 370.896801076,
+  "queue": "A",
+  "sde": 12.192166166,
+  "search_pass": 1,
+  "windows_with_data": 4
+ },
+ "kic": 8547972,
+ "kind": "scramble",
+ "receipt_sha256": "74231d037a97f11375cfeda308d56b704b4f272d58c93cd5386dafa5b2d36d77",
+ "source_receipt": "docs/reports/CAL-V/run/scramble/8547972.json",
+ "windows": [
+  {
+   "coverage_points": 17,
+   "depth": 0.000325817,
+   "depth_at_prediction": 0.000325817,
+   "depth_err": 0.000137279,
+   "detector": {
+    "channel": 58,
+    "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2011271113734_llc.fits",
+    "module": 17,
+    "output": 2,
+    "quarter": 10,
+    "season": 0
+   },
+   "expected_points": 16.9,
+   "noise_box": 0.000137279,
+   "predicted_mid_original_time": 973.334549539,
+   "predicted_mid_search_time": 228.274549539,
+   "receipt_cadences": 17,
+   "snr": 2.373388701,
+   "snr_at_prediction": 2.373388701,
+   "state": "weak measurement",
+   "window_id": "scramble-8547972-p0-w0"
+  },
+  {
+   "coverage_points": 15,
+   "depth": 0.000284592,
+   "depth_at_prediction": 0.000284592,
+   "depth_err": 0.000122463,
+   "detector": {
+    "channel": 58,
+    "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2009259160929_llc.fits",
+    "module": 17,
+    "output": 2,
+    "quarter": 2,
+    "season": 0
+   },
+   "expected_points": 16.9,
+   "noise_box": 0.000122463,
+   "predicted_mid_original_time": 226.641350615,
+   "predicted_mid_search_time": 599.171350615,
+   "receipt_cadences": 15,
+   "snr": 2.323907945,
+   "snr_at_prediction": 2.323907945,
+   "state": "weak measurement",
+   "window_id": "scramble-8547972-p0-w1"
+  },
+  {
+   "coverage_points": 17,
+   "depth": 0.000289617,
+   "depth_at_prediction": 0.000289617,
+   "depth_err": 0.000133753,
+   "detector": {
+    "channel": 58,
+    "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2012277125453_llc.fits",
+    "module": 17,
+    "output": 2,
+    "quarter": 14,
+    "season": 0
+   },
+   "expected_points": 16.9,
+   "noise_box": 0.000133753,
+   "predicted_mid_original_time": 1342.598151691,
+   "predicted_mid_search_time": 970.068151691,
+   "receipt_cadences": 17,
+   "snr": 2.16530443,
+   "snr_at_prediction": 2.16530443,
+   "state": "weak measurement",
+   "window_id": "scramble-8547972-p0-w2"
+  },
+  {
+   "detector": {
+    "channel": 58,
+    "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2012277125453_llc.fits",
+    "module": 17,
+    "output": 2,
+    "quarter": 14,
+    "season": 0
+   },
+   "predicted_mid_original_time": 1340.964952767,
+   "predicted_mid_search_time": 1340.964952767,
+   "receipt_cadences": 0,
+   "state": "gap",
+   "window_id": "scramble-8547972-p0-w3"
+  },
+  {
+   "coverage_points": 17,
+   "depth": 0.000382347,
+   "depth_at_prediction": 0.000382347,
+   "depth_err": 0.000217045,
+   "detector": {
+    "channel": 58,
+    "key": "kepler/public/lightcurves/0085/008547972/kplr008547972-2010265121752_llc.fits",
+    "module": 17,
+    "output": 2,
+    "quarter": 6,
+    "season": 0
+   },
+   "expected_points": 16.9,
+   "noise_box": 0.000217045,
+   "predicted_mid_original_time": 594.271753843,
+   "predicted_mid_search_time": 1711.861753843,
+   "receipt_cadences": 17,
+   "snr": 1.761602813,
+   "snr_at_prediction": 1.761602813,
+   "state": "weak measurement",
+   "window_id": "scramble-8547972-p0-w4"
+  }
+ ]
+}

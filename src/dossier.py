@@ -1,0 +1,249 @@
+"""HOSTS-03 (CW-EO-001 §7.1-7.3, §3.3): a reproducible dossier for one signal, from photometry to disposition.
+
+v0 chains the existing, tested tools on one search hypothesis:
+  events      src.event_archive (each predicted window measured in the flux: measured / weak / gap, signed)
+  consistency src.vetting_noise (per-event depth chi2, single-event share, SNR left after dropping the best event)
+  binary      src.vetting_eb (secondary eclipse over phase 0.2-0.8, V-shape), TLS odd/even mismatch from the receipt
+  size        src.vetting_size (implied companion radius from the DR25 stellar radius)
+  pixels      src.vetting_dio / src.vetting_pixel_null (difference-image offset; nulls at their real cadences)
+  novelty     src.novelty (frozen KOI, DR25 TCE and Kepler EB catalogue)
+  orbits      src.alias_engine (DIAGNOSTIC ONLY until HOSTS-05's gate: never removes a period here)
+  prediction  next transit windows for every surviving period (BKJD)
+
+Disposition follows CW-EO-001 §7.1: the automatic class is at most "investigated signal". "Planet candidate"
+needs a blind second review, a checkable prediction and the owner's approval (§7.1, CW-CR-001 Q5), so the
+dossier lists those as missing rather than granting them. It names the strongest surviving alternative and the
+observation that would separate it (§7.3), and lists every missing item instead of treating it as passed. For
+development cases the answer key (planted planet, null transform, catalogue identity) is printed AFTER the
+disposition and never feeds it.
+
+  python -m src.dossier KIND KIC [--pass N] [--run docs/reports/CAL-V/run] [--pixels] [--out docs/reports/HOSTS-03]
+"""
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+
+DOSSIER_VERSION = "dossier v0 (HOSTS-03, 2026-12-13)"
+BKJD_2027 = 2461406.5 - 2454833.0          # 2027-01-01 00:00 TDB in BKJD
+PIXEL_SIGMA = 3.0                          # VET-18's provisional cut
+SINGLE_SHARE_HIGH = 0.75                   # VET-19's single-event share at 1% planted loss (diagnostic here)
+CHI2R_HIGH = 7.0                           # VET-19's depth chi2_red at 1% planted loss (diagnostic here)
+
+
+def pick_hypothesis(archive, search_pass=None):
+    hs = archive["hypotheses"]
+    if search_pass is not None:
+        return next(h for h in hs if h["search_pass"] == search_pass)
+    ranked = sorted(hs, key=lambda h: ({"A": 0, "B": 1, "C": 2}.get(h["queue"], 3), -h["sde"]))
+    return ranked[0]
+
+
+def competing(c):
+    """Competing explanations with the evidence for and against each, from the measured checks (dict c)."""
+    out = []
+    n_meas = c["events"]["measured_dips"]
+    out.append({"explanation": "Noise or a single excursion, not a repeating signal",
+                "status": "favoured" if n_meas < 3 else ("open" if (c["consistency"].get("single_share") or 0) >= SINGLE_SHARE_HIGH else "disfavoured"),
+                "evidence": f"{n_meas} windows hold an individually measured dip; single-event share "
+                            f"{_r(c['consistency'].get('single_share'))}, SNR left after dropping the strongest event "
+                            f"{_r(c['consistency'].get('drop_frac'))} of the total"})
+    b = c["binary"]
+    sec, ssnr, vs, oe = b.get("sec_over_primary"), b.get("sec_snr"), b.get("dchi2_v"), b.get("odd_even_mismatch")
+    sz = c["size"].get("rp_rjup_lo") if c["size"] else None
+    # Only the physical size bound is calibrated (VET-15); secondary and odd/even thresholds aren't frozen yet
+    # (VET-06), so on their own they can only flag, never decide (CW-EO-001 §3.3).
+    flag = (sec is not None and sec > 0.1 and (ssnr or 0) >= 3) or (oe is not None and oe > 3)
+    out.append({"explanation": "Eclipsing binary on the target",
+                "status": "favoured" if c["size"].get("size_veto") else "flagged (uncalibrated check)" if flag else "disfavoured" if sec is not None else "unresolved",
+                "evidence": f"secondary/primary depth {_r(sec)} (secondary SNR {_r(ssnr)}), V-vs-flat shape preference {_r(vs)}, "
+                            f"odd/even mismatch {_r(oe)} sigma, implied companion radius lower bound {_r(sz)} R_J"})
+    px = c["pixels"]
+    if px.get("status") == "measured":
+        # VET-18's cut costs 4.3% of bright confirmed planets and is unmeasured on weak ones (VET-26): a flag only
+        st = "flagged (uncalibrated check)" if px["dio_sigma"] >= PIXEL_SIGMA else "disfavoured"
+        ev = f"difference-image offset {_r(px['dio_offset_arcsec'])} arcsec at {_r(px['dio_sigma'])} sigma over {px.get('dio_quarters')} quarters"
+    else:
+        st, ev = "unresolved", px.get("reason", "not measured")
+    out.append({"explanation": "Light from another star (background or neighbour blend)", "status": st, "evidence": ev})
+    out.append({"explanation": "Instrumental systematic shared across the detector (e.g. rolling band, Kepler-year)",
+                "status": "unresolved", "evidence": "detector-coincidence test (VET-27) not yet built; detector and season per event are recorded"})
+    nov = c["novelty"]
+    out.append({"explanation": "Already-known object (KOI, TCE or eclipsing binary)",
+                "status": "favoured" if nov["status"] == "known" else "open" if nov["status"] == "partial" else "disfavoured",
+                "evidence": f"catalogue match: {nov['status']}" + (f" ({nov['entry']['source']} {nov['entry']['name']}, P {nov['entry']['period']})" if nov.get("entry") else "")})
+    return out
+
+
+def disposition(c, comp):
+    """CW-EO-001 §7.1 class (capped at investigated signal), strongest alternative, missing evidence, next test."""
+    if c["events"]["measured_dips"] < 2:
+        cls = "search signal"
+    else:
+        cls = "investigated signal"
+    known = next((x for x in comp if x["explanation"].startswith("Already-known") and x["status"] == "favoured"), None)
+    favoured = [x for x in comp if x["status"] == "favoured" and x is not known]
+    flagged = [x for x in comp if x["status"].startswith("flagged")]
+    open_ = [x for x in comp if x["status"] in ("open", "unresolved")]
+    strongest = (favoured or flagged or open_ or [None])[0]
+    missing = ["blind second review (owner-designated reviewer, CW-CR-001 Q5)",
+               "alternative extraction (SAP flux or a different detrending) and a joint transit fit with long-cadence integration",
+               "checkable timestamped prediction approved for release",
+               "TESS coverage of each surviving period (HOSTS-05)"]
+    if c["pixels"].get("status") != "measured":
+        missing.insert(0, "pixel localization (unmeasurable or not run): source attribution unresolved")
+    nxt = {
+        "Noise or a single excursion, not a repeating signal": "measure the predicted windows at the surviving periods in an independent extraction; a real signal repeats there",
+        "Eclipsing binary on the target": "look for the secondary eclipse and odd/even depth difference at higher precision, or radial velocities",
+        "Light from another star (background or neighbour blend)": "difference images per quarter with the neighbour catalogue, or high-resolution imaging",
+        "Instrumental systematic shared across the detector (e.g. rolling band, Kepler-year)": "check other stars on the same output at the same cadences (VET-27)",
+        "Already-known object (KOI, TCE or eclipsing binary)": "read the catalogue entry and its disposition; reclassify novelty",
+    }
+    if known:
+        verdict = "already catalogued, so not new: " + known["evidence"].replace("catalogue match: known ", "").strip("()")
+    elif favoured:
+        verdict = "not a planet: " + favoured[0]["explanation"].lower()
+    elif flagged:
+        verdict = "unresolved; flagged by uncalibrated checks: " + "; ".join(x["explanation"].lower() for x in flagged)
+    else:
+        verdict = "unresolved" if cls == "investigated signal" else "too little evidence"
+    return {"class": cls, "verdict": verdict, "planet_candidate": False,
+            "why_not_candidate": "a planet candidate needs a blind second review, a checkable prediction and the owner's approval (CW-EO-001 §7.1)",
+            "strongest_alternative": strongest["explanation"] if strongest else None,
+            "decisive_next_test": nxt.get(strongest["explanation"]) if strongest else None,
+            "missing_evidence": missing}
+
+
+def _r(x, nd=2):
+    if x is None or (isinstance(x, float) and not math.isfinite(x)):
+        return "n/a"
+    return f"{x:.{nd}f}" if isinstance(x, float) else str(x)
+
+
+def build(kind, kic, run="docs/reports/CAL-V/run", search_pass=None, pixels=False):
+    from src import event_archive as ea
+    from src.alias_engine import judge, next_transits
+    from src.novelty import load, match
+    from src.vetting_eb import for_peak as eb_for_peak
+    from src.vetting_noise import for_peak as noise_for_peak
+    from src.vetting_size import for_peak as size_for_peak, load_stellar
+    path = Path(run, kind, f"{kic}.json")
+    rec = json.loads(path.read_text())
+    curve = ea.searched_curve(kind, rec)
+    archive = ea.build(path, curve, window_days=3.0)
+    hyp = pick_hypothesis(archive, search_pass)
+    peak = next(p for p in rec["periodic"]["peaks"] if p["iteration"] == hyp["search_pass"] - 1)
+    wins = hyp["windows"]
+    dips = [w for w in wins if w["state"] == "measured event" and w.get("sign") == "dip"]
+    c = {"events": {"windows": len(wins), "measured_dips": len(dips),
+                    "measured_brightenings": sum(w["state"] == "measured event" and w.get("sign") == "brightening" for w in wins),
+                    "weak": sum(w["state"] == "weak measurement" for w in wins), "gaps": sum(w["state"] == "gap" for w in wins)}}
+    c["consistency"] = noise_for_peak(rec, peak, curve)
+    eb = eb_for_peak(rec, peak, curve)
+    c["binary"] = {**{k: eb.get(k) for k in ("sec_depth", "sec_snr", "sec_over_primary", "dchi2_v", "primary_depth")},
+                   "odd_even_mismatch": (peak.get("vetting") or {}).get("odd_even_mismatch")}
+    try:
+        c["size"] = size_for_peak(kic, peak, load_stellar())
+    except Exception as e:   # recorded, never dropped
+        c["size"] = {"error": f"{type(e).__name__}: {e}"}
+    if not pixels:
+        c["pixels"] = {"status": "not run", "reason": "pixel stage not run for this dossier"}
+    elif kind == "inject":
+        c["pixels"] = {"status": "not applicable", "reason": "a planted signal exists only in the light curve, not in the pixels"}
+    else:
+        c["pixels"] = pixel_check(kind, rec, peak)
+    epochs = [w["predicted_mid_original_time"] for w in wins if w["receipt_cadences"] > 0]
+    c["novelty"] = match(kic, epochs, load("controls/novelty/catalog.json"))
+    orbits = {"status": "diagnostic only (HOSTS-05 gate not passed); no period is removed", "aliases": []}
+    if len(dips) >= 2:
+        t, f = (np.asarray(x, float) for x in curve)
+        res = judge(t, f, [w["measured_mid"] for w in dips], hyp["duration_days"])
+        for a in res:
+            orbits["aliases"].append({"period": a["period"], "ln_bayes_factor": a["ln_bayes_factor"], "diagnostic_status": a["status"],
+                                      "next_transits_bkjd": next_transits({**a, "duration": hyp["duration_days"]}, BKJD_2027, n=2)})
+    c["orbits"] = orbits
+    comp = competing(c)
+    disp = disposition(c, comp)
+    key = {"kind": kind, "injection": rec.get("injection"), "transform": rec.get("transform")}
+    return {"dossier_version": DOSSIER_VERSION, "kic": kic, "kind": kind, "source_receipt": str(path),
+            "receipt_sha256": archive["receipt_sha256"], "hypothesis": {k: hyp[k] for k in hyp if k != "windows"},
+            "windows": wins, "checks": c, "competing_explanations": comp, "disposition": disp,
+            "answer_key_development_only": key}
+
+
+def pixel_check(kind, rec, peak):
+    """Difference-image offset; null transforms measured at their real cadences (VET-25 conventions)."""
+    from src.vetting_centroid_offset import peak_epochs
+    from src.vetting_dio import measure
+    from src.vetting_pixel_null import map_epochs
+    try:
+        mapped, unmapped = map_epochs(rec, peak_epochs(peak), float(peak["duration_days"]))
+        src = rec if isinstance(rec.get("segments"), list) else {**rec, "segments": rec["segment_context"]}
+        res = measure(src, peak, seed=int(rec["archive_id"]), epochs=mapped, sign=-1 if kind == "reflect" else 1)
+    except Exception as e:
+        return {"status": "error", "reason": f"{type(e).__name__}: {e}"}
+    if res.get("dio_sigma") is None:
+        return {"status": "unmeasurable", "reason": f"fewer than 3 quarters with a fit ({res.get('dio_quarters')})"}
+    return {"status": "measured", "dio_sigma": res["dio_sigma"], "dio_offset_arcsec": res["dio_offset_arcsec"],
+            "dio_quarters": res["dio_quarters"], "unmapped_events": unmapped}
+
+
+def render(d):
+    h, c, disp = d["hypothesis"], d["checks"], d["disposition"]
+    L = [f"# Dossier: KIC {d['kic']}, {h['period_days']:.1f}-day signal (search pass {h['search_pass']})", "",
+         f"*{d['dossier_version']}. Development case. Source receipt `{d['source_receipt']}` (sha256 `{d['receipt_sha256'][:12]}…`).*", "",
+         f"## Disposition: **{disp['class']}** · {disp['verdict']}", "",
+         f"- Not a planet candidate: {disp['why_not_candidate']}.",
+         f"- Strongest alternative: **{disp['strongest_alternative']}**.",
+         f"- Decisive next test: {disp['decisive_next_test']}.",
+         "- Missing evidence: " + "; ".join(disp["missing_evidence"]) + ".", "",
+         "## The events", "",
+         f"Search: SDE {h['sde']:.1f}, queue {h['queue']}, N_good {h['n_good']}, duration {h['duration_days'] * 24:.1f} h. "
+         f"Windows: {c['events']['windows']} predicted, {c['events']['measured_dips']} with a measured dip, "
+         f"{c['events']['weak']} weak, {c['events']['gaps']} gaps, {c['events']['measured_brightenings']} brightenings.", "",
+         "| Window | Predicted (BKJD) | State | Measured mid | ± | Depth (ppm) | SNR | Quarter | Channel |", "|---|---|---|---|---|---|---|---|---|"]
+    for w in d["windows"]:
+        det = w.get("detector") or {}
+        L.append(f"| {w['window_id'].split('-')[-1]} | {w['predicted_mid_search_time']:.2f} | {w['state']}{' (' + w['sign'] + ')' if w.get('sign') else ''} | "
+                 f"{_r(w.get('measured_mid'))} | {_r(w.get('measured_mid_err'))} | {_r((w.get('depth') or 0) * 1e6, 0) if w.get('depth') is not None else 'n/a'} | "
+                 f"{_r(w.get('snr'), 1)} | {det.get('quarter', 'n/a')} | {det.get('channel', 'n/a')} |")
+    L += ["", "## Competing explanations", "", "| Explanation | Status | Evidence |", "|---|---|---|"]
+    for x in d["competing_explanations"]:
+        L.append(f"| {x['explanation']} | {x['status']} | {x['evidence']} |")
+    L += ["", "## Possible orbits (diagnostic only)", "", f"{c['orbits']['status']}.", ""]
+    if c["orbits"]["aliases"]:
+        L += ["| Period (d) | ln B vs no transits | Diagnostic status | Next transits after 2027-01-01 (BKJD ± 1σ) |", "|---|---|---|---|"]
+        for a in c["orbits"]["aliases"][:8]:
+            nx = ", ".join(f"{x['epoch']:.2f} ± {x['sigma']:.2f}" for x in a["next_transits_bkjd"])
+            L.append(f"| {a['period']:.2f} | {a['ln_bayes_factor']:.1f} | {a['diagnostic_status']} | {nx} |")
+        if len(c["orbits"]["aliases"]) > 8:
+            L.append(f"| … {len(c['orbits']['aliases']) - 8} more | | | |")
+    k = d["answer_key_development_only"]
+    L += ["", "## Answer key (development only; not used above)", "",
+          f"Kind `{k['kind']}`" + (f"; planted period {k['injection']['period_days']:.2f} d" if k.get("injection") else "")
+          + (f"; null transform `{k['transform']}`" if k.get("transform") else "") + "."]
+    return "\n".join(L) + "\n"
+
+
+def main(argv=None):
+    import argparse
+    from src.event_archive import dumps
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("kind")
+    ap.add_argument("kic", type=int)
+    ap.add_argument("--pass", dest="search_pass", type=int)
+    ap.add_argument("--run", default="docs/reports/CAL-V/run")
+    ap.add_argument("--pixels", action="store_true")
+    ap.add_argument("--out", default="docs/reports/HOSTS-03")
+    a = ap.parse_args(argv)
+    d = build(a.kind, a.kic, a.run, a.search_pass, a.pixels)
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"{a.kind}-{a.kic}.json").write_text(dumps(d))
+    (out / f"{a.kind}-{a.kic}.md").write_text(render(d))
+    print(out / f"{a.kind}-{a.kic}.md", d["disposition"]["class"], "|", d["disposition"]["verdict"])
+
+
+if __name__ == "__main__":
+    main()
