@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-13T17:50:00Z",
+  "observed_at": "2026-12-13T18:20:00Z",
   "valid_until": "2026-12-14T06:00:00Z",
   "state": "running",
   "active_agents": 0,
@@ -433,14 +433,14 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Testing a better way to clean the data",
-    "detail": "The gentler way to clean the data has passed its first two planned tests. The final test, on data held back until now, has finished running and its results are sealed but not yet looked at; it will be scored once, after the project's scientific lead fixes the pass mark. Meanwhile we have listed which TESS observations already cover each of the 3,521 host stars, which helps pick the first 500 stars to search.",
-    "started": "2026-12-12"
+    "title": "Data-cleaning test finished; staying with the 3-day method",
+    "detail": "The held-back test of the gentler data-cleaning method passed four of its five pre-set checks (including +21 more planted planets on the main list and unchanged 300–730 day sensitivity), but missed the limit on lower-confidence false alarms (14 stars versus the limit of 12). Following our pre-registered rules without re-tuning, we are keeping the current 3-day method—which already passed its 500-star repeatability test and has identical 300–730 day sensitivity—and have submitted it for a readiness sign-off while keeping the disclosure that it re-finds 81% of known planets.",
+    "started": "2026-12-13"
   },
   "readiness": {
     "R1": {
       "state": "work",
-      "note": "236 of 290 known planets re-found with the current settings (81%; the goal is 85%). The adopted plan smooths with 1.5 days for orbits under 300 days and 3 days above: 258 of 290 (89%) on existing runs, being confirmed by a full rerun. For the longest orbits (300-730 days), the ones this project is about, it is 11 of 17 (65%) either way, and that is now reported as a headline number."
+      "note": "236 of 290 known planets re-found with the 3-day method (81%; the goal is 85%, misses driven by noisier stars). The alternative 1.5-day/3-day routed method missed its held-back lower-confidence false-alarm limit (14 vs 12) and was not adopted, so this missed-R1 disclosure stays on file. For the longest orbits (300–730 days), the ones this project is about, it is 11 of 17 (65%) either way."
     },
     "R2": {
       "state": "scoring",
@@ -585,7 +585,7 @@
   },
   "launch": [
     {
-      "label": "Choose how to clean the data (final test finished, waiting to be scored)",
+      "label": "Choose how to clean the data (3-day fallback submitted for sign-off after held-back test)",
       "state": "doing"
     },
     {
