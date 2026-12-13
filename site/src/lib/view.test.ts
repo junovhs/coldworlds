@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { esc, fmtWhen, inlineMd, parseLedger, renderGate, renderLedgerList, renderLive, renderPipe, stepStates, STEPS } from "./view";
+import { esc, fmtWhen, inlineMd, parseLedger, renderCounters, renderLaunch, renderLedgerList, renderLive, renderRoad, roadIndex, ROAD } from "./view";
 
 const repo = new URL("../../../", import.meta.url);
 const ledgerMd = readFileSync(new URL("RESEARCH_LEDGER.md", repo), "utf-8");
@@ -22,30 +22,21 @@ describe("public site views", () => {
     expect(renderLedgerList(entries, 3).match(/<li>/g)?.length).toBe(3);
   });
 
-  it("marks steps before the current one done and the current one now", () => {
-    const states = stepStates("P1-CAL");
-    expect(states.slice(0, 3)).toEqual(["done", "done", "now"]);
-    expect(states.at(-1)).toBe("later");
-    expect(stepStates(status.phase1_step)).toContain("now"); // status.json names a step the site knows
-    expect(STEPS.map((s) => s.id)).toContain(status.phase1_step);
+  it("puts us on the road at the stage status.json names, and at announcing once a circular exists", () => {
+    expect(roadIndex({ discovery_stage: { stage: "preparation" } })).toBe(0);
+    expect(roadIndex({ discovery_stage: { stage: "authorized run" } })).toBe(1);
+    expect(roadIndex({ discovery_stage: { stage: "preparation" }, circulars: [{ number: "1", title: "x", issued: "", href: "" }] })).toBe(ROAD.length - 1);
+    const html = renderRoad(status);
+    expect((html.match(/<li/g) ?? []).length).toBe(ROAD.length);
+    expect((html.match(/we are here/g) ?? []).length).toBe(1);
   });
 
-  it("splits the road into proving the search and the hunt", () => {
-    const html = renderPipe("P1-CAL");
-    expect(html).toContain("PROVING THE SEARCH WORKS");
-    expect(html).toContain("THE HUNT FOR NEW PLANETS");
-    expect(html.indexOf("PROVING")).toBeLessThan(html.indexOf("Big test campaign"));
-    expect(html.indexOf("THE HUNT")).toBeGreaterThan(html.indexOf("Pass the readiness checklist"));
-    expect(html).not.toContain("Prove the instrument");             // the whole of stage 1 is proving it
-  });
-
-  it("shows the ten-item checklist and ticks an item only with a receipt", () => {
-    const html = renderGate({ readiness: { R1: { state: "met", receipt: "docs/x.json" }, R2: { state: "met" }, R6: { state: "scoring" } } });
-    expect(html).toContain("ALL TEN PASS (1 OF 10)");                 // R2 claims met without a receipt: not ticked
-    expect((html.match(/<li/g) ?? []).length).toBe(10);
-    expect(html).toContain("built, waiting for data");
-    expect(html).not.toMatch(/3 new vetted candidates/i);              // the retired gate (DEC-17)
-    expect(renderGate(status)).toContain("OF 10");                    // the live status.json renders
+  it("counts launch steps left and never mentions the retired gates", () => {
+    const html = renderLaunch({ launch: [{ label: "A", state: "done" }, { label: "B", state: "doing" }, { label: "C", state: "todo" }] });
+    expect(html).toContain("2 of 3 still to do");
+    expect(renderLaunch(status)).toContain("still to do");            // the live status.json renders
+    const counters = renderCounters(status, null);
+    expect(counters).not.toMatch(/65,000|ten readiness|R1/);
   });
 
   it("escapes ledger text and maps repository links", () => {
@@ -62,16 +53,16 @@ describe("live run feed", () => {
   const base = { checked_at: "2026-12-10T11:59:00Z", run: "P1-CAL", stars_total: 500, stars_searched: 196, updated_at: "2026-12-10T11:58:00Z" };
   it("shows progress only for a fresh running feed", () => {
     const html = renderLive({ ...base, state: "running", rate_per_hour: 50, eta: "2026-12-10T18:04:48Z" }, now);
-    expect(html).toContain("SEARCHING NOW");
+    expect(html).toContain("RUNNING NOW");
     expect(html).toContain('aria-valuenow="196"');
     expect(html).toContain("about 6 h 5 min to go");
     expect(html).toContain("estimated finish 10 Dec 2026 · 10:04 AM PST");
   });
   it("says so plainly when idle or when the feed has gone quiet", () => {
-    expect(renderLive({ ...base, state: "idle" }, now)).toContain("No search running");
+    expect(renderLive({ ...base, state: "idle" }, now)).toContain("Nothing is running");
     const stale = renderLive({ ...base, state: "running", checked_at: "2026-12-10T10:00:00Z" }, now);
     expect(stale).toContain("No signal");
-    expect(stale).not.toContain("SEARCHING NOW");
+    expect(stale).not.toContain("RUNNING NOW");
     expect(renderLive(null, now)).toBe("");
   });
 });

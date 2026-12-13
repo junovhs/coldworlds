@@ -48,8 +48,8 @@ const planet = `<svg width="22" height="22" viewBox="0 0 16 16" fill="none" stro
     <footer class="site-foot">
       <span class="ink-line" aria-hidden="true"></span>
       <div>
-        {footnote ?? "Every number on this site comes from a file in the project; hover one to see which. Nothing here is typed by hand."}<br />
-        Run in public by one person and two AI agents · <a href={REPO}>source and data</a> · <a href="/status.json">status.json</a>{modified && <> · records updated {modified}</>}
+        {footnote ?? "Numbers with a dotted underline come straight from the project's files; hover one to see which."}<br />
+        Run in public by one person with AI assistants · <a href={REPO}>source and data</a> · <a href="/status.json">status.json</a>{modified && <> · records updated {modified}</>}
       </div>
       {receipt && <a class="stamp" href={receipt.href} title="SHA-256 seal of the blind test's search results, checked before the answers were opened"><span>SEALED</span><span class="link-ink">{receipt.text}</span></a>}
     </footer>

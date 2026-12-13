@@ -53,18 +53,32 @@ def test_manifests_and_status_valid():
 def test_status_carries_what_the_public_site_reads():
     """The site renders these fields; a missing or dangling one would show stale or blank text (SITE-03)."""
     status = json.loads((ROOT / "docs/status.json").read_text(encoding="utf-8"))
-    assert status["phase1_step"] in {"P1-CTRL", "P1-READY", "P1-CAL", "P1-VET", "P1-GATE", "PHASE2"}   # the site's road (DEC-17)
-    ready = status["readiness"]                                       # the public R1-R10 checklist (SITE-09)
+    assert status["discovery_stage"]["stage"] in {"preparation", "prepared search", "authorized run",
+                                                  "investigated signal", "independently supported result"}  # CW-EO-001 B.4
+    assert status["launch"] and all(s["label"] and s["state"] in {"done", "doing", "todo"} for s in status["launch"])
+    ready = status["readiness"]                                       # R1-R10, now the catalogue checklist (DEC-29)
     assert set(ready) == {f"R{i}" for i in range(1, 11)}
     for item in ready.values():
         assert item["state"] in {"met", "scoring", "measuring", "work"}
         if item["state"] == "met":                                    # never ticked without a checkable file
             assert (ROOT / item["receipt"]).exists()
     assert status["now"]["title"] and status["now"]["detail"]
-    assert status["summary"] and all(r["q"] and r["a"] for r in status["summary"])   # plain-words big picture (SITE-08)
     score_path = ROOT / "docs" / status["bench"]["score"]
     score = json.loads(score_path.read_text(encoding="utf-8"))
     assert score["total"] == 20 and len(score["controls"]) == 20
     assert status["bench"]["attempts"] >= 1
     assert set(status["gate"]) == {"curves_calibrated", "phase2_plan_approved"}
     assert isinstance(status["circulars"], list)
+
+
+def test_site_publish_never_deletes_project_records():
+    """site/scripts/publish-docs.mjs wipes docs/ except its KEEP list; every tracked docs/ entry that the site
+    build doesn't produce must be in KEEP (2026-12-13: a rebuild deleted docs/orders/ on disk)."""
+    import re
+    import subprocess
+    js = (ROOT / "site/scripts/publish-docs.mjs").read_text(encoding="utf-8")
+    keep = set(re.findall(r'"([^"]+)"', re.search(r"const KEEP = new Set\(\[(.*?)\]\)", js).group(1)))
+    tracked = {p.split("/")[1] for p in subprocess.run(["git", "ls-files", "docs"], cwd=ROOT, capture_output=True,
+                                                      text=True, check=True).stdout.split()}
+    built = {"_astro", "circulars", "notebook", "index.html", ".nojekyll"}
+    assert tracked - built <= keep, f"not preserved by publish-docs.mjs: {sorted(tracked - built - keep)}"

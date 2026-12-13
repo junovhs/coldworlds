@@ -7,12 +7,11 @@ export const RAW = "https://raw.githubusercontent.com/junovhs/coldworlds/main";
 export interface Status {
   observed_at?: string;
   metrics?: { stars_processed?: number; candidates_vetted?: number; controls_verified?: number };
-  phase1_step?: string;
   now?: { title: string; detail: string; started?: string };
-  /** The big picture in plain words, for a reader with no context: a few question-and-answer lines. */
-  summary?: Array<{ q: string; a: string }>;
-  /** Readiness checklist state per item (R1..R10); "met" needs a receipt path. */
-  readiness?: Record<string, { state: "met" | "scoring" | "measuring" | "work"; note?: string; receipt?: string }>;
+  /** CW-EO-001 B.4: preparation > prepared search > authorized run > investigated signal > independently supported result. */
+  discovery_stage?: { stage: string };
+  /** Plain-words steps before the first search of new stars (full list: docs/orders/LAUNCH-CONDITIONS.md). */
+  launch?: LaunchStep[];
   bench?: { score: string; attempts: number; scored?: string };
   gate?: { curves_calibrated?: boolean; phase2_plan_approved?: boolean };
   plots?: Array<{ title: string; src: string; caption: string }>;
@@ -51,108 +50,59 @@ export function ago(iso: string | undefined, now = Date.now()): string {
   return `${Math.round(m / 1440)} days ago`;
 }
 
-// ---------- Phase 1 steps (copy lives here; which one is current comes from status.json) ----------
-export const STEPS = [
-  { id: "P1-CTRL", stage: "prove", label: "Blind test on 20 known planets", detail: "With the answers hidden, the search had to find 20 planets that are already known. Every look at the answer key is counted.", done: "It finds at least 18 of the 20." },
-  { id: "P1-READY", stage: "prove", label: "Fix the detection rule", detail: "Our first bar was crossed by almost every star, planet or not. We are setting a new one from real stars and from copies of their data with every dip flipped into a bump, which keeps the noise but removes real planets. Then the 20 test planets are scored again.", done: "No more than 1 in 100 empty stars crosses the bar, and the test planets still hold up." },
-  { id: "P1-CAL", stage: "prove", label: "Big test campaign", detail: "3,766 test searches: real stars with fake planets planted in their data, stars with every real signal scrambled away, and stars with known planets. They measure how often the search finds a planet and how often noise fools it. It paused at 25% to be judged against rules written in advance, then resumed.", done: "Published rates of what we find and what fools us, with the files behind them." },
-  { id: "P1-VET", stage: "prove", label: "Build the fake-signal checks", detail: "Most signals that pass the search are not planets: noise near gaps in the data, glitches shared by neighbouring stars, or pairs of stars eclipsing each other. Cheap checks run first, then slower ones (shape, a hidden second eclipse, where on the camera the light dims, a statistical test).", done: "Across 3,000 empty stars, at most 3 fake signals survive every check." },
-  { id: "P1-GATE", stage: "prove", label: "Pass the readiness checklist", detail: "Ten written tests, set before the results were known, that the full search must pass before it starts. They are listed below, each marked only when there is a file anyone can check.", done: "All ten pass, and the owner approves the plan for the full search." },
-  { id: "PHASE2", stage: "hunt", label: "Search 65,000 stars", detail: "About 65,000 Sun-like Kepler stars, searched in batches of 10,000, starting with stars already known to have several planets. Automatic stop rules halt a batch that looks wrong. TESS stars watched twice, years apart, come later.", done: "New candidates, each with a predicted date for its next transit that anyone can check." },
+// ---------- Where we are: the road to a first discovery (CW-EO-001 §7, B.4) ----------
+// Wording lives here; which stage is current comes from status.json (discovery_stage, circulars).
+export const ROAD = [
+  { label: "Getting ready", sub: "testing the search on planets we already know" },
+  { label: "Searching 500 stars", sub: "stars already known to have planets" },
+  { label: "Checking each signal", sub: "is it really a planet, and which star?" },
+  { label: "Independent check", sub: "another observation that could prove us wrong" },
+  { label: "Announcing", sub: "with a date anyone can check" },
 ] as const;
 
-/** Two stages: everything before the hunt is proving the search can be trusted. */
-export const STAGES = { prove: "STAGE 1 · PROVING THE SEARCH WORKS (planted and known planets only)", hunt: "STAGE 2 · THE HUNT FOR NEW PLANETS" } as const;
+export interface LaunchStep { label: string; state: "done" | "doing" | "todo" }
 
-export type StepState = "done" | "now" | "next" | "later";
-
-export function stepStates(current: string | undefined): StepState[] {
-  const at = STEPS.findIndex((s) => s.id === current);
-  return STEPS.map((s, i) => (s.id === "PHASE2" && i !== at ? "later" : at < 0 ? "next" : i < at ? "done" : i === at ? "now" : "next"));
+export function roadIndex(st: Status): number {
+  if ((st.circulars ?? []).length) return 4;
+  const s = st.discovery_stage?.stage ?? "preparation";
+  return ({ preparation: 0, "prepared search": 1, "authorized run": 1, "investigated signal": 2, "independently supported result": 3 } as Record<string, number>)[s] ?? 0;
 }
 
-/** The pipeline row: every step, numbered 1..n, clickable to bring it into focus. */
-export function renderPipe(current: string | undefined, selected?: number): string {
-  const states = stepStates(current);
-  const sel = selected ?? Math.max(0, states.indexOf("now"));
-  return STEPS.map((s, i) => {
-    const st = states[i];
-    const last = i === STEPS.length - 1 || STEPS[i + 1].stage !== s.stage;
-    const arrow = last ? "" : `<span class="arrow" aria-hidden="true">→</span>`;
-    const tag = i === 0 || STEPS[i - 1].stage !== s.stage ? `<li class="stage-tag kicker">${STAGES[s.stage]}</li>` : "";
-    return `${tag}<li><button type="button" class="step ${st}" data-step="${i}" aria-pressed="${i === sel}"><span class="n">${i + 1}</span>${esc(s.label)}${st === "done" ? `<span class="ok" aria-label="done">✓</span>` : ""}</button>${arrow}</li>`;
-  }).join("");
+export function renderRoad(st: Status): string {
+  const at = roadIndex(st);
+  const items = ROAD.map((r, i) => `<li class="${i < at ? "done" : i === at ? "here" : "next"}"><span class="pin" aria-hidden="true"></span><b>${esc(r.label)}</b><span class="sub">${esc(r.sub)}</span>${i === at ? `<span class="you kicker">we are here</span>` : ""}</li>`).join("");
+  return `<ol class="road" style="--at:${at}" aria-label="The road to a first discovery: step ${at + 1} of ${ROAD.length}, ${esc(ROAD[at].label)}">${items}</ol>`;
 }
 
-/** The step in focus: what it is, what "done" means, and its figure when it has one. */
-export function renderFocus(current: string | undefined, selected?: number, figures: Record<string, string> = {}): string {
-  const states = stepStates(current);
-  const sel = selected ?? Math.max(0, states.indexOf("now"));
-  const cur = STEPS[sel], st = states[sel];
-  const tag = { done: "DONE", now: "NOW", next: "NEXT", later: "LATER" }[st];
-  const fig = figures[cur.id];
-  return `<div class="focus-text"><div class="kicker"><span class="chip ${st === "now" ? "red" : "ink"}">${tag}</span> / ${String(sel + 1).padStart(2, "0")} — ${st === "now" ? "IN FOCUS" : "THE PLAN"}</div><h3>${esc(cur.label)}</h3><p>${esc(cur.detail)}</p><p class="done-when"><span class="kicker">DONE WHEN</span> ${esc(cur.done)}</p></div>${fig ? `<figure class="focus-fig">${fig}<figcaption>Schematic, not measured data.</figcaption></figure>` : ""}`;
+/** What has to happen before the search of new stars can start (status.json launch; full list in docs/orders). */
+export function renderLaunch(st: Status): string {
+  const steps = st.launch ?? [];
+  if (!steps.length) return "";
+  const mark = { done: "✓", doing: "…", todo: "" } as const;
+  const word = { done: "done", doing: "under way", todo: "to do" } as const;
+  const left = steps.filter((s) => s.state !== "done").length;
+  return `<p class="launch-head kicker">${left} of ${steps.length} still to do</p><ol class="launch">${steps
+    .map((s) => `<li class="${s.state}"><span class="box" aria-label="${word[s.state]}">${mark[s.state]}</span><span>${esc(s.label)} <span class="v">${word[s.state]}</span></span></li>`)
+    .join("")}</ol>`;
 }
 
-// ---------- Counters, right-now box, gate ----------
+// ---------- Counters, right-now box ----------
 export function renderCounters(st: Status, score: Score | null): string {
   const m = st.metrics ?? {};
+  const left = (st.launch ?? []).filter((s) => s.state !== "done").length;
   const cells: Array<[string, string, string]> = [
-    ["TEST PLANETS FOUND", score ? num(`${score.recovered}/${score.total}`, `${st.bench?.score ?? "score file"}`) : "—", "known planets, answers hidden"],
-    ["STARS SEARCHED", num(m.stars_processed ?? 0, "status.json · metrics.stars_processed"), "survey starts after calibration"],
-    ["NEW CANDIDATES", num(m.candidates_vetted ?? 0, "status.json · metrics.candidates_vetted"), "vetted, not yet announced"],
-    ["CIRCULARS", num((st.circulars ?? []).length, "status.json · circulars"), "announcements issued"],
+    ["KNOWN PLANETS FOUND", score ? num(`${score.recovered} of ${score.total}`, `${st.bench?.score ?? "score file"}`) : "—", "in a blind test, answers hidden"],
+    ["STARS SEARCHED FOR NEW PLANETS", num(m.stars_processed ?? 0, "status.json · metrics.stars_processed"), "the search hasn't started yet"],
+    ["NEW PLANETS ANNOUNCED", num((st.circulars ?? []).length, "status.json · circulars"), "none yet"],
+    ["STEPS LEFT BEFORE THE SEARCH", num(left, "status.json · launch"), "see the list below"],
   ];
   return cells.map(([l, v, s]) => `<div class="cell"><div class="kicker">${l}</div><div class="big">${v}</div><div class="sub">${s}</div></div>`).join("");
 }
 
 export function renderNow(st: Status): string {
-  const at = stepStates(st.phase1_step).indexOf("now");
-  const started = st.now?.started ? fmtWhen(st.now.started) : "—";
-  return `<div class="kicker row"><span><i class="sq"></i>RIGHT NOW</span><span>updated <span data-ago="${esc(st.observed_at ?? "")}">${ago(st.observed_at)}</span><span class="cur">▌</span></span></div>
+  return `<div class="kicker row"><span><i class="sq"></i>RIGHT NOW</span><span>updated <span data-ago="${esc(st.observed_at ?? "")}">${ago(st.observed_at)}</span></span></div>
 <p class="now-title">${esc(st.now?.title ?? "Status not reported.")}</p>
-<p class="now-detail">${esc(st.now?.detail ?? "")}</p>
-<div class="now-meta"><div><div class="kicker">STARTED</div>${esc(started)}</div><div><div class="kicker">STEP</div>${at >= 0 ? `${at + 1} of ${STEPS.length}` : "—"} · <a href="#progress">the plan</a></div></div>`;
-}
-
-export function renderSummary(st: Status): string {
-  const rows = st.summary ?? [];
-  if (!rows.length) return "";
-  return `<div class="kicker">WHERE THINGS STAND · IN PLAIN WORDS</div><dl class="qa">${rows
-    .map((r) => `<div><dt>${esc(r.q)}</dt><dd>${esc(r.a)}</dd></div>`)
-    .join("")}</dl>`;
-}
-
-// The readiness checklist (DEC-17). Wording lives here; each item's state comes from status.json.
-export const READINESS = [
-  { id: "R1", text: "Finds known planets: at least 85% of them, every miss explained" },
-  { id: "R2", text: "Finds planted test planets: 2,000 of them, reliably above the target signal strength" },
-  { id: "R3", text: "Few fakes: at most 3 fake signals survive every check across 3,000 empty stars" },
-  { id: "R4", text: "Expected fake candidates at most twice the expected real ones" },
-  { id: "R5", text: "Fair checks: keep 95% of real planted planets, reject 90% of 100+ known impostors" },
-  { id: "R6", text: "Repeatable: a rerun of 500 stars on a fresh setup gives identical results" },
-  { id: "R7", text: "Robust: 1,000 random stars run end to end, timed, with at most 1% failures" },
-  { id: "R8", text: "Knows what is new: every known planet recognised, no planted planet mistaken for a known one" },
-  { id: "R9", text: "Predicts: 2027 transit times for known planets agree with published ones for 90%" },
-  { id: "R10", text: "Stops itself: automatic stop rules fire on a deliberately broken batch" },
-] as const;
-
-export type ReadinessState = "met" | "scoring" | "measuring" | "work";
-const RSTATE: Record<ReadinessState, string> = { met: "passed", scoring: "built, waiting for data", measuring: "being measured", work: "work left" };
-
-/** Ticks an item only when status.json gives it a receipt to check; a "met" without one shows as not yet. */
-export function renderGate(st: Status): string {
-  const r = st.readiness ?? {};
-  const rows = READINESS.map((it) => {
-    const e = r[it.id];
-    const ok = e?.state === "met" && !!e.receipt;
-    const state: ReadinessState = ok ? "met" : e?.state && e.state !== "met" ? e.state : "work";
-    const note = e?.note ? ` ${esc(e.note)}` : "";
-    const link = ok ? ` <a href="${esc(e!.receipt!.startsWith("http") ? e!.receipt! : `https://github.com/junovhs/coldworlds/blob/main/${e!.receipt}`)}">receipt</a>` : "";
-    return `<li class="${ok ? "ok" : ""}"><span class="box" aria-label="${ok ? "passed" : "not yet"}">${ok ? "✓" : ""}</span><span><b class="rid">${it.id}</b> ${esc(it.text)} <span class="v">${RSTATE[state]}</span>${note ? `<span class="rnote">${note}</span>` : ""}${link}</span></li>`;
-  });
-  const met = rows.filter((h) => h.startsWith('<li class="ok"')).length;
-  return `<div class="kicker">THE FULL SEARCH STARTS WHEN ALL TEN PASS (${met} OF ${READINESS.length})</div><ul class="gate">${rows.join("")}</ul><p class="gate-foot">Plus the owner's go-ahead. Set in advance (<a href="https://github.com/junovhs/coldworlds/blob/main/docs/decisions/DEC-17.md">DEC-17</a>).</p>`;
+<p class="now-detail">${esc(st.now?.detail ?? "")}</p>`;
 }
 
 // ---------- Blind-test grid ----------
@@ -284,7 +234,7 @@ export function renderLive(live: Live | null, now = Date.now()): string {
   const what = esc(live.run ?? "unnamed run");
   const unit = live.unit === "tests" ? "tests" : "stars";
   const one = unit === "tests" ? "test" : "star";
-  if (live.state === "idle") return head("idle", "LIVE") + `<p class="live-line">No search running on our computer right now.</p>`;
+  if (live.state === "idle") return head("idle", "LIVE") + `<p class="live-line">Nothing is running on our computer right now.</p>`;
   if (live.state === "running") {
     const eta = Date.parse(live.eta ?? "");
     const remaining = live.eta && eta > now
@@ -293,11 +243,11 @@ export function renderLive(live: Live | null, now = Date.now()): string {
     const pace = live.rate_per_hour
       ? `About ${Math.round(live.rate_per_hour)} ${unit} an hour${remaining}.`
       : "Measuring the pace…";
-    return head("on", `LIVE · SEARCHING NOW · ${what}`)
+    return head("on", `RUNNING NOW · ${what}`)
       + `<p class="live-big"><b>${num(done.toLocaleString("en-US"), "src/live_feed.py → /live.json: receipts written so far")}</b> of ${total.toLocaleString("en-US")} ${unit === "tests" ? "tests done" : "stars searched"}</p>`
       + `<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" aria-label="${unit === "tests" ? "Tests done" : "Stars searched"}"><i style="width:${pct.toFixed(1)}%"></i></div>`
       + `<p class="live-line">${pace} Last ${one} finished <span data-ago="${esc(live.updated_at ?? "")}">${ago(live.updated_at, now)}</span>.${live.failed ? ` ${live.failed} ${one}${live.failed > 1 ? "s" : ""} could not be read so far.` : ""}</p>`;
   }
   const how = live.state === "finished" ? "finished" : live.state === "halted" ? "was paused by an automatic safety check" : "stopped";
-  return head("idle", "LIVE") + `<p class="live-line">No search running right now. The last one (${what}) ${how} <span data-ago="${esc(live.updated_at ?? "")}">${ago(live.updated_at, now)}</span>, at ${done.toLocaleString("en-US")} of ${total.toLocaleString("en-US")} ${unit}.</p>`;
+  return head("idle", "LIVE") + `<p class="live-line">Nothing is running right now. The last run (${what}) ${how} <span data-ago="${esc(live.updated_at ?? "")}">${ago(live.updated_at, now)}</span>, at ${done.toLocaleString("en-US")} of ${total.toLocaleString("en-US")} ${unit}.</p>`;
 }

@@ -26,5 +26,6 @@ The owner should never be the one to catch a gap. Before you report that you're 
 - Follow `docs/runs/README.md`: measured ETAs only, a pilot before any long run, and "is this run worth doing?" before "is it bug-free?".
 - **Tier C needs the Captain's sign-off plus independent science review; tier D and the first production launch need the owner's written approval.** You can't sign off either. Existing specific authorizations stay valid within their recorded scope (§2.1).
 - You can't give independent sign-off to a method you built (§2.2, §2.4). AI agreement is not an independent observation.
+- **Public text (owner, 2026-12-13):** write every site update, status box and summary for someone who has never heard of the project: short, plain, complete sentences; no internal names (DEC, Captain, run IDs, R-numbers); never state anything the repo does not back up.
 - No uncalibrated exclusion removes a signal (§3.3). Never treat a predicted window as an observed transit (§5.1). Never call anything a planet candidate in public without CW-EO-001 §7 and the owner's approval. Never publish announcements.
 - Long runs go detached (`setsid nohup`) with ≤16 workers, output only in the main checkout, so they survive the session ending.

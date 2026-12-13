@@ -1,0 +1,43 @@
+---
+// Which orbit is right? Three dips fit both a 240-day and a 120-day orbit. The 120-day orbit also predicts dips
+// halfway between, where the record is flat, so it is ruled out. Schematic.
+const W = 720, BASE = 54, DEEP = 30;
+const dips = [150, 390, 630];
+const half = [270, 510];
+const curve = (() => {
+  // a flat line with small wiggles and three dips
+  const pts: string[] = [];
+  for (let xx = 20; xx <= 700; xx += 4) {
+    const d = dips.some((c) => Math.abs(xx - c) <= 10) ? DEEP : 0;
+    const wig = Math.sin(xx * 0.9) * 1.6 + Math.sin(xx * 0.37) * 1.1;
+    pts.push(`${xx},${(BASE + d + wig).toFixed(1)}`);
+  }
+  return pts.join(" ");
+})();
+const arc = (a: number, b: number, h: number, y: number) => `M${a} ${y} Q${(a + b) / 2} ${y - h} ${b} ${y}`;
+---
+<figure class="fig frame alias-fig" data-anim>
+  <div class="fig-title kicker">WHICH ORBIT IS RIGHT? EVERY GUESS PREDICTS MORE DIPS</div>
+  <div class="scroll">
+    <svg viewBox={`0 0 ${W} 250`} width="100%" role="img" aria-label="Three dips 240 days apart. A 240-day orbit fits them and predicts nothing else. A 120-day orbit also fits them but predicts two more dips halfway between, where the record shows none, so it is ruled out.">
+      <text x="20" y="20" class="axis">BRIGHTNESS</text>
+      <polyline class="lc" points={curve} />
+      {dips.map((c) => <circle class="dipdot" cx={c} cy={BASE + DEEP + 6} r="3" />)}
+      <g class="guess a">
+        <text x="20" y="128" class="glabel">Guess 1 · every 240 days</text>
+        {dips.slice(0, -1).map((c, i) => <path class="arc" pathLength="1" d={arc(c, dips[i + 1], 34, 150)} />)}
+        {dips.map((c) => <line class="hit" x1={c} x2={c} y1="150" y2={BASE + DEEP + 12} />)}
+        <text x="700" y="128" class="verdict ok" text-anchor="end">✓ fits, nothing else predicted</text>
+      </g>
+      <g class="guess b">
+        <text x="20" y="200" class="glabel">Guess 2 · every 120 days</text>
+        {[150, 270, 390, 510].map((c) => <path class="arc" pathLength="1" d={arc(c, c + 120, 22, 222)} />)}
+        {half.map((c) => <rect class="miss" x={c - 13} y={BASE - 14} width="26" height="34" />)}
+        {half.map((c) => <line class="hit miss-line" x1={c} x2={c} y1="222" y2={BASE + 22} />)}
+        <text x="700" y="200" class="verdict no" text-anchor="end">✗ predicts dips that aren't there</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption><b>Fig. 3.</b> Three dips can fit more than one orbit. Each guess predicts other dips. Where the record is flat but a guess says a dip was due, that guess is ruled out. If more than one guess survives, we publish all of them. Schematic, not real data.</figcaption>
+  <button type="button" class="replay mono" aria-label="Replay the animation">replay ↺</button>
+</figure>

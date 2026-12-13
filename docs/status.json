@@ -1,8 +1,8 @@
 {
  "version": 1,
  "project": "ColdWorlds",
- "observed_at": "2026-12-13T00:49:00Z",
- "valid_until": "2026-12-13T12:49:00Z",
+ "observed_at": "2026-12-13T01:39:00Z",
+ "valid_until": "2026-12-13T13:39:00Z",
  "state": "running",
  "active_agents": 0,
  "metrics": {
@@ -432,30 +432,11 @@
   "scope": "Kepler readiness pilot only",
   "negative_control_stars_processed": 386
  },
- "phase1_step": "P1-CAL",
  "now": {
-  "title": "New founding plan: one well-evidenced long-period planet first",
-  "detail": "The owner adopted Executive Order 001, which points ColdWorlds at one goal: find one previously unknown long-period planet around a star already known to have planets, show which star dimmed and why, and predict its next transit so an independent observation could prove us wrong. The Captain has ruled on the open questions: the confirmation run of the new smoothing step continues automatically if its first check passes (about 07:00 UTC), and the 500-star target list must pass an independent science review before it is drawn. No search of real target stars is authorized yet.",
-  "started": "2026-12-13"
+  "title": "Testing a better way to clean the data",
+  "detail": "Stars flicker on their own, and that flicker can hide a planet's dip. We are testing a gentler way to remove it before the search. On known planets it finds 258 of 290 instead of 236, with only slightly more false alarms. A full check on planted test planets is running now.",
+  "started": "2026-12-12"
  },
- "summary": [
-  {
-   "q": "Are we making progress?",
-   "a": "Yes. The test campaign is complete and scored. Planted test planets are found about 90% of the time when their signal is clearly in the data, two of the ten readiness checks now pass, and every remaining gap has a measured size and a plan."
-  },
-  {
-   "q": "Have we found a new planet?",
-   "a": "Not yet, and this stage isn't meant to. It plants fake planets, searches stars with the signal scrambled away, and re-finds known planets, all to measure how far the search can be trusted."
-  },
-  {
-   "q": "When does the real search start?",
-   "a": "After the open launch conditions are met: the smoothing step settled, the target list of 500 stars frozen with its selection rules published first, a full trial of the investigation process on known examples, a written launch record, the Captain's recommendation and the owner's approval. The first 50 stars are a monitored block before the rest."
-  },
-  {
-   "q": "What happens next?",
-   "a": "Confirm the new smoothing step (results about 07:00 UTC). An outside review found that the first version of the orbit checker could wrongly rule out a real planet's orbit when one of its transits was faint; that is fixed (now under 1% in the reviewer's own test), and it must pass a larger test on faint signals before its verdicts are trusted. The first goal is one well-documented new long-period planet around a star already known to have planets."
-  }
- ],
  "readiness": {
   "R1": {
    "state": "work",
@@ -503,7 +484,7 @@
  },
  "bench": {
   "score": "reports/P1-CTRL-01/score-attempt-4.json",
-  "attempts": 5,
+  "attempts": 6,
   "scored": "2026-12-10"
  },
  "gate": {
@@ -601,5 +582,31 @@
   "investigated_signals": 0,
   "independently_supported_results": 0,
   "note": "No search is prepared or authorized yet; no signal has been investigated. Launch conditions: docs/orders/LAUNCH-CONDITIONS.md"
- }
+ },
+ "launch": [
+  {
+   "label": "Choose how to clean the data (a full test is running)",
+   "state": "doing"
+  },
+  {
+   "label": "Lock the search software so it can't change mid-search",
+   "state": "todo"
+  },
+  {
+   "label": "Pick the 500 stars, publishing the selection rules first",
+   "state": "todo"
+  },
+  {
+   "label": "Practise a full investigation on test cases",
+   "state": "doing"
+  },
+  {
+   "label": "Set up an independent second reviewer",
+   "state": "todo"
+  },
+  {
+   "label": "Get final approval to start",
+   "state": "todo"
+  }
+ ]
 }

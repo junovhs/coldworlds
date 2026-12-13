@@ -1,0 +1,43 @@
+---
+// Why long orbits are easy to miss: four years of a Kepler record (schematic gaps), with the crossings of
+// planets on four orbit lengths. Crossings that fall in a gap are drawn hollow. Counts are computed here.
+const SPAN = 1470;                       // Kepler's main mission, about four years of daily records
+const GAPS: Array<[number, number]> = [[128, 141], [395, 412], [688, 699], [880, 926], [1176, 1192]];
+const ROWS = [
+  { p: 10, phase: 4 },
+  { p: 100, phase: 63 },
+  { p: 400, phase: 171 },
+  { p: 700, phase: 405 },
+];
+const W = 720, X0 = 150, X1 = 700, ROW_H = 46, TOP = 26;
+const x = (t: number) => X0 + (t / SPAN) * (X1 - X0);
+const inGap = (t: number) => GAPS.some(([a, b]) => t >= a - 0.5 && t <= b + 0.5);
+const rows = ROWS.map((r, i) => {
+  const ts: number[] = [];
+  for (let t = r.phase; t < SPAN; t += r.p) ts.push(t);
+  const seen = ts.filter((t) => !inGap(t)).length;
+  return { ...r, i, y: TOP + 18 + i * ROW_H, ts, seen };
+});
+const H = TOP + 18 + ROWS.length * ROW_H + 8;
+---
+<figure class="fig frame orbit-fig" data-anim>
+  <div class="fig-title kicker">FOUR YEARS OF KEPLER DATA · HOW OFTEN EACH PLANET CROSSES ITS STAR</div>
+  <div class="scroll">
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={`Over four years, a planet on a 10-day orbit crosses its star ${rows[0].ts.length} times; a 100-day orbit ${rows[1].ts.length} times; a 400-day orbit ${rows[2].ts.length} times; a 700-day orbit ${rows[3].ts.length} times. Crossings that fall in a gap in the record are missed.`}>
+      <text x={X0} y="12" class="axis">2009</text>
+      <text x={X1} y="12" class="axis" text-anchor="end">2013</text>
+      {GAPS.map(([a, b]) => <rect class="gap" x={x(a)} y={TOP} width={Math.max(x(b) - x(a), 2)} height={H - TOP - 6} />)}
+      {rows.map((r) => (
+        <g class="orow" style={`--row:${r.i}`}>
+          <text x="0" y={r.y + 4} class="olabel">{`${r.p}-day orbit`}</text>
+          <line x1={X0} x2={X1} y1={r.y} y2={r.y} class="track" />
+          {r.ts.map((t, k) => (
+            <rect class={inGap(t) ? "tick missed" : "tick"} x={x(t) - 1.6} y={r.y - 9} width="3.2" height="18" style={`--k:${k / r.ts.length}`} />
+          ))}
+          <text x={X0 - 10} y={r.y + 18} class="ocount" text-anchor="end">{r.ts.length} crossings</text>
+        </g>
+      ))}
+    </svg>
+  </div>
+  <figcaption><b>Fig. 2.</b> Each mark is one time the planet passes in front of its star. Grey bands are gaps when Kepler wasn't recording; hollow marks fell in a gap and were missed. A 10-day planet crosses {rows[0].ts.length} times. A 700-day planet crosses {rows[3].ts.length} times, and one gap can hide half of them. Gaps are schematic.</figcaption>
+</figure>

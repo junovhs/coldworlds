@@ -53,12 +53,12 @@ def find_progress(roots):
 
 
 # Campaigns that write one receipt per job instead of a progress.json (CAL-V, run by its own launcher).
-CAMPAIGNS = [{"run": "CAL-V", "dir": "docs/reports/CAL-V/run", "queue": "docs/reports/CAL-V/queue.txt",
+CAMPAIGNS = [{"run": "the big test campaign", "dir": "docs/reports/CAL-V/run", "queue": "docs/reports/CAL-V/queue.txt",
               "launcher": "scripts/run_calv.sh", "unit": "tests"},
              # DEC-27 Gate B: CAL-V's jobs again at a 1.5 d window, two sealed stages (docs/runs/CALV-W15.md)
-             {"run": "CALV-W15 (tune half)", "dir": "docs/reports/CALV-W15/tune",
+             {"run": "a test of the gentler cleaning step (part 1 of 2)", "dir": "docs/reports/CALV-W15/tune",
               "queue": "docs/reports/CALV-W15/jobs-tune.txt", "launcher": "scripts/run_calvw15.sh", "unit": "tests"},
-             {"run": "CALV-W15 (held-out half)", "dir": "docs/reports/CALV-W15/hold",
+             {"run": "a test of the gentler cleaning step (part 2 of 2)", "dir": "docs/reports/CALV-W15/hold",
               "queue": "docs/reports/CALV-W15/jobs-hold.txt", "launcher": "scripts/run_calvw15.sh", "unit": "tests"}]
 
 
