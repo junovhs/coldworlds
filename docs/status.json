@@ -1,8 +1,8 @@
 {
  "version": 1,
  "project": "ColdWorlds",
- "observed_at": "2026-12-13T00:00:00Z",
- "valid_until": "2026-12-13T12:00:00Z",
+ "observed_at": "2026-12-13T00:20:00Z",
+ "valid_until": "2026-12-13T12:20:00Z",
  "state": "running",
  "active_agents": 0,
  "metrics": {
@@ -453,7 +453,7 @@
   },
   {
    "q": "What happens next?",
-   "a": "Confirm the new smoothing step (results about 07:00 UTC) and test the new orbit checker on weaker planted signals. A first version already recovers the right orbit for 12 of 12 planted test planets and rules out the wrong ones. The first goal is one well-documented new long-period planet around a star already known to have planets."
+   "a": "Confirm the new smoothing step (results about 07:00 UTC). An outside review found that the first version of the orbit checker could wrongly rule out a real planet's orbit when one of its transits was faint; that is fixed (now under 1% in the reviewer's own test), and it must pass a larger test on faint signals before its verdicts are trusted. The first goal is one well-documented new long-period planet around a star already known to have planets."
   }
  ],
  "readiness": {
@@ -471,7 +471,7 @@
   },
   "R4": {
    "state": "work",
-   "note": "Not demonstrable for the 3,521 planet-host stars at the cautious planning estimate of 2 new planets: proving the catalogue is at least one-third pure would need about 3,426 clean independent stars, and at most 3,275 are available. So results will be individual discoveries, each judged on its own evidence, not a purity-certified catalogue (DEC-30)."
+   "note": "Not demonstrable for the 3,521 planet-host stars at the cautious planning estimate of 2 new planets: proving the catalogue is at least one-third pure would need about 3,426 clean independent stars, and at most 3,278 are available. So results will be individual discoveries, each judged on its own evidence, not a purity-certified catalogue (DEC-30)."
   },
   "R5": {
    "state": "work",
