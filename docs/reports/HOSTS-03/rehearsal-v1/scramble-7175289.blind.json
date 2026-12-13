@@ -1,0 +1,229 @@
+{
+ "allowed_classes": [
+  "search signal",
+  "investigated signal",
+  "planet candidate",
+  "independently substantiated",
+  "validated/confirmed"
+ ],
+ "checks": {
+  "alt_detrend": {
+   "alt_depth_ppm": 2412.1,
+   "alt_snr": 29.8,
+   "n_windows": 1,
+   "status": "measured"
+  },
+  "binary": {
+   "dchi2_v": -31.177053973,
+   "odd_even_mismatch": 6.26252,
+   "primary_depth": 0.001999475,
+   "sec_depth": 0.000705109,
+   "sec_over_primary": 0.35264696,
+   "sec_snr": 4.306652065
+  },
+  "consistency": {
+   "depth_chi2r": 5.113774648,
+   "drop_frac": 0.621226219,
+   "drop_snr": 4.740984806,
+   "max_event_snr": 6.781365868,
+   "n_events": 3,
+   "recur": 0,
+   "sigma_dur": 0.00024215,
+   "single_share": 0.888583796,
+   "snr": 7.631656008
+  },
+  "events": {
+   "gaps": 0,
+   "measured_brightenings": 2,
+   "measured_dips": 1,
+   "weak": 0,
+   "windows": 3
+  },
+  "joint_fit": {
+   "chi2_red": 1.185,
+   "depth_ppm": 3107.1,
+   "duration_h": 43.68,
+   "ingress_frac": 0.48,
+   "n_points": 226,
+   "status": "fitted",
+   "t0_offset_d": 0.058
+  },
+  "novelty": {
+   "entry": null,
+   "matched_events": 0,
+   "n_events": 3,
+   "status": "new"
+  },
+  "orbits": {
+   "aliases": [],
+   "status": "diagnostic only (HOSTS-05 gate not passed); no period is removed"
+  },
+  "pixels": {
+   "reason": "pixel stage not run for this dossier",
+   "status": "not run"
+  },
+  "size": {
+   "dur_ratio": 2.112130321,
+   "rp_rjup": 0.377199277,
+   "rp_rjup_lo": 0.336316737,
+   "rstar": 0.978,
+   "size_veto": false
+  }
+ },
+ "competing_explanations": [
+  {
+   "evidence": "1 windows hold an individually measured dip; single-event share 0.89, SNR left after dropping the strongest event 0.62 of the total",
+   "explanation": "Noise or a single excursion, not a repeating signal",
+   "status": "favoured"
+  },
+  {
+   "evidence": "secondary/primary depth 0.35 (secondary SNR 4.31), V-vs-flat shape preference -31.18, odd/even mismatch 6.26 sigma, implied companion radius lower bound 0.34 R_J",
+   "explanation": "Eclipsing binary on the target",
+   "status": "flagged (uncalibrated check)"
+  },
+  {
+   "evidence": "pixel stage not run for this dossier",
+   "explanation": "Light from another star (background or neighbour blend)",
+   "status": "unresolved"
+  },
+  {
+   "evidence": "detector-coincidence test (VET-27) not yet built; detector and season per event are recorded",
+   "explanation": "Instrumental systematic shared across the detector (e.g. rolling band, Kepler-year)",
+   "status": "unresolved"
+  },
+  {
+   "evidence": "catalogue match: new",
+   "explanation": "Already-known object (KOI, TCE or eclipsing binary)",
+   "status": "disfavoured"
+  }
+ ],
+ "dossier_version": "dossier v1 (HOSTS-03, 2026-12-13)",
+ "hypothesis": {
+  "disposition": "search signal (no planetary claim)",
+  "disposition_reason": "DEC-14 rule outcome at search stage; no vetting applied in archive",
+  "duration_days": 1.357829012,
+  "epoch": 38.162316596,
+  "hypothesis_id": "scramble-7175289-p0",
+  "n_good": 3,
+  "passes_dec14": true,
+  "period_days": 622.505108009,
+  "queue": "B",
+  "sde": 12.501967649,
+  "search_pass": 1,
+  "source": "tls_peak",
+  "windows_with_data": 3
+ },
+ "kic": 7175289,
+ "packet_type": "blind_second_review_v1",
+ "receipt_sha256": "5ec45b9afb9c9546cbd258c8294c45d29983f512494ad69217d631266368761d",
+ "reviewer_form": {
+  "blocking_objections": null,
+  "confidence": null,
+  "decisive_next_test": null,
+  "reviewer_class": null,
+  "strongest_alternative": null
+ },
+ "rubric_classes": [
+  "search signal",
+  "investigated signal",
+  "planet candidate",
+  "independently substantiated",
+  "validated/confirmed"
+ ],
+ "windows": [
+  {
+   "coverage_points": 65,
+   "depth": -0.002135837,
+   "depth_at_prediction": 0.001005463,
+   "depth_err": 0.000292284,
+   "detector": {
+    "channel": 31,
+    "key": "kepler/public/lightcurves/0071/007175289/kplr007175289-2013098041711_llc.fits",
+    "module": 10,
+    "output": 3,
+    "quarter": 16,
+    "season": 2
+   },
+   "expected_points": 66.6,
+   "fit_at_window_edge": true,
+   "measured_mid": 36.804487583,
+   "measured_mid_err": 0.0102,
+   "noise_box": 0.000292284,
+   "offset_from_prediction": -1.357829012,
+   "predicted_mid_original_time": 1528.282316596,
+   "predicted_mid_search_time": 38.162316596,
+   "receipt_cadences": 65,
+   "sign": "brightening",
+   "snr": -7.307409875,
+   "snr_at_prediction": 3.440025212,
+   "state": "measured event",
+   "window_id": "scramble-7175289-p0-w0",
+   "within_timing_tolerance": false
+  },
+  {
+   "coverage_points": 40,
+   "depth": 0.002229365,
+   "depth_at_prediction": 0.002095722,
+   "depth_err": 0.000194403,
+   "detector": {
+    "channel": 83,
+    "key": "kepler/public/lightcurves/0071/007175289/kplr007175289-2012004120508_llc.fits",
+    "module": 24,
+    "output": 3,
+    "quarter": 11,
+    "season": 1
+   },
+   "expected_points": 66.6,
+   "fit_at_window_edge": false,
+   "measured_mid": 660.582560291,
+   "measured_mid_err": 0.042432157,
+   "noise_box": 0.000194403,
+   "offset_from_prediction": -0.084864313,
+   "predicted_mid_original_time": 1033.197424605,
+   "predicted_mid_search_time": 660.667424605,
+   "receipt_cadences": 40,
+   "sign": "dip",
+   "snr": 11.467733452,
+   "snr_at_prediction": 10.780283874,
+   "state": "measured event",
+   "window_id": "scramble-7175289-p0-w1",
+   "within_timing_tolerance": true
+  },
+  {
+   "coverage_points": 35,
+   "depth": -0.001331545,
+   "depth_at_prediction": 0.000885282,
+   "depth_err": 0.000227954,
+   "detector": {
+    "channel": 3,
+    "key": "kepler/public/lightcurves/0071/007175289/kplr007175289-2010174085026_llc.fits",
+    "module": 2,
+    "output": 3,
+    "quarter": 5,
+    "season": 3
+   },
+   "expected_points": 66.6,
+   "fit_at_window_edge": true,
+   "measured_mid": 1284.530361626,
+   "measured_mid_err": 0.0102,
+   "noise_box": 0.000227954,
+   "offset_from_prediction": 1.357829012,
+   "predicted_mid_original_time": 538.112532614,
+   "predicted_mid_search_time": 1283.172532614,
+   "receipt_cadences": 35,
+   "sign": "brightening",
+   "snr": -5.841289234,
+   "snr_at_prediction": 3.88359778,
+   "state": "measured event",
+   "window_id": "scramble-7175289-p0-w2",
+   "within_timing_tolerance": false
+  }
+ ],
+ "withheld_fields": [
+  "answer_key_development_only",
+  "disposition",
+  "kind",
+  "source_receipt",
+  "selection_arm"
+ ]
+}

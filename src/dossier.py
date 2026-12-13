@@ -25,11 +25,109 @@ from pathlib import Path
 
 import numpy as np
 
-DOSSIER_VERSION = "dossier v0 (HOSTS-03, 2026-12-13)"
+DOSSIER_VERSION = "dossier v1 (HOSTS-03, 2026-12-13)"
+CLASSES = ("search signal", "investigated signal", "planet candidate",
+           "independently substantiated", "validated/confirmed")
+KEPLER_CADENCE_D = 0.020434
 BKJD_2027 = 2461406.5 - 2454833.0          # 2027-01-01 00:00 TDB in BKJD
 PIXEL_SIGMA = 3.0                          # VET-18's provisional cut
 SINGLE_SHARE_HIGH = 0.75                   # VET-19's single-event share at 1% planted loss (diagnostic here)
 CHI2R_HIGH = 7.0                           # VET-19's depth chi2_red at 1% planted loss (diagnostic here)
+BLIND_WITHHELD = ("answer_key_development_only", "disposition", "kind", "source_receipt", "selection_arm")
+BLIND_REVIEWER_FIELDS = (
+    "reviewer_class",
+    "strongest_alternative",
+    "decisive_next_test",
+    "confidence",
+    "blocking_objections",
+)
+
+
+def _trapezoid_flux(dt, depth, dur, ing_frac):
+    """Symmetric trapezoid transit depth profile, integrated over 5-point Kepler long cadence."""
+    half = max(dur / 2.0, 1e-4)
+    tau = max(min(ing_frac, 0.49), 0.01) * dur
+    flat = max(half - tau, 0.0)
+    offsets = np.linspace(-0.5, 0.5, 5) * KEPLER_CADENCE_D
+    ad = np.abs(dt[:, None] + offsets[None, :])
+    frac = np.where(ad <= flat, 1.0, np.where(ad >= half, 0.0, (half - ad) / max(half - flat, 1e-6)))
+    return 1.0 - depth * frac.mean(axis=1)
+
+
+def alt_detrend_check(curve, dip_epochs, duration):
+    """Independent local linear detrending around each measured dip window (outside wotan 3.0 d)."""
+    if not dip_epochs:
+        return {"status": "not applicable", "n_windows": 0}
+    t, f = (np.asarray(x, float) for x in curve)
+    depths, errs = [], []
+    for e in dip_epochs:
+        oot = (np.abs(t - e) >= 0.75 * duration) & (np.abs(t - e) <= 3.0 * duration)
+        inn = np.abs(t - e) <= 0.5 * duration
+        if oot.sum() < 6 or inn.sum() < 3:
+            continue
+        coef = np.polyfit(t[oot] - e, f[oot], 1)
+        base = np.polyval(coef, t[inn] - e)
+        resid_oot = f[oot] - np.polyval(coef, t[oot] - e)
+        sig = float(1.4826 * np.median(np.abs(resid_oot - np.median(resid_oot))))
+        if sig <= 0:
+            continue
+        depths.append(float(np.mean(base - f[inn])))
+        errs.append(sig / math.sqrt(int(inn.sum())))
+    if not depths:
+        return {"status": "insufficient_oot", "n_windows": 0}
+    w = np.array([1.0 / (s * s) for s in errs])
+    d_mean = float(np.sum(w * np.array(depths)) / np.sum(w))
+    snr = float(d_mean * math.sqrt(float(np.sum(w))))
+    return {"status": "measured", "n_windows": len(depths),
+            "alt_depth_ppm": round(d_mean * 1e6, 1), "alt_snr": round(snr, 2)}
+
+
+def joint_trapezoid_fit(curve, dip_epochs, duration):
+    """Joint phase-folded trapezoid fit with 5-point Kepler long-cadence integration."""
+    from scipy.optimize import minimize
+    if not dip_epochs:
+        return {"status": "not applicable"}
+    t, f = (np.asarray(x, float) for x in curve)
+    dts, fs = [], []
+    win = max(2.0 * duration, 0.5)
+    for e in dip_epochs:
+        sel = np.abs(t - e) <= win
+        if sel.sum() >= 5:
+            dts.append(t[sel] - e)
+            fs.append(f[sel])
+    if not dts:
+        return {"status": "insufficient_data"}
+    dt = np.concatenate(dts)
+    fl = np.concatenate(fs)
+    oot = np.abs(dt) >= 0.75 * duration
+    sig = float(1.4826 * np.median(np.abs(fl[oot] - np.median(fl[oot])))) if oot.sum() >= 5 else float(np.std(fl))
+    if not (sig > 0 and math.isfinite(sig)):
+        return {"status": "unmeasurable"}
+    d0 = max(float(1.0 - np.median(fl[np.abs(dt) <= 0.4 * duration])), 1e-5)
+
+    def obj(p):
+        depth, dur, ing, dt0 = p
+        if not (1e-6 <= depth <= 0.5 and 0.05 <= dur <= 3.0 * duration and 0.02 <= ing <= 0.48 and abs(dt0) <= 0.5 * duration):
+            return 1e12
+        mod = _trapezoid_flux(dt - dt0, depth, dur, ing)
+        return float(np.sum(((fl - mod) / sig) ** 2))
+
+    res = minimize(obj, [d0, duration, 0.15, 0.0], method="Nelder-Mead", options={"maxiter": 600})
+    depth, dur, ing, dt0 = [float(x) for x in res.x]
+    dof = max(len(fl) - 4, 1)
+    return {"status": "fitted", "n_points": int(len(fl)), "depth_ppm": round(depth * 1e6, 1),
+            "duration_h": round(dur * 24.0, 2), "ingress_frac": round(ing, 3),
+            "t0_offset_d": round(dt0, 4), "chi2_red": round(float(res.fun) / dof, 3)}
+
+
+def blind_packet(dossier):
+    """Strip withheld items (CW-CR-001 Q5 / L13) to produce a blind second-reviewer packet."""
+    pkt = {k: v for k, v in dossier.items() if k not in BLIND_WITHHELD}
+    pkt["packet_type"] = "blind_second_review_v1"
+    pkt["withheld_fields"] = list(BLIND_WITHHELD)
+    pkt["allowed_classes"] = list(CLASSES)
+    pkt["reviewer_form"] = {f: None for f in BLIND_REVIEWER_FIELDS}
+    return pkt
 
 
 def pick_hypothesis(archive, search_pass=None):
@@ -88,9 +186,10 @@ def disposition(c, comp):
     open_ = [x for x in comp if x["status"] in ("open", "unresolved")]
     strongest = (favoured or flagged or open_ or [None])[0]
     missing = ["blind second review (owner-designated reviewer, CW-CR-001 Q5)",
-               "alternative extraction (SAP flux or a different detrending) and a joint transit fit with long-cadence integration",
                "checkable timestamped prediction approved for release",
                "TESS coverage of each surviving period (HOSTS-05)"]
+    if c.get("alt_detrend", {}).get("status") != "measured" or c.get("joint_fit", {}).get("status") != "fitted":
+        missing.insert(1, "alternative extraction (local detrending) and joint long-cadence trapezoid transit fit")
     if c["pixels"].get("status") != "measured":
         missing.insert(0, "pixel localization (unmeasurable or not run): source attribution unresolved")
     nxt = {
@@ -163,13 +262,16 @@ def build(kind, kic, run="docs/reports/CAL-V/run", search_pass=None, pixels=Fals
             orbits["aliases"].append({"period": a["period"], "ln_bayes_factor": a["ln_bayes_factor"], "diagnostic_status": a["status"],
                                       "next_transits_bkjd": next_transits({**a, "duration": hyp["duration_days"]}, BKJD_2027, n=2)})
     c["orbits"] = orbits
+    dip_epochs = [w["measured_mid"] for w in dips]
+    c["alt_detrend"] = alt_detrend_check(curve, dip_epochs, hyp["duration_days"])
+    c["joint_fit"] = joint_trapezoid_fit(curve, dip_epochs, hyp["duration_days"])
     comp = competing(c)
     disp = disposition(c, comp)
     key = {"kind": kind, "injection": rec.get("injection"), "transform": rec.get("transform")}
     return {"dossier_version": DOSSIER_VERSION, "kic": kic, "kind": kind, "source_receipt": str(path),
             "receipt_sha256": archive["receipt_sha256"], "hypothesis": {k: hyp[k] for k in hyp if k != "windows"},
             "windows": wins, "checks": c, "competing_explanations": comp, "disposition": disp,
-            "answer_key_development_only": key}
+            "rubric_classes": list(CLASSES), "answer_key_development_only": key}
 
 
 def pixel_check(kind, rec, peak):
@@ -241,6 +343,7 @@ def main(argv=None):
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / f"{a.kind}-{a.kic}.json").write_text(dumps(d))
+    (out / f"{a.kind}-{a.kic}.blind.json").write_text(dumps(blind_packet(d)))
     (out / f"{a.kind}-{a.kic}.md").write_text(render(d))
     print(out / f"{a.kind}-{a.kic}.md", d["disposition"]["class"], "|", d["disposition"]["verdict"])
 

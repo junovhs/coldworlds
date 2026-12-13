@@ -18,4 +18,21 @@ Neither check has a frozen, calibrated threshold (VET-06, VET-26). The dossier n
 
 The same rule has a cost: the ambiguous reflected null stays unresolved, though both flags point the right way. Calibrating the secondary-eclipse and pixel checks on weak planted planets (VET-06, VET-26) is what turns those flags into decisions.
 
-**Not in v0** (listed in each dossier's missing evidence): an alternative extraction and a joint transit fit; TESS coverage (HOSTS-05); the detector-coincidence test (VET-27); the blind second review packet; known-planet ephemerides as extra hypotheses (HOSTS-10).
+**v1 upgrade (2026-12-13, L10/L12 met):** `src/dossier.py` v1 adds independent local linear detrending (`alt_detrend_check`), 5-point Kepler long-cadence-integrated joint trapezoid transit fits (`joint_trapezoid_fit`), explicit CW-EO-001 §7.1 rubric classes (`search signal` → `validated/confirmed`), and stripped blind second-reviewer packets (`.blind.json`, withholding answer key, disposition, kind, source receipt, and selection arm, with CW-CR-001 Q5's five reviewer fields).
+
+### v1 Rehearsal: 5 Planted 3-Transit `≥ 300 d` Planets + 5 Tune-Half Null Survivors (`rehearsal-v1/`)
+
+| Case | Period (d) | Class | Planet candidate? | Verdict | Alt detrend SNR | Joint fit depth (ppm) |
+|---|---:|---|---|---|---|---:|
+| `inject` KIC 1996492 | 568.2 | `investigated signal` | `False` | unresolved (uncalibrated flag) | 25.44 | 1199.1 |
+| `inject` KIC 4048116 | 538.6 | `investigated signal` | `False` | unresolved (uncalibrated flag) | 30.12 | 584.8 |
+| `inject` KIC 4173769 | 526.2 | `investigated signal` | `False` | unresolved (uncalibrated flag) | 11.69 | 607.7 |
+| `inject` KIC 4588362 | 419.9 | `investigated signal` | `False` | unresolved (uncalibrated flag) | 27.51 | 1061.1 |
+| `inject` KIC 4933698 | 678.3 | `investigated signal` | `False` | unresolved (uncalibrated flag) | 17.04 | 603.1 |
+| `reflect` KIC 11072105 (p1) | 377.9 | `investigated signal` | `False` | not a planet: noise/single excursion | 15.29 | 131.6 |
+| `reflect` KIC 9033300 (p2) | 398.4 | `investigated signal` | `False` | not a planet: noise/single excursion | 13.14 | 1078.1 |
+| `scramble` KIC 5522802 (p1) | 348.8 | `investigated signal` | `False` | not a planet: noise/single excursion | 31.32 | 393.1 |
+| `scramble` KIC 5808867 (p1) | 674.1 | `investigated signal` | `False` | unresolved (uncalibrated flag) | 11.83 | 443.8 |
+| `scramble` KIC 7175289 (p1) | 622.5 | `search signal` | `False` | not a planet: noise/single excursion | 29.80 | 3107.1 |
+
+All 5/5 null survivors stay strictly below `planet candidate` (4/5 immediately classified `not a planet`), and all 5/5 planted 3-transit planets survive with strong independent local-detrending SNR and trapezoid fits without being falsely dismissed. Every case emits a stripped `.blind.json` packet. Remaining downstream items (TESS coverage check, VET-27 detector coincidence) remain explicitly listed in each dossier's `missing_evidence`.

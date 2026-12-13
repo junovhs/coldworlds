@@ -1,0 +1,102 @@
+[
+  {
+    "kind": "inject",
+    "kic": 1996492,
+    "period": 568.2,
+    "class": "investigated signal",
+    "planet_candidate": false,
+    "verdict": "unresolved; flagged by uncalibrated checks: eclipsing binary on the target",
+    "alt_snr": 25.44,
+    "fit_ppm": 1199.1
+  },
+  {
+    "kind": "inject",
+    "kic": 4048116,
+    "period": 538.6,
+    "class": "investigated signal",
+    "planet_candidate": false,
+    "verdict": "unresolved; flagged by uncalibrated checks: eclipsing binary on the target",
+    "alt_snr": 30.12,
+    "fit_ppm": 584.8
+  },
+  {
+    "kind": "inject",
+    "kic": 4173769,
+    "period": 526.2,
+    "class": "investigated signal",
+    "planet_candidate": false,
+    "verdict": "unresolved; flagged by uncalibrated checks: eclipsing binary on the target",
+    "alt_snr": 11.69,
+    "fit_ppm": 607.7
+  },
+  {
+    "kind": "inject",
+    "kic": 4588362,
+    "period": 419.9,
+    "class": "investigated signal",
+    "planet_candidate": false,
+    "verdict": "unresolved; flagged by uncalibrated checks: eclipsing binary on the target",
+    "alt_snr": 27.51,
+    "fit_ppm": 1061.1
+  },
+  {
+    "kind": "inject",
+    "kic": 4933698,
+    "period": 678.3,
+    "class": "investigated signal",
+    "planet_candidate": false,
+    "verdict": "unresolved; flagged by uncalibrated checks: eclipsing binary on the target",
+    "alt_snr": 17.04,
+    "fit_ppm": 603.1
+  },
+  {
+    "kind": "reflect",
+    "kic": 11072105,
+    "period": 377.9,
+    "class": "investigated signal",
+    "planet_candidate": false,
+    "verdict": "not a planet: noise or a single excursion, not a repeating signal",
+    "alt_snr": 15.29,
+    "fit_ppm": 131.6
+  },
+  {
+    "kind": "reflect",
+    "kic": 9033300,
+    "period": 398.4,
+    "class": "investigated signal",
+    "planet_candidate": false,
+    "verdict": "not a planet: noise or a single excursion, not a repeating signal",
+    "alt_snr": 13.14,
+    "fit_ppm": 1078.1
+  },
+  {
+    "kind": "scramble",
+    "kic": 5522802,
+    "period": 348.8,
+    "class": "investigated signal",
+    "planet_candidate": false,
+    "verdict": "not a planet: noise or a single excursion, not a repeating signal",
+    "alt_snr": 31.32,
+    "fit_ppm": 393.1
+  },
+  {
+    "kind": "scramble",
+    "kic": 5808867,
+    "period": 674.1,
+    "class": "investigated signal",
+    "planet_candidate": false,
+    "verdict": "unresolved; flagged by uncalibrated checks: eclipsing binary on the target",
+    "alt_snr": 11.83,
+    "fit_ppm": 443.8
+  },
+  {
+    "kind": "scramble",
+    "kic": 7175289,
+    "period": 622.5,
+    "class": "search signal",
+    "planet_candidate": false,
+    "verdict": "not a planet: noise or a single excursion, not a repeating signal",
+    "alt_snr": 29.8,
+    "fit_ppm": 3107.1
+  }
+]

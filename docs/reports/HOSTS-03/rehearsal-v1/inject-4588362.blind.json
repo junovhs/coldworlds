@@ -1,0 +1,468 @@
+{
+ "allowed_classes": [
+  "search signal",
+  "investigated signal",
+  "planet candidate",
+  "independently substantiated",
+  "validated/confirmed"
+ ],
+ "checks": {
+  "alt_detrend": {
+   "alt_depth_ppm": 945.2,
+   "alt_snr": 27.51,
+   "n_windows": 3,
+   "status": "measured"
+  },
+  "binary": {
+   "dchi2_v": 22.853091877,
+   "odd_even_mismatch": 0.7071553,
+   "primary_depth": 0.00106289,
+   "sec_depth": 0.000132993,
+   "sec_over_primary": 0.125124252,
+   "sec_snr": 3.234711949
+  },
+  "consistency": {
+   "depth_chi2r": 0.256229887,
+   "drop_frac": 0.765540741,
+   "drop_snr": 15.544942366,
+   "max_event_snr": 13.083218319,
+   "n_events": 3,
+   "recur": 0,
+   "sigma_dur": 7.1466e-05,
+   "single_share": 0.644308381,
+   "snr": 20.305832908
+  },
+  "events": {
+   "gaps": 0,
+   "measured_brightenings": 0,
+   "measured_dips": 3,
+   "weak": 0,
+   "windows": 3
+  },
+  "joint_fit": {
+   "chi2_red": 1.117,
+   "depth_ppm": 1061.1,
+   "duration_h": 14.48,
+   "ingress_frac": 0.138,
+   "n_points": 372,
+   "status": "fitted",
+   "t0_offset_d": -0.0409
+  },
+  "novelty": {
+   "entry": null,
+   "matched_events": 0,
+   "n_events": 3,
+   "status": "new"
+  },
+  "orbits": {
+   "aliases": [
+    {
+     "diagnostic_status": "surviving",
+     "ln_bayes_factor": 0.0,
+     "next_transits_bkjd": [
+      {
+       "cycle": 15,
+       "epoch": 6662.193701762,
+       "sigma": 1.29220027
+      },
+      {
+       "cycle": 16,
+       "epoch": 7082.099713191,
+       "sigma": 1.384197804
+      }
+     ],
+     "period": 419.906011429
+    },
+    {
+     "diagnostic_status": "disfavoured",
+     "ln_bayes_factor": -299.262323997,
+     "next_transits_bkjd": [
+      {
+       "cycle": 30,
+       "epoch": 6662.193701762,
+       "sigma": 1.29220027
+      },
+      {
+       "cycle": 31,
+       "epoch": 6872.146707476,
+       "sigma": 1.338196527
+      }
+     ],
+     "period": 209.953005715
+    },
+    {
+     "diagnostic_status": "disfavoured",
+     "ln_bayes_factor": -281.415069741,
+     "next_transits_bkjd": [
+      {
+       "cycle": 45,
+       "epoch": 6662.193701762,
+       "sigma": 1.29220027
+      },
+      {
+       "cycle": 46,
+       "epoch": 6802.162372238,
+       "sigma": 1.322863858
+      }
+     ],
+     "period": 139.968670476
+    },
+    {
+     "diagnostic_status": "disfavoured",
+     "ln_bayes_factor": -747.067929154,
+     "next_transits_bkjd": [
+      {
+       "cycle": 60,
+       "epoch": 6662.193701762,
+       "sigma": 1.29220027
+      },
+      {
+       "cycle": 61,
+       "epoch": 6767.170204619,
+       "sigma": 1.315197738
+      }
+     ],
+     "period": 104.976502857
+    },
+    {
+     "diagnostic_status": "disfavoured",
+     "ln_bayes_factor": -893.372571815,
+     "next_transits_bkjd": [
+      {
+       "cycle": 74,
+       "epoch": 6578.212499476,
+       "sigma": 1.273803294
+      },
+      {
+       "cycle": 75,
+       "epoch": 6662.193701762,
+       "sigma": 1.29220027
+      }
+     ],
+     "period": 83.981202286
+    },
+    {
+     "diagnostic_status": "disfavoured",
+     "ln_bayes_factor": -855.413694432,
+     "next_transits_bkjd": [
+      {
+       "cycle": 89,
+       "epoch": 6592.209366523,
+       "sigma": 1.276869393
+      },
+      {
+       "cycle": 90,
+       "epoch": 6662.193701762,
+       "sigma": 1.29220027
+      }
+     ],
+     "period": 69.984335238
+    },
+    {
+     "diagnostic_status": "disfavoured",
+     "ln_bayes_factor": -963.005698246,
+     "next_transits_bkjd": [
+      {
+       "cycle": 104,
+       "epoch": 6602.2071287,
+       "sigma": 1.27905948
+      },
+      {
+       "cycle": 105,
+       "epoch": 6662.193701762,
+       "sigma": 1.29220027
+      }
+     ],
+     "period": 59.986573061
+    },
+    {
+     "diagnostic_status": "disfavoured",
+     "ln_bayes_factor": -1271.850631689,
+     "next_transits_bkjd": [
+      {
+       "cycle": 119,
+       "epoch": 6609.705450333,
+       "sigma": 1.280702053
+      },
+      {
+       "cycle": 120,
+       "epoch": 6662.193701762,
+       "sigma": 1.29220027
+      }
+     ],
+     "period": 52.488251429
+    },
+    {
+     "diagnostic_status": "disfavoured",
+     "ln_bayes_factor": -1130.302521373,
+     "next_transits_bkjd": [
+      {
+       "cycle": 134,
+       "epoch": 6615.53747827,
+       "sigma": 1.281979615
+      },
+      {
+       "cycle": 135,
+       "epoch": 6662.193701762,
+       "sigma": 1.29220027
+      }
+     ],
+     "period": 46.656223492
+    },
+    {
+     "diagnostic_status": "disfavoured",
+     "ln_bayes_factor": -1819.011034091,
+     "next_transits_bkjd": [
+      {
+       "cycle": 148,
+       "epoch": 6578.212499476,
+       "sigma": 1.273803294
+      },
+      {
+       "cycle": 149,
+       "epoch": 6620.203100619,
+       "sigma": 1.283001668
+      }
+     ],
+     "period": 41.990601143
+    },
+    {
+     "diagnostic_status": "disfavoured",
+     "ln_bayes_factor": -1839.630150161,
+     "next_transits_bkjd": [
+      {
+       "cycle": 163,
+       "epoch": 6585.847154229,
+       "sigma": 1.275475708
+      },
+      {
+       "cycle": 164,
+       "epoch": 6624.020427995,
+       "sigma": 1.283837895
+      }
+     ],
+     "period": 38.173273766
+    },
+    {
+     "diagnostic_status": "disfavoured",
+     "ln_bayes_factor": -1775.64995764,
+     "next_transits_bkjd": [
+      {
+       "cycle": 178,
+       "epoch": 6592.209366523,
+       "sigma": 1.276869393
+      },
+      {
+       "cycle": 179,
+       "epoch": 6627.201534143,
+       "sigma": 1.284534753
+      }
+     ],
+     "period": 34.992167619
+    },
+    {
+     "diagnostic_status": "disfavoured",
+     "ln_bayes_factor": -1917.410639136,
+     "next_transits_bkjd": [
+      {
+       "cycle": 193,
+       "epoch": 6597.592776926,
+       "sigma": 1.278048669
+      },
+      {
+       "cycle": 194,
+       "epoch": 6629.893239344,
+       "sigma": 1.285124402
+      }
+     ],
+     "period": 32.300462418
+    },
+    {
+     "diagnostic_status": "disfavoured",
+     "ln_bayes_factor": -2087.841935881,
+     "next_transits_bkjd": [
+      {
+       "cycle": 208,
+       "epoch": 6602.2071287,
+       "sigma": 1.27905948
+      },
+      {
+       "cycle": 209,
+       "epoch": 6632.200415231,
+       "sigma": 1.285629817
+      }
+     ],
+     "period": 29.993286531
+    }
+   ],
+   "status": "diagnostic only (HOSTS-05 gate not passed); no period is removed"
+  },
+  "pixels": {
+   "reason": "pixel stage not run for this dossier",
+   "status": "not run"
+  },
+  "size": {
+   "dur_ratio": 1.197305674,
+   "rp_rjup": 0.299583436,
+   "rp_rjup_lo": 0.266370939,
+   "rstar": 0.893,
+   "size_veto": false
+  }
+ },
+ "competing_explanations": [
+  {
+   "evidence": "3 windows hold an individually measured dip; single-event share 0.64, SNR left after dropping the strongest event 0.77 of the total",
+   "explanation": "Noise or a single excursion, not a repeating signal",
+   "status": "disfavoured"
+  },
+  {
+   "evidence": "secondary/primary depth 0.13 (secondary SNR 3.23), V-vs-flat shape preference 22.85, odd/even mismatch 0.71 sigma, implied companion radius lower bound 0.27 R_J",
+   "explanation": "Eclipsing binary on the target",
+   "status": "flagged (uncalibrated check)"
+  },
+  {
+   "evidence": "pixel stage not run for this dossier",
+   "explanation": "Light from another star (background or neighbour blend)",
+   "status": "unresolved"
+  },
+  {
+   "evidence": "detector-coincidence test (VET-27) not yet built; detector and season per event are recorded",
+   "explanation": "Instrumental systematic shared across the detector (e.g. rolling band, Kepler-year)",
+   "status": "unresolved"
+  },
+  {
+   "evidence": "catalogue match: new",
+   "explanation": "Already-known object (KOI, TCE or eclipsing binary)",
+   "status": "disfavoured"
+  }
+ ],
+ "dossier_version": "dossier v1 (HOSTS-03, 2026-12-13)",
+ "hypothesis": {
+  "disposition": "search signal (no planetary claim)",
+  "disposition_reason": "DEC-14 rule outcome at search stage; no vetting applied in archive",
+  "duration_days": 0.642484085,
+  "epoch": 363.563375071,
+  "hypothesis_id": "inject-4588362-p0",
+  "n_good": 3,
+  "passes_dec14": true,
+  "period_days": 419.906011429,
+  "queue": "B",
+  "sde": 37.443209503,
+  "search_pass": 1,
+  "source": "tls_peak",
+  "windows_with_data": 3
+ },
+ "kic": 4588362,
+ "packet_type": "blind_second_review_v1",
+ "receipt_sha256": "fc38b82e16d6caec5b2c53acdf808406a139b35c419d5951b369b51115f9796d",
+ "reviewer_form": {
+  "blocking_objections": null,
+  "confidence": null,
+  "decisive_next_test": null,
+  "reviewer_class": null,
+  "strongest_alternative": null
+ },
+ "rubric_classes": [
+  "search signal",
+  "investigated signal",
+  "planet candidate",
+  "independently substantiated",
+  "validated/confirmed"
+ ],
+ "windows": [
+  {
+   "coverage_points": 32,
+   "depth": 0.000937991,
+   "depth_at_prediction": 0.000918615,
+   "depth_err": 7.5591e-05,
+   "detector": {
+    "channel": 76,
+    "key": "kepler/public/lightcurves/0045/004588362/kplr004588362-2010078095331_llc.fits",
+    "module": 22,
+    "output": 4,
+    "quarter": 4,
+    "season": 2
+   },
+   "expected_points": 31.5,
+   "fit_at_window_edge": false,
+   "measured_mid": 363.603530326,
+   "measured_mid_err": 0.080310511,
+   "noise_box": 7.5591e-05,
+   "offset_from_prediction": 0.040155255,
+   "predicted_mid_original_time": 363.563375071,
+   "predicted_mid_search_time": 363.563375071,
+   "receipt_cadences": 32,
+   "sign": "dip",
+   "snr": 12.408720307,
+   "snr_at_prediction": 12.152384369,
+   "state": "measured event",
+   "window_id": "inject-4588362-p0-w0",
+   "within_timing_tolerance": true
+  },
+  {
+   "coverage_points": 32,
+   "depth": 0.000827045,
+   "depth_at_prediction": 0.000762504,
+   "depth_err": 0.000117145,
+   "detector": {
+    "channel": 76,
+    "key": "kepler/public/lightcurves/0045/004588362/kplr004588362-2011073133259_llc.fits",
+    "module": 22,
+    "output": 4,
+    "quarter": 8,
+    "season": 2
+   },
+   "expected_points": 31.5,
+   "fit_at_window_edge": false,
+   "measured_mid": 783.509541755,
+   "measured_mid_err": 0.120465766,
+   "noise_box": 0.000117145,
+   "offset_from_prediction": 0.040155255,
+   "predicted_mid_original_time": 783.4693865,
+   "predicted_mid_search_time": 783.4693865,
+   "receipt_cadences": 32,
+   "sign": "dip",
+   "snr": 7.060023788,
+   "snr_at_prediction": 6.509079083,
+   "state": "measured event",
+   "window_id": "inject-4588362-p0-w1",
+   "within_timing_tolerance": true
+  },
+  {
+   "coverage_points": 31,
+   "depth": 0.000841454,
+   "depth_at_prediction": 0.00084115,
+   "depth_err": 8.9052e-05,
+   "detector": {
+    "channel": 72,
+    "key": "kepler/public/lightcurves/0045/004588362/kplr004588362-2012179063303_llc.fits",
+    "module": 20,
+    "output": 4,
+    "quarter": 13,
+    "season": 3
+   },
+   "expected_points": 31.5,
+   "fit_at_window_edge": false,
+   "measured_mid": 1203.415553184,
+   "measured_mid_err": 0.060232883,
+   "noise_box": 8.9052e-05,
+   "offset_from_prediction": 0.040155255,
+   "predicted_mid_original_time": 1203.375397929,
+   "predicted_mid_search_time": 1203.375397929,
+   "receipt_cadences": 31,
+   "sign": "dip",
+   "snr": 9.449056567,
+   "snr_at_prediction": 9.44564549,
+   "state": "measured event",
+   "window_id": "inject-4588362-p0-w2",
+   "within_timing_tolerance": true
+  }
+ ],
+ "withheld_fields": [
+  "answer_key_development_only",
+  "disposition",
+  "kind",
+  "source_receipt",
+  "selection_arm"
+ ]
+}
