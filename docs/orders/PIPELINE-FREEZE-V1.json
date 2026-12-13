@@ -1,0 +1,28 @@
+{
+  "authority": "CW-CR-004 (Q10, L3 Path F) / DEC-36",
+  "bench_score": "18/20 (attempt 4)",
+  "configuration": "v1 (3.0 d wotan biweight, 6-pass TLS, DEC-14 consistency, vetting-v1-rule-1 + DEC-25 tiers)",
+  "files": {
+    "docs/reports/CAL-V/vetting-v1-rule-1.json": "55b9e33b04b28c906a61fa244c9e0c87ca883e792af5d38c85aab949cd8ad8c4",
+    "docs/reports/R6/result.json": "0583b738c4f5fd3530459a0da9a43b0f81b3a7d71d79ba7b8f87db10778788d1",
+    "requirements-grind.lock": "4c0ee251005c0f3161eac974a8e4ac9d97734607b1e978eee402ec3220a38066",
+    "src/calib_campaign.py": "b7b1303e5a5c13a938cb278246fa1f3679e1901bc8e1b12ed34187b07a89eb58",
+    "src/control_bench.py": "7c2ebb330d46d5c5f2a182137ba7de0cbaf2b3a664a098e2aad7ae11d03c081a",
+    "src/known_mask.py": "d58fe16ff355b9cad28796849b477e9ad4c7d83735bf5cd9c6d8b3e9ebe9b4d0",
+    "src/null_accounting.py": "69345e2ec6124cf9afa81c40b162568ef49cb3659213bcfa39fac1415565b497",
+    "src/sde_calibration.py": "422079abf6712ce9bbf01e6396b93a0195835ea41cb2d49fe29fe27c67732a3e",
+    "src/transit_consistency.py": "8597a7dcd14eaa6102835e893592eb54ebab8f9c62217841371dbffda34f5a02",
+    "src/vetting_rule.py": "7056d6a7bf10538053728fa9c56cd32386a93ca81626ff773ef24760a7cc8d8e",
+    "src/vetting_v1.py": "c3b6abdbf0504a6f79aaa81f351d56847a8d567cdb358b1eb4c125062377df83"
+  },
+  "gate_c_receipt": "docs/reports/CALV-W15/gate-c-holdout.json",
+  "git_sha": "05a3ba1737b487da1a72ba48927509ffe57bb0eb",
+  "lock_file": "requirements-grind.lock",
+  "r6_receipt": "docs/reports/R6/result.json",
+  "r6_verified_git_sha": "c302ec9ad3d07e339e6b3f1239bccc1f6e1f1957",
+  "schema": "coldworlds.pipeline-freeze.v1",
+  "venv_path": "/home/juno/.cache/coldworlds/r6-venv",
+  "vetting_rule": "docs/reports/CAL-V/vetting-v1-rule-1.json",
+  "warm_numba_cache_files": 93,
+  "wotan_window_days": 3.0
+}

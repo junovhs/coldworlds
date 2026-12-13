@@ -1,5 +1,9 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-13T18:45:00Z — Search method approved and locked; moving into final star-selection prep (Execution Lead)
+- The project's scientific lead approved keeping the 3-day data-cleaning method (`v1`) for the first 500-host search ([ruling](docs/orders/CW-CR-004.md), [decision](docs/decisions/DEC-36.md)), noting that it matches the alternative on the longest 300–730 day orbits, had only 1 main-list false alarm across 1,126 held-back noise curves, and already passed its 500-star repeatability test.
+- The search code, first-stage vetting rule, package lock file, and pre-warmed compute cache are now hashed and locked in [PIPELINE-FREEZE-V1.json](docs/orders/PIPELINE-FREEZE-V1.json) so the software cannot drift mid-search. Launch conditions L1–L4 are now met; work moves directly to completing the star-selection inputs, freezing the 500-star list, and finishing the rehearsal and launch record.
+
 ## 2026-12-13T18:20:00Z — Held-back data-cleaning test missed one limit; keeping the current 3-day method (Execution Lead)
 - The project's scientific lead fixed the pass bar for the final held-back test before any result was opened ([ruling](docs/orders/CW-CR-003.md)). All 1,813 sealed records matched their fingerprints and paired cleanly with the earlier 3-day run, with zero accounting problems.
 - Scored once with the frozen rule ([report](docs/reports/CALV-W15/gate-c.md), [decision](docs/decisions/DEC-35.md)), the gentler data-cleaning method passed four of the five checks: 2 false-alarm stars on the main list (limit 2), 196 planted planets on the main list versus 175 for the 3-day method (+21, needed +15), 11 versus 11 on the longest 300–730 day orbits (limit −2), and 1 of 136 known planets lost to vetting (0.74%, limit 5%). It missed the fifth check: **14 false-alarm stars on the lower-confidence list against the limit of 12** (the 3-day method itself had 15 on the same held-back stars).

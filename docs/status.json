@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-13T18:20:00Z",
+  "observed_at": "2026-12-13T18:45:00Z",
   "valid_until": "2026-12-14T06:00:00Z",
   "state": "running",
   "active_agents": 0,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Data-cleaning test finished; staying with the 3-day method",
-    "detail": "The held-back test of the gentler data-cleaning method passed four of its five pre-set checks (including +21 more planted planets on the main list and unchanged 300–730 day sensitivity), but missed the limit on lower-confidence false alarms (14 stars versus the limit of 12). Following our pre-registered rules without re-tuning, we are keeping the current 3-day method—which already passed its 500-star repeatability test and has identical 300–730 day sensitivity—and have submitted it for a readiness sign-off while keeping the disclosure that it re-finds 81% of known planets.",
+    "title": "3-day search method approved and locked; finishing 500-star selection",
+    "detail": "The project's scientific lead approved keeping the 3-day data-cleaning method for the first 500-star search, and the search software, vetting rule, package lock file, and compute cache are now hashed and locked so nothing can drift mid-run. Work is now focused on finishing the star-selection inputs, freezing the 500-star list, and completing the rehearsal and launch record.",
     "started": "2026-12-13"
   },
   "readiness": {
@@ -585,16 +585,16 @@
   },
   "launch": [
     {
-      "label": "Choose how to clean the data (3-day fallback submitted for sign-off after held-back test)",
-      "state": "doing"
+      "label": "Choose how to clean the data (3-day method approved via CW-CR-004)",
+      "state": "done"
     },
     {
-      "label": "Lock the search software so it can't change mid-search",
-      "state": "todo"
+      "label": "Lock the search software so it can't change mid-search (PIPELINE-FREEZE-V1.json)",
+      "state": "done"
     },
     {
       "label": "Pick the 500 stars, publishing the selection rules first",
-      "state": "todo"
+      "state": "doing"
     },
     {
       "label": "Practise a full investigation on test cases (first three done)",
