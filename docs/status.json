@@ -1,7 +1,7 @@
 {
  "version": 1,
  "project": "ColdWorlds",
- "observed_at": "2026-12-13T05:50:00Z",
+ "observed_at": "2026-12-13T07:10:00Z",
  "valid_until": "2026-12-13T13:39:00Z",
  "state": "running",
  "active_agents": 0,
@@ -434,7 +434,7 @@
  },
  "now": {
   "title": "Testing a better way to clean the data",
-  "detail": "Stars flicker on their own, and that flicker can hide a planet's dip. We are testing a gentler way to remove it before the search, and a full check on planted test planets is running now. Meanwhile we have written down, before looking at any results, exactly how the first 500 stars will be chosen. An independent reviewer will check that rule before it is used.",
+  "detail": "Stars flicker on their own, and that flicker can hide a planet's dip. A gentler way to remove it found 236 of 580 planted test planets, against 188 before, and did no worse on the longest orbits. The second half of that check, on test planets held back until now, is running and takes about 11 hours. Our rule for choosing the first 500 stars was revised after an independent review and now waits for approval.",
   "started": "2026-12-12"
  },
  "readiness": {

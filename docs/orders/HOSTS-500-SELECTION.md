@@ -1,48 +1,75 @@
-# 500-host selection method: v0 (PROPOSED, not executed)
+# 500-host selection method: v1 (PROPOSED, not executed)
 
-Status: **proposed for independent science review** (CW-CR-001 Q4.5 step 1). Not yet approved by the Captain. **No selection has been run on the real roster.** Execution happens once, after the review, a versioned revision that resolves any material objections, and the Captain's approval (steps 2–5). Then the roster and block order are frozen (step 6).
+Status: **v1, revised after independent science review; awaiting the Captain's approval** (CW-CR-001 Q4.5 step 4). **No selection has been run on the real roster.** It runs once, after approval (step 5). Then the roster and block order are frozen (step 6).
 
-Governing text: CW-EO-001 §4.1–4.2, CW-CR-001 Q4, launch conditions L5–L8. Code: [`src/host_selection.py`](../../src/host_selection.py), tests [`tests/test_host_selection.py`](../../tests/test_host_selection.py) (synthetic rosters only).
+History: v0 (2026-12-13 05:50 UTC, commit `387cfc6`) went to Claude Science. The review ([answer](../runs/SCIENCE-QUESTION-HOSTS-SELECTION.md#answer)) kept the 400 ranked + 100 random design and the random-first draw. It raised three material objections: the Kepler coverage measure, the TESS measure and the concentration diagnostic. v1 resolves each one (table in §9).
+
+Governing text: CW-EO-001 §4.1–4.2, CW-CR-001 Q4, launch conditions L5–L8. Code: [`src/host_selection.py`](../../src/host_selection.py) (`SCHEMA = coldworlds.host-selection.v1`), tests [`tests/test_host_selection.py`](../../tests/test_host_selection.py) (synthetic rosters only).
 
 ## 1. Parent roster and eligibility
-- Parent: the 3,521 entries of `shards/P1-HOSTS-targets.json` (sha256 `2884db87…`). This file already removed hosts with fewer than 8 long-cadence quarters (by archive product presence), the 8 benchmark controls and Hansen & Dittmann's 4 explicit exclusions.
-- Exclusions: named lists, each one a reason. Every rejected KIC keeps all of its reasons in the output. Lists known today: the R1 known-planet development list (`docs/reports/CAL-V/known-targets.txt`) and the false-positive development list (`docs/reports/CAL-V/fp-targets.txt`), which leave a provisional 3,278 eligible (GATE-21). The final lists come from the GATE-20 exposure audit (L6) and the roster verification (L5: identity, usable cadences, crowding, catalogue status). They are frozen before execution.
-- Prior-search overlap (Hansen & Dittmann 2026, exact roster unavailable) is **labelled, not excluded**. A previously searched star can support a new result (§4.1).
-- Known timing-variable (TTV) systems have no special path in or out. The code has no override parameter.
+- Parent: the 3,521 entries of `shards/P1-HOSTS-targets.json` (sha256 `2884db87…`). This file already removed hosts with fewer than 8 long-cadence quarters, the 8 benchmark controls and Hansen & Dittmann's 4 explicit exclusions.
+- Exclusions: named lists, each one a reason, and every rejected KIC keeps all of its reasons. Known today: the R1 known-planet development list and the false-positive development list, which leave a provisional 3,278 eligible (verified 2026-12-13 with `purity_forecast.eligible_hosts`). The final lists come from GATE-20 (L6) and roster verification (L5: identity, usable cadences, crowding, catalogue status). They are **frozen before the random draw**, independently of it.
+- Prior-search exposure is labelled, not excluded or scored: `documented`, `probable`, `unlikely` or `unknown`. For Hansen & Dittmann 2026, `probable` is reconstructed from their published selection (the Holczer et al. timing catalogue; the six-day inner-planet cut, with both readings of it recorded where the abstract and methods disagree). A numerical exposure penalty needs evidence of different *remaining* recovery prospects first.
+- TTV systems have no special path in or out. The code has no override parameter.
 
 ## 2. The random comparison arm (drawn first)
-- 100 stars are drawn from the frozen eligible pool **before any score is computed**: the eligible KICs sorted by SHA-256 of `"<seed>|random|<kic>"`, first 100.
-- The arm depends only on the eligible pool and the seed. A later revision of the weights cannot change it (tested).
+100 stars come from the frozen eligible pool before any score is computed: SHA-256 of `"<seed>|random|<kic>"`, first 100. The arm depends only on the eligible pool and the seed. v1's weight changes cannot affect it, because the seed is unchanged.
 
 ## 3. The ranked arm (400)
-Components use pre-existing catalogue metadata only. They never use unexplained dips, search outputs or event archives (§4.2).
+Components use pre-existing catalogue metadata, cadence timestamps and quality flags. They never use flux excursions, search outputs or event archives.
 
-| Component | Better | Weight | Source (fixed before execution) |
+| Component | Better | Weight | Definition |
 |---|---|---:|---|
-| `multiplicity`: confirmed + candidate KOIs on the star | higher | 0.25 | frozen KOI table `docs/reports/P1-HOSTS-readiness/koi.csv.gz` (sha256 `3a8811a8…`) |
-| `cdpp_long_ppm`: Kepler noise on long-transit timescales (12 h rms CDPP) | lower | 0.25 | Kepler DR25 stellar table, `rrmscdpp12p0`, fetched once and hashed |
-| `useful_quarters`: long-cadence quarters with usable data | higher | 0.25 | the roster inventory today (product presence); replaced by the cadence preflight's usable count when L5 delivers it |
-| `tess_sensitivity`: predicted useful TESS sensitivity | higher | 0.25 | expected SNR of a fixed reference transit (1,000 ppm, 12 h), summed in quadrature over the SPOC/FFI sectors that observe the star, with per-sector noise from its TESS magnitude. **Not** a raw sector count (Q4.3). |
+| `multiplicity` | higher, **capped at 3** (1, 2, 3+) | **0.20** | confirmed + candidate KOIs on the star in the frozen KOI table (`koi.csv.gz`, sha256 `3a8811a8…`); unresolved identity is settled in L5, not imputed |
+| `cdpp_long_ppm` | lower | **0.30** | Kepler DR25 12 h rms CDPP (`rrmscdpp12p0`), fetched once and hashed; a missing value is recovered from an authoritative source or gets a frozen documented fallback |
+| `kepler_window3` | higher | **0.35** | probability of ≥ 3 adequately observed transits: 44 log-spaced periods over 300–730 d (log-uniform weight) × 240 uniform phases, from the star's valid long-cadence timestamps; a transit counts if ≥ 50% of the in-transit cadences of a 12 h reference transit are usable (`kepler_window`). Sub-band values for 300–450, 450–600 and 600–730 d are published. |
+| `tess_followup` | higher | **0.15** | **conditional** probability that at least one later predicted transit falls in usable TESS data where the 1,000 ppm, 12 h reference event reaches per-event SNR ≥ 7, averaged over the (period, phase) pairs that pass the Kepler window (`tess_followup`). TESS sectors are put on the Kepler timebase, with duplicate SPOC/FFI products removed, and archived vs scheduled observations are recorded separately. |
 
-- **Score:** the weighted mean of the star's mid-rank percentiles, computed within the ranking pool (eligible minus the random arm). Percentiles are bounded, so no single extreme value can carry a star.
-- **Missing values:** the missing component gets the neutral percentile 0.5. It is flagged on that star, and counted per component in the output.
-- **Ties:** scores are rounded to 12 decimals. Ties are broken by SHA-256 of `"<seed>|tie|<kic>"`, ascending (not by KIC order, which tracks sky position).
-- **Concentration diagnostic** (output, not a rule): for each component, the share of the 400 that would also be in that component's own top 400. A value near 1 means one feature alone almost decides the sample.
-- **Descriptive audit** (output, never a quota, Q4.2): distributions of the eligible pool, the ranked arm and the random arm by magnitude, stellar radius, noise, multiplicity, long-period window sensitivity, detector history (module/output, years on failed modules), prior-search exposure and follow-up opportunity.
+- **Score:** the weighted mean of mid-rank percentiles within the ranking pool (eligible minus random).
+- **Missing values:** genuinely unknown metadata gets the neutral percentile 0.5, flagged. **Verified absence is a value:** no usable TESS coverage scores 0.0, not 0.5. A star with no Kepler window gets `tess_followup` 0.0.
+- **Ties:** scores are rounded to 12 decimals, then broken by SHA-256 of `"<seed>|tie|<kic>"`.
+- **Searchable range, stated plainly:** a three-transit search in Kepler's ~1,470 d has essentially no sensitivity beyond 735 d. This campaign tests 300–730 d. Longer periods are the project's wider aim, not this campaign's.
 
-## 4. Blocks
-Both arms are put in seeded order (SHA-256 with purposes `ranked-order` and `random-order`). They are then dealt into the Captain's blocks: 40+10, then four blocks of 80+20, then 40+10. The order inside each block is seeded too (`block-<n>`).
+## 4. The mandatory audit (diagnostic only, produced by every execution)
+The audit never changes the weights or the roster after execution.
+- **Concentration, per component:** the seeded component-only overlap, plus the expected, minimum and maximum overlap over all ways of filling the boundary tie. A discrete attribute can't hide behind arbitrary tie order. Levels on the maximum, set as engineering judgements: < 60% acceptable, 60–75% investigate, 75–85% material concern, > 85% strong objection. Reference: two independent 400-star selections from ~3,178 overlap ~12.6%.
+- **Category enrichment:** for multiplicity (capped), exposure class and detector history, each category's share of the ranked arm against its share of the pool.
+- **Leave-one-component-out:** the fraction of the 400 replaced when each component is removed and the rest renormalized. Above 40% is flagged.
+- **Joint brightness check:** Spearman rank correlations between components, and the overlap with a ranking on CDPP + TESS alone.
+- **Missingness** for the eligible pool, ranking pool, ranked arm and random arm, with combinations. Review triggers: > 5% in a principal component (multiplicity, CDPP, Kepler window), > 10% in the optional one (TESS), or a ranked-arm rate more than 2× the pool's and more than 2 points higher. Triggers prompt a look at the metadata process. They never eject a selected star.
+- **Descriptive tables** for each group: quantiles of magnitude, radius, CDPP, window (overall and per band) and TESS follow-up; frequency tables of multiplicity, exposure class and detector history.
 
-## 5. Shortfall
-If fewer than 500 stars are eligible, all of them are used. The random arm is ⌊N/5⌋ and the ranked arm takes the rest. The block skeleton is filled in order until each arm runs out, and the shortfall is reported (§4.2).
+## 5. Blocks
+Both arms are put in seeded order and dealt into 40+10, then four blocks of 80+20, then 40+10, with seeded order inside each block.
 
-## 6. Seed
-`seed = "CW-HOSTS500-v0-2026-12-13"`, committed here before any execution. Git history shows this file predates any selection output.
+## 6. Comparison integrity
+- Both arms get identical search, vetting, follow-up and stopping rules.
+- Arm membership is hidden from individual evidence reviewers wherever practical (the blind packet, HOSTS-03).
+- Every assigned star stays in the published accounting, including failed searches and unusable records. **No discretionary replacements.**
+- The first-block review covers operational failures, data quality and scientific validity. It is not a chance to revise the selection based on which arm produced more interesting events.
+- **What the random arm can claim:** it describes the frozen eligible host population under this protocol: completion and failure rates, data quality and windows, preliminary-detection frequency, vetting workload, rejected-signal types, follow-up availability, and what the ranking overlooks. **It cannot establish that targeting increases rare discovery yield.** With 3 discoverable systems among 3,278, the random 100 contain none 91.1% of the time, and 0/100 gives a one-sided 95% upper bound of 2.95%. Differences between arms compare targeting strategies. They are not causal occurrence effects of any ranking feature.
 
-## 7. Reproduction check
-`python -m src.host_selection <inputs.json> --seed CW-HOSTS500-v0-2026-12-13 --out <out.json>` writes canonical JSON that includes the inputs' SHA-256. Re-running it must give byte-identical output (tested on synthetic rosters).
+## 7. Shortfall
+If fewer than 500 stars are eligible, all are used: the random arm is ⌊N/5⌋, the ranked arm takes the rest, the block skeleton fills in order, and the shortfall is reported.
 
-## 8. Known limits (stated now, not after)
-- One hundred random stars cannot establish a difference in rare discovery rates (Q4.4). The arm describes what the targeting may overlook.
-- Ranking toward quiet, well-covered multi-planet systems may pick the most-searched systems (Q4.1). This is the reviewer's main question. v0 limits it with equal bounded weights, and it labels (does not score) prior-search exposure.
-- The campaign's yield can't be extrapolated to all Kepler stars (§4 preamble).
+## 8. Seed and reproduction
+`seed = "CW-HOSTS500-v0-2026-12-13"` (committed with v0, unchanged). `python -m src.host_selection <inputs.json> --out <out.json>` writes canonical JSON including the inputs' SHA-256. A rerun must be byte-identical.
+
+## 9. How v1 answers the review
+| Review requirement | v1 |
+|---|---|
+| Cadence-derived three-transit window replaces quarter count | `kepler_window3`, weight 0.35, sub-bands published; test against the analytic W₃(P) |
+| Replace or demote sector-summed TESS SNR | conditional follow-up probability, weight 0.15 |
+| Concentration corrected for ties | seeded + expected/min/max boundary overlap, enrichment tables |
+| Component-removal and correlation diagnostics | leave-one-out (40% flag), Spearman, CDPP+TESS joint overlap |
+| Missing sensitivity vs zero sensitivity | `None` vs 0.0 kept distinct (tested) |
+| Mandatory audit with categorical tables | the audit runs inside `select()`; there is no option to skip it |
+| Multiplicity capped and reduced | cap 3, weight 0.20 |
+| Exposure reconstruction improved | four classes; Hansen & Dittmann `probable` reconstructed from published criteria (HOSTS-08 metadata step) |
+| Random draw and blocks preserved | unchanged, same seed |
+
+## 10. Known limits
+- The weights are a reasoned allocation, not an optimization. The campaign won't claim they maximize discoveries.
+- The 30–730 d known-planet recovery figures support rewarding quiet photometry overall. They don't show the ranking's performance at 300–730 d specifically.
+- The 50% coverage rule for an observed transit approximates the detector's per-transit criterion (`src/transit_consistency.py` judges each transit's share of the signal, which needs flux). It is frozen here as a metadata proxy.
+- The campaign's yield can't be extrapolated to all Kepler stars.
