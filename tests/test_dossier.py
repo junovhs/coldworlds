@@ -4,6 +4,7 @@ from src.dossier import (
     BLIND_REVIEWER_FIELDS,
     BLIND_WITHHELD,
     alt_detrend_check,
+    assess_dip_forensics,
     blind_packet,
     competing,
     disposition,
@@ -62,3 +63,33 @@ def test_alt_detrend_joint_fit_and_blind_packet_strip_withheld_fields():
     for w in BLIND_WITHHELD:
         assert w not in pkt
     assert set(pkt["reviewer_form"].keys()) == set(BLIND_REVIEWER_FIELDS)
+
+
+def test_dossier_v12_forensics_passes_clean_planet_and_kills_gap_sap_artifacts():
+    rng = np.random.default_rng(11)
+    t = np.arange(0.0, 1200.0, 0.020434)
+    pdc = 1.0 + rng.normal(0, 1e-4, t.size)
+    sap = 1.0 + rng.normal(0, 1.2e-4, t.size)
+    qual = np.zeros(t.size, dtype=int)
+    epochs = [200.0, 600.0, 1000.0]
+    for e in epochs:
+        m = np.abs(t - e) <= 0.25
+        pdc[m] -= 1.0e-3
+        sap[m] -= 1.05e-3
+
+    # 1. Clean 3-dip planet passes all 3 forensic checks
+    fr_ok = assess_dip_forensics(t, sap, pdc, qual, epochs, 0.5)
+    assert fr_ok["status"] == "measured" and fr_ok["n_clean_dips"] == 3
+    d_ok = disposition(_checks(forensics=fr_ok), competing(_checks(forensics=fr_ok)))
+    assert not d_ok["verdict"].startswith("not a planet")
+
+    # 2. Corrupt dip 0 with SAP_QUALITY!=0, dip 1 with a raw-SAP brightening, dip 2 with a 0.1 d data gap
+    qual_bad = qual.copy()
+    qual_bad[np.abs(t - 200.0) <= 0.3] = 16
+    sap_bad = sap.copy()
+    sap_bad[np.abs(t - 600.0) <= 0.25] += 3.0e-3  # raw SAP brightening
+    keep = ~((t > 1000.1) & (t < 1002.0))         # gap 0.1 d from dip 2
+    fr_bad = assess_dip_forensics(t[keep], sap_bad[keep], pdc[keep], qual_bad[keep], epochs, 0.5)
+    assert fr_bad["n_clean_dips"] == 0
+    d_bad = disposition(_checks(forensics=fr_bad), competing(_checks(forensics=fr_bad)))
+    assert d_bad["verdict"] == "not a planet: gap-edge, quality-flag, or raw-sap thermal artifact"

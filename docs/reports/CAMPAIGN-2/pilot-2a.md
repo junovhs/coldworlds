@@ -1,7 +1,8 @@
 # Campaign 2 Phase 2A Pilot Report — Pre-Download Gaia DR4 Yield & Window Audit
 
 **Date:** 2026-12-14 UTC  
-**Authority:** [CW-CR-010](../../orders/CW-CR-010.md); [CW-EO-002](../../orders/CW-EO-002.md); [GAIA-SCOPING.md §7](../../runs/GAIA-SCOPING.md)  
+**Status:** **CLOSED / HALTED FOR PHOTOMETRIC SCALING** per Captain's Ruling [CW-CR-011](../../orders/CW-CR-011.md) (verified negative feasibility result; Gaia DR4 retained strictly as downstream dossier filter).  
+**Authority:** [CW-CR-010](../../orders/CW-CR-010.md); [CW-CR-011](../../orders/CW-CR-011.md); [CW-EO-002](../../orders/CW-EO-002.md); [GAIA-SCOPING.md §7](../../runs/GAIA-SCOPING.md)  
 **Data Source:** Official ESA Gaia DR4 VOParquet bulk CDN (`https://cdn.gea.esac.esa.int/Gaia/gdr4/Non-single_stars/`, used because ESA's TAP endpoint was returning a temporary-unavailable HTML maintenance page; 100% live `gaiadr4`, zero DR3 substitution; exact `4,323,300` `NssMasses` rows reproduced to the single row).  
 **Pre-Download Boundary:** **ZERO light curves downloaded.**
 

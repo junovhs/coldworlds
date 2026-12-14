@@ -1,5 +1,10 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T15:23:00Z — Dossier v1.2 automated forensic checks landed (kills 3/3 Tier 1 false alarms); `KEPLER-V2-PLAN.md` drafted & Q19 queued (Execution Lead)
+- Filed Captain's Ruling [CW-CR-011](docs/orders/CW-CR-011.md) formally halting Campaign 2 photometric scaling (retaining Gaia DR4 strictly as a downstream dossier filter).
+- Landed **dossier v1.2** (`src/dossier.py`, strictly downstream, frozen `v1` pipeline untouched) automating strict `SAP_QUALITY == 0`, raw `SAP_FLUX` vs `PDCSAP_FLUX` consistency, and per-dip `nearest_gap_d > 0.5 d`. Verified live: automatically kills **`3 / 3`** `HOSTS-500` Tier 1 false alarms (`KIC 8616637`, `8094120`, `8073705`) while preserving confirmed `305.08 d` planet `KIC 9425139`.
+- Drafted [KEPLER-V2-PLAN.md](docs/runs/KEPLER-V2-PLAN.md) comparing Track A (masked + variability-stop Kepler `v2` 3-transit) against Track B (preregistered Queue C two-transit pairing on our `228` already-frozen pairs) with a paste-ready Claude Science review question, and queued [Q19](docs/runs/CAPTAIN-QUEUE.md).
+
 ## 2026-12-14T15:12:00Z — Campaign 2 Pilot (Phase 2A) triggers pre-download Kill Rule 2 (zero light curves downloaded); recommending pivot to Kepler v2 (Execution Lead)
 - Executed **Phase 2A** across ESA's official live `gaiadr4` VOParquet CDN (`4,323,300` `NssMasses` rows reproduced exactly) with **zero light-curve downloads** ([pilot-2a.md](docs/reports/CAMPAIGN-2/pilot-2a.md)):
   - **Pilot Leg 1 (`HOSTS-500` Queue C × Live `gaiadr4`):** `0 / 228` phase-consistent cold-giant links and zero statistical excess over the 315-star control cohort (`NssTwoBodyOrbit`: `6/183` vs `13/315`, `OR=0.79`, `Fisher p=0.809`).

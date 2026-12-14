@@ -25,7 +25,9 @@ from pathlib import Path
 
 import numpy as np
 
-DOSSIER_VERSION = "dossier v1.1 (HOSTS-03 + CW-EO-002 Gaia, 2026-12-13)"
+DOSSIER_VERSION = "dossier v1.2 (HOSTS-03 + CW-EO-002 Gaia + CW-CR-011 forensics, 2026-12-14)"
+FORENSIC_GAP_MIN_D = 0.5                   # CW-CR-011: minimum distance (d) from nearest data gap (>0.5 d)
+FORENSIC_SAP_RATIO_MAX = 5.0               # CW-CR-011: maximum |SAP_depth / PDCSAP_depth| before thermal-ramp kill
 CLASSES = ("search signal", "investigated signal", "planet candidate",
            "independently substantiated", "validated/confirmed")
 KEPLER_CADENCE_D = 0.020434
@@ -167,6 +169,18 @@ def competing(c):
     out.append({"explanation": "Light from another star (background or neighbour blend)", "status": st, "evidence": ev})
     out.append({"explanation": "Instrumental systematic shared across the detector (e.g. rolling band, Kepler-year)",
                 "status": "unresolved", "evidence": "detector-coincidence test (VET-27) not yet built; detector and season per event are recorded"})
+    foren = c.get("forensics") or {}
+    if foren.get("status") == "measured":
+        n_clean = int(foren.get("n_clean_dips", 0))
+        n_tot = int(foren.get("n_checked_dips", 0))
+        req = 3 if n_tot >= 3 else 2
+        f_status = "favoured" if n_clean < req else "disfavoured"
+        reasons = "; ".join(f"{w['epoch']:.2f}:{','.join(w['fail_reasons'])}" for w in foren.get("dips", []) if not w.get("clean"))
+        f_ev = f"{n_clean}/{n_tot} dips pass strict SAP_QUALITY==0, SAP/PDCSAP consistency, and gap > {FORENSIC_GAP_MIN_D} d"
+        if reasons:
+            f_ev += f" (failed: {reasons})"
+        out.append({"explanation": "Gap-edge, quality-flag, or raw-SAP thermal artifact",
+                    "status": f_status, "evidence": f_ev})
     nov = c["novelty"]
     out.append({"explanation": "Already-known object (KOI, TCE or eclipsing binary)",
                 "status": "favoured" if nov["status"] == "known" else "open" if nov["status"] == "partial" else "disfavoured",
@@ -197,6 +211,7 @@ def disposition(c, comp):
         "Eclipsing binary on the target": "look for the secondary eclipse and odd/even depth difference at higher precision, or radial velocities",
         "Light from another star (background or neighbour blend)": "difference images per quarter with the neighbour catalogue, or high-resolution imaging",
         "Instrumental systematic shared across the detector (e.g. rolling band, Kepler-year)": "check other stars on the same output at the same cadences (VET-27)",
+        "Gap-edge, quality-flag, or raw-SAP thermal artifact": "reject signal; fewer than 3 dips survive strict SAP_QUALITY==0, raw-SAP agreement, and gap-edge checks",
         "Already-known object (KOI, TCE or eclipsing binary)": "read the catalogue entry and its disposition; reclassify novelty",
     }
     if known:
@@ -248,8 +263,108 @@ def gaia_check(kic, tic_path="docs/reports/HOSTS-META/tic-match.json", cache_dir
     return enrich_target(ra, dec, kic=kic, expected_source_id=gaia_id, cache_dir=cache_dir)
 
 
+def assess_dip_forensics(t, sap, pdc, qual, dip_epochs, dur_d,
+                         gap_min_d=FORENSIC_GAP_MIN_D, sap_ratio_max=FORENSIC_SAP_RATIO_MAX, pad_d=3.5):
+    """CW-CR-011 automated forensic checks on raw SAP_FLUX, PDCSAP_FLUX, strict SAP_QUALITY==0, and gap distance."""
+    t = np.asarray(t, float)
+    sap = np.asarray(sap, float)
+    pdc = np.asarray(pdc, float)
+    qual = np.asarray(qual, int)
+    good_pdc = np.isfinite(t) & np.isfinite(pdc) & (qual == 0)
+    tg = np.sort(t[good_pdc])
+    if tg.size < 20:
+        return {"status": "unmeasurable", "reason": "too few clean SAP_QUALITY==0 cadences"}
+    dt = np.diff(tg)
+    gaps = np.where(dt > 0.5)[0]
+    gap_edges = [float(tg[0]), float(tg[-1])]
+    for g in gaps:
+        gap_edges.append(float(tg[g]))
+        gap_edges.append(float(tg[g + 1]))
+    gap_edges = np.asarray(gap_edges, float)
+
+    def _measure(flux, tmid):
+        good = np.isfinite(t) & np.isfinite(flux) & (qual == 0)
+        m = good & (np.abs(t - tmid) <= pad_d)
+        if m.sum() < 15:
+            return {"n_clean_in": 0, "depth_ppm": None, "snr": None}
+        tw, fw = t[m], flux[m]
+        in_tr = np.abs(tw - tmid) <= 0.5 * dur_d
+        out_tr = np.abs(tw - tmid) >= 0.75 * dur_d
+        if in_tr.sum() < 2 or out_tr.sum() < 10:
+            return {"n_clean_in": int(in_tr.sum()), "depth_ppm": None, "snr": None}
+        c = np.polyfit(tw[out_tr] - tmid, fw[out_tr], 1)
+        rel = fw / np.polyval(c, tw - tmid) - 1.0
+        mad = float(1.4826 * np.median(np.abs(rel[out_tr] - np.median(rel[out_tr]))))
+        d_mean = -float(np.mean(rel[in_tr]))
+        snr = d_mean / (mad / math.sqrt(in_tr.sum())) if mad > 0 else 0.0
+        return {"n_clean_in": int(in_tr.sum()), "depth_ppm": round(d_mean * 1e6, 1), "snr": round(snr, 2)}
+
+    rows = []
+    n_clean = 0
+    for ep in dip_epochs:
+        ep = float(ep)
+        mp = _measure(pdc, ep)
+        ms = _measure(sap, ep)
+        in_any = np.isfinite(t) & (np.abs(t - ep) <= 0.5 * dur_d)
+        n_qflag = int(np.sum(qual[in_any] != 0))
+        gap_d = round(float(np.min(np.abs(gap_edges - ep))), 2)
+        fails = []
+        if mp["n_clean_in"] < 2 or mp["depth_ppm"] is None:
+            fails.append("no_clean_cadences")
+        if gap_d <= gap_min_d:
+            fails.append(f"gap_edge({gap_d}d)")
+        if mp["depth_ppm"] is not None and ms["depth_ppm"] is not None:
+            if mp["depth_ppm"] <= 0 or ms["depth_ppm"] <= 0:
+                fails.append("sap_sign_mismatch")
+            elif (ms["depth_ppm"] / max(mp["depth_ppm"], 1.0)) > sap_ratio_max:
+                fails.append(f"sap_pdc_ratio({ms['depth_ppm']/max(mp['depth_ppm'],1.0):.1f}x)")
+        elif ms["depth_ppm"] is None:
+            fails.append("no_sap_data")
+        clean = (len(fails) == 0)
+        if clean:
+            n_clean += 1
+        rows.append({
+            "epoch": round(ep, 4), "n_clean_in": mp["n_clean_in"], "n_qflag_in": n_qflag,
+            "gap_d": gap_d, "pdc_depth_ppm": mp["depth_ppm"], "pdc_snr": mp["snr"],
+            "sap_depth_ppm": ms["depth_ppm"], "sap_snr": ms["snr"],
+            "clean": clean, "fail_reasons": fails,
+        })
+    return {"status": "measured", "n_checked_dips": len(rows), "n_clean_dips": n_clean, "dips": rows}
+
+
+def forensics_check(kic, dip_epochs, dur_d):
+    """Stream Kepler SAP_FLUX, PDCSAP_FLUX, and SAP_QUALITY from AWS S3 and run assess_dip_forensics."""
+    if not dip_epochs:
+        return {"status": "unmeasurable", "reason": "no measured dips"}
+    from astropy.io import fits
+    from src.archive_stream import open_fits
+    from src.kepler_stream import long_cadence_keys
+    try:
+        keys = long_cadence_keys(int(kic))
+        ts, saps, pdcs, qs = [], [], [], []
+        for key in keys:
+            with open_fits(key) as buf:
+                with fits.open(buf) as hdul:
+                    dat = hdul[1].data
+                    t = np.array(dat["TIME"], dtype=float)
+                    sap = np.array(dat["SAP_FLUX"], dtype=float)
+                    pdc = np.array(dat["PDCSAP_FLUX"], dtype=float)
+                    qual = np.array(dat["SAP_QUALITY"], dtype=int)
+                    ok_s = np.isfinite(t) & np.isfinite(sap) & (qual == 0)
+                    ok_p = np.isfinite(t) & np.isfinite(pdc) & (qual == 0)
+                    if ok_s.sum() > 10:
+                        sap = sap / np.nanmedian(sap[ok_s])
+                    if ok_p.sum() > 10:
+                        pdc = pdc / np.nanmedian(pdc[ok_p])
+                    ts.append(t); saps.append(sap); pdcs.append(pdc); qs.append(qual)
+        return assess_dip_forensics(np.concatenate(ts), np.concatenate(saps), np.concatenate(pdcs),
+                                    np.concatenate(qs), dip_epochs, dur_d)
+    except Exception as e:
+        return {"status": "error", "reason": f"{type(e).__name__}: {e}"}
+
+
 def build(kind, kic, run="docs/reports/CAL-V/run", search_pass=None, pixels=False,
-          gaia=False, gaia_cache="docs/reports/CW-EO-002/cache"):
+          gaia=False, gaia_cache="docs/reports/CW-EO-002/cache", forensics=False):
     from src import event_archive as ea
     from src.alias_engine import judge, next_transits
     from src.novelty import load, match
@@ -295,6 +410,12 @@ def build(kind, kic, run="docs/reports/CAL-V/run", search_pass=None, pixels=Fals
     c["alt_detrend"] = alt_detrend_check(curve, dip_epochs, hyp["duration_days"])
     c["joint_fit"] = joint_trapezoid_fit(curve, dip_epochs, hyp["duration_days"])
     c["gaia"] = gaia_check(kic, cache_dir=gaia_cache) if gaia else {"status": "not run", "reason": "Gaia stage not run for this dossier"}
+    if not forensics:
+        c["forensics"] = {"status": "not run", "reason": "forensic SAP/PDCSAP/gap stage not run for this dossier"}
+    elif kind == "inject":
+        c["forensics"] = {"status": "not applicable", "reason": "planted signal exists only in the searched PDCSAP curve"}
+    else:
+        c["forensics"] = forensics_check(kic, dip_epochs, hyp["duration_days"])
     comp = competing(c)
     disp = disposition(c, comp)
     key = {"kind": kind, "injection": rec.get("injection"), "transform": rec.get("transform")}
@@ -361,6 +482,15 @@ def render(d):
               f"- **30\" neighbourhood:** `{g['n_neighbours_30arcsec']}` resolved neighbour(s); **NSS hit:** `{g['nss_hit']}` (`{g['nss_table_status']}`)."]
     elif g:
         L += ["", "## Gaia astrometry & NSS (CW-EO-002)", "", f"- Status: `{g.get('status')}` ({g.get('reason') or g.get('error') or ''})."]
+    fr = c.get("forensics") or {}
+    if fr.get("status") == "measured":
+        L += ["", "## Forensic SAP/PDCSAP & gap-edge checks (CW-CR-011)", "",
+              f"Clean dips: `{fr['n_clean_dips']} / {fr['n_checked_dips']}` (strict `SAP_QUALITY==0`, SAP/PDCSAP agreement, `gap > {FORENSIC_GAP_MIN_D} d`).", "",
+              "| Epoch (BKJD) | Clean in | Q-flag in | Gap (d) | PDCSAP (ppm / SNR) | SAP (ppm / SNR) | Clean? |", "|---|---:|---:|---:|---|---|---|"]
+        for row in fr.get("dips", []):
+            L.append(f"| {row['epoch']:.2f} | {row['n_clean_in']} | {row['n_qflag_in']} | {row['gap_d']:.2f} | "
+                     f"{_r(row['pdc_depth_ppm'], 0)} / {_r(row['pdc_snr'], 1)} | {_r(row['sap_depth_ppm'], 0)} / {_r(row['sap_snr'], 1)} | "
+                     f"{'yes' if row['clean'] else 'NO: ' + ', '.join(row['fail_reasons'])} |")
     k = d["answer_key_development_only"]
     L += ["", "## Answer key (development only; not used above)", "",
           f"Kind `{k['kind']}`" + (f"; planted period {k['injection']['period_days']:.2f} d" if k.get("injection") else "")
@@ -378,9 +508,10 @@ def main(argv=None):
     ap.add_argument("--run", default="docs/reports/CAL-V/run")
     ap.add_argument("--pixels", action="store_true")
     ap.add_argument("--gaia", action="store_true")
+    ap.add_argument("--forensics", action="store_true")
     ap.add_argument("--out", default="docs/reports/HOSTS-03")
     a = ap.parse_args(argv)
-    d = build(a.kind, a.kic, a.run, a.search_pass, a.pixels, gaia=a.gaia)
+    d = build(a.kind, a.kic, a.run, a.search_pass, a.pixels, gaia=a.gaia, forensics=a.forensics)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / f"{a.kind}-{a.kic}.json").write_text(dumps(d))

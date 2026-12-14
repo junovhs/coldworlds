@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-14T15:12:00Z",
+  "observed_at": "2026-12-14T15:23:00Z",
   "valid_until": "2026-12-14T22:00:00Z",
   "state": "idle",
   "active_agents": 0,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Campaign 2 Gaia DR4 pilot hit pre-download stop rule; recommending pivot to Kepler v2",
-    "detail": "Our 15-minute catalog-only Gaia DR4 pilot (zero light curves downloaded) cleanly triggered Claude Science's window-washout stop rule: across both bright TESS hosts (8 of 8) and 313 edge-on Gaia DR4 substellar orbits (97–100%), predicted transit windows are 480–650 days wide, giving no advantage over a blind search, and our 228 archived Kepler pairs showed zero phase-consistent Gaia DR4 matches. By testing the math first, we avoided days of low-yield TESS photometry; we have queued Q18 asking the Captain to pivot to an upgraded Kepler v2 search (masking known inner planets and adding automated raw-SAP/gap-edge checks).",
+    "title": "Dossier v1.2 forensic checks landed; Kepler v2 vs. two-transit plan ready for review",
+    "detail": "The Project Captain formally halted Campaign 2 photometric scaling on our pre-download window-washout proof, keeping Gaia DR4 as our downstream binary filter. We upgraded our investigation dossiers (v1.2) with automated raw-SAP, strict quality-flag, and gap-edge checks—automatically rejecting all three false alarms from our first 500-star search while keeping real confirmed planets—and drafted KEPLER-V2-PLAN.md comparing an upgraded 3-transit search against a 2-transit duotransit pilot for Captain and Science review.",
     "started": "2026-12-14"
   },
   "readiness": {
