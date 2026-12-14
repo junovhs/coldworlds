@@ -62,10 +62,17 @@ export const ROAD = [
 
 export interface LaunchStep { label: string; state: "done" | "doing" | "todo" }
 
+export const CAMPAIGN_STARS_TARGET = 500;
+
 export function roadIndex(st: Status): number {
   if ((st.circulars ?? []).length) return 4;
   const s = st.discovery_stage?.stage ?? "preparation";
-  return ({ preparation: 0, "prepared search": 1, "authorized run": 1, "investigated signal": 2, "independently supported result": 3 } as Record<string, number>)[s] ?? 0;
+  if (s === "independently supported result") return 3;
+  const searched = st.metrics?.stars_processed ?? 0;
+  if (s === "preparation" && searched === 0) return 0;
+  // Never mark "Searching 500 stars" as finished until all 500 stars are actually searched.
+  if (searched < CAMPAIGN_STARS_TARGET) return 1;
+  return ({ "prepared search": 1, "authorized run": 1, "investigated signal": 2 } as Record<string, number>)[s] ?? 2;
 }
 
 export function renderRoad(st: Status): string {
@@ -89,12 +96,21 @@ export function renderLaunch(st: Status): string {
 // ---------- Counters, right-now box ----------
 export function renderCounters(st: Status, score: Score | null): string {
   const m = st.metrics ?? {};
+  const searched = m.stars_processed ?? 0;
+  const nCirc = (st.circulars ?? []).length;
   const left = (st.launch ?? []).filter((s) => s.state !== "done").length;
+  const searchedSub = searched === 0
+    ? "the search hasn't started yet"
+    : searched < CAMPAIGN_STARS_TARGET
+      ? `of ${CAMPAIGN_STARS_TARGET} in the first search`
+      : `first ${CAMPAIGN_STARS_TARGET}-star search complete`;
+  const circSub = nCirc === 0 ? "none yet" : `${nCirc} published`;
+  const leftSub = left === 0 ? "all launch checks passed" : "see the list below";
   const cells: Array<[string, string, string]> = [
     ["KNOWN PLANETS FOUND", score ? num(`${score.recovered} of ${score.total}`, `${st.bench?.score ?? "score file"}`) : "—", "in a blind test, answers hidden"],
-    ["STARS SEARCHED FOR NEW PLANETS", num(m.stars_processed ?? 0, "status.json · metrics.stars_processed"), "the search hasn't started yet"],
-    ["NEW PLANETS ANNOUNCED", num((st.circulars ?? []).length, "status.json · circulars"), "none yet"],
-    ["STEPS LEFT BEFORE THE SEARCH", num(left, "status.json · launch"), "see the list below"],
+    ["STARS SEARCHED FOR NEW PLANETS", num(searched, "status.json · metrics.stars_processed"), searchedSub],
+    ["NEW PLANETS ANNOUNCED", num(nCirc, "status.json · circulars"), circSub],
+    ["STEPS LEFT BEFORE THE SEARCH", num(left, "status.json · launch"), leftSub],
   ];
   return cells.map(([l, v, s]) => `<div class="cell"><div class="kicker">${l}</div><div class="big">${v}</div><div class="sub">${s}</div></div>`).join("");
 }

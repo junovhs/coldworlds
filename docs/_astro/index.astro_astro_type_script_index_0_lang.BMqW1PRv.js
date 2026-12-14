@@ -1,0 +1,1 @@
+import{t as e}from"./live.tB2GKMBd.js";e();
