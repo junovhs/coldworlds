@@ -1,5 +1,10 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T20:56:58Z — 1 p.m. Pacific checkpoint: reconciled Q20; no search started
+- Public first-response HTML no longer shows the stale 250-star headline. The latest public compute receipt is finished (Batch 6; heartbeat at 20:36:08 UTC); this is not a new run or evidence of remote job custody.
+- CW-CR-013 remains the latest ruling. Q20 is closed, neither Science nor Captain has a pending question, and A1 has not started. The checked ESA response remains unusable, not evidence of an empty Gaia neighbourhood.
+- Next: freeze observation-metadata selectors on `main` for the three authorized Kepler hosts before looking up feasibility. Do not open flux, pixels or protected intervals. The exact A1 publish step and remaining launch prerequisites are not yet verified.
+
 ## 2026-12-14T20:08:18Z — Three Q20 host coordinates verified; Gaia returned no usable data
 - [Frozen metadata checks](docs/reports/Q20-A0/astrometry-receipt.json): three exact Kepler DR25 identity rows; three ESA Gaia HTML service-unavailable responses and one confirming recheck, not empty cones. No DR3 substitute and no photometry, pixels or protected data accessed. A1 remains closed.
 - Verified that the public compute feed refreshed the completed Batch 6 receipt at 20:05:58 UTC. The dashboard also needed a rebuild because its initial HTML still showed the earlier 250-star search.

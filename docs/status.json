@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-14T20:08:18Z",
-  "valid_until": "2026-12-14T22:08:18Z",
+  "observed_at": "2026-12-14T20:56:58Z",
+  "valid_until": "2026-12-14T22:56:58Z",
   "state": "idle",
   "active_agents": 0,
   "metrics": {
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Three host positions verified; Gaia check remains unresolved",
-    "detail": "The Kepler catalogue confirmed all three host positions. Gaia returned an archive-unavailable page instead of catalogue rows, including on one recheck, so nearby stars have not been ruled out. No light curves, pixels or reserved observations were opened.",
+    "title": "No search running; three-signal follow-up remains at catalogue stage",
+    "detail": "The first 500-host search is complete. The 1 p.m. Pacific checkpoint found no pending review. Kepler confirmed all three host positions; Gaia neighbour checks remain unresolved. Next: freeze archive observation-metadata selectors. No light curves or pixels will be opened until the separate launch checks pass.",
     "started": "2026-12-14"
   },
   "readiness": {
