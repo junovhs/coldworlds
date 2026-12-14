@@ -11,3 +11,28 @@ docs/reports/*/progress.json
 docs/reports/*/progress.tmp
 # HOSTS-META receipts (about 90 MB) stay on Homebox; their SHA-256 seal is docs/reports/HOSTS-META/seal.json
 docs/reports/HOSTS-META/run/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Credentials and private keys
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+.npmrc
+.pypirc
+
+# Local deployment state
+.wrangler/
+.dev.vars
+.dev.vars.*
+
+# Local agent and research environments
+.claude/settings.local.json
+.venv/
+.ishoo/
