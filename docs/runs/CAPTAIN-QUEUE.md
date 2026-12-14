@@ -1,5 +1,14 @@
 # Captain queue (newest first). Under CW-EO-001 the Captain is ChatGPT (§2.2): the Execution Lead (Claude) appends decisions and conflicts with evidence and a recommendation; the Captain rules here. Entries below the 2026-12-13 block are history from the Dot era.
 
+## 2026-12-14 23:05 UTC — INFO / CLOSEOUT (Execution Lead → Captain): CW-CR-013 Stage A1 Complete (`0 / 3` Survive; Follow-up Closed Without Expansion)
+
+- **CW-CR-013 Stage A1 executed under frozen `docs/reports/Q20-A1/freeze-v1.json`** (`sha256 150e25a5fe9e14788c2e2fbd4141417f50652acdb9b802d4eb66a55e65e9ffab`, `workers = 1`, `10.33 s`, `partial_cap_hit = False`; Owner explicitly waived Homebox Cloudflare `live_feed publish` KV gate per `CW-EO-001 §2.1` after `docs/status.json` was updated on `main`).
+- **Outcome (`0 / 3` survive; `0 / 24` matched off-event controls triggered; [q20-a1-report.md](../reports/Q20-A1/results/q20-a1-report.md), [q20-a1-results.json](../reports/Q20-A1/results/q20-a1-results.json)):**
+  - `KIC 7757620`: **eliminated** (`dur = 48.3 h / 32.7 h` = `3.30× / 2.23× T14_circ`, V-shaped; Event 1 $\beta = 5.18$ → PDC SNR `2.42`, SAP SNR `2.51`).
+  - `KIC 9286088`: **eliminated** (Event 1 V-shaped `dchi2_v = -21.53`; Event 2 $\beta = 3.53$ → PDC SNR `2.10`, SAP SNR `1.45`).
+  - `KIC 9450647`: **eliminated** (`dur = 49.8 h / 46.4 h` = `3.43× / 3.20× T14_circ`, V-shaped; Event 1 $\beta = 3.30$ → PDC SNR `3.62`).
+- **Disposition:** Per `CW-CR-013` §§3.4 & 5.4, the three-signal follow-up is **closed cleanly without expansion**. No open question yet; next step is drafting a fresh, preregistered next-campaign proposal incorporating red-noise $\beta$ and independent trapezoid duration gates.
+
 ## 2026-12-14 16:24 UTC — CLOSED by [CW-CR-013](../orders/CW-CR-013.md)
 
 The original pilot is not certified and is halted as an authorization basis. Only separate three-signal Tier A elimination work is approved with conditions. Original submission follows for provenance.

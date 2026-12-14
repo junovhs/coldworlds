@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-14T21:55:00Z",
+  "observed_at": "2026-12-14T23:05:00Z",
   "valid_until": "2026-12-15T06:00:00Z",
   "state": "idle",
   "active_agents": 0,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Three-signal follow-up Stage A0 complete; Stage A1 frozen and ready for Homebox launch",
-    "detail": "Live ESA Gaia DR4 30-arcsecond neighbour checks resolved cleanly for all three authorized Kepler hosts (RUWE 0.98–1.02; no bright close neighbours), and Kepler/TESS observation-metadata receipts are recorded. The Stage A1 elimination engine (src/q20_a1.py), synthetic unit tests (12/12 passing), and SHA-256-verified freeze (docs/reports/Q20-A1/freeze-v1.json) are now landed on main. No target flux or pixels have been opened; execution awaits only Homebox live-feed publication via docs/reports/Q20-A1/run_q20_a1.sh.",
+    "title": "CW-CR-013 three-signal elimination study COMPLETE: all 3 duotransits eliminated (0/3 survive)",
+    "detail": "Stage A1 ran under verified freeze 150e25a5… (10.3 s, 0/24 off-event controls triggered). Independent trapezoid fits and Pont et al. (2006) correlated red-noise checks cleanly eliminated all three signals: KIC 7757620 and KIC 9450647 are slow 33–50 hour V-shaped stellar modulation troughs (2.2–3.4× physical transit duration) with red-noise beta 3.3–5.2, and KIC 9286088 Event 2 collapses to SNR 2.1 (PDC) / 1.5 (SAP) under beta 3.53. CW-CR-013 follow-up is now closed cleanly without expansion.",
     "started": "2026-12-14"
   },
   "readiness": {
@@ -581,7 +581,7 @@
     "authorized_runs": 1,
     "investigated_signals": 11,
     "independently_supported_results": 0,
-    "note": "The first 500-host search closed with no discoveries. The Captain did not certify the Track B pilot. Three previously reported investigated signals are eligible only for bounded follow-up; none is a planet candidate."
+    "note": "The first 500-host search closed with no discoveries. CW-CR-013 Stage A1 eliminated all three follow-up duotransits (0/3 survive: slow 33–50 h V-shaped stellar modulation troughs and correlated red-noise SNR collapse). Ready to design the next preregistered campaign."
   },
   "launch": [
     {
