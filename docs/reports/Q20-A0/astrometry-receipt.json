@@ -1,0 +1,85 @@
+{
+  "freeze_sha256": "97885e22fb9746681e5485b7f2fef0d7be306d6915b108aba30c3b26425bc39a",
+  "started_at": "2026-12-14T20:07:06.633547+00:00",
+  "receipts": {
+    "kepler_dr25_identity": {
+      "request_url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=SELECT+kepid%2Cra%2Cdec%2Cst_delivname+FROM+keplerstellar+WHERE+kepid+IN+%287757620%2C9286088%2C9450647%29+AND+st_delivname+%3D+%27q1_q17_dr25_stellar%27+ORDER+BY+kepid&format=csv",
+      "returned_at": "2026-12-14T20:07:11.413695+00:00",
+      "http_status": 200,
+      "sha256": "389f5c1398ba184483fc3135d202c58478b271a53d2b676443eb633ad509c869",
+      "elapsed_s": 4.78,
+      "rows": [
+        {
+          "kepid": "7757620",
+          "ra": "293.415370",
+          "dec": "43.417610",
+          "st_delivname": "q1_q17_dr25_stellar"
+        },
+        {
+          "kepid": "9286088",
+          "ra": "293.938320",
+          "dec": "45.719021",
+          "st_delivname": "q1_q17_dr25_stellar"
+        },
+        {
+          "kepid": "9450647",
+          "ra": "284.555730",
+          "dec": "46.063831",
+          "st_delivname": "q1_q17_dr25_stellar"
+        }
+      ],
+      "error": null
+    },
+    "gaia_dr4_7757620": {
+      "request_url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1000+source_id%2Cra%2Cdec%2Cparallax%2Cparallax_error%2Cpmra%2Cpmdec%2Cphot_g_mean_mag%2Cruwe%2Castrometric_excess_noise%2CDISTANCE%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CPOINT%28%27ICRS%27%2C293.4153700%2C43.4176100%29%29%2A3600.0+AS+sep_arcsec+FROM+gaiadr4.gaia_source+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C293.4153700%2C43.4176100%2C0.00833333333333%29%29+ORDER+BY+sep_arcsec%2Csource_id",
+      "returned_at": "2026-12-14T20:07:18.741691+00:00",
+      "http_status": 200,
+      "sha256": "e590ec040d2f84854853c0e70168e2b65d70de11963854c1f89ffca5e6f768f5",
+      "elapsed_s": 7.331,
+      "rows": null,
+      "error": "Gaia ESA Archive — Temporarily unavailable (HTML, not a CSV result)",
+      "source_kic": 7757620,
+      "source_ra": 293.41537,
+      "source_dec": 43.41761,
+      "row_count": null,
+      "state": "unresolved"
+    },
+    "gaia_dr4_9286088": {
+      "request_url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1000+source_id%2Cra%2Cdec%2Cparallax%2Cparallax_error%2Cpmra%2Cpmdec%2Cphot_g_mean_mag%2Cruwe%2Castrometric_excess_noise%2CDISTANCE%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CPOINT%28%27ICRS%27%2C293.9383200%2C45.7190210%29%29%2A3600.0+AS+sep_arcsec+FROM+gaiadr4.gaia_source+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C293.9383200%2C45.7190210%2C0.00833333333333%29%29+ORDER+BY+sep_arcsec%2Csource_id",
+      "returned_at": "2026-12-14T20:07:28.029729+00:00",
+      "http_status": 200,
+      "sha256": "e590ec040d2f84854853c0e70168e2b65d70de11963854c1f89ffca5e6f768f5",
+      "elapsed_s": 9.28,
+      "rows": null,
+      "error": "Gaia ESA Archive — Temporarily unavailable (HTML, not a CSV result)",
+      "source_kic": 9286088,
+      "source_ra": 293.93832,
+      "source_dec": 45.719021,
+      "row_count": null,
+      "state": "unresolved"
+    },
+    "gaia_dr4_9450647": {
+      "request_url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1000+source_id%2Cra%2Cdec%2Cparallax%2Cparallax_error%2Cpmra%2Cpmdec%2Cphot_g_mean_mag%2Cruwe%2Castrometric_excess_noise%2CDISTANCE%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CPOINT%28%27ICRS%27%2C284.5557300%2C46.0638310%29%29%2A3600.0+AS+sep_arcsec+FROM+gaiadr4.gaia_source+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C284.5557300%2C46.0638310%2C0.00833333333333%29%29+ORDER+BY+sep_arcsec%2Csource_id",
+      "returned_at": "2026-12-14T20:07:33.125654+00:00",
+      "http_status": 200,
+      "sha256": "e590ec040d2f84854853c0e70168e2b65d70de11963854c1f89ffca5e6f768f5",
+      "elapsed_s": 5.093,
+      "rows": null,
+      "error": "Gaia ESA Archive — Temporarily unavailable (HTML, not a CSV result)",
+      "source_kic": 9450647,
+      "source_ra": 284.55573,
+      "source_dec": 46.063831,
+      "row_count": null,
+      "state": "unresolved"
+    }
+  },
+  "finished_at": "2026-12-14T20:07:33.128898+00:00",
+  "single_availability_recheck": {
+    "http": 200,
+    "sha256": "e590ec040d2f84854853c0e70168e2b65d70de11963854c1f89ffca5e6f768f5",
+    "error": "Gaia ESA Archive — Temporarily unavailable",
+    "format": "text/html; charset=UTF-8",
+    "request_url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1000+source_id%2Cra%2Cdec%2Cparallax%2Cparallax_error%2Cpmra%2Cpmdec%2Cphot_g_mean_mag%2Cruwe%2Castrometric_excess_noise%2CDISTANCE%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CPOINT%28%27ICRS%27%2C293.4153700%2C43.4176100%29%29%2A3600.0+AS+sep_arcsec+FROM+gaiadr4.gaia_source+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C293.4153700%2C43.4176100%2C0.00833333333333%29%29+ORDER+BY+sep_arcsec%2Csource_id",
+    "at_utc": "2026-12-14T20:07:58.747323+00:00"
+  }
+}

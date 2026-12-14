@@ -1,5 +1,9 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T20:08:18Z — Three Q20 host coordinates verified; Gaia returned no usable data
+- [Frozen metadata checks](docs/reports/Q20-A0/astrometry-receipt.json): three exact Kepler DR25 identity rows; three ESA Gaia HTML service-unavailable responses and one confirming recheck, not empty cones. No DR3 substitute and no photometry, pixels or protected data accessed. A1 remains closed.
+- Verified that the public compute feed refreshed the completed Batch 6 receipt at 20:05:58 UTC. The dashboard also needed a rebuild because its initial HTML still showed the earlier 250-star search.
+
 ## 2026-12-14T20:06:14Z — Noon Pacific checkpoint: three-signal follow-up prerequisites
 - CW-CR-013 remains the latest ruling. No review or cloud search was active; the public compute feed showed the completed Batch 6 receipt. Existing catalogue dispositions are unchanged.
 - Fixed the Kepler identity lookup and exact Gaia DR4 neighbourhood queries in [astrometry-freeze-v1.json](docs/reports/Q20-A0/astrometry-freeze-v1.json), SHA-256 `97885e22fb9746681e5485b7f2fef0d7be306d6915b108aba30c3b26425bc39a`, before retrieving new metadata. No photometry, pixels or reserved intervals opened. A1 remains closed.
@@ -278,7 +282,8 @@
 ## 2026-12-11T05:35:44Z — Readiness test campaign started (captain)
 - Claude Science answered our three questions; readiness is now a measured checklist (DEC-17). CAL-V started 05:34 UTC: 1,200 reflected and 1,000 shuffled noise curves, 1,200 faint planted planets (target SNR 5–30), 246 known-planet hosts and 120 false-positive hosts; smoke stage 8/8, ETA about 22 h. [Plan](docs/runs/CAL-V.md) · [Answers](docs/runs/SCIENCE-ANSWERS-2026-12-11.md).
 
-## 2026-12-11T03:44:25Z — The 500-star test is running under the Homebox service
+## 2026-12-11T03:44:25Z — Earlier 500-record calibration began under the Homebox service
+> Historical launch, separate from the completed 500-host discovery search. This entry does not indicate an active run.
 - Initial launch ended without a receipt. Preserved its directory; re-launched at 03:43 UTC with identical inputs and settings in a fresh folder. [Run and incident plan](docs/runs/P1-CAL-SCRAMBLE500.md#launch-incident-0343-utc-ops-15).
 
 ## 2026-12-11T03:42:08Z — Four noise flags removed; the 500-star check is running
@@ -321,7 +326,7 @@
 - Flagged 37 peaks across seven stars after masking. Nine peaks had no recurrence flag; no signal cleared vetting. [Chart and cards](docs/reports/PIPE-02/recurrence/index.md).
 
 ## 2026-12-10T16:30:00Z — Science review reshapes the noise check; the real problem sits at 300–500 days
-- Claude Science advised against the 500-record reflected run (likely an uninformative fail; ≤1% per star isn't survey-grade) and asked for a scrambled null. Checked against receipts: the suspected rule weakness doesn't apply (the 75% clause blocks it; now tested). 14/466 real stars are unexplained: 7 variability signals at 30–37 d and 7 long-period 3-transit signals, the same zone as both reflected passes. Extra passes do add false alarms (1 of 7 pilot records so far). The full search on all 256 high-SDE reflected records is running; the scrambled null is CAL-04. Gate standard: DEC-15. [Plan](docs/runs/P1-CAL-NULL.md).
+- Claude Science advised against the 500-record reflected run (likely an uninformative fail; ≤1% per star isn't survey-grade) and asked for a scrambled null. Checked against receipts: the suspected rule weakness doesn't apply (the 75% clause blocks it; now tested). 14/466 real stars are unexplained: 7 variability signals at 30–37 d and 7 long-period 3-transit signals, the same zone as both reflected passes. Extra passes do add false alarms (1 of 7 pilot records so far). At that checkpoint the full search on all 256 high-SDE reflected records was running; the scrambled null is CAL-04. Gate standard: DEC-15. [Plan](docs/runs/P1-CAL-NULL.md).
 
 ## 2026-12-10T16:04:14Z — Which Kepler stars are worth searching again?
 - Froze a 3,521-host archive snapshot with at least eight quarters listed. Prior-search overlap and usable-cadence checks still block launch. [Coverage and plan](docs/reports/P1-HOSTS-readiness/index.md).

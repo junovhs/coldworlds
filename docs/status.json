@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-14T20:06:14Z",
-  "valid_until": "2026-12-14T22:06:14Z",
+  "observed_at": "2026-12-14T20:08:18Z",
+  "valid_until": "2026-12-14T22:08:18Z",
   "state": "idle",
   "active_agents": 0,
   "metrics": {
@@ -16,7 +16,7 @@
     "controls_verified": 18
   },
   "data_feeds": {
-    "gaia_dr4_tap": "verified_live_120_tables",
+    "gaia_dr4_tap": "temporarily_unavailable_at_checkpoint",
     "nasa_exoplanet_archive": "verified_live_6476_planets",
     "mast_aws_open_data": "verified_live_s3_open_data"
   },
@@ -33,8 +33,8 @@
     },
     {
       "title": "Phase 1 rewritten: fewer stars, better-chosen ones",
-      "state": "active",
-      "detail": "A literature check showed 10,000 random Kepler stars would give about 1 new planet candidate. Phase 1 now targets Kepler planet hosts and TESS stars seen years apart, after fixing the detector threshold and calibrating on 500 stars."
+      "state": "complete",
+      "detail": "The 10,000-star plan was replaced with targeted host work. The first 500-host search is complete and no new search is open."
     },
     {
       "title": "Calibration searches finished",
@@ -43,19 +43,19 @@
     },
     {
       "title": "Measure how often noise fools the search",
-      "state": "active",
-      "detail": "The flipped-brightness search flagged 25 of 320 stars before vetting. A second method flagged 3 of 32 in its pilot. We are now checking what survives follow-up."
+      "state": "complete",
+      "detail": "Earlier noise tests flagged 25 of 320 stars before vetting and 3 of 32 in a scrambled pilot. These are historical checks; no follow-up on this calibration is running under the current order."
     },
     {
-      "title": "Narrowing down the Kepler signals",
-      "detail": "We checked what Kepler previously flagged on the same 14 stars. Its archive listed 16 events, but none had the same repeating interval as the signals we’re checking. That doesn’t mean the remaining patterns are planets.",
+      "title": "Limited follow-up on three Kepler signals",
+      "detail": "The 500-host search finished. The original Track B pilot was not certified; only a separate three-signal follow-up is authorized. Catalogue work is under way, without photometry or pixels.",
       "state": "active"
     }
   ],
   "results": [
     {
-      "title": "The 500-star test is running",
-      "detail": "We’ve started searching 500 fresh Kepler records after shuffling whole years of observations. That tests how often unrelated dips line up like a planet. In the earlier noise tests, the first checks ruled out four of 29 flagged patterns; 25 still need follow-up.",
+      "title": "Earlier scrambled-calibration launch",
+      "detail": "Kepler records had their observing years shuffled to study chance alignments. This is the historical launch note, not the completed 500-host discovery search or evidence of a current run.",
       "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-scramble500-readiness/index.md",
       "at": "2026-12-11T03:42:08Z"
     },
@@ -199,7 +199,7 @@
     },
     {
       "title": "A coverage check caught short records during calibration",
-      "detail": "Checked 170 records so far. 1 cannot meet the minimum of eight observing quarters. Calibration is still running.",
+      "detail": "Checked 170 records so far. 1 cannot meet the minimum of eight observing quarters. This was an interim count from the earlier calibration.",
       "href": "https://github.com/junovhs/coldworlds/blob/main/docs/reports/P1-CAL-checkpoints/0800-coverage-audit.md",
       "at": "2026-12-10T08:04:33Z"
     },
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "No search running; checking whether three stars can be followed up",
-    "detail": "The earlier catalogue checks found no documented prior match. One orbit lacks the uncertainties needed to rule out a match. Next is a fixed Gaia DR4 catalogue check for nearby stars. Archival light curves and pixels stay closed until the separate follow-up plan and live publisher are verified.",
+    "title": "Three host positions verified; Gaia check remains unresolved",
+    "detail": "The Kepler catalogue confirmed all three host positions. Gaia returned an archive-unavailable page instead of catalogue rows, including on one recheck, so nearby stars have not been ruled out. No light curves, pixels or reserved observations were opened.",
     "started": "2026-12-14"
   },
   "readiness": {
@@ -520,7 +520,7 @@
     "reflected_full_vetting_survivors": null,
     "scramble_pilot_completed": 32,
     "scramble_pilot_search_flagged_stars": 3,
-    "scramble500_status": "running",
+    "scramble500_status": "historical_not_currently_verified",
     "scramble500_targets": 500,
     "scramble500_started_at": "2026-12-11T03:43:44Z"
   },
@@ -605,7 +605,7 @@
       "state": "done"
     },
     {
-      "label": "Get final approval to start (approved; Batch 1 of 6 running now)",
+      "label": "Final approval to start the 500-host search (all six batches subsequently completed)",
       "state": "done"
     }
   ]
