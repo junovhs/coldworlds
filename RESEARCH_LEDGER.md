@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T19:02:35Z — Q20 submitted to the Project Captain
+- Submitted the independent Science assessment and bounded follow-up proposal. The Captain is now considering the ruling; no new search or promotion.
+
 ## 2026-12-14T19:01:11Z — Independent Q20 assessment received; Captain decision next
 - The reviewer could not certify the pilot’s three gates or establish an on-main freeze before the outcomes. The earlier file is for a different manifest. The existing pixel method also cannot clear two-event signals under its three-quarter requirement. A bounded follow-up proposal goes to the Captain; this is not authorization. No new run or promotion.
 

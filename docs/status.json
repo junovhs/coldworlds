@@ -1,10 +1,10 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-14T19:01:11Z",
-  "valid_until": "2026-12-14T21:01:11Z",
-  "state": "idle",
-  "active_agents": 0,
+  "observed_at": "2026-12-14T19:02:35Z",
+  "valid_until": "2026-12-14T21:02:35Z",
+  "state": "running",
+  "active_agents": 1,
   "metrics": {
     "stars_processed": 500,
     "shards_verified": 1,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Science review complete; Captain decision next",
-    "detail": "The independent review could not verify that the pilot settings were locked before the outcomes were opened, or certify that the pilot passed its checks. The next step is the Captain’s decision on whether to allow a limited follow-up of the three signals. No new search is running.",
+    "title": "The Captain is reviewing Q20",
+    "detail": "The independent reviewer could not verify the pilot’s prior freeze or certify its gates. The Captain is deciding whether a separate, limited investigation of the three known signals is justified. No new search has started.",
     "started": "2026-12-14"
   },
   "readiness": {
