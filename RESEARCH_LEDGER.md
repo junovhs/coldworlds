@@ -1,5 +1,14 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T21:55:00Z — Q20 Stage A0 complete (live Gaia DR4 + Kepler/TESS metadata); Stage A1 elimination package built, tested & frozen on `main` (Execution Lead)
+- **Stage A0 complete (`zero` target flux/pixels opened):**
+  - **Gaia DR4 30″ cones resolved (`astrometry-receipt-v2.json` under frozen `astrometry-freeze-v1.json`, `sha256 97885e22…`):** ESA TAP returned HTTP 200 CSV for all 3 hosts — `KIC 7757620` (`G=13.53`, `RUWE=0.982`, `17` sources, nearest `5.75″` `G=20.93`), `KIC 9286088` (`G=12.52`, `RUWE=1.018`, `9` sources, nearest `4.44″` `G=19.32`), `KIC 9450647` (`G=12.60`, `RUWE=0.981`, `7` sources, nearest `11.97″` `G=17.47`). Metadata only; no localization claimed from cones alone.
+  - **Archive observation metadata frozen & verified (`obs-metadata-freeze-v1.json` at `8d649ec`, `sha256 056bbb11…` → `obs-metadata-receipt.json`):** All 3 hosts have full `18` Kepler LC + `18` Kepler TPF quarters plus extensive TESS coverage (`KIC 7757620`: 10 QLP sectors; `KIC 9286088`: 4 SPOC + 7 QLP; `KIC 9450647`: 5 SPOC + 12 QLP).
+- **Stage A1 turnkey package built, unit-tested & frozen on `main` (`CW-CR-013` §§2–3):**
+  - Implemented [`src/q20_a1.py`](src/q20_a1.py) (strict unrounded gates, `math.ceil` clean-cadence bar, separate 5-point trapezoid fits + red-noise $\beta$ + `CROWDSAP` dilution, per-event TPF difference-image offsets without lowering the 3-quarter DIO bar, matched off-event + polarity-inverted controls, frozen Kepler/TESS alias windows with zero nondetection exclusions, single-worker 30-min cap) and synthetic-fixture tests [`tests/test_q20_a1.py`](tests/test_q20_a1.py) (`12/12` passing with `tests/test_phase0.py`).
+  - Froze [`docs/reports/Q20-A1/freeze-v1.json`](docs/reports/Q20-A1/freeze-v1.json) (`sha256 150e25a5fe9e14788c2e2fbd4141417f50652acdb9b802d4eb66a55e65e9ffab`), enumerating `27` aliases, `364` extra Kepler windows, and `81` archival TESS windows (every star has a `k=1` predicted transit inside an archival TESS sector: `KIC 7757620` S14, `KIC 9286088` S15 & S82 SPOC, `KIC 9450647` S40).
+- **Next (Homebox turnkey launch):** Run `bash docs/reports/Q20-A1/run_q20_a1.sh` on Homebox, which verifies the freeze, checks for overlapping jobs, runs `pytest`, executes the required `python3 -m src.live_feed publish`, and runs the 30-minute-capped Stage A1 study. No target FITS opened yet; no signal promoted.
+
 ## 2026-12-14T20:56:58Z — 1 p.m. Pacific checkpoint: reconciled Q20; no search started
 - Public first-response HTML no longer shows the stale 250-star headline. The latest public compute receipt is finished (Batch 6; heartbeat at 20:36:08 UTC); this is not a new run or evidence of remote job custody.
 - CW-CR-013 remains the latest ruling. Q20 is closed, neither Science nor Captain has a pending question, and A1 has not started. The checked ESA response remains unusable, not evidence of an empty Gaia neighbourhood.

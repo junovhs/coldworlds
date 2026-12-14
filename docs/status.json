@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-14T20:56:58Z",
-  "valid_until": "2026-12-14T22:56:58Z",
+  "observed_at": "2026-12-14T21:55:00Z",
+  "valid_until": "2026-12-15T06:00:00Z",
   "state": "idle",
   "active_agents": 0,
   "metrics": {
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "No search running; three-signal follow-up remains at catalogue stage",
-    "detail": "The first 500-host search is complete. The 1 p.m. Pacific checkpoint found no pending review. Kepler confirmed all three host positions; Gaia neighbour checks remain unresolved. Next: freeze archive observation-metadata selectors. No light curves or pixels will be opened until the separate launch checks pass.",
+    "title": "Three-signal follow-up Stage A0 complete; Stage A1 frozen and ready for Homebox launch",
+    "detail": "Live ESA Gaia DR4 30-arcsecond neighbour checks resolved cleanly for all three authorized Kepler hosts (RUWE 0.98–1.02; no bright close neighbours), and Kepler/TESS observation-metadata receipts are recorded. The Stage A1 elimination engine (src/q20_a1.py), synthetic unit tests (12/12 passing), and SHA-256-verified freeze (docs/reports/Q20-A1/freeze-v1.json) are now landed on main. No target flux or pixels have been opened; execution awaits only Homebox live-feed publication via docs/reports/Q20-A1/run_q20_a1.sh.",
     "started": "2026-12-14"
   },
   "readiness": {
