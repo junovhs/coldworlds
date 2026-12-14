@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-14T16:24:00Z",
-  "valid_until": "2026-12-14T23:59:00Z",
+  "observed_at": "2026-12-14T18:27:28Z",
+  "valid_until": "2026-12-14T20:27:28Z",
   "state": "idle",
   "active_agents": 0,
   "metrics": {
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Track B two-transit pilot PASSED all gates — 3 clean isolated duotransits found!",
-    "detail": "Our two-transit duotransit pilot on the 500 already-searched Kepler stars passed all three pre-registered gates (0.58% reflected nulls, 1.40% scrambled nulls, 0 of 500 polarity-mismatch controls, and 97% planted 2-transit planet retention). Across our 500 hosts, it surfaced three clean, high-SNR, gap-free, raw-SAP-confirmed, Gaia-DR4-clean isolated two-transit signals (KIC 7757620 at 516 d, KIC 9286088 at 601 d, and KIC 9450647 at 298 d, all 2–3 Earth radii with physically matching durations). All three remain investigated signals pending pixel centroiding, literature novelty checks, and blind second review.",
+    "title": "Preparing independent review of three Kepler signals",
+    "detail": "The 500-star search is complete. No new search or review has started. Next: an independent reviewer will check the pilot record, including whether the settings were locked before the results were opened. The Project Captain will then decide which follow-up checks, if any, are authorized.",
     "started": "2026-12-14"
   },
   "readiness": {
@@ -581,7 +581,7 @@
     "authorized_runs": 1,
     "investigated_signals": 11,
     "independently_supported_results": 0,
-    "note": "500 of 500 production hosts complete and closed (Blocks 1-6, 0 failures, 5.3 h). Deep SAP/PDCSAP, quality-flag, gap-edge, and stellar-density follow-up eliminated all 3 Tier 1 signals (0/3 forwarded to L13 blind review), confirming a clean zero-discovery first campaign. Campaign 2 (Gaia DR4 + photometry, GAIA-SCOPING.md) is ready for independent Claude Science review."
+    "note": "The 500-host search is complete with no discoveries. Three two-dip signals from a later pilot remain under investigation; none is a planet candidate. Independent review and a Captain’s ruling are next."
   },
   "launch": [
     {

@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T18:27:28Z — Execution resumed; Q20 review is next
+- The 500-host search and bounded pilot are complete. No new run or review has started. The next step is independent Science review of the [pilot evidence](docs/reports/TRACK-B/pilot-report.md), including the record of when its settings were frozen, followed by the Captain’s ruling on [Q20](docs/runs/CAPTAIN-QUEUE.md). No signal is promoted.
+
 ## 2026-12-14T16:24:00Z — Track B two-transit pilot PASSES all 3 gates (B1/B2/B3) — 3 clean isolated duotransits surfaced in `HOSTS-500`! (Execution Lead)
 - **All three pre-registered CW-CR-012 Kill Rules PASSED** ([pilot-report.md](docs/reports/TRACK-B/pilot-report.md), zero new Kepler search CPU):
   - **Kill B1 (PASS):** `CAL-V reflect = 7/1,200 (0.58%)`, `CAL-V scramble = 14/1,000 (1.40%)`, `HOSTS-500 (+,-)` polarity control = **`0 / 500`**.
