@@ -1,10 +1,10 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-14T19:02:35Z",
-  "valid_until": "2026-12-14T21:02:35Z",
-  "state": "running",
-  "active_agents": 1,
+  "observed_at": "2026-12-14T19:05:14Z",
+  "valid_until": "2026-12-14T21:05:14Z",
+  "state": "idle",
+  "active_agents": 0,
   "metrics": {
     "stars_processed": 500,
     "shards_verified": 1,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "The Captain is reviewing Q20",
-    "detail": "The independent reviewer could not verify the pilot’s prior freeze or certify its gates. The Captain is deciding whether a separate, limited investigation of the three known signals is justified. No new search has started.",
+    "title": "Three-signal catalogue checks cleared; original pilot not certified",
+    "detail": "The Captain halted use of the original pilot as a basis for expansion. The separate follow-up starts by locking the rules for checking existing catalogues and papers on the three signals. No new photometry, pixel data or search has been opened.",
     "started": "2026-12-14"
   },
   "readiness": {
@@ -581,7 +581,7 @@
     "authorized_runs": 1,
     "investigated_signals": 11,
     "independently_supported_results": 0,
-    "note": "The first 500-host search closed with no discoveries. A later pilot surfaced three investigated signals. Independent review did not certify the pilot; none is a planet candidate."
+    "note": "The first 500-host search closed with no discoveries. The Captain did not certify the Track B pilot. Three previously reported investigated signals are eligible only for bounded follow-up; none is a planet candidate."
   },
   "launch": [
     {

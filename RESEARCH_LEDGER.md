@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T19:05:14Z — Q20 ruled: original pilot not certified; three-case follow-up only
+- [CW-CR-013](docs/orders/CW-CR-013.md) is filed verbatim. The original pilot cannot authorize expansion. The immediate next step is to freeze source identifiers, epochs and catalogue matching criteria before reviewing new case evidence. Any archival data work remains conditional.
+
 ## 2026-12-14T19:02:35Z — Q20 submitted to the Project Captain
 - Submitted the independent Science assessment and bounded follow-up proposal. The Captain is now considering the ruling; no new search or promotion.
 
@@ -19,6 +22,7 @@
 - The 500-host search and bounded pilot are complete. No new run or review has started. The next step is independent Science review of the [pilot evidence](docs/reports/TRACK-B/pilot-report.md), including the record of when its settings were frozen, followed by the Captain’s ruling on [Q20](docs/runs/CAPTAIN-QUEUE.md). No signal is promoted.
 
 ## 2026-12-14T16:24:00Z — Track B two-transit pilot PASSES all 3 gates (B1/B2/B3) — 3 clean isolated duotransits surfaced in `HOSTS-500`! (Execution Lead)
+> **Disposition update:** The following records the original report, not a certified pass. [CW-CR-013](docs/orders/CW-CR-013.md) halts reliance on the pilot and limits follow-up to three investigated signals.
 - **All three pre-registered CW-CR-012 Kill Rules PASSED** ([pilot-report.md](docs/reports/TRACK-B/pilot-report.md), zero new Kepler search CPU):
   - **Kill B1 (PASS):** `CAL-V reflect = 7/1,200 (0.58%)`, `CAL-V scramble = 14/1,000 (1.40%)`, `HOSTS-500 (+,-)` polarity control = **`0 / 500`**.
   - **Kill B2 (PASS):** `CAL-V` 2-transit injection retention = **`32 / 33 (97.0%)`**.
