@@ -1,0 +1,14 @@
+{
+  "schema": "coldworlds-q20-a0-supplement-v1",
+  "frozen_at_utc": "2026-12-14T19:09:07Z",
+  "authority": "CW-CR-013 §2 A0",
+  "primary_freeze_sha256": "333583d713a190757652430aa1520bb149ce8bb9e1391cc1b6c2472ce0cc9ff4",
+  "reason": "DR25 standard KOI returned no row for the host labelled K05422.01 in the pilot. Keep all prior matching rules and freeze the exact supplemental identity lookup before requesting it. Do not change any thresholds.",
+  "tap": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+  "format": "csv",
+  "queries": {
+    "dr25_supplemental": "SELECT kepid,kepoi_name,kepler_name,koi_disposition,koi_period,koi_period_err1,koi_period_err2,koi_time0bk,koi_time0bk_err1,koi_time0bk_err2,koi_duration FROM q1_q17_dr25_sup_koi WHERE kepid IN (7757620,9286088,9450647) ORDER BY kepid,kepoi_name",
+    "identity": "SELECT kepid,kepoi_name,kepler_name,koi_disposition,koi_period,koi_period_err1,koi_period_err2,koi_time0bk,koi_time0bk_err1,koi_time0bk_err2,koi_duration FROM cumulative WHERE kepid IN (7757620,9286088,9450647) ORDER BY kepid,kepoi_name"
+  },
+  "constraints": "Same three targets and timing rules. Only catalogues and exact confirmed aliases in the same primary literature. Label cumulative rows supplementary and do not overwrite the DR25 result."
+}

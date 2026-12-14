@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T19:09:07Z — Q20 A0 first pass: no matches in the checked records
+- [Catalogue and literature receipt](docs/reports/Q20-A0/first-pass.md): the known catalogue ephemerides do not align with the two checked event pairs; the third host is absent from the queried standard tables. The five checked primary papers returned no target identity match. Frozen supplemental identity lookup SHA-256 `85ac6f5b617b32e4c031ad204c71d627177b0a836b2305d0eac3a1f75cba658d`; no A1 access.
+
 ## 2026-12-14T19:06:58Z — Q20 A0 catalogue freeze ready
 - Fixed the three IDs, six epochs and matching protocol in [catalogue-freeze-v1.json](docs/reports/Q20-A0/catalogue-freeze-v1.json), SHA-256 `333583d713a190757652430aa1520bb149ce8bb9e1391cc1b6c2472ce0cc9ff4`. No new case evidence has been consulted. Existing catalogues and literature are next; A1 is not open.
 

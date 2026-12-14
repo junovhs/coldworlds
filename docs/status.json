@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-14T19:06:58Z",
-  "valid_until": "2026-12-14T21:06:58Z",
+  "observed_at": "2026-12-14T19:09:07Z",
+  "valid_until": "2026-12-14T21:09:07Z",
   "state": "idle",
   "active_agents": 0,
   "metrics": {
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Three-signal catalogue rules frozen; existing records are next",
-    "detail": "The target list, event times and matching rules are now fixed. The next step checks whether existing catalogues or papers already reported these events. This will not open new photometry or pixel data.",
+    "title": "First catalogue checks found no matching events",
+    "detail": "The initial catalogue and paper checks did not match the three signals. The older catalogue returned no row for one host named in the pilot, so a separate, fixed identity lookup is next. This is not proof the signals are new. No archival photometry or pixels have been opened.",
     "started": "2026-12-14"
   },
   "readiness": {

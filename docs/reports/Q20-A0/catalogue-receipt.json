@@ -1,0 +1,229 @@
+{
+  "started_at": "2026-12-14T19:07:55.366540+00:00",
+  "freeze_sha256": "333583d713a190757652430aa1520bb149ce8bb9e1391cc1b6c2472ce0cc9ff4",
+  "sources": {
+    "dr25_koi": {
+      "attempts": [
+        {
+          "query": "SELECT kepid,kepoi_name,koi_disposition,koi_period,koi_period_err1,koi_period_err2,koi_time0bk,koi_time0bk_err1,koi_time0bk_err2,koi_duration FROM q1_q17_dr25_koi WHERE kepid IN (7757620,9286088,9450647) ORDER BY kepid,kepoi_name",
+          "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=SELECT+kepid%2Ckepoi_name%2Ckoi_disposition%2Ckoi_period%2Ckoi_period_err1%2Ckoi_period_err2%2Ckoi_time0bk%2Ckoi_time0bk_err1%2Ckoi_time0bk_err2%2Ckoi_duration+FROM+q1_q17_dr25_koi+WHERE+kepid+IN+%287757620%2C9286088%2C9450647%29+ORDER+BY+kepid%2Ckepoi_name&format=csv",
+          "status": 200,
+          "body_sha256": "c4c3493ce210be5928a8cb94b802e021f6a7e8189ee3b9374437ec4eec1338cd"
+        }
+      ],
+      "rows": [
+        {
+          "kepid": "9286088",
+          "kepoi_name": "K04318.01",
+          "koi_disposition": "CANDIDATE",
+          "koi_period": "14.8162925",
+          "koi_period_err1": "0.0002631",
+          "koi_period_err2": "-0.0002631",
+          "koi_time0bk": "138.3761",
+          "koi_time0bk_err1": "0.0127",
+          "koi_time0bk_err2": "-0.0127",
+          "koi_duration": "4.973"
+        },
+        {
+          "kepid": "9450647",
+          "kepoi_name": "K00110.01",
+          "koi_disposition": "CONFIRMED",
+          "koi_period": "9.940666412",
+          "koi_period_err1": "6.982e-06",
+          "koi_period_err2": "-6.982e-06",
+          "koi_time0bk": "135.21559",
+          "koi_time0bk_err1": "0.000582",
+          "koi_time0bk_err2": "-0.000582",
+          "koi_duration": "3.9092"
+        }
+      ],
+      "checks": [
+        {
+          "kic": 9286088,
+          "record": "K04318.01",
+          "cycles": [
+            51,
+            92
+          ],
+          "residual_d": [
+            1.7837984999998753,
+            -4.960264999999936
+          ],
+          "tolerance_d": [
+            0.18195846666666665,
+            0.21431976666666666
+          ],
+          "disposition": "no-two-event-overlap"
+        },
+        {
+          "kic": 9450647,
+          "record": "K00110.01",
+          "cycles": [
+            57,
+            87
+          ],
+          "residual_d": [
+            -4.776328484000146,
+            -4.748296844000151
+          ],
+          "tolerance_d": [
+            0.08438158866666666,
+            0.08500996866666666
+          ],
+          "disposition": "no-two-event-overlap"
+        }
+      ]
+    },
+    "dr25_tce": {
+      "attempts": [
+        {
+          "query": "SELECT kepid,tce_plnt_num,tce_period,tce_period_err,tce_time0bk,tce_time0bk_err,tce_duration FROM q1_q17_dr25_tce WHERE kepid IN (7757620,9286088,9450647) ORDER BY kepid,tce_plnt_num",
+          "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=SELECT+kepid%2Ctce_plnt_num%2Ctce_period%2Ctce_period_err%2Ctce_time0bk%2Ctce_time0bk_err%2Ctce_duration+FROM+q1_q17_dr25_tce+WHERE+kepid+IN+%287757620%2C9286088%2C9450647%29+ORDER+BY+kepid%2Ctce_plnt_num&format=csv",
+          "status": 200,
+          "body_sha256": "1fadc44e3e3e3ef86e09d67a12d17af7496bb05685c0d53b684a6068f8f44082"
+        }
+      ],
+      "rows": [
+        {
+          "kepid": "9286088",
+          "tce_plnt_num": "1",
+          "tce_period": "14.8161",
+          "tce_period_err": "0.000110019",
+          "tce_time0bk": "138.387",
+          "tce_time0bk_err": "0.00610137",
+          "tce_duration": "5.691"
+        },
+        {
+          "kepid": "9450647",
+          "tce_plnt_num": "1",
+          "tce_period": "9.94066",
+          "tce_period_err": "6.45043e-06",
+          "tce_time0bk": "135.216",
+          "tce_time0bk_err": "0.000507702",
+          "tce_duration": "4.075"
+        }
+      ],
+      "checks": [
+        {
+          "kic": 9286088,
+          "record": "1",
+          "cycles": [
+            51,
+            92
+          ],
+          "residual_d": [
+            1.7827159999999367,
+            -4.953455000000076
+          ],
+          "tolerance_d": [
+            0.153699517,
+            0.167231854
+          ],
+          "disposition": "no-two-event-overlap"
+        },
+        {
+          "kic": 9450647,
+          "record": "1",
+          "cycles": [
+            57,
+            87
+          ],
+          "residual_d": [
+            -4.776373000000035,
+            -4.748149000000012
+          ],
+          "tolerance_d": [
+            0.08752196286333333,
+            0.08810250156333334
+          ],
+          "disposition": "no-two-event-overlap"
+        }
+      ]
+    },
+    "eb_7757620": {
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FAJ%2F151%2F68%2Fcatalog&-out=KIC%2CPer%2CBJD0&-out.max=unlimited&KIC=7757620",
+      "status": 200,
+      "body_sha256": "1e2b2462bbf14b6bbb5a519d0dbe01211c7093d148c6f1f5a649c35b01bf4601",
+      "response_summary": [
+        "#INFO\tservice_protocol=ASU\t  IVOID of the protocol through which the data was retrieved",
+        "#INFO\trequest_date=2026-12-14T19:08:07\t  Query execution date",
+        "#INFO\trequest=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FAJ%2F151%2F68%2Fcatalog&-out=KIC%2CPer%2CBJD0&-out.max=unlimited&KIC=7757620\t  Full request URL",
+        "#INFO\tcontact=cds-question@unistra.fr\t  Email or URL to contact publisher",
+        "#INFO\tserver_software=VizieR/7.6.1\t  Software version",
+        "#INFO\tpublisher=CDS\t  Data centre that produced the VOTable",
+        "#Title: Kepler Mission. VII. Eclipsing binaries in DR3 (Kirk+, 2016)",
+        "#INFO\tivoid=ivo://cds.vizier/j/aj/151/68\t    IVOID of underlying data collection",
+        "#INFO\tdata_ivoid=ivo://cds.vizier/j/aj/151/68\t    IVOID of underlying data collection",
+        "#INFO\tcreator=Kirk B.\t    First author or institution",
+        "#INFO\tcites=bibcode:2016AJ....151...68K\t    Article or Data origin sources",
+        "#INFO\tjournal=AJ\t    Journal name",
+        "#INFO\toriginal_date=2016\t    Year of the article publication",
+        "#INFO\treference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/151/68\t    Dataset landing page",
+        "#INFO\tcitation=doi:10.26093/cds/vizier.51510068\t    Dataset identifier that can be used for citation",
+        "#INFO\tpublication_date=2024-06-14\t    Date of first publication in the data centre",
+        "#INFO\trights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html\t    Licence URI",
+        "#Title: Kepler Eclipsing Binary Catalog - Third Revision (downloaded on https://keplerebs.villanova.edu/ - 2016 Aug 18)",
+        "#Column\tKIC\t(A8)\t[1026032/12785282] Kepler Input Catalog number\t[ucd=meta.id;meta.main]",
+        "#Column\tPer\t(F12.7)\t[0.07/1087.3]Period of the eclipsing binary signal\t[ucd=time.period]",
+        "#Column\tBJD0\t(F12.6)\t[5487.3/56903.9]? Time of eclipse BJD_0_ (Barycentric Julian Date-2400000) (1)\t[ucd=time.epoch]"
+      ]
+    },
+    "eb_9286088": {
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FAJ%2F151%2F68%2Fcatalog&-out=KIC%2CPer%2CBJD0&-out.max=unlimited&KIC=9286088",
+      "status": 200,
+      "body_sha256": "2496ebae84987c140df1294b6c850ae8cce573f369069c6f863ed3e60b697cb3",
+      "response_summary": [
+        "#INFO\tservice_protocol=ASU\t  IVOID of the protocol through which the data was retrieved",
+        "#INFO\trequest_date=2026-12-14T19:08:13\t  Query execution date",
+        "#INFO\trequest=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FAJ%2F151%2F68%2Fcatalog&-out=KIC%2CPer%2CBJD0&-out.max=unlimited&KIC=9286088\t  Full request URL",
+        "#INFO\tcontact=cds-question@unistra.fr\t  Email or URL to contact publisher",
+        "#INFO\tserver_software=VizieR/7.6.1\t  Software version",
+        "#INFO\tpublisher=CDS\t  Data centre that produced the VOTable",
+        "#Title: Kepler Mission. VII. Eclipsing binaries in DR3 (Kirk+, 2016)",
+        "#INFO\tivoid=ivo://cds.vizier/j/aj/151/68\t    IVOID of underlying data collection",
+        "#INFO\tdata_ivoid=ivo://cds.vizier/j/aj/151/68\t    IVOID of underlying data collection",
+        "#INFO\tcreator=Kirk B.\t    First author or institution",
+        "#INFO\tcites=bibcode:2016AJ....151...68K\t    Article or Data origin sources",
+        "#INFO\tjournal=AJ\t    Journal name",
+        "#INFO\toriginal_date=2016\t    Year of the article publication",
+        "#INFO\treference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/151/68\t    Dataset landing page",
+        "#INFO\tcitation=doi:10.26093/cds/vizier.51510068\t    Dataset identifier that can be used for citation",
+        "#INFO\tpublication_date=2024-06-14\t    Date of first publication in the data centre",
+        "#INFO\trights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html\t    Licence URI",
+        "#Title: Kepler Eclipsing Binary Catalog - Third Revision (downloaded on https://keplerebs.villanova.edu/ - 2016 Aug 18)",
+        "#Column\tKIC\t(A8)\t[1026032/12785282] Kepler Input Catalog number\t[ucd=meta.id;meta.main]",
+        "#Column\tPer\t(F12.7)\t[0.07/1087.3]Period of the eclipsing binary signal\t[ucd=time.period]",
+        "#Column\tBJD0\t(F12.6)\t[5487.3/56903.9]? Time of eclipse BJD_0_ (Barycentric Julian Date-2400000) (1)\t[ucd=time.epoch]"
+      ]
+    },
+    "eb_9450647": {
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FAJ%2F151%2F68%2Fcatalog&-out=KIC%2CPer%2CBJD0&-out.max=unlimited&KIC=9450647",
+      "status": 200,
+      "body_sha256": "71ed3d53325613062cdc8438ffb0e91cb7eefefa1394581b9ff2b01507cd80fe",
+      "response_summary": [
+        "#INFO\tservice_protocol=ASU\t  IVOID of the protocol through which the data was retrieved",
+        "#INFO\trequest_date=2026-12-14T19:08:15\t  Query execution date",
+        "#INFO\trequest=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FAJ%2F151%2F68%2Fcatalog&-out=KIC%2CPer%2CBJD0&-out.max=unlimited&KIC=9450647\t  Full request URL",
+        "#INFO\tcontact=cds-question@unistra.fr\t  Email or URL to contact publisher",
+        "#INFO\tserver_software=VizieR/7.6.1\t  Software version",
+        "#INFO\tpublisher=CDS\t  Data centre that produced the VOTable",
+        "#Title: Kepler Mission. VII. Eclipsing binaries in DR3 (Kirk+, 2016)",
+        "#INFO\tivoid=ivo://cds.vizier/j/aj/151/68\t    IVOID of underlying data collection",
+        "#INFO\tdata_ivoid=ivo://cds.vizier/j/aj/151/68\t    IVOID of underlying data collection",
+        "#INFO\tcreator=Kirk B.\t    First author or institution",
+        "#INFO\tcites=bibcode:2016AJ....151...68K\t    Article or Data origin sources",
+        "#INFO\tjournal=AJ\t    Journal name",
+        "#INFO\toriginal_date=2016\t    Year of the article publication",
+        "#INFO\treference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/151/68\t    Dataset landing page",
+        "#INFO\tcitation=doi:10.26093/cds/vizier.51510068\t    Dataset identifier that can be used for citation",
+        "#INFO\tpublication_date=2024-06-14\t    Date of first publication in the data centre",
+        "#INFO\trights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html\t    Licence URI",
+        "#Title: Kepler Eclipsing Binary Catalog - Third Revision (downloaded on https://keplerebs.villanova.edu/ - 2016 Aug 18)",
+        "#Column\tKIC\t(A8)\t[1026032/12785282] Kepler Input Catalog number\t[ucd=meta.id;meta.main]",
+        "#Column\tPer\t(F12.7)\t[0.07/1087.3]Period of the eclipsing binary signal\t[ucd=time.period]",
+        "#Column\tBJD0\t(F12.6)\t[5487.3/56903.9]? Time of eclipse BJD_0_ (Barycentric Julian Date-2400000) (1)\t[ucd=time.epoch]"
+      ]
+    }
+  },
+  "finished_at": "2026-12-14T19:08:16.126309+00:00"
+}
