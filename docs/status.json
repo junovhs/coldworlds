@@ -1,12 +1,12 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-13T23:55:00Z",
+  "observed_at": "2026-12-14T01:05:00Z",
   "valid_until": "2026-12-14T06:00:00Z",
   "state": "running",
   "active_agents": 0,
   "metrics": {
-    "stars_processed": 50,
+    "stars_processed": 150,
     "shards_verified": 1,
     "shards_total_phase1": 10,
     "controls_frozen": 20,
@@ -433,9 +433,9 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Searching Batches 2–6 of the first 500 planet-host stars",
-    "detail": "The Project Captain reviewed Batch 1 (50 of 50 stars clean, 46 known planets re-found, zero false-alarm surge) and cleared Batches 2 through 6 (the remaining 450 stars plus 45 calibrated liveness test planets, ~3.2 hours straight through) under the locked 3-day software. Every batch is automatically checked against our safety bars before moving to the next, and any novel signal gets an immediate live Gaia DR4 investigation dossier.",
-    "started": "2026-12-13"
+    "title": "Batch 2 finished (150 of 500 stars done); paused before Batch 3 for Captain check",
+    "detail": "Batch 2 finished in 67 minutes with 100 of 100 stars completed cleanly, 110 known planets re-found, and our first 502-day investigated signal (KIC 8652997, checked with live Gaia DR4—likely a partial overlap with a known 362-day candidate on the same star, not a planet candidate). We paused before Batch 3 because 3 of 10 test planets sat on stars whose 6 search passes were used up by strong 31–36 day inner signals (7 of 7 recovered on all other test stars); Q14 asks the Captain to clear Batches 3–6.",
+    "started": "2026-12-14"
   },
   "readiness": {
     "R1": {
@@ -569,7 +569,7 @@
   },
   "discovery_stage": {
     "order": "CW-EO-001",
-    "stage": "authorized run",
+    "stage": "investigated signal",
     "stages": [
       "preparation",
       "prepared search",
@@ -579,9 +579,9 @@
     ],
     "prepared_searches": 1,
     "authorized_runs": 1,
-    "investigated_signals": 0,
+    "investigated_signals": 1,
     "independently_supported_results": 0,
-    "note": "First 500-host discovery campaign authorized (CW-CR-005 + Owner L13/L19). Block 1 (50 monitored hosts + 5 embedded controls) is running now."
+    "note": "150 of 500 production hosts searched (Blocks 1-2). First investigated signal: KIC 8652997 (502 d, Queue B, Gaia DR4 checked; likely partial overlap with known K05554.01, not a planet candidate). Paused before Block 3 on Q14."
   },
   "launch": [
     {

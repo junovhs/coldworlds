@@ -1,0 +1,153 @@
+{
+  "block": 2,
+  "pass": false,
+  "problems": [
+    "liveness controls 7/10 < 8"
+  ],
+  "seal_valid": 110,
+  "seal_jobs": 110,
+  "controls_recovered": 7,
+  "controls_total": 10,
+  "controls_min_bar": 8,
+  "controls": [
+    {
+      "kic": 6289257,
+      "arm": "ranked",
+      "period_days": 361.81,
+      "band": "300-730",
+      "recovered": true,
+      "vet": [
+        "low"
+      ]
+    },
+    {
+      "kic": 8753657,
+      "arm": "ranked",
+      "period_days": 402.19,
+      "band": "300-730",
+      "recovered": false,
+      "vet": []
+    },
+    {
+      "kic": 10794974,
+      "arm": "ranked",
+      "period_days": 346.04,
+      "band": "300-730",
+      "recovered": true,
+      "vet": [
+        "low"
+      ]
+    },
+    {
+      "kic": 8652997,
+      "arm": "ranked",
+      "period_days": 369.79,
+      "band": "300-730",
+      "recovered": true,
+      "vet": [
+        "low"
+      ]
+    },
+    {
+      "kic": 6607357,
+      "arm": "ranked",
+      "period_days": 163.73,
+      "band": "30-300",
+      "recovered": true,
+      "vet": [
+        "main"
+      ]
+    },
+    {
+      "kic": 9450647,
+      "arm": "ranked",
+      "period_days": 52.25,
+      "band": "30-300",
+      "recovered": true,
+      "vet": [
+        "main"
+      ]
+    },
+    {
+      "kic": 3102384,
+      "arm": "ranked",
+      "period_days": 96.84,
+      "band": "30-300",
+      "recovered": true,
+      "vet": [
+        "main"
+      ]
+    },
+    {
+      "kic": 9950612,
+      "arm": "ranked",
+      "period_days": 206.35,
+      "band": "30-300",
+      "recovered": false,
+      "vet": []
+    },
+    {
+      "kic": 5470739,
+      "arm": "random",
+      "period_days": 80.41,
+      "band": "30-300",
+      "recovered": true,
+      "vet": [
+        "main"
+      ]
+    },
+    {
+      "kic": 11502867,
+      "arm": "random",
+      "period_days": 70.09,
+      "band": "30-300",
+      "recovered": false,
+      "vet": []
+    }
+  ],
+  "counts_by_arm": {
+    "ranked": {
+      "ok": 80,
+      "non_ok": 0,
+      "A_known": 88,
+      "A_novel": 0,
+      "B_known": 0,
+      "B_novel": 1,
+      "C_pairs": 31,
+      "vetoed": 20
+    },
+    "random": {
+      "ok": 20,
+      "non_ok": 0,
+      "A_known": 22,
+      "A_novel": 0,
+      "B_known": 0,
+      "B_novel": 0,
+      "C_pairs": 7,
+      "vetoed": 15
+    }
+  },
+  "unexplained_non_recurring_A_stars": [],
+  "unexplained_B_stars": [
+    8652997
+  ],
+  "novel_peaks": [
+    {
+      "kic": 8652997,
+      "arm": "ranked",
+      "queue": "B",
+      "pass": 1,
+      "period_days": 502.016,
+      "sde": 13.7,
+      "n_good": 3,
+      "novelty": "partial",
+      "nov_entry": {
+        "source": "koi",
+        "name": "K05554.01 (CANDIDATE)",
+        "period": 362.22202,
+        "t0": 385.738
+      },
+      "recurring_variability": false
+    }
+  ]
+}
