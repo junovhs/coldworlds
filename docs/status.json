@@ -1,12 +1,12 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-14T01:31:00Z",
+  "observed_at": "2026-12-14T02:35:00Z",
   "valid_until": "2026-12-14T06:00:00Z",
   "state": "running",
   "active_agents": 0,
   "metrics": {
-    "stars_processed": 150,
+    "stars_processed": 250,
     "shards_verified": 1,
     "shards_total_phase1": 10,
     "controls_frozen": 20,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Searching Batches 3–6 (remaining 350 of 500 planet-host stars)",
-    "detail": "The Project Captain reviewed Batch 2 (150 of 500 stars done, 110 known planets re-found, and our first 502-day investigated signal KIC 8652997) and cleared Batches 3 through 6 (~2.4 hours straight through) under the unchanged locked 3-day software. Synthetic test planets now mask known inner planets so they measure true pipeline health without false pauses, and live progress updates every 2 minutes.",
+    "title": "Halfway done (250 of 500 stars); intriguing 401.6-day signal found in Batch 3",
+    "detail": "Batch 3 finished in 59 minutes with 100 of 100 stars clean and 76 known planets re-found. All six novel signals received live Gaia DR4 dossiers: KIC 8616637 shows three strong, flat-bottomed dips every 401.6 days around a clean Gaia DR4 star (kept as an investigated signal pending coincidence checks and blind review), while Gaia DR4 immediately flagged a wide stellar binary on KIC 6946681. Paused before Batch 4 on 7/10 shallow test planets; Q15 asks the Captain to clear the final 250 stars (~1.7 h).",
     "started": "2026-12-14"
   },
   "readiness": {
@@ -579,9 +579,9 @@
     ],
     "prepared_searches": 1,
     "authorized_runs": 1,
-    "investigated_signals": 1,
+    "investigated_signals": 5,
     "independently_supported_results": 0,
-    "note": "150 of 500 production hosts searched (Blocks 1-2). First investigated signal: KIC 8652997 (502 d, Queue B, Gaia DR4 checked; likely partial overlap with known K05554.01, not a planet candidate). Paused before Block 3 on Q14."
+    "note": "250 of 500 production hosts searched (Blocks 1-3, 0 failures). Five investigated signals archived with live Gaia DR4 dossiers (notably KIC 8616637 at 401.6 d, 3 strong flat-bottomed dips, clean Gaia DR4; not yet a planet candidate). Paused before Block 4 on Q15."
   },
   "launch": [
     {

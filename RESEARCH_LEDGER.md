@@ -1,5 +1,13 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T02:35:00Z — Halfway there (250/500 stars)! Batch 3 finds an intriguing 401.6-day signal & live Gaia DR4 catches a binary (Execution Lead)
+- **Batch 3 finished in 59 minutes** with 110 of 110 valid records and zero errors ([report](docs/reports/HOSTS-500/block-3-report.md), [seal](docs/reports/HOSTS-500/block-3-seal.json)), bringing us halfway through the first search (**250 of 500 stars complete**, 0 failures).
+- **Six novel signals got immediate live Gaia DR4 + pixel dossiers:**
+  - **Most interesting so far — [KIC 8616637](docs/reports/HOSTS-500/dossiers/plain-8616637.md) (`401.6 d`, random arm):** three strong, flat-bottomed dips (`948`, `1,125`, and `702 ppm`; the second predicted transit fell in a data gap) around a star with clean Gaia DR4 astrometry (`RUWE = 1.01`, no binary orbit). Not yet a planet candidate: it sits inside the Kepler-year zone (`401.6 d`) and needs detector-coincidence checks and blind second review.
+  - **Gaia DR4 earning its keep — [KIC 6946681](docs/reports/HOSTS-500/dossiers/plain-6946681.md) (`37.6 d`):** live Gaia DR4 immediately flagged a wide stellar binary companion (`2,742 d` orbit, `0.22–2.04 Msun`), ruling out a simple single-star interpretation.
+  - Two other 1-year signals (`KIC 7273277`, `9761615`) were immediately eliminated as single excursions (`1` measured dip each).
+- **Pause before Batch 4:** liveness test planets scored 7 of 10 against our 8-of-10 bar because three shallow test planets (`274–756 ppm`) sat near the 3-day detrending noise knee. We queued [Q15](docs/runs/CAPTAIN-QUEUE.md) asking the Captain to clear the final 250 stars (Batches 4–6, ~1.7 h) with unambiguous 2,000 ppm liveness test planets.
+
 ## 2026-12-14T01:31:00Z — Captain cleared Batches 3–6; launching the final 350 stars (~2.4 hours) (Execution Lead)
 - The Project Captain issued [CW-CR-007](docs/orders/CW-CR-007.md) clearing **Batches 3–6** (350 remaining stars + 35 liveness test planets, ~2.4 hours) to run back-to-back to finish all 500 stars under the unchanged locked 3-day software (`plain` searches untouched; `--known-mask` applied to synthetic test-planet jobs only, with an unlocked-liveness rule preventing redundant halts from uncatalogued 30–37 day stellar variability).
 - **Website updated before launch:** Batches 3–6 are wired into the 2-minute live ticker (`scripts/run_hosts500_blocks3_6.sh`), and we will deliver the consolidated **500-star campaign report** (including the 6-pass inner-signal lockup census across all 500 stars and Gaia DR4 dossiers for every novel signal) as soon as Batch 6 seals.
