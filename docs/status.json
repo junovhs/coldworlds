@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-14T01:05:00Z",
+  "observed_at": "2026-12-14T01:31:00Z",
   "valid_until": "2026-12-14T06:00:00Z",
   "state": "running",
   "active_agents": 0,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Batch 2 finished (150 of 500 stars done); paused before Batch 3 for Captain check",
-    "detail": "Batch 2 finished in 67 minutes with 100 of 100 stars completed cleanly, 110 known planets re-found, and our first 502-day investigated signal (KIC 8652997, checked with live Gaia DR4—likely a partial overlap with a known 362-day candidate on the same star, not a planet candidate). We paused before Batch 3 because 3 of 10 test planets sat on stars whose 6 search passes were used up by strong 31–36 day inner signals (7 of 7 recovered on all other test stars); Q14 asks the Captain to clear Batches 3–6.",
+    "title": "Searching Batches 3–6 (remaining 350 of 500 planet-host stars)",
+    "detail": "The Project Captain reviewed Batch 2 (150 of 500 stars done, 110 known planets re-found, and our first 502-day investigated signal KIC 8652997) and cleared Batches 3 through 6 (~2.4 hours straight through) under the unchanged locked 3-day software. Synthetic test planets now mask known inner planets so they measure true pipeline health without false pauses, and live progress updates every 2 minutes.",
     "started": "2026-12-14"
   },
   "readiness": {

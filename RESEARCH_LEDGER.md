@@ -1,5 +1,9 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T01:31:00Z — Captain cleared Batches 3–6; launching the final 350 stars (~2.4 hours) (Execution Lead)
+- The Project Captain issued [CW-CR-007](docs/orders/CW-CR-007.md) clearing **Batches 3–6** (350 remaining stars + 35 liveness test planets, ~2.4 hours) to run back-to-back to finish all 500 stars under the unchanged locked 3-day software (`plain` searches untouched; `--known-mask` applied to synthetic test-planet jobs only, with an unlocked-liveness rule preventing redundant halts from uncatalogued 30–37 day stellar variability).
+- **Website updated before launch:** Batches 3–6 are wired into the 2-minute live ticker (`scripts/run_hosts500_blocks3_6.sh`), and we will deliver the consolidated **500-star campaign report** (including the 6-pass inner-signal lockup census across all 500 stars and Gaia DR4 dossiers for every novel signal) as soon as Batch 6 seals.
+
 ## 2026-12-14T01:05:00Z — Batch 2 (100 stars) finished cleanly; first 502-day investigated signal & pause before Batch 3 (Execution Lead)
 - **Batch 2 finished in 67 minutes** with 110 of 110 valid records and zero errors ([report](docs/reports/HOSTS-500/block-2-report.md), [seal](docs/reports/HOSTS-500/block-2-seal.json)), bringing total searched production stars to **150 of 500**. Across Batch 2's 100 real hosts, the search re-found 110 known planet signals and surfaced **one 502.0-day lower-confidence (Queue B) signal on KIC 8652997**.
 - We immediately built KIC 8652997's live **Gaia DR4** investigation dossier ([plain-8652997.md](docs/reports/HOSTS-500/dossiers/plain-8652997.md)): Gaia DR4 shows a clean, bright star (`G = 11.17`, `RUWE = 0.95`, no non-single-star orbit), and all 3 dips are individually measured, **but** the third dip overlaps a known 362-day candidate on the same star (`K05554.01`) and one dip carries 83% of the signal. It is recorded honestly as an `investigated signal` (not a planet candidate).

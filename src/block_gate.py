@@ -56,6 +56,7 @@ def score_block(block_num, block_dir, controls_json, selection_path=SELECTION,
 
     ctrl_rows = []
     ctrl_rec = 0
+    ctrl_locked = 0
     for c in blk_controls:
         kic = int(c["kic"])
         p = bdir / "inject" / f"{kic}.json"
@@ -64,15 +65,31 @@ def score_block(block_num, block_dir, controls_json, selection_path=SELECTION,
             continue
         r = json.loads(p.read_text())
         inj_p = r["injection"]["period_days"]
-        pks = [pk for pk in r["periodic"]["peaks"] if passes(pk)]
+        all_pks = r["periodic"]["peaks"]
+        pks = [pk for pk in all_pks if passes(pk)]
         hit = [pk for pk in pks if abs(pk["period_days"] / inj_p - 1) <= 0.01]
+        # CW-CR-007: locked ONLY if missed AND all 6 TLS passes were consumed by a recurring < 50 d signal
+        is_locked = False
         if hit:
             ctrl_rec += 1
+        elif len(all_pks) >= 6 and all(pk["period_days"] < 50.0 for pk in all_pks):
+            is_locked = True
+            ctrl_locked += 1
         ctrl_rows.append({"kic": kic, "arm": c["arm"], "period_days": round(inj_p, 2),
-                          "band": c["band"], "recovered": bool(hit),
+                          "band": c["band"], "recovered": bool(hit), "locked_lt50d": is_locked,
                           "vet": [decide(features(r, pk), th_v1) for pk in hit]})
-    if ctrl_rec < min_rec:
-        problems.append(f"liveness controls {ctrl_rec}/{len(blk_controls)} < {min_rec}")
+
+    # CW-CR-007 liveness bar: primary >= 80% overall OR >= 80% on unlocked with <= 3 locked (<= 1 in 5-ctrl block)
+    n_ctrl = len(blk_controls)
+    max_locked = 3 if n_ctrl >= 10 else 1
+    unlocked_total = n_ctrl - ctrl_locked
+    primary_ok = ctrl_rec >= min_rec
+    unlocked_ok = (ctrl_locked <= max_locked) and (unlocked_total > 0) and (ctrl_rec * 5 >= 4 * unlocked_total)
+    if not (primary_ok or unlocked_ok):
+        problems.append(
+            f"liveness controls failed CW-CR-007 bar: {ctrl_rec}/{n_ctrl} overall "
+            f"(unlocked {ctrl_rec}/{unlocked_total}, locked {ctrl_locked}/{max_locked})"
+        )
 
     # Production hosts
     sel = json.loads(Path(selection_path).read_text())
