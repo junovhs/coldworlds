@@ -1,0 +1,358 @@
+{
+  "freeze_file": "docs/reports/Q20-A0/obs-metadata-freeze-v1.json",
+  "freeze_sha256": "056bbb11f22c686d2f9df63be4a51d568e22cba0fff0031948794120b2e54ee7",
+  "freeze_commit": "8d649ec",
+  "started_at": "2026-12-14T21:46:12.335444+00:00",
+  "targets": {
+    "7757620": {
+      "kic": 7757620,
+      "tic": 270524312,
+      "kepler_lc_count": 18,
+      "kepler_lc_keys": [
+        "kepler/public/lightcurves/0077/007757620/kplr007757620-2009131105131_llc.fits",
+        "kepler/public/lightcurves/0077/007757620/kplr007757620-2009166043257_llc.fits",
+        "kepler/public/lightcurves/0077/007757620/kplr007757620-2009259160929_llc.fits",
+        "kepler/public/lightcurves/0077/007757620/kplr007757620-2009350155506_llc.fits",
+        "kepler/public/lightcurves/0077/007757620/kplr007757620-2010078095331_llc.fits",
+        "kepler/public/lightcurves/0077/007757620/kplr007757620-2010174085026_llc.fits",
+        "kepler/public/lightcurves/0077/007757620/kplr007757620-2010265121752_llc.fits",
+        "kepler/public/lightcurves/0077/007757620/kplr007757620-2010355172524_llc.fits",
+        "kepler/public/lightcurves/0077/007757620/kplr007757620-2011073133259_llc.fits",
+        "kepler/public/lightcurves/0077/007757620/kplr007757620-2011177032512_llc.fits",
+        "kepler/public/lightcurves/0077/007757620/kplr007757620-2011271113734_llc.fits",
+        "kepler/public/lightcurves/0077/007757620/kplr007757620-2012004120508_llc.fits",
+        "kepler/public/lightcurves/0077/007757620/kplr007757620-2012088054726_llc.fits",
+        "kepler/public/lightcurves/0077/007757620/kplr007757620-2012179063303_llc.fits",
+        "kepler/public/lightcurves/0077/007757620/kplr007757620-2012277125453_llc.fits",
+        "kepler/public/lightcurves/0077/007757620/kplr007757620-2013011073258_llc.fits",
+        "kepler/public/lightcurves/0077/007757620/kplr007757620-2013098041711_llc.fits",
+        "kepler/public/lightcurves/0077/007757620/kplr007757620-2013131215648_llc.fits"
+      ],
+      "kepler_tpf_count": 18,
+      "kepler_tpf_keys": [
+        "kepler/public/target_pixel_files/0077/007757620/kplr007757620-2009131105131_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0077/007757620/kplr007757620-2009166043257_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0077/007757620/kplr007757620-2009259160929_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0077/007757620/kplr007757620-2009350155506_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0077/007757620/kplr007757620-2010078095331_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0077/007757620/kplr007757620-2010174085026_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0077/007757620/kplr007757620-2010265121752_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0077/007757620/kplr007757620-2010355172524_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0077/007757620/kplr007757620-2011073133259_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0077/007757620/kplr007757620-2011177032512_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0077/007757620/kplr007757620-2011271113734_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0077/007757620/kplr007757620-2012004120508_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0077/007757620/kplr007757620-2012088054726_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0077/007757620/kplr007757620-2012179063303_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0077/007757620/kplr007757620-2012277125453_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0077/007757620/kplr007757620-2013011073258_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0077/007757620/kplr007757620-2013098041711_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0077/007757620/kplr007757620-2013131215648_lpd-targ.fits.gz"
+      ],
+      "tess_sectors_checked": [
+        14,
+        15,
+        40,
+        41,
+        54,
+        55,
+        74,
+        75,
+        81,
+        82
+      ],
+      "tess_spoc_sectors": [],
+      "tess_spoc_keys": {},
+      "tess_qlp_sectors": [
+        14,
+        15,
+        40,
+        41,
+        54,
+        55,
+        74,
+        75,
+        81,
+        82
+      ],
+      "tess_qlp_keys": {
+        "14": [
+          "mast/hlsp/qlp/s0014/0000/0002/7052/4312/hlsp_qlp_tess_ffi_s0014-0000000270524312_tess_v01_llc.fits"
+        ],
+        "15": [
+          "mast/hlsp/qlp/s0015/0000/0002/7052/4312/hlsp_qlp_tess_ffi_s0015-0000000270524312_tess_v01_llc.fits"
+        ],
+        "40": [
+          "mast/hlsp/qlp/s0040/0000/0002/7052/4312/hlsp_qlp_tess_ffi_s0040-0000000270524312_tess_v01_llc.fits"
+        ],
+        "41": [
+          "mast/hlsp/qlp/s0041/0000/0002/7052/4312/hlsp_qlp_tess_ffi_s0041-0000000270524312_tess_v01_llc.fits"
+        ],
+        "54": [
+          "mast/hlsp/qlp/s0054/0000/0002/7052/4312/hlsp_qlp_tess_ffi_s0054-0000000270524312_tess_v01_llc.fits"
+        ],
+        "55": [
+          "mast/hlsp/qlp/s0055/0000/0002/7052/4312/hlsp_qlp_tess_ffi_s0055-0000000270524312_tess_v01_llc.fits"
+        ],
+        "74": [
+          "mast/hlsp/qlp/s0074/0000/0002/7052/4312/hlsp_qlp_tess_ffi_s0074-0000000270524312_tess_v02_llc.fits"
+        ],
+        "75": [
+          "mast/hlsp/qlp/s0075/0000/0002/7052/4312/hlsp_qlp_tess_ffi_s0075-0000000270524312_tess_v02_llc.fits"
+        ],
+        "81": [
+          "mast/hlsp/qlp/s0081/0000/0002/7052/4312/hlsp_qlp_tess_ffi_s0081-0000000270524312_tess_v01_llc.fits"
+        ],
+        "82": [
+          "mast/hlsp/qlp/s0082/0000/0002/7052/4312/hlsp_qlp_tess_ffi_s0082-0000000270524312_tess_v01_llc.fits"
+        ]
+      }
+    },
+    "9286088": {
+      "kic": 9286088,
+      "tic": 270788266,
+      "kepler_lc_count": 18,
+      "kepler_lc_keys": [
+        "kepler/public/lightcurves/0092/009286088/kplr009286088-2009131105131_llc.fits",
+        "kepler/public/lightcurves/0092/009286088/kplr009286088-2009166043257_llc.fits",
+        "kepler/public/lightcurves/0092/009286088/kplr009286088-2009259160929_llc.fits",
+        "kepler/public/lightcurves/0092/009286088/kplr009286088-2009350155506_llc.fits",
+        "kepler/public/lightcurves/0092/009286088/kplr009286088-2010078095331_llc.fits",
+        "kepler/public/lightcurves/0092/009286088/kplr009286088-2010174085026_llc.fits",
+        "kepler/public/lightcurves/0092/009286088/kplr009286088-2010265121752_llc.fits",
+        "kepler/public/lightcurves/0092/009286088/kplr009286088-2010355172524_llc.fits",
+        "kepler/public/lightcurves/0092/009286088/kplr009286088-2011073133259_llc.fits",
+        "kepler/public/lightcurves/0092/009286088/kplr009286088-2011177032512_llc.fits",
+        "kepler/public/lightcurves/0092/009286088/kplr009286088-2011271113734_llc.fits",
+        "kepler/public/lightcurves/0092/009286088/kplr009286088-2012004120508_llc.fits",
+        "kepler/public/lightcurves/0092/009286088/kplr009286088-2012088054726_llc.fits",
+        "kepler/public/lightcurves/0092/009286088/kplr009286088-2012179063303_llc.fits",
+        "kepler/public/lightcurves/0092/009286088/kplr009286088-2012277125453_llc.fits",
+        "kepler/public/lightcurves/0092/009286088/kplr009286088-2013011073258_llc.fits",
+        "kepler/public/lightcurves/0092/009286088/kplr009286088-2013098041711_llc.fits",
+        "kepler/public/lightcurves/0092/009286088/kplr009286088-2013131215648_llc.fits"
+      ],
+      "kepler_tpf_count": 18,
+      "kepler_tpf_keys": [
+        "kepler/public/target_pixel_files/0092/009286088/kplr009286088-2009131105131_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0092/009286088/kplr009286088-2009166043257_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0092/009286088/kplr009286088-2009259160929_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0092/009286088/kplr009286088-2009350155506_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0092/009286088/kplr009286088-2010078095331_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0092/009286088/kplr009286088-2010174085026_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0092/009286088/kplr009286088-2010265121752_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0092/009286088/kplr009286088-2010355172524_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0092/009286088/kplr009286088-2011073133259_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0092/009286088/kplr009286088-2011177032512_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0092/009286088/kplr009286088-2011271113734_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0092/009286088/kplr009286088-2012004120508_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0092/009286088/kplr009286088-2012088054726_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0092/009286088/kplr009286088-2012179063303_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0092/009286088/kplr009286088-2012277125453_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0092/009286088/kplr009286088-2013011073258_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0092/009286088/kplr009286088-2013098041711_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0092/009286088/kplr009286088-2013131215648_lpd-targ.fits.gz"
+      ],
+      "tess_sectors_checked": [
+        14,
+        15,
+        40,
+        41,
+        54,
+        74,
+        75,
+        81,
+        82
+      ],
+      "tess_spoc_sectors": [
+        74,
+        75,
+        81,
+        82
+      ],
+      "tess_spoc_keys": {
+        "74": [
+          "tess/public/tid/s0074/0000/0002/7078/8266/tess2024003055635-s0074-0000000270788266-0269-s_lc.fits"
+        ],
+        "75": [
+          "tess/public/tid/s0075/0000/0002/7078/8266/tess2024030031500-s0075-0000000270788266-0270-s_lc.fits"
+        ],
+        "81": [
+          "tess/public/tid/s0081/0000/0002/7078/8266/tess2024196212429-s0081-0000000270788266-0276-s_lc.fits"
+        ],
+        "82": [
+          "tess/public/tid/s0082/0000/0002/7078/8266/tess2024223182411-s0082-0000000270788266-0278-s_lc.fits"
+        ]
+      },
+      "tess_qlp_sectors": [
+        14,
+        15,
+        40,
+        74,
+        75,
+        81,
+        82
+      ],
+      "tess_qlp_keys": {
+        "14": [
+          "mast/hlsp/qlp/s0014/0000/0002/7078/8266/hlsp_qlp_tess_ffi_s0014-0000000270788266_tess_v01_llc.fits"
+        ],
+        "15": [
+          "mast/hlsp/qlp/s0015/0000/0002/7078/8266/hlsp_qlp_tess_ffi_s0015-0000000270788266_tess_v01_llc.fits"
+        ],
+        "40": [
+          "mast/hlsp/qlp/s0040/0000/0002/7078/8266/hlsp_qlp_tess_ffi_s0040-0000000270788266_tess_v01_llc.fits"
+        ],
+        "74": [
+          "mast/hlsp/qlp/s0074/0000/0002/7078/8266/hlsp_qlp_tess_ffi_s0074-0000000270788266_tess_v02_llc.fits"
+        ],
+        "75": [
+          "mast/hlsp/qlp/s0075/0000/0002/7078/8266/hlsp_qlp_tess_ffi_s0075-0000000270788266_tess_v02_llc.fits"
+        ],
+        "81": [
+          "mast/hlsp/qlp/s0081/0000/0002/7078/8266/hlsp_qlp_tess_ffi_s0081-0000000270788266_tess_v01_llc.fits"
+        ],
+        "82": [
+          "mast/hlsp/qlp/s0082/0000/0002/7078/8266/hlsp_qlp_tess_ffi_s0082-0000000270788266_tess_v01_llc.fits"
+        ]
+      }
+    },
+    "9450647": {
+      "kic": 9450647,
+      "tic": 164725204,
+      "kepler_lc_count": 18,
+      "kepler_lc_keys": [
+        "kepler/public/lightcurves/0094/009450647/kplr009450647-2009131105131_llc.fits",
+        "kepler/public/lightcurves/0094/009450647/kplr009450647-2009166043257_llc.fits",
+        "kepler/public/lightcurves/0094/009450647/kplr009450647-2009259160929_llc.fits",
+        "kepler/public/lightcurves/0094/009450647/kplr009450647-2009350155506_llc.fits",
+        "kepler/public/lightcurves/0094/009450647/kplr009450647-2010078095331_llc.fits",
+        "kepler/public/lightcurves/0094/009450647/kplr009450647-2010174085026_llc.fits",
+        "kepler/public/lightcurves/0094/009450647/kplr009450647-2010265121752_llc.fits",
+        "kepler/public/lightcurves/0094/009450647/kplr009450647-2010355172524_llc.fits",
+        "kepler/public/lightcurves/0094/009450647/kplr009450647-2011073133259_llc.fits",
+        "kepler/public/lightcurves/0094/009450647/kplr009450647-2011177032512_llc.fits",
+        "kepler/public/lightcurves/0094/009450647/kplr009450647-2011271113734_llc.fits",
+        "kepler/public/lightcurves/0094/009450647/kplr009450647-2012004120508_llc.fits",
+        "kepler/public/lightcurves/0094/009450647/kplr009450647-2012088054726_llc.fits",
+        "kepler/public/lightcurves/0094/009450647/kplr009450647-2012179063303_llc.fits",
+        "kepler/public/lightcurves/0094/009450647/kplr009450647-2012277125453_llc.fits",
+        "kepler/public/lightcurves/0094/009450647/kplr009450647-2013011073258_llc.fits",
+        "kepler/public/lightcurves/0094/009450647/kplr009450647-2013098041711_llc.fits",
+        "kepler/public/lightcurves/0094/009450647/kplr009450647-2013131215648_llc.fits"
+      ],
+      "kepler_tpf_count": 18,
+      "kepler_tpf_keys": [
+        "kepler/public/target_pixel_files/0094/009450647/kplr009450647-2009131105131_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0094/009450647/kplr009450647-2009166043257_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0094/009450647/kplr009450647-2009259160929_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0094/009450647/kplr009450647-2009350155506_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0094/009450647/kplr009450647-2010078095331_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0094/009450647/kplr009450647-2010174085026_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0094/009450647/kplr009450647-2010265121752_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0094/009450647/kplr009450647-2010355172524_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0094/009450647/kplr009450647-2011073133259_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0094/009450647/kplr009450647-2011177032512_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0094/009450647/kplr009450647-2011271113734_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0094/009450647/kplr009450647-2012004120508_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0094/009450647/kplr009450647-2012088054726_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0094/009450647/kplr009450647-2012179063303_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0094/009450647/kplr009450647-2012277125453_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0094/009450647/kplr009450647-2013011073258_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0094/009450647/kplr009450647-2013098041711_lpd-targ.fits.gz",
+        "kepler/public/target_pixel_files/0094/009450647/kplr009450647-2013131215648_lpd-targ.fits.gz"
+      ],
+      "tess_sectors_checked": [
+        14,
+        26,
+        40,
+        41,
+        53,
+        54,
+        55,
+        74,
+        75,
+        80,
+        81,
+        82
+      ],
+      "tess_spoc_sectors": [
+        74,
+        75,
+        80,
+        81,
+        82
+      ],
+      "tess_spoc_keys": {
+        "74": [
+          "tess/public/tid/s0074/0000/0001/6472/5204/tess2024003055635-s0074-0000000164725204-0269-s_lc.fits"
+        ],
+        "75": [
+          "tess/public/tid/s0075/0000/0001/6472/5204/tess2024030031500-s0075-0000000164725204-0270-s_lc.fits"
+        ],
+        "80": [
+          "tess/public/tid/s0080/0000/0001/6472/5204/tess2024170053053-s0080-0000000164725204-0275-s_lc.fits"
+        ],
+        "81": [
+          "tess/public/tid/s0081/0000/0001/6472/5204/tess2024196212429-s0081-0000000164725204-0276-s_lc.fits"
+        ],
+        "82": [
+          "tess/public/tid/s0082/0000/0001/6472/5204/tess2024223182411-s0082-0000000164725204-0278-s_lc.fits"
+        ]
+      },
+      "tess_qlp_sectors": [
+        14,
+        26,
+        40,
+        41,
+        53,
+        54,
+        55,
+        74,
+        75,
+        80,
+        81,
+        82
+      ],
+      "tess_qlp_keys": {
+        "14": [
+          "mast/hlsp/qlp/s0014/0000/0001/6472/5204/hlsp_qlp_tess_ffi_s0014-0000000164725204_tess_v01_llc.fits"
+        ],
+        "26": [
+          "mast/hlsp/qlp/s0026/0000/0001/6472/5204/hlsp_qlp_tess_ffi_s0026-0000000164725204_tess_v01_llc.fits"
+        ],
+        "40": [
+          "mast/hlsp/qlp/s0040/0000/0001/6472/5204/hlsp_qlp_tess_ffi_s0040-0000000164725204_tess_v01_llc.fits"
+        ],
+        "41": [
+          "mast/hlsp/qlp/s0041/0000/0001/6472/5204/hlsp_qlp_tess_ffi_s0041-0000000164725204_tess_v01_llc.fits"
+        ],
+        "53": [
+          "mast/hlsp/qlp/s0053/0000/0001/6472/5204/hlsp_qlp_tess_ffi_s0053-0000000164725204_tess_v01_llc.fits"
+        ],
+        "54": [
+          "mast/hlsp/qlp/s0054/0000/0001/6472/5204/hlsp_qlp_tess_ffi_s0054-0000000164725204_tess_v01_llc.fits"
+        ],
+        "55": [
+          "mast/hlsp/qlp/s0055/0000/0001/6472/5204/hlsp_qlp_tess_ffi_s0055-0000000164725204_tess_v01_llc.fits"
+        ],
+        "74": [
+          "mast/hlsp/qlp/s0074/0000/0001/6472/5204/hlsp_qlp_tess_ffi_s0074-0000000164725204_tess_v02_llc.fits"
+        ],
+        "75": [
+          "mast/hlsp/qlp/s0075/0000/0001/6472/5204/hlsp_qlp_tess_ffi_s0075-0000000164725204_tess_v02_llc.fits"
+        ],
+        "80": [
+          "mast/hlsp/qlp/s0080/0000/0001/6472/5204/hlsp_qlp_tess_ffi_s0080-0000000164725204_tess_v01_llc.fits"
+        ],
+        "81": [
+          "mast/hlsp/qlp/s0081/0000/0001/6472/5204/hlsp_qlp_tess_ffi_s0081-0000000164725204_tess_v01_llc.fits"
+        ],
+        "82": [
+          "mast/hlsp/qlp/s0082/0000/0001/6472/5204/hlsp_qlp_tess_ffi_s0082-0000000164725204_tess_v01_llc.fits"
+        ]
+      }
+    }
+  },
+  "finished_at": "2026-12-14T21:46:33.851499+00:00"
+}
