@@ -7,7 +7,7 @@ import OrbitWindows from "../components/OrbitWindows.astro";
 import AliasCheck from "../components/AliasCheck.astro";
 import globe from "../assets/engraving/cratered-globe.webp?url";
 import { loadAll } from "../lib/data";
-import { fmtWhen, num, renderCounters, renderGrid, renderLaunch, renderLedgerList, renderNow, renderRoad } from "../lib/view";
+import { fmtWhen, num, renderCounters, renderGrid, renderLaunch, renderLedgerList, renderNow, renderRoad, safeJsonForScript } from "../lib/view";
 
 const { status, score, bench, ledger } = loadAll();
 const scorePath = status.bench?.score ?? null;
@@ -15,7 +15,7 @@ const receipt = score?.seal_sha256 && scorePath ? { text: `#${score.seal_sha256.
 const description = "ColdWorlds searches NASA's public Kepler records for planets that take a year or more to circle their star, in the open. No new planets announced yet.";
 ---
 <Layout title="ColdWorlds: finding the planets that take years to come around" description={description} modified={fmtWhen(status.observed_at ?? "")} receipt={receipt}>
-  <script type="application/json" id="build-data" set:html={JSON.stringify({ bench, scorePath })} />
+  <script type="application/json" id="build-data" set:html={safeJsonForScript({ bench, scorePath })} />
   <div class="edge" aria-hidden="true"></div>
 
   <section class="hero">

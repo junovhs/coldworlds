@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { esc, fmtWhen, inlineMd, parseLedger, renderCounters, renderLaunch, renderLedgerList, renderLive, renderRoad, roadIndex, ROAD } from "./view";
+import { esc, fmtWhen, inlineMd, parseLedger, renderCounters, renderGrid, renderLaunch, renderLedgerList, renderLive, renderRoad, roadIndex, ROAD, safeJsonForScript } from "./view";
 
 const repo = new URL("../../../", import.meta.url);
 const ledgerMd = readFileSync(new URL("RESEARCH_LEDGER.md", repo), "utf-8");
@@ -78,5 +78,60 @@ describe("research figures", () => {
     expect(html).toContain('alt="Check &quot;usable&quot; data."');
     expect(html).toContain('An &lt;audit&gt;');
     expect(html).not.toContain('Ignore');
+  });
+});
+
+describe("untrusted feed XSS defense", () => {
+  const now = Date.parse("2026-12-10T12:00:00Z");
+
+  it("rejects malicious launch step states instead of interpolating into class attributes", () => {
+    const evil = { launch: [{ label: "Step", state: 'done" onclick="alert(1)' as never }] };
+    const html = renderLaunch(evil);
+    expect(html).not.toContain("onclick=");
+    expect(html).toContain('<li class="todo">');
+  });
+
+  it("escapes and validates benchmark counts and labels in renderGrid", () => {
+    const evilScore = {
+      recovered: '18" onload="alert(1)' as unknown as number,
+      total: '20"><script>alert(1)</script>' as unknown as number,
+      controls: [{
+        pl_name: 'Kepler-1" <img src=x>',
+        transits_in_baseline: 3,
+        transits_observed: 3,
+        periodic_match: { sde: 15 },
+        recovered_by: 'periodic"><script>' as never,
+        recovered: true,
+      }],
+    };
+    const html = renderGrid(evilScore, []);
+    expect(html).not.toContain("<script>");
+    expect(html).not.toContain("onload=");
+    expect(html).not.toContain("<img");
+  });
+
+  it("validates numeric live-feed fields against injected strings", () => {
+    const evilLive = {
+      state: "running" as const,
+      checked_at: "2026-12-10T11:59:00Z",
+      run: '<img src=x onerror=alert(1)>',
+      stars_total: '500" onmouseover="alert(1)' as unknown as number,
+      stars_searched: '10" autofocus onfocus="alert(1)' as unknown as number,
+      failed: '1<script>x</script>' as unknown as number,
+      rate_per_hour: 10,
+      updated_at: "2026-12-10T11:58:00Z",
+    };
+    const html = renderLive(evilLive, now);
+    expect(html).not.toContain("onmouseover=");
+    expect(html).not.toContain("onfocus=");
+    expect(html).not.toContain("<script>");
+    expect(html).not.toContain("<img ");
+    expect(html).toContain('aria-valuemax="0" aria-valuenow="0"');
+  });
+
+  it("escapes closing script tags in embedded JSON", () => {
+    const out = safeJsonForScript({ payload: "</script><script>alert(1)</script>" });
+    expect(out).not.toContain("</script>");
+    expect(JSON.parse(out)).toEqual({ payload: "</script><script>alert(1)</script>" });
   });
 });

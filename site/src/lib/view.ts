@@ -35,6 +35,24 @@ export function esc(value: unknown): string {
   return String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 }
 
+/** Serialize JSON safely for embedding inside a <script type="application/json"> tag. */
+export function safeJsonForScript(data: unknown): string {
+  return JSON.stringify(data)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+}
+
+function finiteNonNeg(value: unknown): number {
+  return typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : 0;
+}
+
+function safeLaunchState(state: unknown): LaunchStep["state"] {
+  return state === "done" || state === "doing" ? state : "todo";
+}
+
 /** Hover-to-see-source number. */
 export function num(value: unknown, src: string): string {
   return `<span class="r" tabindex="0" data-src="${esc(src)}">${esc(value)}</span>`;
@@ -87,9 +105,12 @@ export function renderLaunch(st: Status): string {
   if (!steps.length) return "";
   const mark = { done: "✓", doing: "…", todo: "" } as const;
   const word = { done: "done", doing: "under way", todo: "to do" } as const;
-  const left = steps.filter((s) => s.state !== "done").length;
+  const left = steps.filter((s) => safeLaunchState(s.state) !== "done").length;
   return `<p class="launch-head kicker">${left} of ${steps.length} still to do</p><ol class="launch">${steps
-    .map((s) => `<li class="${s.state}"><span class="box" aria-label="${word[s.state]}">${mark[s.state]}</span><span>${esc(s.label)} <span class="v">${word[s.state]}</span></span></li>`)
+    .map((s) => {
+      const state = safeLaunchState(s.state);
+      return `<li class="${state}"><span class="box" aria-label="${word[state]}">${mark[state]}</span><span>${esc(s.label)} <span class="v">${word[state]}</span></span></li>`;
+    })
     .join("")}</ol>`;
 }
 
@@ -128,23 +149,31 @@ const WHY = { periodic: "repeating signal matched the known period", paired_dips
 
 export function renderGrid(score: Score, bench: BenchPlanet[]): string {
   const info = new Map(bench.map((b) => [b.pl_name, b]));
-  const key = (r: ScoreRow) => String(r.recovered_by) as keyof typeof ORDER;
-  const rows = [...score.controls].sort((a, b) => ORDER[key(a)] - ORDER[key(b)] || b.transits_observed - a.transits_observed);
+  const key = (r: ScoreRow): keyof typeof ORDER => {
+    const k = String(r.recovered_by);
+    return k === "periodic" || k === "paired_dips" || k === "single_dip" ? k : "null";
+  };
+  const recoveredCount = Math.trunc(finiteNonNeg(score.recovered));
+  const totalCount = Math.trunc(finiteNonNeg(score.total));
+  const rows = [...score.controls].sort((a, b) => ORDER[key(a)] - ORDER[key(b)] || finiteNonNeg(b.transits_observed) - finiteNonNeg(a.transits_observed));
   const W = 620, x0 = 112, pitch = 7.6, rh = 15, top = 22, H = top + rh * rows.length + 8;
   const mono = `font-family="Courier Prime,monospace"`;
   const out = [
-    `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Blind test: ${score.recovered} of ${score.total} known planets recovered. Each row is a planet; squares are transits inside the data, filled where a telescope observed it.">`,
+    `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(`Blind test: ${recoveredCount} of ${totalCount} known planets recovered. Each row is a planet; squares are transits inside the data, filled where a telescope observed it.`)}">`,
     `<text x="${x0}" y="12" font-size="10" fill="#555" ${mono}>transits inside the data (■ observed  □ missed by the telescope)</text>`,
     `<text x="${W}" y="12" font-size="10" fill="#555" text-anchor="end" ${mono}>found as</text>`,
   ];
   rows.forEach((r, i) => {
     const y = top + i * rh, col = r.recovered ? "#111" : "#c2410c", b = info.get(r.pl_name);
-    const sde = r.periodic_match ? `, SDE ${Math.round(r.periodic_match.sde)}` : "";
-    const tip = `${r.pl_name}${b ? ` · ${b.pl_orbper_days.toFixed(1)}-day orbit · ${b.pl_rade_rearth.toFixed(1)}× Earth's size` : ""} · ${r.transits_observed} of ${r.transits_in_baseline} transits observed · ${WHY[key(r)]}${sde}`;
+    const baseline = Math.min(200, Math.trunc(finiteNonNeg(r.transits_in_baseline)));
+    const observed = Math.min(200, Math.trunc(finiteNonNeg(r.transits_observed)));
+    const sdeVal = r.periodic_match ? finiteNonNeg(r.periodic_match.sde) : 0;
+    const sde = r.periodic_match ? `, SDE ${Math.round(sdeVal)}` : "";
+    const tip = `${r.pl_name}${b ? ` · ${b.pl_orbper_days.toFixed(1)}-day orbit · ${b.pl_rade_rearth.toFixed(1)}× Earth's size` : ""} · ${observed} of ${baseline} transits observed · ${WHY[key(r)]}${sde}`;
     const g = [`<g class="pr"><title>${esc(tip)}</title><rect class="bg" x="-4" y="${y - 1}" width="${W + 8}" height="${rh}"/><text x="0" y="${y + 9.5}" font-size="11.5" fill="${col}" font-family="STIX Two Text,serif">${esc(r.pl_name)}</text>`];
-    for (let k = 0; k < r.transits_in_baseline; k++) {
+    for (let k = 0; k < baseline; k++) {
       const x = x0 + k * pitch;
-      g.push(k < r.transits_observed
+      g.push(k < observed
         ? `<rect x="${x.toFixed(1)}" y="${y + 1.5}" width="5.6" height="8" fill="${col}"/>`
         : `<rect x="${(x + 0.5).toFixed(1)}" y="${y + 2}" width="4.6" height="7" fill="none" stroke="${col}" stroke-opacity=".45"/>`);
     }
@@ -245,8 +274,11 @@ export function renderLive(live: Live | null, now = Date.now()): string {
     `<div class="kicker live-head"><span class="dot ${dot}"></span>${text}<span class="live-ago">checked <span data-ago="${esc(live.checked_at)}">${ago(live.checked_at, now)}</span></span></div>`;
   if ((now - Date.parse(live.checked_at)) / 60000 > LIVE_STALE_MIN)
     return head("off", "LIVE FEED") + `<p class="live-line">No signal from our computer since ${ago(live.checked_at, now)}. The numbers above are from the last record.</p>`;
-  const total = live.stars_total ?? 0, done = live.stars_searched ?? 0;
-  const pct = total ? Math.min(100, (done / total) * 100) : 0;
+  const total = Math.trunc(finiteNonNeg(live.stars_total));
+  const done = Math.trunc(finiteNonNeg(live.stars_searched));
+  const failed = Math.trunc(finiteNonNeg(live.failed));
+  const rate = finiteNonNeg(live.rate_per_hour);
+  const pct = total > 0 ? Math.min(100, Math.max(0, (done / total) * 100)) : 0;
   const what = esc(live.run ?? "unnamed run");
   const unit = live.unit === "tests" ? "tests" : "stars";
   const one = unit === "tests" ? "test" : "star";
@@ -256,13 +288,13 @@ export function renderLive(live: Live | null, now = Date.now()): string {
     const remaining = live.eta && eta > now
       ? `, about ${duration(eta - now)} to go (estimated finish ${esc(fmtWhen(live.eta))})`
       : "";
-    const pace = live.rate_per_hour
-      ? `About ${Math.round(live.rate_per_hour)} ${unit} an hour${remaining}.`
+    const pace = rate > 0
+      ? `About ${Math.round(rate)} ${unit} an hour${remaining}.`
       : "Measuring the pace…";
     return head("on", `RUNNING NOW · ${what}`)
       + `<p class="live-big"><b>${num(done.toLocaleString("en-US"), "src/live_feed.py → /live.json: receipts written so far")}</b> of ${total.toLocaleString("en-US")} ${unit === "tests" ? "tests done" : "stars searched"}</p>`
       + `<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" aria-label="${unit === "tests" ? "Tests done" : "Stars searched"}"><i style="width:${pct.toFixed(1)}%"></i></div>`
-      + `<p class="live-line">${pace} Last ${one} finished <span data-ago="${esc(live.updated_at ?? "")}">${ago(live.updated_at, now)}</span>.${live.failed ? ` ${live.failed} ${one}${live.failed > 1 ? "s" : ""} could not be read so far.` : ""}</p>`;
+      + `<p class="live-line">${pace} Last ${one} finished <span data-ago="${esc(live.updated_at ?? "")}">${ago(live.updated_at, now)}</span>.${failed > 0 ? ` ${failed} ${one}${failed > 1 ? "s" : ""} could not be read so far.` : ""}</p>`;
   }
   const how = live.state === "finished" ? "finished" : live.state === "halted" ? "was paused by an automatic safety check" : "stopped";
   return head("idle", "LIVE") + `<p class="live-line">Nothing is running right now. The last run (${what}) ${how} <span data-ago="${esc(live.updated_at ?? "")}">${ago(live.updated_at, now)}</span>, at ${done.toLocaleString("en-US")} of ${total.toLocaleString("en-US")} ${unit}.</p>`;
