@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T23:56:00Z — Filed CW-CR-015: Captain restricts Option B to unsearched `S50–S82+` revisit delta & clears Independent Science Review (Execution Lead)
+- Filed [CW-CR-015](docs/orders/CW-CR-015.md) verbatim and closed Q22: broad CVZ sweep halted; Phase 3A restricted strictly to the `17` qualifying Year 1–4 bright monotransit TOIs + curated CTOI monotransits from the `804`-candidate pool under a pre-look freeze, with **zero light-curve downloads** pending Independent Science Review (including validation of the `15%` unsearched-delta assumption).
+
 ## 2026-12-14T23:46:00Z — CW-CR-014 Option B TESS Tier A scoping complete (0 light curves downloaded): Kill 2 & 3 PASS, Kill 1 (CVZ Saturation) TRIGGERED; Q22 queued (Execution Lead)
 - Filed [CW-CR-014](docs/orders/CW-CR-014.md) verbatim, froze [scoping-freeze-v1.json](docs/reports/TESS-SCOPING/scoping-freeze-v1.json) (`sha256 044a6f6b…`) on `main` at `999d014` BEFORE any catalog query, and executed live zero-download catalog scoping ([scoping-brief.md](docs/reports/TESS-SCOPING/scoping-brief.md), [scoping-results.json](docs/reports/TESS-SCOPING/scoping-results.json)):
   - **Live ESA Gaia DR4 Census:** `15,937` CVZ bright dwarfs/subgiants (`G <= 11.5`; `100%` at `|b| >= 10°`, `27.7%` within `200 pc`), `26,693` CVZ (`G <= 12.0`), and `145,531` high-latitude (`60°–78°`, `G <= 12.0`; `113,165` at `|b| >= 10°`). Empirical 60″ Gaia DR4 crowding audit (`30/30` cones): **`96.7%` unblended** (`contratio_60 <= 0.5`, median `0.0396`).

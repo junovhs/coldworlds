@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-14T23:46:00Z",
+  "observed_at": "2026-12-14T23:56:00Z",
   "valid_until": "2026-12-15T06:00:00Z",
   "state": "idle",
   "active_agents": 0,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "CW-CR-014 Option B TESS scoping complete: Kill 2 & 3 PASS, Kill 1 (CVZ saturation) triggered — Q22 queued",
-    "detail": "Zero-download catalog scoping under frozen scoping-freeze-v1.json (044a6f6b…) audited 172,224 bright multi-sector dwarfs in live Gaia DR4, 8,183 NASA TOIs, and 5,139 ExoFOP CTOIs. Crowding is tiny (96.7% unblended in 60″ Gaia DR4 cones; Kill 3 PASS) and beta-penalized yield on the unsearched delta is 3.4 expected discoveries (Kill 2 PASS), but 55 bright CVZ long-period/monotransit TOIs trigger Kill 1 (CVZ saturation). Q22 asks the Captain to restrict Option B strictly to the unsearched S50–S82+ delta (including 17 Year 1–4 monotransit TOIs + 804 bright CTOIs) for Science Review.",
+    "title": "Captain cleared Option B S50–S82+ revisit delta for Independent Science Review (CW-CR-015)",
+    "detail": "Captain's Ruling CW-CR-015 halted the broad CVZ sweep and restricted Campaign 3 Phase 3A strictly to the unsearched S50–S82+ revisit delta (17 Year 1–4 bright monotransit TOIs + curated bright CTOIs). Independent Science Review is now underway to validate the 15% unsearched-delta assumption, null controls, and TESS systematics gates. Zero light curves downloaded pending science clearance.",
     "started": "2026-12-14"
   },
   "readiness": {
