@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-14T23:05:00Z",
+  "observed_at": "2026-12-14T23:10:00Z",
   "valid_until": "2026-12-15T06:00:00Z",
   "state": "idle",
   "active_agents": 0,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "CW-CR-013 three-signal elimination study COMPLETE: all 3 duotransits eliminated (0/3 survive)",
-    "detail": "Stage A1 ran under verified freeze 150e25a5… (10.3 s, 0/24 off-event controls triggered). Independent trapezoid fits and Pont et al. (2006) correlated red-noise checks cleanly eliminated all three signals: KIC 7757620 and KIC 9450647 are slow 33–50 hour V-shaped stellar modulation troughs (2.2–3.4× physical transit duration) with red-noise beta 3.3–5.2, and KIC 9286088 Event 2 collapses to SNR 2.1 (PDC) / 1.5 (SAP) under beta 3.53. CW-CR-013 follow-up is now closed cleanly without expansion.",
+    "title": "CW-CR-013 closed (0/3 survive); Q21 queued for Captain strategic direction on Campaign 3",
+    "detail": "Stage A1 cleanly eliminated all three follow-up duotransits via independent trapezoid fits and Pont+2006 red-noise checks (0/24 off-event controls triggered). We have now filed Q21 in CAPTAIN-QUEUE.md asking the Project Captain to choose ColdWorlds' next discovery lane—bright multi-sector TESS (Years 1–7, S1–S82+), remaining 2,778 Kepler hosts (v2 + red-noise-calibrated duotransits), or TTV-guided companions—before drafting the focused Independent Science Review package.",
     "started": "2026-12-14"
   },
   "readiness": {

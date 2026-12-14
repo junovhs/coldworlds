@@ -1,5 +1,12 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T23:10:00Z — Queued Q21 for Project Captain: post-`CW-CR-013` strategic direction for Campaign 3 (Execution Lead)
+- Filed **[Q21](docs/runs/CAPTAIN-QUEUE.md)** asking the Project Captain for a binding strategic direction before drafting the next Independent Science Review package, comparing three lanes:
+  - **Option A:** Remaining 2,778 Kepler hosts (`v2` masked 3-transit + red-noise-$\beta$/trapezoid duotransits).
+  - **Option B (Recommended):** Bright multi-sector / CVZ TESS long-period duotransits & single transits (Years 1–7, `S1–S82+`) — less mined in recent sectors and bright enough for real independent follow-up (`CW-EO-001 §1.1–1.2`).
+  - **Option C:** TTV-guided outer companions (`CW-EO-001 §5.3` hypothesis 3).
+- No search or photometry launched; awaiting Captain ruling (`CW-CR-014`).
+
 ## 2026-12-14T23:05:00Z — CW-CR-013 Stage A1 COMPLETE: all 3 duotransits cleanly eliminated (0/3 survive; 0/24 controls triggered) (Execution Lead)
 - **Provenance & Owner directive (`CW-EO-001 §2.1`):** Executed `python -m src.q20_a1 run docs/reports/Q20-A1/freeze-v1.json --out docs/reports/Q20-A1/results` (`freeze sha256 150e25a5…`, `workers = 1`, `10.33 s` total, `partial_cap_hit = False`) after Owner explicitly waived the Homebox Cloudflare `live_feed publish` KV gate (`docs/status.json` and `RESEARCH_LEDGER.md` already updated on `main`).
 - **Results ([q20-a1-report.md](docs/reports/Q20-A1/results/q20-a1-report.md), [q20-a1-results.json](docs/reports/Q20-A1/results/q20-a1-results.json), [q20-a1-receipt.sha256](docs/reports/Q20-A1/results/q20-a1-receipt.sha256)):** All `3 / 3` targets failed binding `CW-CR-013` §§3.1–3.2 gates on strictly unrounded quantities (`0 / 24` matched off-event controls passed; stop-on-failure halted each case before TPF/TESS):
