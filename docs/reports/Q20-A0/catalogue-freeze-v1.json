@@ -1,0 +1,82 @@
+{
+  "schema": "coldworlds-q20-a0-v1",
+  "authority": "CW-CR-013 §2 A0",
+  "frozen_at_utc": "2026-12-14T19:06:58Z",
+  "scope": "Catalogue and literature only; no photometric flux, pixels, reserved intervals, new target pool, or A1 run.",
+  "epoch_standard": "BKJD = BJD_TDB - 2454833.0; retain original time systems and convert explicitly.",
+  "targets": [
+    {
+      "kic": 7757620,
+      "koi": "K05422",
+      "pair": "TB-TLS-7757620-p1",
+      "bkjd": [
+        771.925583,
+        1288.013295
+      ]
+    },
+    {
+      "kic": 9286088,
+      "koi": "K04318",
+      "pair": "TB-NUA-9286088-3-10",
+      "bkjd": [
+        895.790816,
+        1496.514745
+      ]
+    },
+    {
+      "kic": 9450647,
+      "koi": "K00110",
+      "pair": "TB-TLS-9450647-p5",
+      "bkjd": [
+        697.057247,
+        995.305271
+      ]
+    }
+  ],
+  "tap": {
+    "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+    "format": "csv",
+    "queries": {
+      "dr25_koi": "SELECT kepid,kepoi_name,koi_disposition,koi_period,koi_period_err1,koi_period_err2,koi_time0bk,koi_time0bk_err1,koi_time0bk_err2,koi_duration FROM q1_q17_dr25_koi WHERE kepid IN (7757620,9286088,9450647) ORDER BY kepid,kepoi_name",
+      "dr25_tce": "SELECT kepid,tce_plnt_num,tce_period,tce_period_err,tce_time0bk,tce_time0bk_err,tce_duration FROM q1_q17_dr25_tce WHERE kepid IN (7757620,9286088,9450647) ORDER BY kepid,tce_plnt_num"
+    },
+    "schema_fallback": "If a listed numeric uncertainty column is unsupported, save the error and rerun the identical exact-ID query with only the unsupported uncertainty column omitted; mark uncertainty missing, not zero."
+  },
+  "eb": {
+    "source": "Kirk et al. 2016 Kepler Eclipsing Binary Catalog (Q0–Q17), VizieR J/AJ/151/68/catalog",
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+    "per_target_parameters": {
+      "-source": "J/AJ/151/68/catalog",
+      "-out": "KIC,Per,BJD0",
+      "-out.max": "unlimited",
+      "KIC": "<exact integer KIC>"
+    },
+    "epoch_conversion": "Check catalogue units first; for BJD0 = BJD − 2400000 subtract 54833.0."
+  },
+  "literature": [
+    {
+      "label": "Wang+2015",
+      "resolve": "Resolve the Wang et al. reference in Uehara+2016 or Foreman-Mackey+2016; check primary full text and tables."
+    },
+    {
+      "label": "Uehara+2016",
+      "url": "https://arxiv.org/abs/1602.07848"
+    },
+    {
+      "label": "Foreman-Mackey+2016",
+      "url": "https://arxiv.org/abs/1607.08237"
+    },
+    {
+      "label": "KM+2019",
+      "url": "https://arxiv.org/abs/1904.04980",
+      "resolve": "Verify Q20’s Kawahara & Masuda citation and the different Kipping & Mathur wording in the ruling; if the latter identifies a distinct relevant primary paper, record it, otherwise note ambiguity. Do not silently treat two author pairs as synonyms."
+    },
+    {
+      "label": "Hansen & Dittmann+2026",
+      "url": "https://arxiv.org/abs/2608.23425"
+    }
+  ],
+  "literature_query": "For each approved paper inspect primary event tables, supplements and full text for each exact decimal KIC, KIC-prefixed name, exact KOI and catalogue-verified aliases. Save the actual reference, query, accession, lookup date, table/row and source coverage. Missing inaccessible tables or uncertain identity are unresolved, not absence.",
+  "matching_rule": "Require exact KIC or explicitly verified alias. For each catalogued periodic ephemeris independently compute nearest integer cycle n = round((epoch - t0)/P); require distinct cycles and compare both fixed epochs to the corresponding predicted centers, without optimizing the ephemeris. Timing overlap criterion: residual ≤ half published duration plus 3 × propagated epoch/period uncertainty (use provided covariance, otherwise use conservative linear sum |n|×sigmaP + sigmaEpoch). Record each signed residual and tolerance. Missing contemporaneous timing, duration or needed uncertainty (unless the source directly identifies the same event in an explicit quoted time window) means unresolved, not clean. A primary paper unambiguously reporting either same individually timed event ends a novelty claim and case under the ruling; if disputed or time basis unavailable retain unresolved. A host-only match or a known inner planet at other epochs is not a case match.",
+  "stop": "Stop only the affected case on definite prior match; no blocking result may justify widening scope. Record matches, no matches in examined accessible sources only, and unresolved sources separately. Do not open A1."
+}

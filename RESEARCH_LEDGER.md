@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T19:06:58Z — Q20 A0 catalogue freeze ready
+- Fixed the three IDs, six epochs and matching protocol in [catalogue-freeze-v1.json](docs/reports/Q20-A0/catalogue-freeze-v1.json), SHA-256 `333583d713a190757652430aa1520bb149ce8bb9e1391cc1b6c2472ce0cc9ff4`. No new case evidence has been consulted. Existing catalogues and literature are next; A1 is not open.
+
 ## 2026-12-14T19:05:14Z — Q20 ruled: original pilot not certified; three-case follow-up only
 - [CW-CR-013](docs/orders/CW-CR-013.md) is filed verbatim. The original pilot cannot authorize expansion. The immediate next step is to freeze source identifiers, epochs and catalogue matching criteria before reviewing new case evidence. Any archival data work remains conditional.
 

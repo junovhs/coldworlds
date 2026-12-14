@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-14T19:05:14Z",
-  "valid_until": "2026-12-14T21:05:14Z",
+  "observed_at": "2026-12-14T19:06:58Z",
+  "valid_until": "2026-12-14T21:06:58Z",
   "state": "idle",
   "active_agents": 0,
   "metrics": {
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Three-signal catalogue checks cleared; original pilot not certified",
-    "detail": "The Captain halted use of the original pilot as a basis for expansion. The separate follow-up starts by locking the rules for checking existing catalogues and papers on the three signals. No new photometry, pixel data or search has been opened.",
+    "title": "Three-signal catalogue rules frozen; existing records are next",
+    "detail": "The target list, event times and matching rules are now fixed. The next step checks whether existing catalogues or papers already reported these events. This will not open new photometry or pixel data.",
     "started": "2026-12-14"
   },
   "readiness": {
