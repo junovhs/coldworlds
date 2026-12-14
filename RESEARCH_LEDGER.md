@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T18:59:58Z — 11:00 Pacific checkpoint: independent Q20 review underway
+- Started a fresh, read-only independent Science review after verifying the live dashboard. It covers the pilot freeze record, calibration gates and scope discrepancies. No research jobs were launched. The Captain’s ruling follows the Science assessment.
+
 ## 2026-12-14T18:58:35Z — Cloudflare live-feed entry refreshed; Q20 Science review next
 - Refreshed the live-feed timestamp through Cloudflare and retained the verified completed Run 6 receipt. Next: independent review of the freeze record and pilot gates, followed by the Captain’s ruling. No new search or candidate promotion.
 

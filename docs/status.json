@@ -1,10 +1,10 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-14T18:58:35Z",
-  "valid_until": "2026-12-14T20:58:35Z",
-  "state": "idle",
-  "active_agents": 0,
+  "observed_at": "2026-12-14T18:59:58Z",
+  "valid_until": "2026-12-14T20:59:58Z",
+  "state": "running",
+  "active_agents": 1,
   "metrics": {
     "stars_processed": 500,
     "shards_verified": 1,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Preparing to start independent review of three Kepler signals",
-    "detail": "The live-feed entry has been refreshed through Cloudflare without changing the last completed run. The next step is independent review of the pilot’s controls and the record of when its settings were locked. The Captain will then decide which checks, if any, are authorized. No new search has started.",
+    "title": "Independent Science review of the Kepler pilot is underway",
+    "detail": "The Science Reviewer is checking the timing of the pilot freeze and whether the controls support the reported result. No new search is running. The Captain will weigh that assessment before deciding which follow-up checks, if any, are authorized.",
     "started": "2026-12-14"
   },
   "readiness": {
