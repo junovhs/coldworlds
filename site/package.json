@@ -19,6 +19,7 @@
   "devDependencies": {
     "@types/node": "^22.20.1",
     "typescript": "~5.8.3",
-    "vitest": "^3.2.7"
+    "vitest": "^3.2.7",
+    "wrangler": "4.173.1"
   }
 }

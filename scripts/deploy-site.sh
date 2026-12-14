@@ -8,6 +8,11 @@ set -euo pipefail
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 state="${XDG_STATE_HOME:-$HOME/.local/state}/coldworlds-deployed-tree"
 export PATH="$HOME/.nvm/versions/node/v24.22.0/bin:$PATH"
+wrangler="$repo/site/node_modules/.bin/wrangler"
+if [[ ! -x "$wrangler" ]]; then
+  echo "error: pinned wrangler not found at $wrangler (run: npm --prefix site ci)" >&2
+  exit 1
+fi
 
 git -C "$repo" fetch -q origin main
 # Redeploy when docs/, the Worker or its config changed on origin/main.
@@ -19,6 +24,6 @@ tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 git -C "$repo" archive origin/main docs scripts/site-worker.js scripts/wrangler.site.jsonc | tar -x -C "$tmp"
 commit="$(git -C "$repo" rev-parse --short origin/main)"
 mv "$tmp/scripts/wrangler.site.jsonc" "$tmp/wrangler.jsonc"; mv "$tmp/scripts/site-worker.js" "$tmp/"
-(cd "$tmp" && npx -y wrangler deploy --config wrangler.jsonc --message "origin/main $commit")
+(cd "$tmp" && "$wrangler" deploy --config wrangler.jsonc --message "origin/main $commit")
 mkdir -p "$(dirname "$state")"; echo "$tree" > "$state"
 echo "deployed docs tree $tree (commit $commit)"

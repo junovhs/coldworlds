@@ -170,8 +170,11 @@ def publish(summary, state_file):
     if last.get("body") == body and age < (100 if summary["state"] == "running" else IDLE_REFRESH_S):
         return False
     node = Path.home() / ".nvm/versions/node/v24.22.0/bin"
+    wrangler = REPO / "site" / "node_modules" / ".bin" / "wrangler"
+    if not wrangler.is_file():
+        raise FileNotFoundError(f"pinned wrangler not found at {wrangler} (run: npm --prefix site ci)")
     env = dict(os.environ, PATH=f"{node}:{os.environ.get('PATH', '')}")
-    subprocess.run(["npx", "-y", "wrangler", "kv", "key", "put", "--remote", f"--namespace-id={_namespace_id()}",
+    subprocess.run([str(wrangler), "kv", "key", "put", "--remote", f"--namespace-id={_namespace_id()}",
                     KV_KEY, json.dumps(summary)], check=True, env=env, cwd="/tmp", capture_output=True, timeout=120)
     state_file.parent.mkdir(parents=True, exist_ok=True)
     state_file.write_text(json.dumps({"written": time.time(), "body": body}))
