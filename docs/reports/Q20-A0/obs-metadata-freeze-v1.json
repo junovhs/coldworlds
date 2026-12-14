@@ -1,0 +1,50 @@
+{
+  "schema": "coldworlds-q20-a0-obs-metadata-v1",
+  "freeze_utc": "2026-12-14T21:47:00Z",
+  "authority": "CW-CR-013 §2 A0 only",
+  "prior_freezes": {
+    "catalogue_freeze_sha256": "333583d713a190757652430aa1520bb149ce8bb9e1391cc1b6c2472ce0cc9ff4",
+    "astrometry_freeze_sha256": "97885e22fb9746681e5485b7f2fef0d7be306d6915b108aba30c3b26425bc39a"
+  },
+  "targets": [
+    {
+      "kic": 7757620,
+      "tic": 270524312,
+      "tess_sectors": [14, 15, 40, 41, 54, 55, 74, 75, 81, 82]
+    },
+    {
+      "kic": 9286088,
+      "tic": 270788266,
+      "tess_sectors": [14, 15, 40, 41, 54, 74, 75, 81, 82]
+    },
+    {
+      "kic": 9450647,
+      "tic": 164725204,
+      "tess_sectors": [14, 26, 40, 41, 53, 54, 55, 74, 75, 80, 81, 82]
+    }
+  ],
+  "selectors": {
+    "s3_base": "https://stpubdata.s3.amazonaws.com",
+    "kepler_lc": {
+      "prefix_template": "kepler/public/lightcurves/{kic9_prefix}/{kic9}/",
+      "suffix": "_llc.fits",
+      "max_keys": 1000
+    },
+    "kepler_tpf": {
+      "prefix_template": "kepler/public/target_pixel_files/{kic9_prefix}/{kic9}/",
+      "suffix": "_lpd-targ.fits.gz",
+      "max_keys": 1000
+    },
+    "tess_spoc": {
+      "prefix_template": "tess/public/tid/s{sector:04d}/{tic16_path}/",
+      "suffix": "_lc.fits",
+      "max_keys": 1000
+    },
+    "tess_qlp": {
+      "prefix_template": "mast/hlsp/qlp/s{sector:04d}/{tic16_path}/",
+      "suffix": "_llc.fits",
+      "max_keys": 1000
+    }
+  },
+  "hard_boundary": "Directory/object listing metadata only (S3 ListObjectsV2). Zero FITS downloads, zero flux or pixel reads, zero reserved intervals opened. Not the A1 freeze."
+}
