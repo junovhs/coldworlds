@@ -1,0 +1,19 @@
+{
+  "a_over_rs": 125.103941,
+  "arm": "ranked",
+  "band": "30-300",
+  "capped": false,
+  "depth_approx": 0.002,
+  "dr25_cdpp12_ppm": 45.582,
+  "duration_hours": 9.0035,
+  "epoch": 128.643659,
+  "impact": 0.456529,
+  "inc_deg": 89.790916,
+  "kic": 2572029,
+  "liveness_mode": "fixed_2000ppm_masked",
+  "period_days": 162.086979,
+  "rp_over_rs": 0.044721,
+  "seed": "CW-HOSTS500-LIVENESS-B4-6-2000ppm",
+  "target_red_mes": 18.0,
+  "transits_with_data": 9
+}

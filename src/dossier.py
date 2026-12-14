@@ -323,8 +323,9 @@ def pixel_check(kind, rec, peak):
 
 def render(d):
     h, c, disp = d["hypothesis"], d["checks"], d["disposition"]
+    case_label = "Production case (HOSTS-500)." if "HOSTS-500" in str(d.get("source_receipt", "")) else "Development case."
     L = [f"# Dossier: KIC {d['kic']}, {h['period_days']:.1f}-day signal (search pass {h['search_pass']})", "",
-         f"*{d['dossier_version']}. Development case. Source receipt `{d['source_receipt']}` (sha256 `{d['receipt_sha256'][:12]}…`).*", "",
+         f"*{d['dossier_version']}. {case_label} Source receipt `{d['source_receipt']}` (sha256 `{d['receipt_sha256'][:12]}…`).*", "",
          f"## Disposition: **{disp['class']}** · {disp['verdict']}", "",
          f"- Not a planet candidate: {disp['why_not_candidate']}.",
          f"- Strongest alternative: **{disp['strongest_alternative']}**.",

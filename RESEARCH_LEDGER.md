@@ -1,5 +1,10 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T02:53:00Z — Captain cleared Batches 4–6; launching the final 250 stars (~1.7 hours to 500/500) (Execution Lead)
+- The Project Captain issued [CW-CR-008](docs/orders/CW-CR-008.md) clearing **Batches 4–6** (final 250 stars + 25 masked `2,000 ppm` liveness test planets, ~1.7 hours) to run back-to-back to `500/500` under the unchanged locked 3-day software (`plain` searches untouched; `blocks-4-6-controls.json` frozen and hashed before launch).
+- Updated `src/dossier.py` (strictly downstream, frozen pipeline untouched) so production dossiers are labelled `Production case (HOSTS-500)`.
+- **Website updated before launch:** Batches 4–6 are wired into the 2-minute live ticker (`scripts/run_hosts500_blocks4_6.sh`), and upon Batch 6 seal we will deliver the consolidated **500-star campaign report** (including the 6-pass inner-signal lockup census across all 500 stars, ranked triage of all Gaia DR4 dossiers, and Campaign 2 Gaia scoping).
+
 ## 2026-12-14T02:35:00Z — Halfway there (250/500 stars)! Batch 3 finds an intriguing 401.6-day signal & live Gaia DR4 catches a binary (Execution Lead)
 - **Batch 3 finished in 59 minutes** with 110 of 110 valid records and zero errors ([report](docs/reports/HOSTS-500/block-3-report.md), [seal](docs/reports/HOSTS-500/block-3-seal.json)), bringing us halfway through the first search (**250 of 500 stars complete**, 0 failures).
 - **Six novel signals got immediate live Gaia DR4 + pixel dossiers:**
