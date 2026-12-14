@@ -1,0 +1,45 @@
+{
+  "schema": "coldworlds-tess-option-b-scoping-freeze-v1",
+  "authority": "CW-CR-014 (Tier A zero-download scoping brief)",
+  "frozen_at_utc": "2026-12-14T23:36:00Z",
+  "hard_boundary": "Zero light-curve downloads, zero FITS reads, zero pilot photometry. Catalog metadata and analytical yield modeling only.",
+  "catalog_endpoints": {
+    "gaia_dr4_tap": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "nasa_exoplanet_archive_tap": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+    "exofop_ctoi_csv": "https://exofop.ipac.caltech.edu/tess/download_ctoi.php?sort=ctoi&output=csv",
+    "tess_orbit_times_csv": "docs/reports/HOSTS-META/tess-orbit-times.csv"
+  },
+  "target_pool_definitions": {
+    "magnitude_cuts_g_proxy": [11.5, 12.0],
+    "dwarf_subgiant_cut": "parallax > 0 AND (phot_g_mean_mag + 5*LOG10(parallax/1000.0) + 5.0) >= 2.0",
+    "cvz_ecliptic_lat_deg": 78.0,
+    "multi_sector_ecliptic_lat_deg": 60.0,
+    "galactic_plane_cut_deg": 10.0,
+    "confirmation_leverage_cuts": {
+      "gaia_astrometry_dist_pc_max": 200.0,
+      "ground_rv_mag_max": 12.0
+    },
+    "crowding_60arcsec_sample_size": 100,
+    "crowding_dilution_veto_contratio": 0.5
+  },
+  "yield_model_preregistered": {
+    "period_bins_d": [
+      {"lo": 50.0, "hi": 150.0, "mid": 90.0, "occ_rate_rp_ge_4re": 0.015},
+      {"lo": 150.0, "hi": 400.0, "mid": 250.0, "occ_rate_rp_ge_4re": 0.022},
+      {"lo": 400.0, "hi": 1000.0, "mid": 650.0, "occ_rate_rp_ge_4re": 0.025}
+    ],
+    "occurrence_reference": "Fernandes et al. (2019) / Fulton et al. (2021) broken power-law (~6.2% total for Rp >= 4 R_earth, P in [50, 1000] d)",
+    "radius_grid_rearth": [4.0, 6.0, 10.0],
+    "red_noise_beta_grid": [1.5, 2.0, 3.0],
+    "headline_beta": 2.0,
+    "per_transit_snr_min": 5.0,
+    "orbit_edge_duty_loss_frac": 0.073,
+    "nominal_host_rstar_rsun": 1.0,
+    "nominal_host_mstar_msun": 1.0
+  },
+  "kill_rules": {
+    "kill_1_saturation_max_frac": 0.85,
+    "kill_2_min_expected_unreported_yield": 1.0,
+    "kill_3_crowding_galactic_lat_fallback_deg": 10.0
+  }
+}
