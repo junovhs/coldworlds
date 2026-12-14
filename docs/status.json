@@ -1,9 +1,9 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-14T15:23:00Z",
+  "observed_at": "2026-12-14T16:02:00Z",
   "valid_until": "2026-12-14T22:00:00Z",
-  "state": "idle",
+  "state": "running",
   "active_agents": 0,
   "metrics": {
     "stars_processed": 500,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Dossier v1.2 forensic checks landed; Kepler v2 vs. two-transit plan ready for review",
-    "detail": "The Project Captain formally halted Campaign 2 photometric scaling on our pre-download window-washout proof, keeping Gaia DR4 as our downstream binary filter. We upgraded our investigation dossiers (v1.2) with automated raw-SAP, strict quality-flag, and gap-edge checks—automatically rejecting all three false alarms from our first 500-star search while keeping real confirmed planets—and drafted KEPLER-V2-PLAN.md comparing an upgraded 3-transit search against a 2-transit duotransit pilot for Captain and Science review.",
+    "title": "Running Track B two-transit pilot on our 500 already-searched Kepler stars",
+    "detail": "Following independent Science review and Captain Ruling CW-CR-012, we deferred a 6–9 hour Kepler v2 3-transit search and launched Track B instead: a fast (~40-minute) two-transit duotransit pilot on our 500 already-searched stars targeting 480–1,460 day orbits that 3-transit searches physically miss. We are first calibrating the full forensic, depth/duration-matching, and cross-host artifact filter on simulated nulls and planted 2-transit planets before scoring our real 500-star pairs.",
     "started": "2026-12-14"
   },
   "readiness": {

@@ -93,3 +93,28 @@ def test_dossier_v12_forensics_passes_clean_planet_and_kills_gap_sap_artifacts()
     assert fr_bad["n_clean_dips"] == 0
     d_bad = disposition(_checks(forensics=fr_bad), competing(_checks(forensics=fr_bad)))
     assert d_bad["verdict"] == "not a planet: gap-edge, quality-flag, or raw-sap thermal artifact"
+
+
+def test_dossier_v121_forensics_reflect_sign_and_qflag_frac():
+    rng = np.random.default_rng(19)
+    t = np.arange(0.0, 1200.0, 0.020434)
+    pdc = 1.0 + rng.normal(0, 1e-4, t.size)
+    sap = 1.0 + rng.normal(0, 1.1e-4, t.size)
+    qual = np.zeros(t.size, dtype=int)
+    epochs = [200.0, 600.0, 1000.0]
+    # Brightening events (which look like dips when reflected with sign=-1)
+    for e in epochs:
+        m = np.abs(t - e) <= 0.25
+        pdc[m] += 1.0e-3
+        sap[m] += 1.05e-3
+    # Under sign=+1 they fail; under sign=-1 (reflect) all 3 pass!
+    fr_plain = assess_dip_forensics(t, sap, pdc, qual, epochs, 0.5, sign=1)
+    fr_refl = assess_dip_forensics(t, sap, pdc, qual, epochs, 0.5, sign=-1)
+    assert fr_plain["n_clean_dips"] == 0 and fr_refl["n_clean_dips"] == 3
+
+    # Partial quality-flagging (>35% flagged inside dip 0) fails even when >5 clean cadences remain
+    qual_part = qual.copy()
+    in0 = np.where(np.abs(t - 200.0) <= 0.25)[0]
+    qual_part[in0[: int(0.45 * len(in0))]] = 16
+    fr_q = assess_dip_forensics(t, sap, pdc, qual_part, epochs, 0.5, sign=-1)
+    assert fr_q["n_clean_dips"] == 2 and any("qflag_frac" in r for r in fr_q["dips"][0]["fail_reasons"])

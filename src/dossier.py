@@ -25,9 +25,11 @@ from pathlib import Path
 
 import numpy as np
 
-DOSSIER_VERSION = "dossier v1.2 (HOSTS-03 + CW-EO-002 Gaia + CW-CR-011 forensics, 2026-12-14)"
+DOSSIER_VERSION = "dossier v1.2.1 (HOSTS-03 + CW-EO-002 Gaia + CW-CR-012 forensics, 2026-12-14)"
 FORENSIC_GAP_MIN_D = 0.5                   # CW-CR-011: minimum distance (d) from nearest data gap (>0.5 d)
-FORENSIC_SAP_RATIO_MAX = 5.0               # CW-CR-011: maximum |SAP_depth / PDCSAP_depth| before thermal-ramp kill
+FORENSIC_SAP_RATIO_MIN = 0.25              # CW-CR-012: minimum |SAP_depth / PDCSAP_depth|
+FORENSIC_SAP_RATIO_MAX = 3.0               # CW-CR-012: maximum |SAP_depth / PDCSAP_depth| before thermal-ramp kill
+FORENSIC_QFLAG_FRAC_MAX = 0.35             # CW-CR-012: maximum in-transit SAP_QUALITY!=0 cadence fraction
 CLASSES = ("search signal", "investigated signal", "planet candidate",
            "independently substantiated", "validated/confirmed")
 KEPLER_CADENCE_D = 0.020434
@@ -264,8 +266,13 @@ def gaia_check(kic, tic_path="docs/reports/HOSTS-META/tic-match.json", cache_dir
 
 
 def assess_dip_forensics(t, sap, pdc, qual, dip_epochs, dur_d,
-                         gap_min_d=FORENSIC_GAP_MIN_D, sap_ratio_max=FORENSIC_SAP_RATIO_MAX, pad_d=3.5):
-    """CW-CR-011 automated forensic checks on raw SAP_FLUX, PDCSAP_FLUX, strict SAP_QUALITY==0, and gap distance."""
+                         gap_min_d=FORENSIC_GAP_MIN_D, sap_ratio_min=FORENSIC_SAP_RATIO_MIN,
+                         sap_ratio_max=FORENSIC_SAP_RATIO_MAX, qflag_frac_max=FORENSIC_QFLAG_FRAC_MAX,
+                         sign=1, min_pdc_snr=None, min_sap_snr=None, pad_d=3.5):
+    """CW-CR-011/012 automated forensic checks on raw SAP_FLUX, PDCSAP_FLUX, strict SAP_QUALITY==0, and gap distance.
+
+    sign=+1 measures dips (plain/scramble); sign=-1 measures inverted flux (reflect nulls).
+    """
     t = np.asarray(t, float)
     sap = np.asarray(sap, float)
     pdc = np.asarray(pdc, float)
@@ -281,23 +288,25 @@ def assess_dip_forensics(t, sap, pdc, qual, dip_epochs, dur_d,
         gap_edges.append(float(tg[g]))
         gap_edges.append(float(tg[g + 1]))
     gap_edges = np.asarray(gap_edges, float)
+    min_clean_req = max(5, int(0.5 * dur_d / KEPLER_CADENCE_D))
 
     def _measure(flux, tmid):
         good = np.isfinite(t) & np.isfinite(flux) & (qual == 0)
         m = good & (np.abs(t - tmid) <= pad_d)
         if m.sum() < 15:
-            return {"n_clean_in": 0, "depth_ppm": None, "snr": None}
+            return {"n_clean_in": 0, "depth_ppm": None, "snr": None, "mad_ppm": None}
         tw, fw = t[m], flux[m]
         in_tr = np.abs(tw - tmid) <= 0.5 * dur_d
         out_tr = np.abs(tw - tmid) >= 0.75 * dur_d
         if in_tr.sum() < 2 or out_tr.sum() < 10:
-            return {"n_clean_in": int(in_tr.sum()), "depth_ppm": None, "snr": None}
+            return {"n_clean_in": int(in_tr.sum()), "depth_ppm": None, "snr": None, "mad_ppm": None}
         c = np.polyfit(tw[out_tr] - tmid, fw[out_tr], 1)
         rel = fw / np.polyval(c, tw - tmid) - 1.0
         mad = float(1.4826 * np.median(np.abs(rel[out_tr] - np.median(rel[out_tr]))))
-        d_mean = -float(np.mean(rel[in_tr]))
+        d_mean = -float(sign) * float(np.mean(rel[in_tr]))
         snr = d_mean / (mad / math.sqrt(in_tr.sum())) if mad > 0 else 0.0
-        return {"n_clean_in": int(in_tr.sum()), "depth_ppm": round(d_mean * 1e6, 1), "snr": round(snr, 2)}
+        return {"n_clean_in": int(in_tr.sum()), "depth_ppm": round(d_mean * 1e6, 1),
+                "snr": round(snr, 2), "mad_ppm": round(mad * 1e6, 1)}
 
     rows = []
     n_clean = 0
@@ -307,38 +316,60 @@ def assess_dip_forensics(t, sap, pdc, qual, dip_epochs, dur_d,
         ms = _measure(sap, ep)
         in_any = np.isfinite(t) & (np.abs(t - ep) <= 0.5 * dur_d)
         n_qflag = int(np.sum(qual[in_any] != 0))
+        tot_in = int(np.sum(in_any))
+        qflag_frac = (n_qflag / tot_in) if tot_in > 0 else 1.0
         gap_d = round(float(np.min(np.abs(gap_edges - ep))), 2)
         fails = []
-        if mp["n_clean_in"] < 2 or mp["depth_ppm"] is None:
-            fails.append("no_clean_cadences")
+        if mp["n_clean_in"] < min_clean_req or mp["depth_ppm"] is None:
+            fails.append(f"low_clean_cadences({mp['n_clean_in']}<{min_clean_req})")
+        if qflag_frac > qflag_frac_max:
+            fails.append(f"qflag_frac({qflag_frac:.2f})")
         if gap_d <= gap_min_d:
             fails.append(f"gap_edge({gap_d}d)")
         if mp["depth_ppm"] is not None and ms["depth_ppm"] is not None:
             if mp["depth_ppm"] <= 0 or ms["depth_ppm"] <= 0:
                 fails.append("sap_sign_mismatch")
-            elif (ms["depth_ppm"] / max(mp["depth_ppm"], 1.0)) > sap_ratio_max:
-                fails.append(f"sap_pdc_ratio({ms['depth_ppm']/max(mp['depth_ppm'],1.0):.1f}x)")
+            else:
+                ratio = ms["depth_ppm"] / max(mp["depth_ppm"], 1.0)
+                if ratio < sap_ratio_min or ratio > sap_ratio_max:
+                    fails.append(f"sap_pdc_ratio({ratio:.2f}x)")
         elif ms["depth_ppm"] is None:
             fails.append("no_sap_data")
+        if min_pdc_snr is not None and (mp["snr"] is None or mp["snr"] < min_pdc_snr):
+            fails.append(f"pdc_snr({mp['snr']})")
+        if min_sap_snr is not None and (ms["snr"] is None or ms["snr"] < min_sap_snr):
+            fails.append(f"sap_snr({ms['snr']})")
         clean = (len(fails) == 0)
         if clean:
             n_clean += 1
         rows.append({
             "epoch": round(ep, 4), "n_clean_in": mp["n_clean_in"], "n_qflag_in": n_qflag,
-            "gap_d": gap_d, "pdc_depth_ppm": mp["depth_ppm"], "pdc_snr": mp["snr"],
+            "qflag_frac": round(qflag_frac, 3), "gap_d": gap_d,
+            "pdc_depth_ppm": mp["depth_ppm"], "pdc_snr": mp["snr"], "pdc_mad_ppm": mp["mad_ppm"],
             "sap_depth_ppm": ms["depth_ppm"], "sap_snr": ms["snr"],
             "clean": clean, "fail_reasons": fails,
         })
-    return {"status": "measured", "n_checked_dips": len(rows), "n_clean_dips": n_clean, "dips": rows}
+    return {"status": "measured", "sign": sign, "n_checked_dips": len(rows), "n_clean_dips": n_clean, "dips": rows}
 
 
-def forensics_check(kic, dip_epochs, dur_d):
-    """Stream Kepler SAP_FLUX, PDCSAP_FLUX, and SAP_QUALITY from AWS S3 and run assess_dip_forensics."""
+def forensics_check(kic, dip_epochs, dur_d, kind="plain", rec=None, **kwargs):
+    """Stream Kepler SAP_FLUX, PDCSAP_FLUX, and SAP_QUALITY from AWS S3 and run assess_dip_forensics.
+
+    Handles kind=='reflect' (sign=-1) and kind in ('scramble', 'scramble_years') (maps epochs via map_epochs).
+    """
     if not dip_epochs:
         return {"status": "unmeasurable", "reason": "no measured dips"}
     from astropy.io import fits
     from src.archive_stream import open_fits
     from src.kepler_stream import long_cadence_keys
+    sign = -1 if kind == "reflect" else 1
+    eval_epochs = list(dip_epochs)
+    if kind in ("scramble", "scramble_years") and rec is not None:
+        from src.vetting_pixel_null import map_epochs
+        mapped, _ = map_epochs(rec, dip_epochs, float(dur_d))
+        eval_epochs = [e for e in mapped if e is not None]
+        if not eval_epochs:
+            return {"status": "unmeasurable", "reason": "no scramble epochs mapped to original times"}
     try:
         keys = long_cadence_keys(int(kic))
         ts, saps, pdcs, qs = [], [], [], []
@@ -358,7 +389,7 @@ def forensics_check(kic, dip_epochs, dur_d):
                         pdc = pdc / np.nanmedian(pdc[ok_p])
                     ts.append(t); saps.append(sap); pdcs.append(pdc); qs.append(qual)
         return assess_dip_forensics(np.concatenate(ts), np.concatenate(saps), np.concatenate(pdcs),
-                                    np.concatenate(qs), dip_epochs, dur_d)
+                                    np.concatenate(qs), eval_epochs, dur_d, sign=sign, **kwargs)
     except Exception as e:
         return {"status": "error", "reason": f"{type(e).__name__}: {e}"}
 
@@ -415,7 +446,7 @@ def build(kind, kic, run="docs/reports/CAL-V/run", search_pass=None, pixels=Fals
     elif kind == "inject":
         c["forensics"] = {"status": "not applicable", "reason": "planted signal exists only in the searched PDCSAP curve"}
     else:
-        c["forensics"] = forensics_check(kic, dip_epochs, hyp["duration_days"])
+        c["forensics"] = forensics_check(kic, dip_epochs, hyp["duration_days"], kind=kind, rec=rec)
     comp = competing(c)
     disp = disposition(c, comp)
     key = {"kind": kind, "injection": rec.get("injection"), "transform": rec.get("transform")}

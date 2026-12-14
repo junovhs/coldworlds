@@ -1,5 +1,10 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T16:02:00Z — Science & Captain clear Track B two-transit pilot (CW-CR-012); fixing reflect/scramble forensics & launching calibration before scoring `HOSTS-500` (Execution Lead)
+- Under Owner's 2026-12-14 directive (disclosed per CW-EO-001 §2.4), fresh read-only Science Reviewer and Project Captain subagents reviewed [KEPLER-V2-PLAN.md](docs/runs/KEPLER-V2-PLAN.md) and issued [CW-CR-012](docs/orders/CW-CR-012.md): **Track A (`v2` 3-transit) is deferred**, and **Track B (Queue C two-transit duotransit pilot, `P = 480–1,460 d`, ~30–45 min Tier A)** is authorized in strict order (`3.1 → 3.4`).
+- Science caught three real pre-run defects now being fixed: fractional depth vs. residual flux in `queue-c-frozen.json`, inclusion of `Nuance` `segments[*]["events"]` pairs up to `1,460 d`, and `reflect`/`scramble_years` sign & epoch mapping in `src/dossier.py` `forensics_check`.
+- **Website updated before launch:** fixing `src/dossier.py` forensics with unit tests, calibrating Track B on `CAL-V` nulls and 2-transit injections first, then running the frozen `HOSTS-500` `(+,+)` & `(+,-)` audit against Kill Rules B1/B2/B3.
+
 ## 2026-12-14T15:23:00Z — Dossier v1.2 automated forensic checks landed (kills 3/3 Tier 1 false alarms); `KEPLER-V2-PLAN.md` drafted & Q19 queued (Execution Lead)
 - Filed Captain's Ruling [CW-CR-011](docs/orders/CW-CR-011.md) formally halting Campaign 2 photometric scaling (retaining Gaia DR4 strictly as a downstream dossier filter).
 - Landed **dossier v1.2** (`src/dossier.py`, strictly downstream, frozen `v1` pipeline untouched) automating strict `SAP_QUALITY == 0`, raw `SAP_FLUX` vs `PDCSAP_FLUX` consistency, and per-dip `nearest_gap_d > 0.5 d`. Verified live: automatically kills **`3 / 3`** `HOSTS-500` Tier 1 false alarms (`KIC 8616637`, `8094120`, `8073705`) while preserving confirmed `305.08 d` planet `KIC 9425139`.
