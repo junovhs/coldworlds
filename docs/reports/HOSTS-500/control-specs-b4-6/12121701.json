@@ -1,19 +1,20 @@
 {
-  "a_over_rs": 122.568119,
-  "arm": "random",
-  "band": "30-300",
-  "capped": false,
-  "depth_approx": 0.002,
-  "dr25_cdpp12_ppm": 161.421,
-  "duration_hours": 9.9594,
-  "epoch": 185.482969,
-  "impact": 0.181311,
-  "inc_deg": 89.915244,
-  "kic": 12121701,
-  "liveness_mode": "fixed_2000ppm_masked",
-  "period_days": 157.18385,
-  "rp_over_rs": 0.044721,
-  "seed": "CW-HOSTS500-LIVENESS-B4-6-2000ppm",
-  "target_red_mes": 18.0,
-  "transits_with_data": 9
+  "archive_id": 12121701,
+  "injection": {
+    "a_over_rs": 122.568119,
+    "capped": false,
+    "depth_approx": 0.002,
+    "dr25_cdpp12_ppm": 161.421,
+    "duration_hours": 9.9594,
+    "epoch": 185.482969,
+    "impact": 0.181311,
+    "inc_deg": 89.915244,
+    "liveness_mode": "fixed_2000ppm_masked",
+    "period_days": 157.18385,
+    "rp_over_rs": 0.044721,
+    "seed": "CW-HOSTS500-LIVENESS-B4-6-2000ppm",
+    "target_red_mes": 18.0,
+    "transits_with_data": 9
+  },
+  "kind": "inject"
 }
