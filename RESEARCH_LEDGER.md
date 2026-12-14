@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T19:01:11Z — Independent Q20 assessment received; Captain decision next
+- The reviewer could not certify the pilot’s three gates or establish an on-main freeze before the outcomes. The earlier file is for a different manifest. The existing pixel method also cannot clear two-event signals under its three-quarter requirement. A bounded follow-up proposal goes to the Captain; this is not authorization. No new run or promotion.
+
 ## 2026-12-14T18:59:58Z — 11:00 Pacific checkpoint: independent Q20 review underway
 - Started a fresh, read-only independent Science review after verifying the live dashboard. It covers the pilot freeze record, calibration gates and scope discrepancies. No research jobs were launched. The Captain’s ruling follows the Science assessment.
 
