@@ -1,9 +1,9 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-14T08:00:00Z",
-  "valid_until": "2026-12-14T16:00:00Z",
-  "state": "idle",
+  "observed_at": "2026-12-14T14:55:00Z",
+  "valid_until": "2026-12-14T20:00:00Z",
+  "state": "running",
   "active_agents": 0,
   "metrics": {
     "stars_processed": 500,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "First 500-star search closed (0 new planets); Campaign 2 (Gaia DR4) passed Science review",
-    "detail": "Independent Science review of Campaign 2 (combining live Gaia DR4 astrometry with archival TESS and Kepler data) is in, laying out strict false-alarm controls, a bright nearby-star focus (primarily TESS hosts), and pre-download kill gates so we never waste time on low-yield stars. We have queued Q17 with the Project Captain to authorize a fast, read-only Campaign 2 pilot (~35 minutes, zero light-curve downloads) covering our 228 archived two-dip pairs and the bright TESS/Gaia DR4 overlap.",
+    "title": "Running Campaign 2 Pilot (Gaia DR4 catalog check, zero light-curve downloads)",
+    "detail": "The Project Captain formally closed our first 500-star Kepler search as a clean zero-discovery result and cleared Phase 2A: a fast, catalog-only Gaia DR4 pilot (~35 minutes, zero light-curve downloads). We have locked and hashed our 228 archived two-dip pairs before querying Gaia DR4, and are now crossmatching them (plus 316 control stars) and scoring the bright TESS + Gaia DR4 overlap against Claude Science's pre-download stop rules.",
     "started": "2026-12-14"
   },
   "readiness": {

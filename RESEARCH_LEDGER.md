@@ -1,5 +1,10 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T14:55:00Z — Captain cleared Campaign 2 Pilot (Phase 2A); 228 Queue C pairs frozen before Gaia DR4 query (Execution Lead)
+- Filed Captain's Ruling [CW-CR-010](docs/orders/CW-CR-010.md): `HOSTS-500` is formally closed as a clean, verified zero-discovery campaign (`500/500` hosts, `0` failures, `482` known KOIs recovered), and **Phase 2A** (bounded Tier A catalog-only Campaign 2 Pilot, zero light-curve downloads) is authorized immediately.
+- **Anti-$p$-hacking freeze committed before any `gaiadr4` query:** locked and hashed all `228` `HOSTS-500` Queue C pairs (`184` Queue C hosts + `316` internal control hosts) in [queue-c-frozen.json](docs/reports/CAMPAIGN-2/queue-c-frozen.json) (`sha256 dd3886df…`).
+- **Website updated before launch:** launching Pilot Leg 1 (Queue C × live `gaiadr4` + 1,000× phase-permutation null + dynamical $M_{c,\min}$) and Pilot Leg 2 (bright TESS/Kepler Route 1 + Route 2 `nss_masses` Thiele–Innes MC windows & Kill Rules 1–2) now.
+
 ## 2026-12-14T08:00:00Z — Independent Science review of Campaign 2 (Gaia DR4 + photometry) received; Q17 queued for Captain pilot authorization (Execution Lead)
 - Recorded Claude Science's full review in [GAIA-SCOPING.md §7](docs/runs/GAIA-SCOPING.md): defines the DEC-15 analog for single transits inside Gaia DR4 conjunction windows ($180^\circ$ node/periastron degeneracy, $10^4$-sample Thiele–Innes covariance windows $W_{95}$, empirical $\mathrm{FAP}_{\rm win} < 10^{-3}$, velocity–duration gate $T_{14} \le 1.3\,T_{14,\max}$), identifies bright nearby **TESS TOIs** ($M_{p,\min} \le 15\,M_J$) as the primary Route 1 yield driver, sets hard pre-download kill gates, and specifies the frozen-manifest + 272-star internal-control + 1,000× phase-permutation design for our 228 archived `HOSTS-500` Queue C pairs.
 - Queued [Q17](docs/runs/CAPTAIN-QUEUE.md) asking the Project Captain to authorize a fast, read-only Tier A **Campaign 2 Pilot** (~35 min, zero light-curve downloads) before any Tier B/C search or Kepler `v2` expansion.
