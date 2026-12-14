@@ -1,0 +1,269 @@
+{
+  "block": 4,
+  "pass": true,
+  "problems": [],
+  "seal_valid": 110,
+  "seal_jobs": 110,
+  "controls_recovered": 10,
+  "controls_total": 10,
+  "controls_min_bar": 8,
+  "controls": [
+    {
+      "kic": 9718066,
+      "arm": "ranked",
+      "period_days": 393.37,
+      "band": "300-730",
+      "recovered": true,
+      "locked_lt50d": false,
+      "vet": [
+        "low"
+      ]
+    },
+    {
+      "kic": 11807274,
+      "arm": "ranked",
+      "period_days": 351.77,
+      "band": "300-730",
+      "recovered": true,
+      "locked_lt50d": false,
+      "vet": [
+        "low"
+      ]
+    },
+    {
+      "kic": 10057494,
+      "arm": "ranked",
+      "period_days": 323.1,
+      "band": "300-730",
+      "recovered": true,
+      "locked_lt50d": false,
+      "vet": [
+        "main"
+      ]
+    },
+    {
+      "kic": 11296045,
+      "arm": "ranked",
+      "period_days": 425.22,
+      "band": "300-730",
+      "recovered": true,
+      "locked_lt50d": false,
+      "vet": [
+        "main"
+      ]
+    },
+    {
+      "kic": 4739229,
+      "arm": "ranked",
+      "period_days": 104.23,
+      "band": "30-300",
+      "recovered": true,
+      "locked_lt50d": false,
+      "vet": [
+        "main"
+      ]
+    },
+    {
+      "kic": 12456063,
+      "arm": "ranked",
+      "period_days": 106.79,
+      "band": "30-300",
+      "recovered": true,
+      "locked_lt50d": false,
+      "vet": [
+        "main"
+      ]
+    },
+    {
+      "kic": 9955598,
+      "arm": "ranked",
+      "period_days": 53.89,
+      "band": "30-300",
+      "recovered": true,
+      "locked_lt50d": false,
+      "vet": [
+        "main"
+      ]
+    },
+    {
+      "kic": 8644288,
+      "arm": "ranked",
+      "period_days": 64.48,
+      "band": "30-300",
+      "recovered": true,
+      "locked_lt50d": false,
+      "vet": [
+        "main"
+      ]
+    },
+    {
+      "kic": 9773270,
+      "arm": "random",
+      "period_days": 49.26,
+      "band": "30-300",
+      "recovered": true,
+      "locked_lt50d": false,
+      "vet": [
+        "main"
+      ]
+    },
+    {
+      "kic": 4157325,
+      "arm": "random",
+      "period_days": 97.81,
+      "band": "30-300",
+      "recovered": true,
+      "locked_lt50d": false,
+      "vet": [
+        "main"
+      ]
+    }
+  ],
+  "counts_by_arm": {
+    "ranked": {
+      "ok": 80,
+      "non_ok": 0,
+      "A_known": 74,
+      "A_novel": 6,
+      "B_known": 0,
+      "B_novel": 1,
+      "C_pairs": 40,
+      "vetoed": 7
+    },
+    "random": {
+      "ok": 20,
+      "non_ok": 0,
+      "A_known": 27,
+      "A_novel": 0,
+      "B_known": 0,
+      "B_novel": 0,
+      "C_pairs": 8,
+      "vetoed": 2
+    }
+  },
+  "unexplained_non_recurring_A_stars": [],
+  "unexplained_B_stars": [
+    8094120
+  ],
+  "novel_peaks": [
+    {
+      "kic": 11296045,
+      "arm": "ranked",
+      "queue": "A",
+      "pass": 1,
+      "period_days": 31.16,
+      "sde": 13.06,
+      "n_good": 40,
+      "novelty": "partial",
+      "nov_entry": {
+        "source": "tce",
+        "name": "TCE 11296045-01",
+        "period": 2.3956,
+        "t0": 132.179
+      },
+      "recurring_variability": true
+    },
+    {
+      "kic": 11296045,
+      "arm": "ranked",
+      "queue": "A",
+      "pass": 2,
+      "period_days": 31.158,
+      "sde": 13.02,
+      "n_good": 44,
+      "novelty": "partial",
+      "nov_entry": {
+        "source": "tce",
+        "name": "TCE 11296045-01",
+        "period": 2.3956,
+        "t0": 132.179
+      },
+      "recurring_variability": true
+    },
+    {
+      "kic": 11296045,
+      "arm": "ranked",
+      "queue": "A",
+      "pass": 3,
+      "period_days": 31.158,
+      "sde": 13.07,
+      "n_good": 46,
+      "novelty": "partial",
+      "nov_entry": {
+        "source": "tce",
+        "name": "TCE 11296045-01",
+        "period": 2.3956,
+        "t0": 132.179
+      },
+      "recurring_variability": true
+    },
+    {
+      "kic": 11296045,
+      "arm": "ranked",
+      "queue": "A",
+      "pass": 4,
+      "period_days": 31.158,
+      "sde": 13.17,
+      "n_good": 41,
+      "novelty": "partial",
+      "nov_entry": {
+        "source": "tce",
+        "name": "TCE 11296045-01",
+        "period": 2.3956,
+        "t0": 132.179
+      },
+      "recurring_variability": true
+    },
+    {
+      "kic": 11296045,
+      "arm": "ranked",
+      "queue": "A",
+      "pass": 5,
+      "period_days": 31.16,
+      "sde": 13.25,
+      "n_good": 39,
+      "novelty": "partial",
+      "nov_entry": {
+        "source": "tce",
+        "name": "TCE 11296045-01",
+        "period": 2.3956,
+        "t0": 132.179
+      },
+      "recurring_variability": true
+    },
+    {
+      "kic": 11296045,
+      "arm": "ranked",
+      "queue": "A",
+      "pass": 6,
+      "period_days": 31.16,
+      "sde": 13.51,
+      "n_good": 42,
+      "novelty": "partial",
+      "nov_entry": {
+        "source": "tce",
+        "name": "TCE 11296045-01",
+        "period": 2.3956,
+        "t0": 132.179
+      },
+      "recurring_variability": true
+    },
+    {
+      "kic": 8094120,
+      "arm": "ranked",
+      "queue": "B",
+      "pass": 1,
+      "period_days": 523.828,
+      "sde": 15.73,
+      "n_good": 3,
+      "novelty": "partial",
+      "nov_entry": {
+        "source": "koi",
+        "name": "K04881.02 (FALSE POSITIVE)",
+        "period": 0.706423768,
+        "t0": 132.15228
+      },
+      "recurring_variability": false
+    }
+  ]
+}

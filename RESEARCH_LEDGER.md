@@ -1,5 +1,15 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T05:31:00Z — 500 of 500 stars COMPLETE (0 errors)! Consolidated campaign report, 11 live Gaia DR4 dossiers & 3 standout long-period signals (Execution Lead)
+- **First 500-host Kepler discovery campaign finished cleanly:** all 6 batches (`550 / 550` jobs = `500` real planet hosts + `50` embedded health-check planets) sealed with **zero failures**, **zero SHA-256 mismatches**, and **5.30 hours** total compute ([consolidated campaign report](docs/reports/HOSTS-500/campaign-report.md)). Batches 4–6 passed `10/10`, `8/10`, and `5/5` on the `2,000 ppm` liveness controls with zero pauses.
+- **Re-found `482` known planet signals** (`480` Queue A + `2` Queue B), archived **`228` two-event Queue C pairs**, and built live **Gaia DR4 + pixel v1.1 dossiers** for all **11 non-harmonic unexplained signals** (noise rate `10/500 = 2.0%` Queue B, matching Gate C's `1.33%` held-out expectation).
+- **Top 3 standout investigated signals** (all with 3 measured long-period dips and clean live Gaia DR4 astrometry; **none** called a planet candidate yet pending deep follow-up and blind second review):
+  1. **[KIC 8616637](docs/reports/HOSTS-500/dossiers/plain-8616637.md) (`401.6 d`, random arm):** 3 strong, flat-bottomed dips (`948 / 1,125 / 702 ppm`, `w1` gap), `RUWE = 1.01`, `nss_hit = False` (caveats: Kepler-year zone, Ch 42 coincidence, `odd/even = 4.13σ`).
+  2. **[KIC 8094120](docs/reports/HOSTS-500/dossiers/plain-8094120.md) (`523.8 d`, ranked arm):** 3 cleanly spaced small-planet-scale dips (`241 / 154 / 202 ppm`, `odd/even = 1.36σ`, away from Kepler year), `RUWE = 1.04`, `nss_hit = False` (caveat: `5.06σ` secondary dip / V-shape, 13 neighbours within 30").
+  3. **[KIC 8073705](docs/reports/HOSTS-500/dossiers/plain-8073705.md) (`486.5 d`, ranked arm):** 3 measured dips (`69 / 131 / 272 ppm`, away from Kepler year, 3-quarter pixel offset `0.65σ`, `odd/even = 0.12σ`), `RUWE = 1.07`, `nss_hit = False` (caveat: `w2` carries 83% of SNR, `5.42σ` secondary dip, 33 h duration).
+- **6-pass inner-signal lockup census (CW-CR-007):** `92/500` (`18.4%`) hosts used all 6 search passes, and **`60/500` (`12.0%`)** never reached the `300–730 d` band (`50/500 = 10.0%` spent all 6 passes strictly `< 50 d`), quantifying the exact upside of a future masked `v2` re-search.
+- **Queued [Q16](docs/runs/CAPTAIN-QUEUE.md)** for the Project Captain with the consolidated 500-host report, ranked survivor triage, lockup census, and **CW-EO-002 Workstream B** ([GAIA-SCOPING.md](docs/runs/GAIA-SCOPING.md)).
+
 ## 2026-12-14T02:53:00Z — Captain cleared Batches 4–6; launching the final 250 stars (~1.7 hours to 500/500) (Execution Lead)
 - The Project Captain issued [CW-CR-008](docs/orders/CW-CR-008.md) clearing **Batches 4–6** (final 250 stars + 25 masked `2,000 ppm` liveness test planets, ~1.7 hours) to run back-to-back to `500/500` under the unchanged locked 3-day software (`plain` searches untouched; `blocks-4-6-controls.json` frozen and hashed before launch).
 - Updated `src/dossier.py` (strictly downstream, frozen pipeline untouched) so production dossiers are labelled `Production case (HOSTS-500)`.
