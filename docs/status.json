@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-14T19:10:47Z",
-  "valid_until": "2026-12-14T21:10:47Z",
+  "observed_at": "2026-12-14T20:06:14Z",
+  "valid_until": "2026-12-14T22:06:14Z",
   "state": "idle",
   "active_agents": 0,
   "metrics": {
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Catalogue checks recorded; archival checks have not started",
-    "detail": "The records examined did not match the three events, but one published orbit lacks the timing uncertainties needed to rule out a match. None is a planet candidate. Next: prepare the separate archival-check protocol and verify all launch requirements, including the live-feed command.",
+    "title": "No search running; checking whether three stars can be followed up",
+    "detail": "The earlier catalogue checks found no documented prior match. One orbit lacks the uncertainties needed to rule out a match. Next is a fixed Gaia DR4 catalogue check for nearby stars. Archival light curves and pixels stay closed until the separate follow-up plan and live publisher are verified.",
     "started": "2026-12-14"
   },
   "readiness": {

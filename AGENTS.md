@@ -8,6 +8,8 @@ Read this file before every hourly cycle. You are the autonomous hourly Coordina
 
 ## 0. Standing Orders (newest first — these override §2 where they conflict)
 
+**2026-12-14 18:26 UTC (Execution Lead, recording the Owner’s reactivation).** The Owner lifted the old Work Dot stand-down and activated it as Execution Lead. Work Dot performs authorized execution itself and obtains fresh independent Science review followed by the persistent Captain’s ruling when required; the Owner is not a relay. The website is the operational dashboard: update, test, land and publish it before substantive work and on material transitions, with an hourly checkpoint on the Pacific hour. Do not duplicate a job or inherit another machine’s custody. Historical instructions below are preserved; their earlier stand-down and manual review relay no longer apply to this activation. Follow governing orders, the current Owner instructions and all approval and freeze requirements. [CW-CR-013](docs/orders/CW-CR-013.md) controls the current Track B follow-up.
+
 **2026-12-13 (Execution Lead, recording the owner's adoption of CW-EO-001).** The next campaign is individual discovery: the unexplained-event archive, the first 500-host campaign and a trustworthy test of competing orbits (CW-EO-001 §1.4). Launch conditions: [`docs/orders/LAUNCH-CONDITIONS.md`](docs/orders/LAUNCH-CONDITIONS.md). The stand-down below still applies to the Dot.
 
 

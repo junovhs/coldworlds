@@ -1,0 +1,28 @@
+{
+  "schema": "coldworlds-q20-a0-astrometry-feasibility-v1",
+  "freeze_utc": "2026-12-14T20:06:14Z",
+  "authority": "CW-CR-013 §2 A0 only",
+  "targets": [
+    7757620,
+    9286088,
+    9450647
+  ],
+  "prior_scope_sha256": "333583d713a190757652430aa1520bb149ce8bb9e1391cc1b6c2472ce0cc9ff4",
+  "kepler": {
+    "endpoint": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+    "format": "csv",
+    "query": "SELECT kepid,ra,dec,st_delivname FROM keplerstellar WHERE kepid IN (7757620,9286088,9450647) AND st_delivname = 'q1_q17_dr25_stellar' ORDER BY kepid"
+  },
+  "gaia": {
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "format": "csv",
+    "parameters": {
+      "REQUEST": "doQuery",
+      "LANG": "ADQL",
+      "FORMAT": "csv"
+    },
+    "query_template": "SELECT TOP 1000 source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag,ruwe,astrometric_excess_noise,DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',{ra:.7f},{dec:.7f}))*3600.0 AS sep_arcsec FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',{ra:.7f},{dec:.7f},0.00833333333333)) ORDER BY sep_arcsec,source_id",
+    "substitution": "Use exactly the finite RA/Dec from a unique released KIC row for that exact ID. Format seven decimal degrees; no alternative coordinates. Do not select a counterpart or claim source localization from the cone alone. Report counts, distances and missing values as metadata. A cap hit or an ambiguous KIC result is unresolved. No DR3 fallback."
+  },
+  "hard_boundary": "No light curves, pixels, archive flux, reserved intervals, controls, case localization or compute launch. This is not the A1 freeze."
+}

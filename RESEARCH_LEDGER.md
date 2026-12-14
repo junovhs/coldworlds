@@ -1,5 +1,9 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T20:06:14Z — Noon Pacific checkpoint: three-signal follow-up prerequisites
+- CW-CR-013 remains the latest ruling. No review or cloud search was active; the public compute feed showed the completed Batch 6 receipt. Existing catalogue dispositions are unchanged.
+- Fixed the Kepler identity lookup and exact Gaia DR4 neighbourhood queries in [astrometry-freeze-v1.json](docs/reports/Q20-A0/astrometry-freeze-v1.json), SHA-256 `97885e22fb9746681e5485b7f2fef0d7be306d6915b108aba30c3b26425bc39a`, before retrieving new metadata. No photometry, pixels or reserved intervals opened. A1 remains closed.
+
 ## 2026-12-14T19:10:47Z — Q20 A0 supplemental identity check recorded
 - [A0 disposition](docs/reports/Q20-A0/disposition.md): verified the formerly missing catalogue identity; its timing uncertainties are unreported, so that case remains unresolved. No matching prior event was established. No new photometry, pixels or reserved intervals opened. Separate A1 prerequisites remain outstanding.
 
