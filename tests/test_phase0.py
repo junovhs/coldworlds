@@ -80,5 +80,5 @@ def test_site_publish_never_deletes_project_records():
     keep = set(re.findall(r'"([^"]+)"', re.search(r"const KEEP = new Set\(\[(.*?)\]\)", js).group(1)))
     tracked = {p.split("/")[1] for p in subprocess.run(["git", "ls-files", "docs"], cwd=ROOT, capture_output=True,
                                                       text=True, check=True).stdout.split()}
-    built = {"_astro", "circulars", "notebook", "index.html", ".nojekyll"}
+    built = {"_astro", "_headers", "circulars", "notebook", "index.html", ".nojekyll"}
     assert tracked - built <= keep, f"not preserved by publish-docs.mjs: {sorted(tracked - built - keep)}"
