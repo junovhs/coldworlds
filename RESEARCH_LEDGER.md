@@ -1,5 +1,11 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T15:12:00Z — Campaign 2 Pilot (Phase 2A) triggers pre-download Kill Rule 2 (zero light curves downloaded); recommending pivot to Kepler v2 (Execution Lead)
+- Executed **Phase 2A** across ESA's official live `gaiadr4` VOParquet CDN (`4,323,300` `NssMasses` rows reproduced exactly) with **zero light-curve downloads** ([pilot-2a.md](docs/reports/CAMPAIGN-2/pilot-2a.md)):
+  - **Pilot Leg 1 (`HOSTS-500` Queue C × Live `gaiadr4`):** `0 / 228` phase-consistent cold-giant links and zero statistical excess over the 315-star control cohort (`NssTwoBodyOrbit`: `6/183` vs `13/315`, `OR=0.79`, `Fisher p=0.809`).
+  - **Pilot Leg 2 (Science Kill Rule 2 — Conjunction-Window Washout TRIGGERED):** `8 / 8 (100%)` bright transiting hosts and `313 / 313 (100%)` MC (`303 / 313 = 96.8%` analytical floor) full-sky edge-on `NssMasses` substellar orbits have conjunction windows `> 60–90 d` wide (median `484–651 d`, median $P/W_{95} = 1.6\text{–}2.2 < 5$).
+- **Exact CW-CR-010 overturn condition fired:** queued [Q18](docs/runs/CAPTAIN-QUEUE.md) recommending we halt Campaign 2 photometric scaling (keeping Gaia DR4 as our high-value downstream dossier filter) and pivot to **Kepler `v2`** (masked inner KOIs + recurring-variability stop + automated `SAP_QUALITY==0` / raw-SAP / gap-edge dossier checks).
+
 ## 2026-12-14T14:55:00Z — Captain cleared Campaign 2 Pilot (Phase 2A); 228 Queue C pairs frozen before Gaia DR4 query (Execution Lead)
 - Filed Captain's Ruling [CW-CR-010](docs/orders/CW-CR-010.md): `HOSTS-500` is formally closed as a clean, verified zero-discovery campaign (`500/500` hosts, `0` failures, `482` known KOIs recovered), and **Phase 2A** (bounded Tier A catalog-only Campaign 2 Pilot, zero light-curve downloads) is authorized immediately.
 - **Anti-$p$-hacking freeze committed before any `gaiadr4` query:** locked and hashed all `228` `HOSTS-500` Queue C pairs (`184` Queue C hosts + `316` internal control hosts) in [queue-c-frozen.json](docs/reports/CAMPAIGN-2/queue-c-frozen.json) (`sha256 dd3886df…`).

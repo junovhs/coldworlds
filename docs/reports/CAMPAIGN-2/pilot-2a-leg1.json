@@ -1,0 +1,281 @@
+{
+  "stats": {
+    "NssTwoBodyOrbit": {
+      "qc_hit": 6,
+      "qc_total": 183,
+      "ctrl_hit": 13,
+      "ctrl_total": 315,
+      "odds_ratio": 0.787,
+      "fisher_p": 0.8093
+    },
+    "NssTwoBodyOrbitSupp": {
+      "qc_hit": 0,
+      "qc_total": 183,
+      "ctrl_hit": 1,
+      "ctrl_total": 315,
+      "odds_ratio": 0.0,
+      "fisher_p": 1.0
+    },
+    "NssAccelerationAstro": {
+      "qc_hit": 7,
+      "qc_total": 183,
+      "ctrl_hit": 5,
+      "ctrl_total": 315,
+      "odds_ratio": 2.466,
+      "fisher_p": 0.1355
+    },
+    "NssMasses": {
+      "qc_hit": 6,
+      "qc_total": 183,
+      "ctrl_hit": 12,
+      "ctrl_total": 315,
+      "odds_ratio": 0.856,
+      "fisher_p": 1.0
+    },
+    "Any_NSS": {
+      "qc_hit": 13,
+      "qc_total": 183,
+      "ctrl_hit": 18,
+      "ctrl_total": 315,
+      "odds_ratio": 1.262,
+      "fisher_p": 0.5666
+    }
+  },
+  "qc_orbit_details": [
+    {
+      "table": "main",
+      "kic": 1025986,
+      "source_id": 2050248955672927744,
+      "solution_type": "OrbitalPoorlyConstrained",
+      "P_d": 6164.6,
+      "P_err": 1754.95,
+      "e": 0.419,
+      "inc_deg": 126.0,
+      "t_peri": -600.1,
+      "sig": 3.6,
+      "mass": "no_mass",
+      "n_qc_pairs": 1,
+      "alias_hits_3sigma": [
+        {
+          "pair_id": "QC-1025986-p1",
+          "dt": 1011.212903,
+          "n": 1,
+          "P_alias": 1011.21,
+          "P_dr4": 6164.6,
+          "Pe": 1754.95
+        }
+      ]
+    },
+    {
+      "table": "main",
+      "kic": 1025986,
+      "source_id": 2050248955672927744,
+      "solution_type": "OrbitalAlternative",
+      "P_d": 6169.24,
+      "P_err": 1670.03,
+      "e": 0.42,
+      "inc_deg": 126.0,
+      "t_peri": -599.96,
+      "sig": 3.8,
+      "mass": "no_mass",
+      "n_qc_pairs": 1,
+      "alias_hits_3sigma": []
+    },
+    {
+      "table": "main",
+      "kic": 3632418,
+      "source_id": 2099606483621385216,
+      "solution_type": "OrbitalAlternative",
+      "P_d": 1.07,
+      "P_err": 0.0,
+      "e": 0.226,
+      "inc_deg": 120.5,
+      "t_peri": -0.14,
+      "sig": 4.3,
+      "mass": "no_mass",
+      "n_qc_pairs": 3,
+      "alias_hits_3sigma": [
+        {
+          "pair_id": "QC-3632418-p3",
+          "dt": 688.203775,
+          "n": 642,
+          "P_alias": 1.07,
+          "P_dr4": 1.07,
+          "Pe": 0.0
+        }
+      ]
+    },
+    {
+      "table": "main",
+      "kic": 4049901,
+      "source_id": 2100954278719435008,
+      "solution_type": "Orbital",
+      "P_d": 1751.04,
+      "P_err": 20.33,
+      "e": 0.551,
+      "inc_deg": 58.1,
+      "t_peri": -113.18,
+      "sig": 133.7,
+      "mass": "m2=0.317 [0.256,0.384] Msun",
+      "n_qc_pairs": 3,
+      "alias_hits_3sigma": []
+    },
+    {
+      "table": "main",
+      "kic": 8873873,
+      "source_id": 2106224272309473024,
+      "solution_type": "AstroSpectroSB1",
+      "P_d": 2702.89,
+      "P_err": 95.63,
+      "e": 0.133,
+      "inc_deg": 55.5,
+      "t_peri": 1344.28,
+      "sig": 14.4,
+      "mass": "m2=0.471 [0.415,0.526] Msun",
+      "n_qc_pairs": 1,
+      "alias_hits_3sigma": []
+    },
+    {
+      "table": "main",
+      "kic": 9084569,
+      "source_id": 2127086680813985920,
+      "solution_type": "OrbitalPoorlyConstrained",
+      "P_d": 3853.35,
+      "P_err": 835.78,
+      "e": 0.519,
+      "inc_deg": 119.8,
+      "t_peri": 1011.7,
+      "sig": 2.8,
+      "mass": "no_mass",
+      "n_qc_pairs": 1,
+      "alias_hits_3sigma": []
+    },
+    {
+      "table": "main",
+      "kic": 9084569,
+      "source_id": 2127086680813985920,
+      "solution_type": "OrbitalAlternative",
+      "P_d": 3859.84,
+      "P_err": 779.12,
+      "e": 0.52,
+      "inc_deg": 119.8,
+      "t_peri": 1012.0,
+      "sig": 3.1,
+      "mass": "no_mass",
+      "n_qc_pairs": 1,
+      "alias_hits_3sigma": []
+    },
+    {
+      "table": "main",
+      "kic": 9958387,
+      "source_id": 2128520920714120192,
+      "solution_type": "Orbital",
+      "P_d": 237.28,
+      "P_err": 0.73,
+      "e": 0.549,
+      "inc_deg": 90.2,
+      "t_peri": -41.93,
+      "sig": 10.6,
+      "mass": "no_mass",
+      "n_qc_pairs": 1,
+      "alias_hits_3sigma": []
+    }
+  ],
+  "qc_accel_details": [
+    {
+      "kic": 5033823,
+      "source_id": 2073706250289150976,
+      "solution_type": "JerkColour",
+      "d_pc": 754.5,
+      "g_mas_yr2": 0.041,
+      "sig": 7.4,
+      "ruwe": 0.99,
+      "max_qc_dur_h": 15.8,
+      "a_est_au": 1.48,
+      "mc_min_mj": 1.8,
+      "quarantined_gt30mj": false
+    },
+    {
+      "kic": 5966322,
+      "source_id": 2077409645964537472,
+      "solution_type": "JerkColour",
+      "d_pc": 295.1,
+      "g_mas_yr2": 0.044,
+      "sig": 10.8,
+      "ruwe": 0.99,
+      "max_qc_dur_h": 12.8,
+      "a_est_au": 0.97,
+      "mc_min_mj": 0.3,
+      "quarantined_gt30mj": false
+    },
+    {
+      "kic": 7832787,
+      "source_id": 2078100207985274880,
+      "solution_type": "JerkColour",
+      "d_pc": 1845.8,
+      "g_mas_yr2": 0.1,
+      "sig": 8.4,
+      "ruwe": 1.02,
+      "max_qc_dur_h": 21.0,
+      "a_est_au": 2.62,
+      "mc_min_mj": 33.5,
+      "quarantined_gt30mj": true
+    },
+    {
+      "kic": 4915582,
+      "source_id": 2101252620029948544,
+      "solution_type": "JerkColour",
+      "d_pc": 946.6,
+      "g_mas_yr2": 0.116,
+      "sig": 19.2,
+      "ruwe": 1.06,
+      "max_qc_dur_h": 13.1,
+      "a_est_au": 1.01,
+      "mc_min_mj": 3.0,
+      "quarantined_gt30mj": false
+    },
+    {
+      "kic": 6278762,
+      "source_id": 2101486923385239808,
+      "solution_type": "JerkColour",
+      "d_pc": 36.5,
+      "g_mas_yr2": 0.102,
+      "sig": 19.0,
+      "ruwe": 0.99,
+      "max_qc_dur_h": 6.6,
+      "a_est_au": 0.25,
+      "mc_min_mj": 0.0,
+      "quarantined_gt30mj": false
+    },
+    {
+      "kic": 9006186,
+      "source_id": 2106406069684947840,
+      "solution_type": "JerkColour",
+      "d_pc": 254.3,
+      "g_mas_yr2": 0.338,
+      "sig": 75.3,
+      "ruwe": 1.01,
+      "max_qc_dur_h": 17.4,
+      "a_est_au": 1.8,
+      "mc_min_mj": 7.4,
+      "quarantined_gt30mj": false
+    },
+    {
+      "kic": 12785320,
+      "source_id": 2139269269647566336,
+      "solution_type": "JerkColour",
+      "d_pc": 329.5,
+      "g_mas_yr2": 0.05,
+      "sig": 7.2,
+      "ruwe": 1.12,
+      "max_qc_dur_h": 5.4,
+      "a_est_au": 0.17,
+      "mc_min_mj": 0.0,
+      "quarantined_gt30mj": false
+    }
+  ],
+  "unmapped_kics": [
+    10264660,
+    5121511
+  ]
+}

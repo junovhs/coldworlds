@@ -1,9 +1,9 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-14T14:55:00Z",
-  "valid_until": "2026-12-14T20:00:00Z",
-  "state": "running",
+  "observed_at": "2026-12-14T15:12:00Z",
+  "valid_until": "2026-12-14T22:00:00Z",
+  "state": "idle",
   "active_agents": 0,
   "metrics": {
     "stars_processed": 500,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Running Campaign 2 Pilot (Gaia DR4 catalog check, zero light-curve downloads)",
-    "detail": "The Project Captain formally closed our first 500-star Kepler search as a clean zero-discovery result and cleared Phase 2A: a fast, catalog-only Gaia DR4 pilot (~35 minutes, zero light-curve downloads). We have locked and hashed our 228 archived two-dip pairs before querying Gaia DR4, and are now crossmatching them (plus 316 control stars) and scoring the bright TESS + Gaia DR4 overlap against Claude Science's pre-download stop rules.",
+    "title": "Campaign 2 Gaia DR4 pilot hit pre-download stop rule; recommending pivot to Kepler v2",
+    "detail": "Our 15-minute catalog-only Gaia DR4 pilot (zero light curves downloaded) cleanly triggered Claude Science's window-washout stop rule: across both bright TESS hosts (8 of 8) and 313 edge-on Gaia DR4 substellar orbits (97–100%), predicted transit windows are 480–650 days wide, giving no advantage over a blind search, and our 228 archived Kepler pairs showed zero phase-consistent Gaia DR4 matches. By testing the math first, we avoided days of low-yield TESS photometry; we have queued Q18 asking the Captain to pivot to an upgraded Kepler v2 search (masking known inner planets and adding automated raw-SAP/gap-edge checks).",
     "started": "2026-12-14"
   },
   "readiness": {
