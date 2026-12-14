@@ -1,5 +1,13 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T07:30:00Z — Tier 1 deep follow-up kills all 3 standout signals (clean 0-discovery first 500-star campaign); Campaign 2 (Gaia DR4) ready for Science review (Execution Lead)
+- Filed Captain's Ruling [CW-CR-009](docs/orders/CW-CR-009.md) and ran independent raw `SAP_FLUX` / `PDCSAP_FLUX`, strict `SAP_QUALITY == 0`, gap-edge, stellar-density, and archival TESS checks on all three Tier 1 signals ([tier1-followup.md](docs/reports/HOSTS-500/tier1-followup.md)):
+  - **KIC 8616637 (`401.6 d`):** eliminated — `w0` sits on a `0.00 d` gap, `w2` sits `0.01 d` from a gap and is a `-3,353 ppm` (`-19.6σ`) raw-SAP brightening; only `w3` is a real dip.
+  - **KIC 8094120 (`523.8 d`):** eliminated — `w0` has `0` clean (`SAP_QUALITY == 0`) cadences, `w2` has `24` quality flags and a `-6,120 ppm` raw-SAP ramp (`0.29 d` from gap); only `w1` is a real dip.
+  - **KIC 8073705 (`486.5 d`):** eliminated — `w2` (`83%` of SNR) is a `5,715 ppm` (`90.4σ`) raw-SAP gap-edge ramp (`0.07 d` from gap, `9.5×` SAP/PDCSAP), `w0` has `25` quality flags, and `33.1 h` duration is `1.78×` the circular central duration (`18.6 h`).
+- **Clean, honest result:** `0 / 3` forwarded to blind second review; our first 500-star Kepler campaign closes with zero false announcements and a clear engineering lesson (strict `SAP_QUALITY == 0` + SAP/PDCSAP consistency + `gap_d > 0.5 d` would have rejected all three automatically).
+- Appended sub-question (4) on Queue C × Gaia crossmatch controls to [GAIA-SCOPING.md §6](docs/runs/GAIA-SCOPING.md) for independent Claude Science review; holding Kepler `v2` and production Gaia runs per CW-CR-009.
+
 ## 2026-12-14T05:31:00Z — 500 of 500 stars COMPLETE (0 errors)! Consolidated campaign report, 11 live Gaia DR4 dossiers & 3 standout long-period signals (Execution Lead)
 - **First 500-host Kepler discovery campaign finished cleanly:** all 6 batches (`550 / 550` jobs = `500` real planet hosts + `50` embedded health-check planets) sealed with **zero failures**, **zero SHA-256 mismatches**, and **5.30 hours** total compute ([consolidated campaign report](docs/reports/HOSTS-500/campaign-report.md)). Batches 4–6 passed `10/10`, `8/10`, and `5/5` on the `2,000 ppm` liveness controls with zero pauses.
 - **Re-found `482` known planet signals** (`480` Queue A + `2` Queue B), archived **`228` two-event Queue C pairs**, and built live **Gaia DR4 + pixel v1.1 dossiers** for all **11 non-harmonic unexplained signals** (noise rate `10/500 = 2.0%` Queue B, matching Gate C's `1.33%` held-out expectation).
