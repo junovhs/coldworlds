@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-14T23:10:00Z",
+  "observed_at": "2026-12-14T23:46:00Z",
   "valid_until": "2026-12-15T06:00:00Z",
   "state": "idle",
   "active_agents": 0,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "CW-CR-013 closed (0/3 survive); Q21 queued for Captain strategic direction on Campaign 3",
-    "detail": "Stage A1 cleanly eliminated all three follow-up duotransits via independent trapezoid fits and Pont+2006 red-noise checks (0/24 off-event controls triggered). We have now filed Q21 in CAPTAIN-QUEUE.md asking the Project Captain to choose ColdWorlds' next discovery lane—bright multi-sector TESS (Years 1–7, S1–S82+), remaining 2,778 Kepler hosts (v2 + red-noise-calibrated duotransits), or TTV-guided companions—before drafting the focused Independent Science Review package.",
+    "title": "CW-CR-014 Option B TESS scoping complete: Kill 2 & 3 PASS, Kill 1 (CVZ saturation) triggered — Q22 queued",
+    "detail": "Zero-download catalog scoping under frozen scoping-freeze-v1.json (044a6f6b…) audited 172,224 bright multi-sector dwarfs in live Gaia DR4, 8,183 NASA TOIs, and 5,139 ExoFOP CTOIs. Crowding is tiny (96.7% unblended in 60″ Gaia DR4 cones; Kill 3 PASS) and beta-penalized yield on the unsearched delta is 3.4 expected discoveries (Kill 2 PASS), but 55 bright CVZ long-period/monotransit TOIs trigger Kill 1 (CVZ saturation). Q22 asks the Captain to restrict Option B strictly to the unsearched S50–S82+ delta (including 17 Year 1–4 monotransit TOIs + 804 bright CTOIs) for Science Review.",
     "started": "2026-12-14"
   },
   "readiness": {

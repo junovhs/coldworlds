@@ -1,5 +1,15 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T23:46:00Z — CW-CR-014 Option B TESS Tier A scoping complete (0 light curves downloaded): Kill 2 & 3 PASS, Kill 1 (CVZ Saturation) TRIGGERED; Q22 queued (Execution Lead)
+- Filed [CW-CR-014](docs/orders/CW-CR-014.md) verbatim, froze [scoping-freeze-v1.json](docs/reports/TESS-SCOPING/scoping-freeze-v1.json) (`sha256 044a6f6b…`) on `main` at `999d014` BEFORE any catalog query, and executed live zero-download catalog scoping ([scoping-brief.md](docs/reports/TESS-SCOPING/scoping-brief.md), [scoping-results.json](docs/reports/TESS-SCOPING/scoping-results.json)):
+  - **Live ESA Gaia DR4 Census:** `15,937` CVZ bright dwarfs/subgiants (`G <= 11.5`; `100%` at `|b| >= 10°`, `27.7%` within `200 pc`), `26,693` CVZ (`G <= 12.0`), and `145,531` high-latitude (`60°–78°`, `G <= 12.0`; `113,165` at `|b| >= 10°`). Empirical 60″ Gaia DR4 crowding audit (`30/30` cones): **`96.7%` unblended** (`contratio_60 <= 0.5`, median `0.0396`).
+  - **Kill Rules Verdict (`CW-CR-014`):**
+    - **Kill 1 (Saturation) — TRIGGERED (`100.0% > 85%`):** Live NASA TOI catalog already holds `55` non-FP long-period/monotransit TOIs (`48` `P >= 50 d` + `7` monotransits) inside the `15,406`-star bright CVZ `G <= 11.5` pool (exceeding raw `Rp >= 6 R_earth` baseline expectation), proving the bright CVZ has been systematically mined.
+    - **Kill 2 (Red-Noise Yield) — PASS (`3.4 >= 1.0`):** Even restricted to a conservative `15%` unsearched `S50–S82+` delta, $\beta$-penalized yield is **`3.4`** expected unreported discoveries at both $\beta = 2.0$ and $\beta = 3.0$ (`1.4` CVZ + `2.0` high-lat `|b| >= 10°`).
+    - **Kill 3 (Crowding Collapse) — PASS (`96.7%` unblended at `|b| >= 10°`).**
+  - **High-Value Unsearched Delta Identified:** **`17` active Year 1–4 bright monotransit TOIs** (`T <= 12.0`, `|elat| >= 60°`) + **`804` bright long-period/monotransit ExoFOP CTOIs** with fresh `S50–S82+` revisit windows.
+- Queued **[Q22](docs/runs/CAPTAIN-QUEUE.md)** recommending we invoke Kill Rule 1's explicit restriction clause — narrowing Option B strictly to the **unsearched `S50–S82+` revisit delta** (starting with the `17` Year 1–4 monotransit TOIs + unsearched `S50–S82+` multi-sector pairs) — and submit [scoping-brief.md §6](docs/reports/TESS-SCOPING/scoping-brief.md) to Independent Science Review. Zero light curves downloaded.
+
 ## 2026-12-14T23:10:00Z — Queued Q21 for Project Captain: post-`CW-CR-013` strategic direction for Campaign 3 (Execution Lead)
 - Filed **[Q21](docs/runs/CAPTAIN-QUEUE.md)** asking the Project Captain for a binding strategic direction before drafting the next Independent Science Review package, comparing three lanes:
   - **Option A:** Remaining 2,778 Kepler hosts (`v2` masked 3-transit + red-noise-$\beta$/trapezoid duotransits).
