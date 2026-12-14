@@ -1,9 +1,9 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-14T18:27:28Z",
-  "valid_until": "2026-12-14T20:27:28Z",
-  "state": "idle",
+  "observed_at": "2026-12-14T18:29:26Z",
+  "valid_until": "2026-12-14T20:29:26Z",
+  "state": "blocked",
   "active_agents": 0,
   "metrics": {
     "stars_processed": 500,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Preparing independent review of three Kepler signals",
-    "detail": "The 500-star search is complete. No new search or review has started. Next: an independent reviewer will check the pilot record, including whether the settings were locked before the results were opened. The Project Captain will then decide which follow-up checks, if any, are authorized.",
+    "title": "Independent review paused at the publication check",
+    "detail": "The dashboard record is current, but the separate live feed could not be refreshed. No review or new search has started. As soon as live-feed publishing is restored, independent Science review will check the pilot, then the Project Captain will decide what follow-up may proceed.",
     "started": "2026-12-14"
   },
   "readiness": {

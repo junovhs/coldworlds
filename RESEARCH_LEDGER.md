@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T18:29:26Z — Q20 review held at the live publication gate
+- The dashboard and ledger source were updated on main. The separate live-feed publisher was invoked, but the execution environment is not authenticated to Cloudflare. No review or compute was started. Restore publishing, confirm the live update, then open independent Science review of Q20.
+
 ## 2026-12-14T18:27:28Z — Execution resumed; Q20 review is next
 - The 500-host search and bounded pilot are complete. No new run or review has started. The next step is independent Science review of the [pilot evidence](docs/reports/TRACK-B/pilot-report.md), including the record of when its settings were frozen, followed by the Captain’s ruling on [Q20](docs/runs/CAPTAIN-QUEUE.md). No signal is promoted.
 
