@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T18:58:35Z — Cloudflare live-feed entry refreshed; Q20 Science review next
+- Refreshed the live-feed timestamp through Cloudflare and retained the verified completed Run 6 receipt. Next: independent review of the freeze record and pilot gates, followed by the Captain’s ruling. No new search or candidate promotion.
+
 ## 2026-12-14T18:29:26Z — Q20 review held at the live publication gate
 - The dashboard and ledger source were updated on main. The separate live-feed publisher was invoked, but the execution environment is not authenticated to Cloudflare. No review or compute was started. Restore publishing, confirm the live update, then open independent Science review of Q20.
 
