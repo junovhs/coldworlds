@@ -1,5 +1,9 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T08:00:00Z — Independent Science review of Campaign 2 (Gaia DR4 + photometry) received; Q17 queued for Captain pilot authorization (Execution Lead)
+- Recorded Claude Science's full review in [GAIA-SCOPING.md §7](docs/runs/GAIA-SCOPING.md): defines the DEC-15 analog for single transits inside Gaia DR4 conjunction windows ($180^\circ$ node/periastron degeneracy, $10^4$-sample Thiele–Innes covariance windows $W_{95}$, empirical $\mathrm{FAP}_{\rm win} < 10^{-3}$, velocity–duration gate $T_{14} \le 1.3\,T_{14,\max}$), identifies bright nearby **TESS TOIs** ($M_{p,\min} \le 15\,M_J$) as the primary Route 1 yield driver, sets hard pre-download kill gates, and specifies the frozen-manifest + 272-star internal-control + 1,000× phase-permutation design for our 228 archived `HOSTS-500` Queue C pairs.
+- Queued [Q17](docs/runs/CAPTAIN-QUEUE.md) asking the Project Captain to authorize a fast, read-only Tier A **Campaign 2 Pilot** (~35 min, zero light-curve downloads) before any Tier B/C search or Kepler `v2` expansion.
+
 ## 2026-12-14T07:30:00Z — Tier 1 deep follow-up kills all 3 standout signals (clean 0-discovery first 500-star campaign); Campaign 2 (Gaia DR4) ready for Science review (Execution Lead)
 - Filed Captain's Ruling [CW-CR-009](docs/orders/CW-CR-009.md) and ran independent raw `SAP_FLUX` / `PDCSAP_FLUX`, strict `SAP_QUALITY == 0`, gap-edge, stellar-density, and archival TESS checks on all three Tier 1 signals ([tier1-followup.md](docs/reports/HOSTS-500/tier1-followup.md)):
   - **KIC 8616637 (`401.6 d`):** eliminated — `w0` sits on a `0.00 d` gap, `w2` sits `0.01 d` from a gap and is a `-3,353 ppm` (`-19.6σ`) raw-SAP brightening; only `w3` is a real dip.

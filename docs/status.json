@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-14T07:30:00Z",
+  "observed_at": "2026-12-14T08:00:00Z",
   "valid_until": "2026-12-14T16:00:00Z",
   "state": "idle",
   "active_agents": 0,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "First 500-star search closed cleanly (0 new planets); Campaign 2 (Gaia DR4) heading to Science review",
-    "detail": "Deep follow-up on raw Kepler SAP/PDCSAP brightness, strict quality flags, gap edges, and stellar densities cleanly eliminated all three standout signals from the first 500-star search (KIC 8616637, 8094120, and 8073705 were each caused by gap-edge thermal ramps or flagged cadences). That closes our first 500-star campaign with an honest, verified zero-discovery result (482 known planets re-found, 228 two-dip pairs archived, zero false announcements). Next up: independent Science review of Campaign 2, which combines live Gaia DR4 astrometry with archival Kepler and TESS photometry.",
+    "title": "First 500-star search closed (0 new planets); Campaign 2 (Gaia DR4) passed Science review",
+    "detail": "Independent Science review of Campaign 2 (combining live Gaia DR4 astrometry with archival TESS and Kepler data) is in, laying out strict false-alarm controls, a bright nearby-star focus (primarily TESS hosts), and pre-download kill gates so we never waste time on low-yield stars. We have queued Q17 with the Project Captain to authorize a fast, read-only Campaign 2 pilot (~35 minutes, zero light-curve downloads) covering our 228 archived two-dip pairs and the bright TESS/Gaia DR4 overlap.",
     "started": "2026-12-14"
   },
   "readiness": {
