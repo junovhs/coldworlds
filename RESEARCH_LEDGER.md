@@ -1,5 +1,8 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T19:10:47Z — Q20 A0 supplemental identity check recorded
+- [A0 disposition](docs/reports/Q20-A0/disposition.md): verified the formerly missing catalogue identity; its timing uncertainties are unreported, so that case remains unresolved. No matching prior event was established. No new photometry, pixels or reserved intervals opened. Separate A1 prerequisites remain outstanding.
+
 ## 2026-12-14T19:09:07Z — Q20 A0 first pass: no matches in the checked records
 - [Catalogue and literature receipt](docs/reports/Q20-A0/first-pass.md): the known catalogue ephemerides do not align with the two checked event pairs; the third host is absent from the queried standard tables. The five checked primary papers returned no target identity match. Frozen supplemental identity lookup SHA-256 `85ac6f5b617b32e4c031ad204c71d627177b0a836b2305d0eac3a1f75cba658d`; no A1 access.
 

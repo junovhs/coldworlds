@@ -1,0 +1,194 @@
+{
+  "at_utc": "2026-12-14T19:10:21.249673+00:00",
+  "freeze_sha256": "85ac6f5b617b32e4c031ad204c71d627177b0a836b2305d0eac3a1f75cba658d",
+  "catalogues": {
+    "dr25_supplemental": {
+      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=SELECT+kepid%2Ckepoi_name%2Ckepler_name%2Ckoi_disposition%2Ckoi_period%2Ckoi_period_err1%2Ckoi_period_err2%2Ckoi_time0bk%2Ckoi_time0bk_err1%2Ckoi_time0bk_err2%2Ckoi_duration+FROM+q1_q17_dr25_sup_koi+WHERE+kepid+IN+%287757620%2C9286088%2C9450647%29+ORDER+BY+kepid%2Ckepoi_name&format=csv",
+      "status": 200,
+      "body_sha256": "51a44433fd01581be7b846cd9893d03033069a35d0985c506c32166961a21fab",
+      "checks": [
+        {
+          "kic": 7757620,
+          "koi": "K05422.01",
+          "alias": "",
+          "cycles": [
+            2,
+            3
+          ],
+          "residual_d": [
+            -136.2494203,
+            19.193439149999904
+          ],
+          "disposition": "unresolved-uncertainty-or-duration"
+        },
+        {
+          "kic": 9286088,
+          "koi": "K04318.01",
+          "alias": "",
+          "cycles": [
+            51,
+            92
+          ],
+          "residual_d": [
+            1.7837984999998753,
+            -4.960264999999936
+          ],
+          "disposition": "unresolved-uncertainty-or-duration"
+        },
+        {
+          "kic": 9450647,
+          "koi": "K00110.01",
+          "alias": "Kepler-465 b",
+          "cycles": [
+            57,
+            87
+          ],
+          "residual_d": [
+            -4.776328484000146,
+            -4.748296844000151
+          ],
+          "disposition": "unresolved-uncertainty-or-duration"
+        }
+      ],
+      "rows": [
+        {
+          "kepid": "7757620",
+          "kepoi_name": "K05422.01",
+          "kepler_name": "",
+          "koi_disposition": "CANDIDATE",
+          "koi_period": "360.64485255",
+          "koi_period_err1": "",
+          "koi_period_err2": "",
+          "koi_time0bk": "186.8852982",
+          "koi_time0bk_err1": "",
+          "koi_time0bk_err2": "",
+          "koi_duration": ""
+        },
+        {
+          "kepid": "9286088",
+          "kepoi_name": "K04318.01",
+          "kepler_name": "",
+          "koi_disposition": "CANDIDATE",
+          "koi_period": "14.8162925",
+          "koi_period_err1": "0.0002631",
+          "koi_period_err2": "-0.0002631",
+          "koi_time0bk": "138.3761",
+          "koi_time0bk_err1": "0.0127",
+          "koi_time0bk_err2": "-0.0127",
+          "koi_duration": ""
+        },
+        {
+          "kepid": "9450647",
+          "kepoi_name": "K00110.01",
+          "kepler_name": "Kepler-465 b",
+          "koi_disposition": "CONFIRMED",
+          "koi_period": "9.940666412",
+          "koi_period_err1": "6.982e-06",
+          "koi_period_err2": "-6.982e-06",
+          "koi_time0bk": "135.21559",
+          "koi_time0bk_err1": "0.000582",
+          "koi_time0bk_err2": "-0.000582",
+          "koi_duration": ""
+        }
+      ]
+    },
+    "identity": {
+      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=SELECT+kepid%2Ckepoi_name%2Ckepler_name%2Ckoi_disposition%2Ckoi_period%2Ckoi_period_err1%2Ckoi_period_err2%2Ckoi_time0bk%2Ckoi_time0bk_err1%2Ckoi_time0bk_err2%2Ckoi_duration+FROM+cumulative+WHERE+kepid+IN+%287757620%2C9286088%2C9450647%29+ORDER+BY+kepid%2Ckepoi_name&format=csv",
+      "status": 200,
+      "body_sha256": "ddd67663b6d1413ce0d1c68021ebaf8bc2b76f2a5b78c819a468abc9862908bd",
+      "checks": [
+        {
+          "kic": 7757620,
+          "koi": "K05422.01",
+          "alias": "",
+          "cycles": [
+            2,
+            3
+          ],
+          "residual_d": [
+            -136.2494203,
+            19.193439149999904
+          ],
+          "disposition": "unresolved-uncertainty-or-duration"
+        },
+        {
+          "kic": 9286088,
+          "koi": "K04318.01",
+          "alias": "",
+          "cycles": [
+            51,
+            92
+          ],
+          "residual_d": [
+            1.7837984999998753,
+            -4.960264999999936
+          ],
+          "tolerance_d": [
+            0.18195846666666665,
+            0.21431976666666666
+          ],
+          "disposition": "no-two-event-overlap"
+        },
+        {
+          "kic": 9450647,
+          "koi": "K00110.01",
+          "alias": "Kepler-465 b",
+          "cycles": [
+            57,
+            87
+          ],
+          "residual_d": [
+            -4.776328484000146,
+            -4.748296844000151
+          ],
+          "tolerance_d": [
+            0.08438158866666666,
+            0.08500996866666666
+          ],
+          "disposition": "no-two-event-overlap"
+        }
+      ],
+      "rows": [
+        {
+          "kepid": "7757620",
+          "kepoi_name": "K05422.01",
+          "kepler_name": "",
+          "koi_disposition": "CANDIDATE",
+          "koi_period": "360.64485255",
+          "koi_period_err1": "",
+          "koi_period_err2": "",
+          "koi_time0bk": "186.8852982",
+          "koi_time0bk_err1": "",
+          "koi_time0bk_err2": "",
+          "koi_duration": "11.19"
+        },
+        {
+          "kepid": "9286088",
+          "kepoi_name": "K04318.01",
+          "kepler_name": "",
+          "koi_disposition": "CANDIDATE",
+          "koi_period": "14.8162925",
+          "koi_period_err1": "0.0002631",
+          "koi_period_err2": "-0.0002631",
+          "koi_time0bk": "138.3761",
+          "koi_time0bk_err1": "0.0127",
+          "koi_time0bk_err2": "-0.0127",
+          "koi_duration": "4.973"
+        },
+        {
+          "kepid": "9450647",
+          "kepoi_name": "K00110.01",
+          "kepler_name": "Kepler-465 b",
+          "koi_disposition": "CONFIRMED",
+          "koi_period": "9.940666412",
+          "koi_period_err1": "6.982e-06",
+          "koi_period_err2": "-6.982e-06",
+          "koi_time0bk": "135.21559",
+          "koi_time0bk_err1": "0.000582",
+          "koi_time0bk_err2": "-0.000582",
+          "koi_duration": "3.9092"
+        }
+      ]
+    }
+  }
+}

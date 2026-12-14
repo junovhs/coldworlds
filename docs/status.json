@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-14T19:09:07Z",
-  "valid_until": "2026-12-14T21:09:07Z",
+  "observed_at": "2026-12-14T19:10:47Z",
+  "valid_until": "2026-12-14T21:10:47Z",
   "state": "idle",
   "active_agents": 0,
   "metrics": {
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "First catalogue checks found no matching events",
-    "detail": "The initial catalogue and paper checks did not match the three signals. The older catalogue returned no row for one host named in the pilot, so a separate, fixed identity lookup is next. This is not proof the signals are new. No archival photometry or pixels have been opened.",
+    "title": "Catalogue checks recorded; archival checks have not started",
+    "detail": "The records examined did not match the three events, but one published orbit lacks the timing uncertainties needed to rule out a match. None is a planet candidate. Next: prepare the separate archival-check protocol and verify all launch requirements, including the live-feed command.",
     "started": "2026-12-14"
   },
   "readiness": {
