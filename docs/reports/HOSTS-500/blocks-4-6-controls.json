@@ -194,8 +194,11 @@
           "transits_with_data": 13
         }
       ],
+      "jobs_sha256": "e229a2c55149496ecccabb3e1db4a05e91a94aed8d585fa439f007f423e1f2c7",
       "n_300_730": 4,
-      "n_controls": 10
+      "n_controls": 10,
+      "n_hosts": 100,
+      "pass_bar_min_recovered": 8
     },
     "5": {
       "controls": [
@@ -390,8 +393,11 @@
           "transits_with_data": 12
         }
       ],
+      "jobs_sha256": "1e80611c5a0479edcb23e451d6d01c079352e22dbafaf113f16cc6fe8d6bcd61",
       "n_300_730": 4,
-      "n_controls": 10
+      "n_controls": 10,
+      "n_hosts": 100,
+      "pass_bar_min_recovered": 8
     },
     "6": {
       "controls": [
@@ -491,8 +497,11 @@
           "transits_with_data": 9
         }
       ],
+      "jobs_sha256": "69025f599b284128496cd0e03f68b4c607783b2601acedbc28ee3e91dc88a476",
       "n_300_730": 2,
-      "n_controls": 5
+      "n_controls": 5,
+      "n_hosts": 50,
+      "pass_bar_min_recovered": 4
     }
   },
   "depth_ppm": 2000,
