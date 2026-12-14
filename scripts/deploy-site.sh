@@ -21,7 +21,16 @@ if [[ "${1:-}" != "--force" && -f "$state" && "$(cat "$state")" == "$tree" ]]; t
   exit 0
 fi
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
-git -C "$repo" archive origin/main docs scripts/site-worker.js scripts/wrangler.site.jsonc | tar -x -C "$tmp"
+# Stage only intentionally published website assets and public data (never operational runbooks,
+# agent prompts, decisions, rules, or raw receipt directories under docs/).
+git -C "$repo" archive origin/main \
+  docs/index.html docs/_headers docs/_astro docs/circulars docs/notebook docs/status.json docs/plots \
+  scripts/site-worker.js scripts/wrangler.site.jsonc | tar -x -C "$tmp"
+# Also include the single public benchmark score JSON referenced by docs/status.json (if present).
+score_rel="$(python3 -c 'import json, sys; s=json.load(open(sys.argv[1])); p=s.get("bench",{}).get("score",""); print(p if isinstance(p,str) and p.startswith("reports/") and ".." not in p and p.endswith(".json") else "")' "$tmp/docs/status.json")"
+if [[ -n "$score_rel" ]]; then
+  git -C "$repo" archive origin/main "docs/$score_rel" | tar -x -C "$tmp"
+fi
 commit="$(git -C "$repo" rev-parse --short origin/main)"
 mv "$tmp/scripts/wrangler.site.jsonc" "$tmp/wrangler.jsonc"; mv "$tmp/scripts/site-worker.js" "$tmp/"
 (cd "$tmp" && "$wrangler" deploy --config wrangler.jsonc --message "origin/main $commit")

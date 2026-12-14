@@ -6,6 +6,8 @@
   "name": "coldworlds",
   "main": "site-worker.js",
   "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
   "assets": { "directory": "./docs", "binding": "ASSETS", "run_worker_first": ["/live.json"] },
   "kv_namespaces": [{ "binding": "LIVE", "id": "bc36e825864a4400bf09b540c00f44b4" }],
   "routes": [{ "pattern": "coldworlds.strangesystems.dev", "custom_domain": true }]
