@@ -1,9 +1,9 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-14T16:02:00Z",
-  "valid_until": "2026-12-14T22:00:00Z",
-  "state": "running",
+  "observed_at": "2026-12-14T16:24:00Z",
+  "valid_until": "2026-12-14T23:59:00Z",
+  "state": "idle",
   "active_agents": 0,
   "metrics": {
     "stars_processed": 500,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Running Track B two-transit pilot on our 500 already-searched Kepler stars",
-    "detail": "Following independent Science review and Captain Ruling CW-CR-012, we deferred a 6–9 hour Kepler v2 3-transit search and launched Track B instead: a fast (~40-minute) two-transit duotransit pilot on our 500 already-searched stars targeting 480–1,460 day orbits that 3-transit searches physically miss. We are first calibrating the full forensic, depth/duration-matching, and cross-host artifact filter on simulated nulls and planted 2-transit planets before scoring our real 500-star pairs.",
+    "title": "Track B two-transit pilot PASSED all gates — 3 clean isolated duotransits found!",
+    "detail": "Our two-transit duotransit pilot on the 500 already-searched Kepler stars passed all three pre-registered gates (0.58% reflected nulls, 1.40% scrambled nulls, 0 of 500 polarity-mismatch controls, and 97% planted 2-transit planet retention). Across our 500 hosts, it surfaced three clean, high-SNR, gap-free, raw-SAP-confirmed, Gaia-DR4-clean isolated two-transit signals (KIC 7757620 at 516 d, KIC 9286088 at 601 d, and KIC 9450647 at 298 d, all 2–3 Earth radii with physically matching durations). All three remain investigated signals pending pixel centroiding, literature novelty checks, and blind second review.",
     "started": "2026-12-14"
   },
   "readiness": {

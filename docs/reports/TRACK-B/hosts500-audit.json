@@ -1,0 +1,265 @@
+{
+  "frozen_config": {
+    "C_pdc": 5.0,
+    "C_sap": 3.0,
+    "C_dur_lo": 0.35,
+    "C_dur_hi": 1.6,
+    "rp_max_rjup": 2.0,
+    "gap_min_d": 0.5,
+    "qflag_frac_max": 0.35,
+    "sap_ratio_min": 0.25,
+    "sap_ratio_max": 3.0,
+    "z_dep_max": 3.0,
+    "dep_floor_frac": 0.1,
+    "skye_window_d": 0.5
+  },
+  "n_hosts_searched": 500,
+  "n_fast_gate_stars": 141,
+  "pp_surviving_stars": 13,
+  "pp_surviving_pairs": 412,
+  "pm_surviving_stars": 0,
+  "isolated_2epoch_kics": [
+    6448890,
+    7757620,
+    9286088,
+    9450647
+  ],
+  "multi_epoch_kics": {
+    "4739229": 14,
+    "5524229": 2,
+    "5552808": 303,
+    "7429287": 5,
+    "7869917": 16,
+    "9173014": 4,
+    "9775385": 3,
+    "9955262": 55,
+    "11251991": 6
+  },
+  "isolated_survivors": [
+    {
+      "kic": 6448890,
+      "pair": {
+        "arm": "ranked",
+        "block": 6,
+        "depth_ppm": 332.74,
+        "dt_days": 626.732922,
+        "duration_days": 0.659883,
+        "kic": 6448890,
+        "pair_id": "TB-TLS-6448890-p6",
+        "period_days_tls": 626.732922,
+        "sde": 6.7703,
+        "source": "tls",
+        "t1_bkjd": 479.383357,
+        "t2_bkjd": 1106.116278,
+        "w1_snr": 0.0,
+        "w2_snr": 0.0
+      },
+      "forensics": {
+        "status": "measured",
+        "sign": 1,
+        "n_checked_dips": 2,
+        "n_clean_dips": 2,
+        "dips": [
+          {
+            "epoch": 479.3834,
+            "n_clean_in": 29,
+            "n_qflag_in": 3,
+            "qflag_frac": 0.094,
+            "gap_d": 3.1,
+            "pdc_depth_ppm": 270.1,
+            "pdc_snr": 7.47,
+            "pdc_mad_ppm": 194.6,
+            "sap_depth_ppm": 270.5,
+            "sap_snr": 7.44,
+            "clean": true,
+            "fail_reasons": []
+          },
+          {
+            "epoch": 1106.1163,
+            "n_clean_in": 31,
+            "n_qflag_in": 1,
+            "qflag_frac": 0.031,
+            "gap_d": 6.67,
+            "pdc_depth_ppm": 352.6,
+            "pdc_snr": 9.42,
+            "pdc_mad_ppm": 208.4,
+            "sap_depth_ppm": 355.4,
+            "sap_snr": 9.61,
+            "clean": true,
+            "fail_reasons": []
+          }
+        ]
+      },
+      "z_dep": 1.36
+    },
+    {
+      "kic": 7757620,
+      "pair": {
+        "arm": "ranked",
+        "block": 4,
+        "depth_ppm": 374.78,
+        "dt_days": 516.087712,
+        "duration_days": 0.708499,
+        "kic": 7757620,
+        "pair_id": "TB-TLS-7757620-p1",
+        "period_days_tls": 516.087712,
+        "sde": 10.6731,
+        "source": "tls",
+        "t1_bkjd": 771.925583,
+        "t2_bkjd": 1288.013295,
+        "w1_snr": 0.0,
+        "w2_snr": 0.0
+      },
+      "forensics": {
+        "status": "measured",
+        "sign": 1,
+        "n_checked_dips": 2,
+        "n_clean_dips": 2,
+        "dips": [
+          {
+            "epoch": 771.9256,
+            "n_clean_in": 32,
+            "n_qflag_in": 2,
+            "qflag_frac": 0.059,
+            "gap_d": 8.16,
+            "pdc_depth_ppm": 675.2,
+            "pdc_snr": 14.87,
+            "pdc_mad_ppm": 256.9,
+            "sap_depth_ppm": 670.0,
+            "sap_snr": 13.3,
+            "clean": true,
+            "fail_reasons": []
+          },
+          {
+            "epoch": 1288.0133,
+            "n_clean_in": 31,
+            "n_qflag_in": 4,
+            "qflag_frac": 0.114,
+            "gap_d": 1.45,
+            "pdc_depth_ppm": 528.4,
+            "pdc_snr": 12.91,
+            "pdc_mad_ppm": 227.8,
+            "sap_depth_ppm": 547.0,
+            "sap_snr": 13.7,
+            "clean": true,
+            "fail_reasons": []
+          }
+        ]
+      },
+      "z_dep": 1.71
+    },
+    {
+      "kic": 9286088,
+      "pair": {
+        "arm": "ranked",
+        "block": 1,
+        "depth1_ppm": 578.38,
+        "depth2_ppm": 509.57,
+        "dt_days": 600.723929,
+        "dur1_days": 1.0,
+        "dur2_days": 0.755303,
+        "duration_days": 0.877651,
+        "kic": 9286088,
+        "pair_id": "TB-NUA-9286088-3-10",
+        "source": "nuance",
+        "t1_bkjd": 895.790816,
+        "t2_bkjd": 1496.514745,
+        "w1_snr": 5.19,
+        "w2_snr": 5.315
+      },
+      "forensics": {
+        "status": "measured",
+        "sign": 1,
+        "n_checked_dips": 2,
+        "n_clean_dips": 2,
+        "dips": [
+          {
+            "epoch": 895.7908,
+            "n_clean_in": 41,
+            "n_qflag_in": 2,
+            "qflag_frac": 0.047,
+            "gap_d": 8.21,
+            "pdc_depth_ppm": 477.1,
+            "pdc_snr": 18.57,
+            "pdc_mad_ppm": 164.5,
+            "sap_depth_ppm": 469.6,
+            "sap_snr": 19.52,
+            "clean": true,
+            "fail_reasons": []
+          },
+          {
+            "epoch": 1496.5147,
+            "n_clean_in": 40,
+            "n_qflag_in": 3,
+            "qflag_frac": 0.07,
+            "gap_d": 7.83,
+            "pdc_depth_ppm": 318.0,
+            "pdc_snr": 8.6,
+            "pdc_mad_ppm": 233.9,
+            "sap_depth_ppm": 287.8,
+            "sap_snr": 6.62,
+            "clean": true,
+            "fail_reasons": []
+          }
+        ]
+      },
+      "z_dep": 2.65
+    },
+    {
+      "kic": 9450647,
+      "pair": {
+        "arm": "ranked",
+        "block": 2,
+        "depth_ppm": 145.61,
+        "dt_days": 298.248024,
+        "duration_days": 0.777985,
+        "kic": 9450647,
+        "pair_id": "TB-TLS-9450647-p5",
+        "period_days_tls": 298.248024,
+        "sde": 9.8424,
+        "source": "tls",
+        "t1_bkjd": 697.057247,
+        "t2_bkjd": 995.305271,
+        "w1_snr": 0.0,
+        "w2_snr": 0.0
+      },
+      "forensics": {
+        "status": "measured",
+        "sign": 1,
+        "n_checked_dips": 2,
+        "n_clean_dips": 2,
+        "dips": [
+          {
+            "epoch": 697.0572,
+            "n_clean_in": 32,
+            "n_qflag_in": 6,
+            "qflag_frac": 0.158,
+            "gap_d": 5.91,
+            "pdc_depth_ppm": 203.7,
+            "pdc_snr": 9.24,
+            "pdc_mad_ppm": 124.7,
+            "sap_depth_ppm": 225.8,
+            "sap_snr": 9.86,
+            "clean": true,
+            "fail_reasons": []
+          },
+          {
+            "epoch": 995.3053,
+            "n_clean_in": 34,
+            "n_qflag_in": 4,
+            "qflag_frac": 0.105,
+            "gap_d": 4.96,
+            "pdc_depth_ppm": 302.0,
+            "pdc_snr": 18.35,
+            "pdc_mad_ppm": 95.9,
+            "sap_depth_ppm": 235.4,
+            "sap_snr": 14.47,
+            "clean": true,
+            "fail_reasons": []
+          }
+        ]
+      },
+      "z_dep": 2.63
+    }
+  ]
+}

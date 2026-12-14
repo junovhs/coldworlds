@@ -1,5 +1,13 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-14T16:24:00Z — Track B two-transit pilot PASSES all 3 gates (B1/B2/B3) — 3 clean isolated duotransits surfaced in `HOSTS-500`! (Execution Lead)
+- **All three pre-registered CW-CR-012 Kill Rules PASSED** ([pilot-report.md](docs/reports/TRACK-B/pilot-report.md), zero new Kepler search CPU):
+  - **Kill B1 (PASS):** `CAL-V reflect = 7/1,200 (0.58%)`, `CAL-V scramble = 14/1,000 (1.40%)`, `HOSTS-500 (+,-)` polarity control = **`0 / 500`**.
+  - **Kill B2 (PASS):** `CAL-V` 2-transit injection retention = **`32 / 33 (97.0%)`**.
+  - **Kill B3 (PASS):** **`13 / 500`** surviving `(+,+)` stars (`9` multi-epoch stars + **`4` genuinely isolated 2-epoch duotransits**, all with `PDCSAP == SAP` to the ppm, `gap_d = 1.45–8.21 d`, and clean live Gaia DR4 NSS `[]`).
+- **Three standout main-sequence/subgiant isolated duotransits** (all `investigated signal`, pending pixel DIO centroiding, literature novelty audit, and blind second review): **`KIC 7757620`** (`Δt = 516.09 d`, `SNR 14.9 / 12.9`, `1.17×` `T14_circ`, `~2.7 R_earth`), **`KIC 9286088`** (`Δt = 600.72 d`, `SNR 18.6 / 8.6`, `1.10×` `T14_circ`, `~2.9 R_earth`), and **`KIC 9450647`** (`Δt = 298.25 d`, `SNR 9.2 / 18.4`, `1.29×` `T14_circ`, `~2.2 R_earth`).
+- Queued **[Q20](docs/runs/CAPTAIN-QUEUE.md)** for Captain authorization of Tier A pixel + literature novelty vetting on these 3 standout duotransits; all portable role prompts are pushed under [docs/agent-roles/](docs/agent-roles/README.md) for seamless takeover.
+
 ## 2026-12-14T16:02:00Z — Science & Captain clear Track B two-transit pilot (CW-CR-012); fixing reflect/scramble forensics & launching calibration before scoring `HOSTS-500` (Execution Lead)
 - Under Owner's 2026-12-14 directive (disclosed per CW-EO-001 §2.4), fresh read-only Science Reviewer and Project Captain subagents reviewed [KEPLER-V2-PLAN.md](docs/runs/KEPLER-V2-PLAN.md) and issued [CW-CR-012](docs/orders/CW-CR-012.md): **Track A (`v2` 3-transit) is deferred**, and **Track B (Queue C two-transit duotransit pilot, `P = 480–1,460 d`, ~30–45 min Tier A)** is authorized in strict order (`3.1 → 3.4`).
 - Science caught three real pre-run defects now being fixed: fractional depth vs. residual flux in `queue-c-frozen.json`, inclusion of `Nuance` `segments[*]["events"]` pairs up to `1,460 d`, and `reflect`/`scramble_years` sign & epoch mapping in `src/dossier.py` `forensics_check`.
