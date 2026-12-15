@@ -1,0 +1,34 @@
+{
+  "schema": "coldworlds-phase3d-ctoi-curation-freeze-v1",
+  "authority": "CW-CR-021 (Q28 — Phase 3D CTOI Readiness, zero-download)",
+  "frozen_at_utc": "2026-12-15T01:20:00Z",
+  "hard_boundary": "Zero light-curve, TPF, or FFI downloads. Catalog metadata, S3 ListObjectsV2 listings, and Gaia DR4 astrometry/crowding only.",
+  "catalog_sources": {
+    "exofop_ctoi_csv": "https://exofop.ipac.caltech.edu/tess/download_ctoi.php?sort=ctoi&output=csv",
+    "nasa_toi_tap": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+    "gaia_dr4_tap": "https://gea.esac.esa.int/tap-server/tap/sync"
+  },
+  "parent_filter": {
+    "tmag_max": 12.0,
+    "period_rule": "Period is NULL/0 (unresolved monotransit) OR Period >= 50.0 d (long-period CTOI)"
+  },
+  "classification_rules": {
+    "C": "Excluded: duplicated in NASA TOI or confirmed planets (pscomppars), OR period already resolved (>0 d), OR ExoFOP disposition/notes indicate FP/FA/EB/SB/duotransit/resolved period.",
+    "U": "Quarantined: missing required original event metadata (epoch, duration, or depth) or missing coordinates.",
+    "X": "Excluded (absent coverage): unresolved monotransit with complete metadata, but zero public S56-S86 SPOC/QLP revisit sectors.",
+    "B": "Secondary eligible cohort: unresolved monotransit with complete metadata, clean Gaia DR4 astrometry (RUWE <= 1.4 or missing), non-giant (R* <= 2.5 Rsun / M_G >= 2.0), and >= 1 public S56-S86 SPOC/QLP revisit sector (previously processed by general pipelines without documented equivalent seeded search).",
+    "A": "Primary eligible cohort: documented absence of any relevant prior search in S56-S86 (none assumed without explicit proof)."
+  },
+  "ranking_weights_prelook": {
+    "revisit_sectors_s56_86": 0.35,
+    "brightness_tmag": 0.25,
+    "gaia_unblended_crowding": 0.20,
+    "original_depth_snr_proxy": 0.20
+  },
+  "conditional_yield_priors": {
+    "p_planet": [0.30, 0.50, 0.70],
+    "p_revisit_formula": "min(1.0, 27.4 * N_S56_86 / 400.0)",
+    "eps_recovery": 0.85,
+    "p_unresolved": 0.70
+  }
+}
