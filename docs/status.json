@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-15T00:37:00Z",
+  "observed_at": "2026-12-15T00:44:00Z",
   "valid_until": "2026-12-15T08:00:00Z",
   "state": "idle",
   "active_agents": 0,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "TOI 2298.01 quarantine checks DONE: S56 spotless, S83 third transit lands +24 min from 146.58 d prediction — referred to Science",
-    "detail": "CW-CR-018 quarantine checks on TOI 2298.01 (84 pc) showed the 3 flagged S56 comparison stars are unrelated variable stars peaking 29–32 h away, S56 has 222/222 clean QUALITY==0 cadences with zero pointing/background shifts, 13 of 17 aliases are eliminated at >=95% injection recovery, and the S83 146.58 d predicted transit is a flat-bottomed 6.66 h, 1,453 ppm dip landing +0.017 d (0.65σ) from prediction (S83 common-mode 1/25, TPF 2.6σ). Dossier referred to Independent Science Review.",
+    "title": "Science clears TOI 2298.01 for conditional quarantine release & 508-host null calibration (Q26 queued for Captain)",
+    "detail": "Independent Science Review ruled the S56 3/30 comparison-star flag favors incidental coincidence and recommended conditional release from quarantine plus GO for the full 508-host empirical null calibration, while holding S83 third-transit designation and candidate promotion until calibration passes. Q26 is now with the Captain for final calibration authorization.",
     "started": "2026-12-15"
   },
   "readiness": {

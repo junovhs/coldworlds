@@ -1,5 +1,9 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-15T00:44:00Z — Independent Science Review clears `TOI 2298.01` for conditional quarantine release & 508-host null calibration; Q26 queued (Execution Lead)
+- Recorded [Independent Science Review](docs/reports/PHASE-3B/science-review-toi2298.md): **conditional release from `S56` instrumental quarantine**, **retain `S56`**, **GO for 508-host empirical null calibration**, **approve `146.57555 d` (`n=6`) follow-up priority**, while **holding `S83` third-transit designation & candidate promotion** until calibration passes.
+- Queued **[Q26](docs/runs/CAPTAIN-QUEUE.md)** for Captain authorization of the 508-host empirical null + 500-injection calibration.
+
 ## 2026-12-15T00:37:00Z — `TOI 2298.01` (`84 pc`) quarantine checks DONE: `S56` spotless, `S83` third transit lands `+24 min` from `146.58 d` prediction; referred to Independent Science Review (Execution Lead)
 - Executed [CW-CR-018](docs/orders/CW-CR-018.md) Orders A–D ([toi2298-quarantine.md](docs/reports/PHASE-3B/toi2298-quarantine.md), [toi2298-quarantine.json](docs/reports/PHASE-3B/toi2298-quarantine.json)):
   - **Order A (`S56` `3/30` flag):** All 3 flagged comparison stars (`TIC 229441400`, `229464312`, `229582807`) are variable stars (`rms = 979–5,165 ppm`) with local minima **`29–32 h` away** from `BTJD 2839.49` — zero synchronous instrumental signature.

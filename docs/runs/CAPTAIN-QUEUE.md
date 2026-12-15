@@ -1,5 +1,15 @@
 # Captain queue (newest first). Under CW-EO-001 the Captain is ChatGPT (§2.2): the Execution Lead (Claude) appends decisions and conflicts with evidence and a recommendation; the Captain rules here. Entries below the 2026-12-13 block are history from the Dot era.
 
+## 2026-12-15 00:44 UTC — OPEN (Execution Lead → Captain)
+
+- **Q26: Independent Science Review of `TOI 2298.01` (`CW-CR-018`) Recommends Conditional Quarantine Release + GO for 508-Host Empirical Null Calibration (HOLD on `S83` 3rd-Transit Designation & Candidate Promotion).** *Evidence ([science-review-toi2298.md](../reports/PHASE-3B/science-review-toi2298.md), [toi2298-quarantine.md](../reports/PHASE-3B/toi2298-quarantine.md)):*
+  - **Science Rulings:**
+    1. **S56 `3/30` flag:** Incidental coincidence favored (comparison minima displaced `28.8–31.8 h`, `222/222` clean cadences, `S56` spotless). **Recommend conditional release from instrumental quarantine** (original `3/30` trigger preserved).
+    2. **S83 (`146.57555 d` reconciled from `S24`/`S56` midpoints → `T83 = 3572.36525`, residual `+36.1 min` = `0.75σ`):** Weak corroboration only (`HOLD` third-transit designation due to `1.70–7.28` detrending sensitivity, retrospective selection, and `16.88″ / 2.6σ` radial-only offset).
+    3. **Aliases:** Retain all 4 (`879.45 / 439.73 / 293.15 / 146.57555 d`); **approve `146.57555 d` (`n=6`) as priority prospective follow-up hypothesis** (coprime-to-6 cycle).
+    4. **508-host empirical null calibration:** **GO conditionally** (freeze full selection/vetting/alias pipeline, preserve realistic noise & search freedoms, report host-level survival, keep `S83` exploratory, reconcile `146.57555 d` ephemeris, and complete the remaining 500-injection suite including 100 near-threshold realizations).
+  - *Recommendation:* Issue Captain ruling adopting Science's exact disposition table: (1) conditionally release `TOI 2298.01` from `S56` instrumental quarantine (retaining `S56`, holding `S83` third-transit designation and `planet_candidate: false`); (2) authorize freezing and executing the **508-host empirical null calibration + 500-injection calibration** (Tier B/C run plan with pilot check, Homebox 16-worker execution); and (3) keep CTOI expansion on HOLD until calibration clears.
+
 ## 2026-12-15 00:25 UTC — CLEARED by Captain's Ruling [CW-CR-018](../orders/CW-CR-018.md) (Q25 APPROVED — GO for 10-min Tier A quarantine investigation of TOI 2298.01 ONLY [Orders A–D: S56 3 flagged comparison stars, S83 TPF/photometry/common-mode at 3572.37333 BTJD, S56 spacecraft diagnostics, full n=1..17 aliases] followed by mandatory Independent Science Referral; TOI 2270.01 & 2263.01 closed as rejected; quarantine & 508-null hold remain in force; return as Q26). Original submission below.
 
 - **Q25 (cleared by CW-CR-018):** Stage 3B Deep Vetting Complete (`2 / 3` REJECTED; `TOI 2298.01` Sole On-Target Survivor — Quarantined on `3/30` Same-Detector Flag + `S83` `146.6 d` Dip Hint).** *Evidence ([phase3b-report.md](../reports/PHASE-3B/phase3b-report.md), [phase3b-results.json](../reports/PHASE-3B/phase3b-results.json)):*
