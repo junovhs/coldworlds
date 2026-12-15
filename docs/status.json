@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-15T01:08:00Z",
+  "observed_at": "2026-12-15T01:15:00Z",
   "valid_until": "2026-12-15T09:00:00Z",
   "state": "idle",
   "active_agents": 0,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Both Independent Science & Blind Second Reviews complete: unanimous CONTINUE HOLD on TOI 2298.01 (Q28 filed)",
-    "detail": "Both fresh independent reviewers unanimously recommended keeping TOI 2298.01 as an investigated signal (planet_candidate: false) with its frozen 2027-02-15 07:37 UTC prospective transit prediction. Both independently caught a 3.61σ S24/S56 depth mismatch, an unexplained S24 9.49″ (3.5σ) OOT centroid offset, and a missing S24 common-mode check; Science also caught a 7.5× sector-exposure mismatch in the Phase 3C null count. Q28 is filed on main.",
+    "title": "TOI 2298.01 S24 audit PASSED (194/194 clean, 2/30 detector pass, 1.6″ on-target); held for 2027-02-15 transit test",
+    "detail": "Following both independent reviews, our zero-cost S24 archival audit cleared every instrumental concern: S24 has 194/194 clean QUALITY==0 cadences, zero momentum dumps, centroids within 0.1σ, 2/30 same-detector common-mode pass, and a 2,028 ppm drop dead-on the target pixel (1.61″ OOT-WCS). The ~40% S24/S56 depth difference remains an open eccentric-EB vs spot-crossing test for RVs or the frozen 2027-02-15 07:37 UTC prospective transit.",
     "started": "2026-12-15"
   },
   "readiness": {

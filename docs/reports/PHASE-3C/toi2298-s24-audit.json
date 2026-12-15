@@ -1,0 +1,72 @@
+{
+  "schema": "coldworlds-toi2298-s24-audit-v1",
+  "run_at_utc": "2026-12-15T01:14:40Z",
+  "elapsed_s": 61.61,
+  "s24_lc_spacecraft": {
+    "sector": 24,
+    "camera": 3,
+    "ccd": 1,
+    "ra": 274.511771809517,
+    "dec": 74.4668242599141,
+    "crowdsap": 0.94134766,
+    "flfrcsap": 0.80433315,
+    "in_cadences_total": 194,
+    "in_quality_nonzero": 0,
+    "straylight_in": 0,
+    "nearest_momentum_dump_d": null,
+    "sap_bkg_shift_sigma": 0.74,
+    "pos_corr1_sigma": 0.11,
+    "pos_corr2_sigma": 0.06,
+    "mom_centr1_sigma": -0.01,
+    "mom_centr2_sigma": 0.01,
+    "raw_sap_depth_ppm": 1814.0,
+    "pdcsap_depth_ppm": 2266.6,
+    "sap_over_pdc": 0.8
+  },
+  "s56_lc_spacecraft": {
+    "sector": 56,
+    "camera": 4,
+    "ccd": 2,
+    "ra": 274.511771809517,
+    "dec": 74.4668242599141,
+    "crowdsap": 0.94071233,
+    "flfrcsap": 0.85164684,
+    "in_cadences_total": 222,
+    "in_quality_nonzero": 0,
+    "straylight_in": 0,
+    "nearest_momentum_dump_d": 0.7591,
+    "sap_bkg_shift_sigma": -0.13,
+    "pos_corr1_sigma": -0.52,
+    "pos_corr2_sigma": -0.93,
+    "mom_centr1_sigma": -0.52,
+    "mom_centr2_sigma": -0.66,
+    "raw_sap_depth_ppm": 1156.8,
+    "pdcsap_depth_ppm": 1603.1,
+    "sap_over_pdc": 0.722
+  },
+  "s24_common_mode": {
+    "n_same_detector_stars": 30,
+    "n_ge_3sigma_same_sign": 2,
+    "veto_triggered_ge_3": false,
+    "max_comp_snr": 4.97
+  },
+  "s24_tpf_oot_pull": {
+    "target_wcs_pix": [
+      4.73,
+      4.47
+    ],
+    "oot_aperture_centroid_pix": [
+      4.67,
+      4.5
+    ],
+    "bright_58arcsec_neighbor_pix": [
+      3.18,
+      2.14
+    ],
+    "oot_offset_from_wcs_arcsec": 1.61,
+    "cos_angle_oot_pull_toward_58arcsec_bright_neighbor": 0.065,
+    "target_core_pixel_depth_ppm": 2028.4,
+    "outside_aperture_median_diff_e_s": 0.126,
+    "target_core_diff_e_s": 2.525
+  }
+}
