@@ -1,5 +1,9 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-15T02:02:00Z — Phase 3D CLOSED (`CW-CR-023`); Pivoting to Phase 4A Gaia DR4 Astrometric Discovery Readiness (Execution Lead)
+- Recorded Captain's ruling [CW-CR-023](docs/orders/CW-CR-023.md) closing Phase 3D (`Stage 1 FAILED`, `Stage 2 NO-GO`, `0` science hosts touched) and published [Phase 3D closure report](docs/reports/PHASE-3D/phase3d-closure.md) documenting the negative calibration result (`69.2%` high-SNR / `46.5%` mid-SNR completeness deficit) and prominently disclosing the common-mode dictionary-key defect (`n_flagged_ge_3sigma` vs `n_flagged`).
+- Transitioning to **Phase 4A — Gaia DR4 Astrometric Discovery Tier A Readiness** (strictly aggregate catalogue queries and schema exploration across Lanes A/B/C, extending [GAIA-SCOPING.md](docs/runs/GAIA-SCOPING.md), followed by fresh Independent Science Review; returning as `Q31`). `TOI 2298.01` remains preserved on `HOLD` (`2027-02-15 07:37:27 UTC`).
+
 ## 2026-12-15T01:57:00Z — Phase 3D Stage 1 Calibration COMPLETE (`600/600` Hosts, `3,867` Sectors, `0` Errors, `11.05 min`) — **STAGE 1 FAILED (`5/600` Nulls, `69.2%/46.5%` Injections); HALTED BEFORE SCIENCE FITS (`Q30`)** (Execution Lead)
 - Resolved `CW-CR-022 §2` RUWE check before freezing (`6` hidden Gaia DR3 high-RUWE binaries `1.41–8.33` excluded → `14` verified clean-RUWE SPOC hosts, `90` post-discovery host-sectors), sealed [phase3d-execution-freeze-v1.json](docs/reports/PHASE-3D/phase3d-execution-freeze-v1.json) (`sha256 f34ced3a…`, `421123c`), passed `20`-host throughput check (`58.98 s`, `0` errors), and executed full Stage 1 (`662.84 s`, `0` errors; [stage1-calibration-report.md](docs/reports/PHASE-3D/results/stage1-calibration-report.md)):
   - **Empirical Nulls (End-to-End LC+TPF+CM):** **`5 / 600`** surviving hosts (`p_95 = 1.744%`, `E[N_FA]_95 = 0.2442 > 0.10` across 14 hosts) — **FAIL** (`2` conservative `psf_fit_failed` + `3` on-target inverted stellar brightenings/flares).
