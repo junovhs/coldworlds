@@ -1,0 +1,36 @@
+{
+  "schema": "coldworlds-phase3c-calibration-results-v1",
+  "authority": "CW-CR-019 (Q26)",
+  "freeze_file": "docs\\reports\\PHASE-3C\\freeze-v2-holdout.json",
+  "freeze_sha256": "6733b054fd1e8aa61b3bfe3d59cfed849b471b72f6466360f3647e364a498e24",
+  "started_at_utc": "2026-12-15T00:53:59Z",
+  "finished_at_utc": "2026-12-15T00:55:15Z",
+  "is_pilot_subset": false,
+  "summary": {
+    "n_attempted": 508,
+    "n_ok": 508,
+    "n_errors": 0,
+    "elapsed_seconds": 75.83,
+    "polarity_null_surviving_hosts": 0,
+    "polarity_null_upper_95_per_host": 0.00588,
+    "expected_fa_16host_pilot_95": 0.0941,
+    "unvetted_positive_surviving_hosts": 0,
+    "injection_high_snr": {
+      "hits": 237,
+      "total": 350,
+      "rate": 0.6771,
+      "pass_ge_90pct": false
+    },
+    "injection_mid_snr": {
+      "hits": 56,
+      "total": 150,
+      "rate": 0.3733,
+      "pass_ge_70pct": false
+    },
+    "null_gate_pass": true,
+    "all_calibration_gates_pass": false
+  },
+  "neg_survivor_details": [],
+  "pos_survivor_details": [],
+  "errors": []
+}

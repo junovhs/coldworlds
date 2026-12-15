@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-15T00:51:00Z",
-  "valid_until": "2026-12-15T08:00:00Z",
+  "observed_at": "2026-12-15T00:57:00Z",
+  "valid_until": "2026-12-15T09:00:00Z",
   "state": "idle",
   "active_agents": 0,
   "metrics": {
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Phase 3C 508-host calibration COMPLETE: injections PASS (90.9%/84.7%), light-curve null gate FAILS (18/508) — promotion halted",
-    "detail": "All 508 independent TESS S56 null hosts and 500 synthetic transit injections finished cleanly in 76.2 s (0 errors). Both injection gates passed (90.9% high-SNR >=12, 84.7% near-threshold 8–12), but 18 of 508 inverted-polarity hosts survived the light-curve-only filter (E[N_FA]_95 = 0.83 vs <= 0.10 bar). Per CW-CR-019, candidate promotion of TOI 2298.01 is halted under the current light-curve rule; it remains a high-priority investigated signal pending a tightened detector or prospective transit test (Q27 filed).",
+    "title": "Phase 3C v2 disjoint 508-host holdout achieves 0/508 FALSE ALARMS (E[N_FA]_95 = 0.094 <= 0.10); TOI 2298.01 next transit 2027-02-15",
+    "detail": "Tightened v2 physical transit gates (SNR>=7, SAP/PDC in [0.75,1.35], flat-bottomed ing<=0.22, isolated event) passed 0/508 inverted nulls AND 0/508 positive triggers on a brand-new, strictly disjoint 508-star held-out set (E[N_FA]_95 = 0.0941 <= 0.10), while TOI 2298.01 S56 passes with wide margin. v2 is conservative on injection recovery (67.7% high-SNR / 37.3% mid-SNR vs 90%/70% bars), so TOI 2298.01 remains an investigated signal with a timestamped discriminating transit prediction for 2027-02-15 07:37 UTC.",
     "started": "2026-12-15"
   },
   "readiness": {

@@ -1,0 +1,47 @@
+{
+  "schema": "coldworlds-prospective-prediction-v1",
+  "authority": "CW-EO-001 §8.3; CW-CR-019 (internal timestamped prediction; NOT a public discovery announcement)",
+  "recorded_at_utc": "2026-12-15T00:57:00Z",
+  "target": {
+    "toi": "2298.01",
+    "tic": 229608594,
+    "ra_deg": 274.50236,
+    "dec_deg": 74.47015,
+    "tmag": 11.19,
+    "distance_pc": 84.17,
+    "circumpolar_northern_hemisphere": true
+  },
+  "ephemeris_basis": {
+    "s24_btjd": 1960.034223,
+    "s24_err_d": 0.006015,
+    "s56_btjd": 2839.487489,
+    "s56_err_d": 0.011043,
+    "priority_alias_n": 6,
+    "period_d": 146.575544,
+    "surviving_alternative_aliases_d": [293.151088, 439.726632, 879.453264],
+    "expected_depth_ppm_range": [1400, 2300],
+    "expected_duration_h_range": [6.0, 7.8]
+  },
+  "prospective_discriminating_windows_coprime_to_6": [
+    {
+      "cycle_after_s56": 11,
+      "coprime_to_6": true,
+      "discriminates_against": ["293.15 d", "439.73 d", "879.45 d"],
+      "predicted_mid_btjd": 4451.8185,
+      "sigma_d": 0.0332,
+      "sigma_h": 0.80,
+      "predicted_mid_utc": "2027-02-15T07:37:27Z",
+      "required_photometric_precision_ppm_per_hr": 500
+    },
+    {
+      "cycle_after_s56": 13,
+      "coprime_to_6": true,
+      "discriminates_against": ["293.15 d", "439.73 d", "879.45 d"],
+      "predicted_mid_btjd": 4744.9696,
+      "sigma_d": 0.0373,
+      "sigma_h": 0.90,
+      "predicted_mid_utc": "2027-12-05T11:15:01Z",
+      "required_photometric_precision_ppm_per_hr": 500
+    }
+  ]
+}
