@@ -1,5 +1,9 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-15T00:48:00Z — CW-CR-019 GO! Phase 3C 508-host empirical null + 500-injection calibration frozen on `main` & launching now (Execution Lead)
+- Filed [CW-CR-019](docs/orders/CW-CR-019.md) verbatim (reconciling S83 timing: $\sigma_{\rm comb} = \sqrt{0.02078^2 + 0.026254^2} = 0.03348\text{ d} = 48.21\text{ min} \implies +36.13\text{ min} = 0.749\sigma$; `1.21σ` prediction-only).
+- Froze [`docs/reports/PHASE-3C/freeze-v1.json`](docs/reports/PHASE-3C/freeze-v1.json) (`sha256 db62309f8d525168d591b4b2d714e09ecbe15785059d7127009afaf44dc9471c`, `508` independent non-TOI `S56` SPOC hosts + `350` high-SNR + `150` near-threshold injections) and pushed pre-launch dashboard update before any FITS download.
+
 ## 2026-12-15T00:44:00Z — Independent Science Review clears `TOI 2298.01` for conditional quarantine release & 508-host null calibration; Q26 queued (Execution Lead)
 - Recorded [Independent Science Review](docs/reports/PHASE-3B/science-review-toi2298.md): **conditional release from `S56` instrumental quarantine**, **retain `S56`**, **GO for 508-host empirical null calibration**, **approve `146.57555 d` (`n=6`) follow-up priority**, while **holding `S83` third-transit designation & candidate promotion** until calibration passes.
 - Queued **[Q26](docs/runs/CAPTAIN-QUEUE.md)** for Captain authorization of the 508-host empirical null + 500-injection calibration.

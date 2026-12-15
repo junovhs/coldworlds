@@ -1,9 +1,9 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-15T00:44:00Z",
+  "observed_at": "2026-12-15T00:48:00Z",
   "valid_until": "2026-12-15T08:00:00Z",
-  "state": "idle",
+  "state": "running",
   "active_agents": 0,
   "metrics": {
     "stars_processed": 500,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Science clears TOI 2298.01 for conditional quarantine release & 508-host null calibration (Q26 queued for Captain)",
-    "detail": "Independent Science Review ruled the S56 3/30 comparison-star flag favors incidental coincidence and recommended conditional release from quarantine plus GO for the full 508-host empirical null calibration, while holding S83 third-transit designation and candidate promotion until calibration passes. Q26 is now with the Captain for final calibration authorization.",
+    "title": "RUNNING Phase 3C Calibration: 508 independent null hosts + 500 transit injections for TOI 2298.01",
+    "detail": "Captain's Ruling CW-CR-019 conditionally released TOI 2298.01 from S56 quarantine and authorized full empirical calibration. The 508-host null manifest and 500-injection suite (350 high-SNR + 150 near-threshold) are now SHA-256-frozen on main (db62309f…) with the S83 timing calculation reconciled (0.75σ combined, 1.21σ prediction-only). Executing now.",
     "started": "2026-12-15"
   },
   "readiness": {
