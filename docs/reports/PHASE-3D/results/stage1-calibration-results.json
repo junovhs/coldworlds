@@ -1,0 +1,2043 @@
+{
+  "schema": "coldworlds-phase3d-stage1-calibration-v1",
+  "authority": "CW-CR-022 (Q29)",
+  "freeze_sha256": "f34ced3a10c356c7e8eb7b2c5f1ddb25b3e149f21a509d1064573465adf48181",
+  "run_at_utc": "2026-12-15T01:56:26Z",
+  "elapsed_s": 662.84,
+  "completed_null_hosts": 600,
+  "completed_null_host_sectors": 3867,
+  "unresolved_failures": 0,
+  "total_lc_triggers_vetted": 25,
+  "surviving_null_hosts": 5,
+  "p95_per_host": 0.017441,
+  "expected_fa_95_upper_14hosts": 0.24418,
+  "injections_summary": {
+    "overall": {
+      "hits": 370,
+      "total": 600,
+      "rate": 0.6167
+    },
+    "by_snr": {
+      "high_ge_12": {
+        "hits": 277,
+        "total": 400,
+        "rate": 0.6925
+      },
+      "mid_8_to_12": {
+        "hits": 93,
+        "total": 200,
+        "rate": 0.465
+      }
+    },
+    "by_duration": {
+      "lt_5h": {
+        "hits": 125,
+        "total": 200,
+        "rate": 0.625
+      },
+      "5_to_10h": {
+        "hits": 124,
+        "total": 200,
+        "rate": 0.62
+      },
+      "10_to_20h": {
+        "hits": 121,
+        "total": 200,
+        "rate": 0.605
+      }
+    },
+    "duration_10_to_20h_by_snr": {
+      "high_ge_12": {
+        "hits": 96,
+        "total": 133,
+        "rate": 0.7218
+      },
+      "mid_8_to_12": {
+        "hits": 25,
+        "total": 67,
+        "rate": 0.3731
+      }
+    }
+  },
+  "gates": {
+    "null_hosts_600": true,
+    "null_sectors_exact": true,
+    "surviving_nulls_0": false,
+    "injections_600": true,
+    "high_snr_ge_90": false,
+    "mid_snr_ge_70": false,
+    "zero_unresolved_failures": true
+  },
+  "stage1_passed": false,
+  "surviving_host_details": [
+    {
+      "tid": 264172684,
+      "matched_template_ctoi": "236770234.01",
+      "n_sectors_expected": 15,
+      "n_sectors_ok": 15,
+      "errors": [],
+      "n_lc_triggers": 3,
+      "vetted_triggers": [
+        {
+          "event": {
+            "epoch_btjd": 2905.102147,
+            "sign": -1,
+            "gap_d": 4.972,
+            "coverage_frac": 1.0,
+            "depth_det1_ppm": 247.8,
+            "snr_det1": 7.74,
+            "depth_det2_ppm": 287.3,
+            "snr_det2": 7.94,
+            "red_noise_beta": 1.0,
+            "sap_snr": 8.96,
+            "sap_pdc_ratio": 1.171,
+            "fit_depth_ppm": 294.6,
+            "fit_dur_h": 17.61,
+            "fit_ing_frac": 0.159,
+            "dur_ratio_vs_orig": 1.223,
+            "z_depth_vs_orig": 2.69,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 19
+          },
+          "sector": 58,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0058/0000/0002/6417/2684/tess2022302161335-s0058-0000000264172684-0247-s_tp.fits",
+            "n_in": 476,
+            "diff_ra_deg": 294.489824,
+            "diff_dec_deg": 69.467167,
+            "offset_from_wcs_arcsec": 18.79,
+            "offset_from_wcs_sigma": 14.36,
+            "offset_from_oot_arcsec": 14.06,
+            "offset_from_oot_sigma": 10.74,
+            "err_arcsec": 1.23,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": false,
+          "common_mode": null,
+          "survives_end2end": false
+        },
+        {
+          "event": {
+            "epoch_btjd": 3324.409209,
+            "sign": -1,
+            "gap_d": 11.48,
+            "coverage_frac": 1.0,
+            "depth_det1_ppm": 356.7,
+            "snr_det1": 6.72,
+            "depth_det2_ppm": 435.1,
+            "snr_det2": 8.96,
+            "red_noise_beta": 1.43,
+            "sap_snr": 10.01,
+            "sap_pdc_ratio": 1.006,
+            "fit_depth_ppm": 601.7,
+            "fit_dur_h": 13.18,
+            "fit_ing_frac": 0.22,
+            "dur_ratio_vs_orig": 1.092,
+            "z_depth_vs_orig": 0.77,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 27
+          },
+          "sector": 74,
+          "tpf": {
+            "status": "psf_fit_failed",
+            "peak_diff_pix_from_target": 0.92
+          },
+          "passes_tpf": true,
+          "common_mode": {
+            "n_same_detector_stars": 0,
+            "n_ge_3sigma_same_sign": 0,
+            "veto_triggered_ge_3": false,
+            "max_comp_snr": null
+          },
+          "passes_common_mode": true,
+          "survives_end2end": true
+        },
+        {
+          "event": {
+            "epoch_btjd": 3372.134634,
+            "sign": -1,
+            "gap_d": 4.417,
+            "coverage_frac": 1.0,
+            "depth_det1_ppm": 361.5,
+            "snr_det1": 6.44,
+            "depth_det2_ppm": 425.8,
+            "snr_det2": 8.32,
+            "red_noise_beta": 1.16,
+            "sap_snr": 8.7,
+            "sap_pdc_ratio": 0.985,
+            "fit_depth_ppm": 604.7,
+            "fit_dur_h": 11.16,
+            "fit_ing_frac": 0.146,
+            "dur_ratio_vs_orig": 1.29,
+            "z_depth_vs_orig": 0.79,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 28
+          },
+          "sector": 76,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0076/0000/0002/6417/2684/tess2024058030222-s0076-0000000264172684-0271-s_tp.fits",
+            "n_in": 301,
+            "diff_ra_deg": 294.502702,
+            "diff_dec_deg": 69.460992,
+            "offset_from_wcs_arcsec": 11.37,
+            "offset_from_wcs_sigma": 5.3,
+            "offset_from_oot_arcsec": 12.24,
+            "offset_from_oot_sigma": 5.72,
+            "err_arcsec": 1.98,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": false,
+          "common_mode": null,
+          "survives_end2end": false
+        }
+      ],
+      "survives_end2end": true,
+      "injections": [
+        {
+          "inj_id": 25,
+          "tid": 264172684,
+          "sector": 79,
+          "duration_stratum": "lt_5h",
+          "snr_stratum": "high_ge_12",
+          "dur_h": 2.89,
+          "target_snr": 18.06,
+          "inj_depth_ppm": 1313.8,
+          "status": "ok",
+          "hit": true
+        }
+      ]
+    },
+    {
+      "tid": 300937813,
+      "matched_template_ctoi": "141428309.01",
+      "n_sectors_expected": 9,
+      "n_sectors_ok": 9,
+      "errors": [],
+      "n_lc_triggers": 1,
+      "vetted_triggers": [
+        {
+          "event": {
+            "epoch_btjd": 2980.929708,
+            "sign": -1,
+            "gap_d": 4.054,
+            "coverage_frac": 0.99,
+            "depth_det1_ppm": 9704.5,
+            "snr_det1": 6.5,
+            "depth_det2_ppm": 10786.1,
+            "snr_det2": 7.72,
+            "red_noise_beta": 1.0,
+            "sap_snr": 5.29,
+            "sap_pdc_ratio": 0.674,
+            "fit_depth_ppm": 12166.5,
+            "fit_dur_h": 8.89,
+            "fit_ing_frac": 0.099,
+            "dur_ratio_vs_orig": 1.08,
+            "z_depth_vs_orig": 0.27,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 18
+          },
+          "sector": 61,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0061/0000/0003/0093/7813/tess2023018032328-s0061-0000000300937813-0250-s_tp.fits",
+            "n_in": 240,
+            "diff_ra_deg": 117.76499,
+            "diff_dec_deg": -68.072537,
+            "offset_from_wcs_arcsec": 4.23,
+            "offset_from_wcs_sigma": 1.12,
+            "offset_from_oot_arcsec": 66.9,
+            "offset_from_oot_sigma": 17.68,
+            "err_arcsec": 3.74,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": true,
+          "common_mode": {
+            "n_same_detector_stars": 0,
+            "n_ge_3sigma_same_sign": 0,
+            "veto_triggered_ge_3": false,
+            "max_comp_snr": null
+          },
+          "passes_common_mode": true,
+          "survives_end2end": true
+        }
+      ],
+      "survives_end2end": true,
+      "injections": [
+        {
+          "inj_id": 111,
+          "tid": 300937813,
+          "sector": 62,
+          "duration_stratum": "lt_5h",
+          "snr_stratum": "high_ge_12",
+          "dur_h": 3.75,
+          "target_snr": 21.03,
+          "inj_depth_ppm": 128119.7,
+          "status": "ok",
+          "hit": true
+        }
+      ]
+    },
+    {
+      "tid": 219090281,
+      "matched_template_ctoi": "388134787.01",
+      "n_sectors_expected": 9,
+      "n_sectors_ok": 9,
+      "errors": [],
+      "n_lc_triggers": 4,
+      "vetted_triggers": [
+        {
+          "event": {
+            "epoch_btjd": 2844.47638,
+            "sign": -1,
+            "gap_d": 8.66,
+            "coverage_frac": 0.977,
+            "depth_det1_ppm": 479.7,
+            "snr_det1": 5.59,
+            "depth_det2_ppm": 529.1,
+            "snr_det2": 5.73,
+            "red_noise_beta": 1.11,
+            "sap_snr": 6.15,
+            "sap_pdc_ratio": 1.031,
+            "fit_depth_ppm": 530.6,
+            "fit_dur_h": 9.55,
+            "fit_ing_frac": 0.022,
+            "dur_ratio_vs_orig": 1.098,
+            "z_depth_vs_orig": 0.26,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 19
+          },
+          "sector": 56,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0056/0000/0002/1909/0281/tess2022244194134-s0056-0000000219090281-0243-s_tp.fits",
+            "n_in": 258,
+            "diff_ra_deg": 268.819412,
+            "diff_dec_deg": 68.502425,
+            "offset_from_wcs_arcsec": 3.05,
+            "offset_from_wcs_sigma": 0.9,
+            "offset_from_oot_arcsec": 3.27,
+            "offset_from_oot_sigma": 1.01,
+            "err_arcsec": 3.14,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": true,
+          "common_mode": {
+            "n_same_detector_stars": 0,
+            "n_ge_3sigma_same_sign": 0,
+            "veto_triggered_ge_3": false,
+            "max_comp_snr": null
+          },
+          "passes_common_mode": true,
+          "survives_end2end": true
+        },
+        {
+          "event": {
+            "epoch_btjd": 2909.41842,
+            "sign": -1,
+            "gap_d": 0.642,
+            "coverage_frac": 0.977,
+            "depth_det1_ppm": 367.1,
+            "snr_det1": 5.81,
+            "depth_det2_ppm": 422.2,
+            "snr_det2": 6.78,
+            "red_noise_beta": 1.0,
+            "sap_snr": 6.6,
+            "sap_pdc_ratio": 0.929,
+            "fit_depth_ppm": 568.7,
+            "fit_dur_h": 7.09,
+            "fit_ing_frac": 0.088,
+            "dur_ratio_vs_orig": 1.228,
+            "z_depth_vs_orig": 0.7,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 20
+          },
+          "sector": 58,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0058/0000/0002/1909/0281/tess2022302161335-s0058-0000000219090281-0247-s_tp.fits",
+            "n_in": 191,
+            "diff_ra_deg": 268.820431,
+            "diff_dec_deg": 68.498636,
+            "offset_from_wcs_arcsec": 13.43,
+            "offset_from_wcs_sigma": 8.97,
+            "offset_from_oot_arcsec": 16.25,
+            "offset_from_oot_sigma": 10.91,
+            "err_arcsec": 1.48,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": false,
+          "common_mode": null,
+          "survives_end2end": false
+        },
+        {
+          "event": {
+            "epoch_btjd": 3442.683239,
+            "sign": -1,
+            "gap_d": 8.396,
+            "coverage_frac": 0.977,
+            "depth_det1_ppm": 547.5,
+            "snr_det1": 7.19,
+            "depth_det2_ppm": 734.0,
+            "snr_det2": 6.69,
+            "red_noise_beta": 1.36,
+            "sap_snr": 7.79,
+            "sap_pdc_ratio": 0.913,
+            "fit_depth_ppm": 736.0,
+            "fit_dur_h": 10.63,
+            "fit_ing_frac": 0.129,
+            "dur_ratio_vs_orig": 1.222,
+            "z_depth_vs_orig": 1.78,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 31
+          },
+          "sector": 78,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0078/0000/0002/1909/0281/tess2024114025118-s0078-0000000219090281-0273-s_tp.fits",
+            "n_in": 287,
+            "diff_ra_deg": 268.820697,
+            "diff_dec_deg": 68.505757,
+            "offset_from_wcs_arcsec": 12.33,
+            "offset_from_wcs_sigma": 2.61,
+            "offset_from_oot_arcsec": 11.34,
+            "offset_from_oot_sigma": 2.38,
+            "err_arcsec": 4.73,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": false,
+          "common_mode": null,
+          "survives_end2end": false
+        },
+        {
+          "event": {
+            "epoch_btjd": 3567.701495,
+            "sign": -1,
+            "gap_d": 8.249,
+            "coverage_frac": 0.977,
+            "depth_det1_ppm": 484.8,
+            "snr_det1": 6.6,
+            "depth_det2_ppm": 539.5,
+            "snr_det2": 7.92,
+            "red_noise_beta": 1.0,
+            "sap_snr": 8.19,
+            "sap_pdc_ratio": 1.0,
+            "fit_depth_ppm": 538.1,
+            "fit_dur_h": 10.19,
+            "fit_ing_frac": 0.075,
+            "dur_ratio_vs_orig": 1.171,
+            "z_depth_vs_orig": 0.38,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 34
+          },
+          "sector": 83,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0083/0000/0002/1909/0281/tess2024249191853-s0083-0000000219090281-0280-s_tp.fits",
+            "n_in": 275,
+            "diff_ra_deg": 268.82436,
+            "diff_dec_deg": 68.507886,
+            "offset_from_wcs_arcsec": 20.16,
+            "offset_from_wcs_sigma": 10.93,
+            "offset_from_oot_arcsec": 17.16,
+            "offset_from_oot_sigma": 9.26,
+            "err_arcsec": 1.66,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": false,
+          "common_mode": null,
+          "survives_end2end": false
+        }
+      ],
+      "survives_end2end": true,
+      "injections": [
+        {
+          "inj_id": 215,
+          "tid": 219090281,
+          "sector": 56,
+          "duration_stratum": "5_to_10h",
+          "snr_stratum": "high_ge_12",
+          "dur_h": 8.08,
+          "target_snr": 17.73,
+          "inj_depth_ppm": 1289.5,
+          "status": "ok",
+          "hit": false
+        }
+      ]
+    },
+    {
+      "tid": 232632293,
+      "matched_template_ctoi": "388134787.01",
+      "n_sectors_expected": 9,
+      "n_sectors_ok": 9,
+      "errors": [],
+      "n_lc_triggers": 1,
+      "vetted_triggers": [
+        {
+          "event": {
+            "epoch_btjd": 3563.640198,
+            "sign": -1,
+            "gap_d": 4.167,
+            "coverage_frac": 0.977,
+            "depth_det1_ppm": 641.0,
+            "snr_det1": 6.49,
+            "depth_det2_ppm": 757.3,
+            "snr_det2": 6.18,
+            "red_noise_beta": 1.17,
+            "sap_snr": 5.82,
+            "sap_pdc_ratio": 1.149,
+            "fit_depth_ppm": 786.8,
+            "fit_dur_h": 9.18,
+            "fit_ing_frac": 0.087,
+            "dur_ratio_vs_orig": 1.055,
+            "z_depth_vs_orig": 2.0,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 34
+          },
+          "sector": 83,
+          "tpf": {
+            "status": "psf_fit_failed",
+            "peak_diff_pix_from_target": 0.2
+          },
+          "passes_tpf": true,
+          "common_mode": {
+            "n_same_detector_stars": 3,
+            "n_ge_3sigma_same_sign": 1,
+            "veto_triggered_ge_3": false,
+            "max_comp_snr": 4.64
+          },
+          "passes_common_mode": true,
+          "survives_end2end": true
+        }
+      ],
+      "survives_end2end": true,
+      "injections": [
+        {
+          "inj_id": 225,
+          "tid": 232632293,
+          "sector": 56,
+          "duration_stratum": "5_to_10h",
+          "snr_stratum": "high_ge_12",
+          "dur_h": 8.83,
+          "target_snr": 21.0,
+          "inj_depth_ppm": 10161.7,
+          "status": "ok",
+          "hit": true
+        }
+      ]
+    },
+    {
+      "tid": 258701096,
+      "matched_template_ctoi": "388134787.01",
+      "n_sectors_expected": 9,
+      "n_sectors_ok": 9,
+      "errors": [],
+      "n_lc_triggers": 3,
+      "vetted_triggers": [
+        {
+          "event": {
+            "epoch_btjd": 3391.049641,
+            "sign": -1,
+            "gap_d": 3.706,
+            "coverage_frac": 0.977,
+            "depth_det1_ppm": 246.1,
+            "snr_det1": 6.44,
+            "depth_det2_ppm": 355.5,
+            "snr_det2": 7.34,
+            "red_noise_beta": 1.0,
+            "sap_snr": 8.07,
+            "sap_pdc_ratio": 0.975,
+            "fit_depth_ppm": 344.6,
+            "fit_dur_h": 13.68,
+            "fit_ing_frac": 0.228,
+            "dur_ratio_vs_orig": 1.572,
+            "z_depth_vs_orig": 1.74,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 30
+          },
+          "sector": 76,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0076/0000/0002/5870/1096/tess2024058030222-s0076-0000000258701096-0271-s_tp.fits",
+            "n_in": 369,
+            "diff_ra_deg": 285.94418,
+            "diff_dec_deg": 68.915502,
+            "offset_from_wcs_arcsec": 8.2,
+            "offset_from_wcs_sigma": 2.36,
+            "offset_from_oot_arcsec": 8.71,
+            "offset_from_oot_sigma": 2.11,
+            "err_arcsec": 4.42,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": true,
+          "common_mode": {
+            "n_same_detector_stars": 0,
+            "n_ge_3sigma_same_sign": 0,
+            "veto_triggered_ge_3": false,
+            "max_comp_snr": null
+          },
+          "passes_common_mode": true,
+          "survives_end2end": true
+        },
+        {
+          "event": {
+            "epoch_btjd": 3566.313882,
+            "sign": -1,
+            "gap_d": 6.854,
+            "coverage_frac": 0.977,
+            "depth_det1_ppm": 278.6,
+            "snr_det1": 6.91,
+            "depth_det2_ppm": 283.3,
+            "snr_det2": 7.05,
+            "red_noise_beta": 1.0,
+            "sap_snr": 7.7,
+            "sap_pdc_ratio": 1.214,
+            "fit_depth_ppm": 297.2,
+            "fit_dur_h": 9.04,
+            "fit_ing_frac": 0.109,
+            "dur_ratio_vs_orig": 1.039,
+            "z_depth_vs_orig": 2.38,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 34
+          },
+          "sector": 83,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0083/0000/0002/5870/1096/tess2024249191853-s0083-0000000258701096-0280-s_tp.fits",
+            "n_in": 244,
+            "diff_ra_deg": 285.95148,
+            "diff_dec_deg": 68.920524,
+            "offset_from_wcs_arcsec": 15.31,
+            "offset_from_wcs_sigma": 4.13,
+            "offset_from_oot_arcsec": 14.91,
+            "offset_from_oot_sigma": 3.96,
+            "err_arcsec": 3.59,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": false,
+          "common_mode": null,
+          "survives_end2end": false
+        },
+        {
+          "event": {
+            "epoch_btjd": 3609.712123,
+            "sign": -1,
+            "gap_d": 0.594,
+            "coverage_frac": 0.977,
+            "depth_det1_ppm": 342.1,
+            "snr_det1": 6.8,
+            "depth_det2_ppm": 404.7,
+            "snr_det2": 8.05,
+            "red_noise_beta": 1.0,
+            "sap_snr": 8.31,
+            "sap_pdc_ratio": 0.996,
+            "fit_depth_ppm": 446.9,
+            "fit_dur_h": 7.98,
+            "fit_ing_frac": 0.02,
+            "dur_ratio_vs_orig": 1.09,
+            "z_depth_vs_orig": 0.59,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 34
+          },
+          "sector": 84,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0084/0000/0002/5870/1096/tess2024274222008-s0084-0000000258701096-0281-s_tp.fits",
+            "n_in": 216,
+            "diff_ra_deg": 285.928617,
+            "diff_dec_deg": 68.915742,
+            "offset_from_wcs_arcsec": 20.36,
+            "offset_from_wcs_sigma": 7.55,
+            "offset_from_oot_arcsec": 18.9,
+            "offset_from_oot_sigma": 7.02,
+            "err_arcsec": 3.02,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": false,
+          "common_mode": null,
+          "survives_end2end": false
+        }
+      ],
+      "survives_end2end": true,
+      "injections": [
+        {
+          "inj_id": 234,
+          "tid": 258701096,
+          "sector": 76,
+          "duration_stratum": "5_to_10h",
+          "snr_stratum": "high_ge_12",
+          "dur_h": 8.36,
+          "target_snr": 19.83,
+          "inj_depth_ppm": 1547.0,
+          "status": "ok",
+          "hit": true
+        }
+      ]
+    }
+  ],
+  "all_lc_trigger_details": [
+    {
+      "tid": 219879292,
+      "matched_template_ctoi": "236770234.01",
+      "n_sectors_expected": 15,
+      "n_sectors_ok": 15,
+      "errors": [],
+      "n_lc_triggers": 1,
+      "vetted_triggers": [
+        {
+          "event": {
+            "epoch_btjd": 2839.002908,
+            "sign": -1,
+            "gap_d": 1.161,
+            "coverage_frac": 0.972,
+            "depth_det1_ppm": 661.9,
+            "snr_det1": 6.18,
+            "depth_det2_ppm": 833.5,
+            "snr_det2": 7.71,
+            "red_noise_beta": 1.23,
+            "sap_snr": 9.0,
+            "sap_pdc_ratio": 1.183,
+            "fit_depth_ppm": 856.9,
+            "fit_dur_h": 17.93,
+            "fit_ing_frac": 0.171,
+            "dur_ratio_vs_orig": 1.245,
+            "z_depth_vs_orig": 2.43,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 18
+          },
+          "sector": 56,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0056/0000/0002/1987/9292/tess2022244194134-s0056-0000000219879292-0243-s_tp.fits",
+            "n_in": 439,
+            "diff_ra_deg": 261.01927,
+            "diff_dec_deg": 68.006027,
+            "offset_from_wcs_arcsec": 15.24,
+            "offset_from_wcs_sigma": 19.45,
+            "offset_from_oot_arcsec": 15.46,
+            "offset_from_oot_sigma": 19.78,
+            "err_arcsec": 0.86,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": false,
+          "common_mode": null,
+          "survives_end2end": false
+        }
+      ],
+      "survives_end2end": false,
+      "injections": [
+        {
+          "inj_id": 6,
+          "tid": 219879292,
+          "sector": 77,
+          "duration_stratum": "lt_5h",
+          "snr_stratum": "high_ge_12",
+          "dur_h": 3.01,
+          "target_snr": 17.77,
+          "inj_depth_ppm": 6012.9,
+          "status": "ok",
+          "hit": true
+        }
+      ]
+    },
+    {
+      "tid": 243279536,
+      "matched_template_ctoi": "236770234.01",
+      "n_sectors_expected": 15,
+      "n_sectors_ok": 15,
+      "errors": [],
+      "n_lc_triggers": 3,
+      "vetted_triggers": [
+        {
+          "event": {
+            "epoch_btjd": 2901.739167,
+            "sign": -1,
+            "gap_d": 4.206,
+            "coverage_frac": 1.0,
+            "depth_det1_ppm": 366.8,
+            "snr_det1": 5.98,
+            "depth_det2_ppm": 393.4,
+            "snr_det2": 7.21,
+            "red_noise_beta": 1.0,
+            "sap_snr": 6.68,
+            "sap_pdc_ratio": 0.967,
+            "fit_depth_ppm": 481.9,
+            "fit_dur_h": 14.44,
+            "fit_ing_frac": 0.182,
+            "dur_ratio_vs_orig": 1.003,
+            "z_depth_vs_orig": 0.5,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 19
+          },
+          "sector": 58,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0058/0000/0002/4327/9536/tess2022302161335-s0058-0000000243279536-0247-s_tp.fits",
+            "n_in": 390,
+            "diff_ra_deg": 288.444908,
+            "diff_dec_deg": 57.708161,
+            "offset_from_wcs_arcsec": 71.28,
+            "offset_from_wcs_sigma": 11.51,
+            "offset_from_oot_arcsec": 52.62,
+            "offset_from_oot_sigma": 11.04,
+            "err_arcsec": 16.97,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": false,
+          "common_mode": null,
+          "survives_end2end": false
+        },
+        {
+          "event": {
+            "epoch_btjd": 3296.899304,
+            "sign": -1,
+            "gap_d": 2.561,
+            "coverage_frac": 1.0,
+            "depth_det1_ppm": 362.4,
+            "snr_det1": 5.78,
+            "depth_det2_ppm": 444.4,
+            "snr_det2": 8.05,
+            "red_noise_beta": 1.0,
+            "sap_snr": 8.36,
+            "sap_pdc_ratio": 1.041,
+            "fit_depth_ppm": 503.2,
+            "fit_dur_h": 14.26,
+            "fit_ing_frac": 0.121,
+            "dur_ratio_vs_orig": 1.01,
+            "z_depth_vs_orig": 0.28,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 27
+          },
+          "sector": 73,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0073/0000/0002/4327/9536/tess2023341045131-s0073-0000000243279536-0268-s_tp.fits",
+            "n_in": 385,
+            "diff_ra_deg": 288.457497,
+            "diff_dec_deg": 57.716478,
+            "offset_from_wcs_arcsec": 62.43,
+            "offset_from_wcs_sigma": 81.08,
+            "offset_from_oot_arcsec": 55.32,
+            "offset_from_oot_sigma": 78.01,
+            "err_arcsec": 1.37,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": false,
+          "common_mode": null,
+          "survives_end2end": false
+        },
+        {
+          "event": {
+            "epoch_btjd": 3478.866989,
+            "sign": -1,
+            "gap_d": 0.766,
+            "coverage_frac": 1.0,
+            "depth_det1_ppm": 564.8,
+            "snr_det1": 12.91,
+            "depth_det2_ppm": 582.7,
+            "snr_det2": 11.18,
+            "red_noise_beta": 1.17,
+            "sap_snr": 9.37,
+            "sap_pdc_ratio": 1.02,
+            "fit_depth_ppm": 586.0,
+            "fit_dur_h": 16.65,
+            "fit_ing_frac": 0.066,
+            "dur_ratio_vs_orig": 1.156,
+            "z_depth_vs_orig": 0.59,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 30
+          },
+          "sector": 79,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0079/0000/0002/4327/9536/tess2024142205832-s0079-0000000243279536-0274-s_tp.fits",
+            "n_in": 449,
+            "diff_ra_deg": 288.464006,
+            "diff_dec_deg": 57.698362,
+            "offset_from_wcs_arcsec": 41.03,
+            "offset_from_wcs_sigma": 7.83,
+            "offset_from_oot_arcsec": 10.86,
+            "offset_from_oot_sigma": 4.7,
+            "err_arcsec": 5.18,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": false,
+          "common_mode": null,
+          "survives_end2end": false
+        }
+      ],
+      "survives_end2end": false,
+      "injections": [
+        {
+          "inj_id": 20,
+          "tid": 243279536,
+          "sector": 85,
+          "duration_stratum": "lt_5h",
+          "snr_stratum": "high_ge_12",
+          "dur_h": 4.72,
+          "target_snr": 20.62,
+          "inj_depth_ppm": 4247.1,
+          "status": "ok",
+          "hit": false
+        }
+      ]
+    },
+    {
+      "tid": 264172684,
+      "matched_template_ctoi": "236770234.01",
+      "n_sectors_expected": 15,
+      "n_sectors_ok": 15,
+      "errors": [],
+      "n_lc_triggers": 3,
+      "vetted_triggers": [
+        {
+          "event": {
+            "epoch_btjd": 2905.102147,
+            "sign": -1,
+            "gap_d": 4.972,
+            "coverage_frac": 1.0,
+            "depth_det1_ppm": 247.8,
+            "snr_det1": 7.74,
+            "depth_det2_ppm": 287.3,
+            "snr_det2": 7.94,
+            "red_noise_beta": 1.0,
+            "sap_snr": 8.96,
+            "sap_pdc_ratio": 1.171,
+            "fit_depth_ppm": 294.6,
+            "fit_dur_h": 17.61,
+            "fit_ing_frac": 0.159,
+            "dur_ratio_vs_orig": 1.223,
+            "z_depth_vs_orig": 2.69,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 19
+          },
+          "sector": 58,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0058/0000/0002/6417/2684/tess2022302161335-s0058-0000000264172684-0247-s_tp.fits",
+            "n_in": 476,
+            "diff_ra_deg": 294.489824,
+            "diff_dec_deg": 69.467167,
+            "offset_from_wcs_arcsec": 18.79,
+            "offset_from_wcs_sigma": 14.36,
+            "offset_from_oot_arcsec": 14.06,
+            "offset_from_oot_sigma": 10.74,
+            "err_arcsec": 1.23,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": false,
+          "common_mode": null,
+          "survives_end2end": false
+        },
+        {
+          "event": {
+            "epoch_btjd": 3324.409209,
+            "sign": -1,
+            "gap_d": 11.48,
+            "coverage_frac": 1.0,
+            "depth_det1_ppm": 356.7,
+            "snr_det1": 6.72,
+            "depth_det2_ppm": 435.1,
+            "snr_det2": 8.96,
+            "red_noise_beta": 1.43,
+            "sap_snr": 10.01,
+            "sap_pdc_ratio": 1.006,
+            "fit_depth_ppm": 601.7,
+            "fit_dur_h": 13.18,
+            "fit_ing_frac": 0.22,
+            "dur_ratio_vs_orig": 1.092,
+            "z_depth_vs_orig": 0.77,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 27
+          },
+          "sector": 74,
+          "tpf": {
+            "status": "psf_fit_failed",
+            "peak_diff_pix_from_target": 0.92
+          },
+          "passes_tpf": true,
+          "common_mode": {
+            "n_same_detector_stars": 0,
+            "n_ge_3sigma_same_sign": 0,
+            "veto_triggered_ge_3": false,
+            "max_comp_snr": null
+          },
+          "passes_common_mode": true,
+          "survives_end2end": true
+        },
+        {
+          "event": {
+            "epoch_btjd": 3372.134634,
+            "sign": -1,
+            "gap_d": 4.417,
+            "coverage_frac": 1.0,
+            "depth_det1_ppm": 361.5,
+            "snr_det1": 6.44,
+            "depth_det2_ppm": 425.8,
+            "snr_det2": 8.32,
+            "red_noise_beta": 1.16,
+            "sap_snr": 8.7,
+            "sap_pdc_ratio": 0.985,
+            "fit_depth_ppm": 604.7,
+            "fit_dur_h": 11.16,
+            "fit_ing_frac": 0.146,
+            "dur_ratio_vs_orig": 1.29,
+            "z_depth_vs_orig": 0.79,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 28
+          },
+          "sector": 76,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0076/0000/0002/6417/2684/tess2024058030222-s0076-0000000264172684-0271-s_tp.fits",
+            "n_in": 301,
+            "diff_ra_deg": 294.502702,
+            "diff_dec_deg": 69.460992,
+            "offset_from_wcs_arcsec": 11.37,
+            "offset_from_wcs_sigma": 5.3,
+            "offset_from_oot_arcsec": 12.24,
+            "offset_from_oot_sigma": 5.72,
+            "err_arcsec": 1.98,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": false,
+          "common_mode": null,
+          "survives_end2end": false
+        }
+      ],
+      "survives_end2end": true,
+      "injections": [
+        {
+          "inj_id": 25,
+          "tid": 264172684,
+          "sector": 79,
+          "duration_stratum": "lt_5h",
+          "snr_stratum": "high_ge_12",
+          "dur_h": 2.89,
+          "target_snr": 18.06,
+          "inj_depth_ppm": 1313.8,
+          "status": "ok",
+          "hit": true
+        }
+      ]
+    },
+    {
+      "tid": 287087262,
+      "matched_template_ctoi": "236770234.01",
+      "n_sectors_expected": 15,
+      "n_sectors_ok": 15,
+      "errors": [],
+      "n_lc_triggers": 1,
+      "vetted_triggers": [
+        {
+          "event": {
+            "epoch_btjd": 3297.034149,
+            "sign": -1,
+            "gap_d": 2.411,
+            "coverage_frac": 1.0,
+            "depth_det1_ppm": 184.4,
+            "snr_det1": 5.73,
+            "depth_det2_ppm": 253.9,
+            "snr_det2": 8.1,
+            "red_noise_beta": 1.0,
+            "sap_snr": 8.72,
+            "sap_pdc_ratio": 1.458,
+            "fit_depth_ppm": 285.4,
+            "fit_dur_h": 15.03,
+            "fit_ing_frac": 0.145,
+            "dur_ratio_vs_orig": 1.043,
+            "z_depth_vs_orig": 2.86,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 27
+          },
+          "sector": 73,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0073/0000/0002/8708/7262/tess2023341045131-s0073-0000000287087262-0268-s_tp.fits",
+            "n_in": 406,
+            "diff_ra_deg": 252.589519,
+            "diff_dec_deg": 60.082038,
+            "offset_from_wcs_arcsec": 23.2,
+            "offset_from_wcs_sigma": 39.77,
+            "offset_from_oot_arcsec": 16.58,
+            "offset_from_oot_sigma": 27.07,
+            "err_arcsec": 0.74,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": false,
+          "common_mode": null,
+          "survives_end2end": false
+        }
+      ],
+      "survives_end2end": false,
+      "injections": [
+        {
+          "inj_id": 30,
+          "tid": 287087262,
+          "sector": 82,
+          "duration_stratum": "lt_5h",
+          "snr_stratum": "high_ge_12",
+          "dur_h": 2.59,
+          "target_snr": 12.74,
+          "inj_depth_ppm": 627.5,
+          "status": "ok",
+          "hit": false
+        }
+      ]
+    },
+    {
+      "tid": 356916118,
+      "matched_template_ctoi": "236770234.01",
+      "n_sectors_expected": 15,
+      "n_sectors_ok": 15,
+      "errors": [],
+      "n_lc_triggers": 2,
+      "vetted_triggers": [
+        {
+          "event": {
+            "epoch_btjd": 3298.684491,
+            "sign": -1,
+            "gap_d": 0.832,
+            "coverage_frac": 1.0,
+            "depth_det1_ppm": 410.8,
+            "snr_det1": 8.18,
+            "depth_det2_ppm": 542.7,
+            "snr_det2": 11.31,
+            "red_noise_beta": 1.0,
+            "sap_snr": 5.59,
+            "sap_pdc_ratio": 0.8,
+            "fit_depth_ppm": 625.4,
+            "fit_dur_h": 12.53,
+            "fit_ing_frac": 0.02,
+            "dur_ratio_vs_orig": 1.149,
+            "z_depth_vs_orig": 1.03,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 27
+          },
+          "sector": 73,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0073/0000/0003/5691/6118/tess2023341045131-s0073-0000000356916118-0268-s_tp.fits",
+            "n_in": 337,
+            "diff_ra_deg": 273.348337,
+            "diff_dec_deg": 55.052696,
+            "offset_from_wcs_arcsec": 66.87,
+            "offset_from_wcs_sigma": 85.9,
+            "offset_from_oot_arcsec": 26.69,
+            "offset_from_oot_sigma": 35.37,
+            "err_arcsec": 0.85,
+            "peak_in_aperture": false
+          },
+          "passes_tpf": false,
+          "common_mode": null,
+          "survives_end2end": false
+        },
+        {
+          "event": {
+            "epoch_btjd": 3530.769401,
+            "sign": -1,
+            "gap_d": 0.723,
+            "coverage_frac": 1.0,
+            "depth_det1_ppm": 242.2,
+            "snr_det1": 5.6,
+            "depth_det2_ppm": 414.9,
+            "snr_det2": 8.32,
+            "red_noise_beta": 1.0,
+            "sap_snr": 5.47,
+            "sap_pdc_ratio": 0.662,
+            "fit_depth_ppm": 430.2,
+            "fit_dur_h": 22.31,
+            "fit_ing_frac": 0.272,
+            "dur_ratio_vs_orig": 1.549,
+            "z_depth_vs_orig": 1.06,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 31
+          },
+          "sector": 81,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0081/0000/0003/5691/6118/tess2024196212429-s0081-0000000356916118-0276-s_tp.fits",
+            "n_in": 602,
+            "diff_ra_deg": 273.36609,
+            "diff_dec_deg": 55.044146,
+            "offset_from_wcs_arcsec": 21.93,
+            "offset_from_wcs_sigma": 52.21,
+            "offset_from_oot_arcsec": 22.56,
+            "offset_from_oot_sigma": 53.72,
+            "err_arcsec": 0.42,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": false,
+          "common_mode": null,
+          "survives_end2end": false
+        }
+      ],
+      "survives_end2end": false,
+      "injections": [
+        {
+          "inj_id": 32,
+          "tid": 356916118,
+          "sector": 85,
+          "duration_stratum": "lt_5h",
+          "snr_stratum": "high_ge_12",
+          "dur_h": 2.67,
+          "target_snr": 15.57,
+          "inj_depth_ppm": 1942.4,
+          "status": "ok",
+          "hit": true
+        }
+      ]
+    },
+    {
+      "tid": 300937813,
+      "matched_template_ctoi": "141428309.01",
+      "n_sectors_expected": 9,
+      "n_sectors_ok": 9,
+      "errors": [],
+      "n_lc_triggers": 1,
+      "vetted_triggers": [
+        {
+          "event": {
+            "epoch_btjd": 2980.929708,
+            "sign": -1,
+            "gap_d": 4.054,
+            "coverage_frac": 0.99,
+            "depth_det1_ppm": 9704.5,
+            "snr_det1": 6.5,
+            "depth_det2_ppm": 10786.1,
+            "snr_det2": 7.72,
+            "red_noise_beta": 1.0,
+            "sap_snr": 5.29,
+            "sap_pdc_ratio": 0.674,
+            "fit_depth_ppm": 12166.5,
+            "fit_dur_h": 8.89,
+            "fit_ing_frac": 0.099,
+            "dur_ratio_vs_orig": 1.08,
+            "z_depth_vs_orig": 0.27,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 18
+          },
+          "sector": 61,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0061/0000/0003/0093/7813/tess2023018032328-s0061-0000000300937813-0250-s_tp.fits",
+            "n_in": 240,
+            "diff_ra_deg": 117.76499,
+            "diff_dec_deg": -68.072537,
+            "offset_from_wcs_arcsec": 4.23,
+            "offset_from_wcs_sigma": 1.12,
+            "offset_from_oot_arcsec": 66.9,
+            "offset_from_oot_sigma": 17.68,
+            "err_arcsec": 3.74,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": true,
+          "common_mode": {
+            "n_same_detector_stars": 0,
+            "n_ge_3sigma_same_sign": 0,
+            "veto_triggered_ge_3": false,
+            "max_comp_snr": null
+          },
+          "passes_common_mode": true,
+          "survives_end2end": true
+        }
+      ],
+      "survives_end2end": true,
+      "injections": [
+        {
+          "inj_id": 111,
+          "tid": 300937813,
+          "sector": 62,
+          "duration_stratum": "lt_5h",
+          "snr_stratum": "high_ge_12",
+          "dur_h": 3.75,
+          "target_snr": 21.03,
+          "inj_depth_ppm": 128119.7,
+          "status": "ok",
+          "hit": true
+        }
+      ]
+    },
+    {
+      "tid": 219090281,
+      "matched_template_ctoi": "388134787.01",
+      "n_sectors_expected": 9,
+      "n_sectors_ok": 9,
+      "errors": [],
+      "n_lc_triggers": 4,
+      "vetted_triggers": [
+        {
+          "event": {
+            "epoch_btjd": 2844.47638,
+            "sign": -1,
+            "gap_d": 8.66,
+            "coverage_frac": 0.977,
+            "depth_det1_ppm": 479.7,
+            "snr_det1": 5.59,
+            "depth_det2_ppm": 529.1,
+            "snr_det2": 5.73,
+            "red_noise_beta": 1.11,
+            "sap_snr": 6.15,
+            "sap_pdc_ratio": 1.031,
+            "fit_depth_ppm": 530.6,
+            "fit_dur_h": 9.55,
+            "fit_ing_frac": 0.022,
+            "dur_ratio_vs_orig": 1.098,
+            "z_depth_vs_orig": 0.26,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 19
+          },
+          "sector": 56,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0056/0000/0002/1909/0281/tess2022244194134-s0056-0000000219090281-0243-s_tp.fits",
+            "n_in": 258,
+            "diff_ra_deg": 268.819412,
+            "diff_dec_deg": 68.502425,
+            "offset_from_wcs_arcsec": 3.05,
+            "offset_from_wcs_sigma": 0.9,
+            "offset_from_oot_arcsec": 3.27,
+            "offset_from_oot_sigma": 1.01,
+            "err_arcsec": 3.14,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": true,
+          "common_mode": {
+            "n_same_detector_stars": 0,
+            "n_ge_3sigma_same_sign": 0,
+            "veto_triggered_ge_3": false,
+            "max_comp_snr": null
+          },
+          "passes_common_mode": true,
+          "survives_end2end": true
+        },
+        {
+          "event": {
+            "epoch_btjd": 2909.41842,
+            "sign": -1,
+            "gap_d": 0.642,
+            "coverage_frac": 0.977,
+            "depth_det1_ppm": 367.1,
+            "snr_det1": 5.81,
+            "depth_det2_ppm": 422.2,
+            "snr_det2": 6.78,
+            "red_noise_beta": 1.0,
+            "sap_snr": 6.6,
+            "sap_pdc_ratio": 0.929,
+            "fit_depth_ppm": 568.7,
+            "fit_dur_h": 7.09,
+            "fit_ing_frac": 0.088,
+            "dur_ratio_vs_orig": 1.228,
+            "z_depth_vs_orig": 0.7,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 20
+          },
+          "sector": 58,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0058/0000/0002/1909/0281/tess2022302161335-s0058-0000000219090281-0247-s_tp.fits",
+            "n_in": 191,
+            "diff_ra_deg": 268.820431,
+            "diff_dec_deg": 68.498636,
+            "offset_from_wcs_arcsec": 13.43,
+            "offset_from_wcs_sigma": 8.97,
+            "offset_from_oot_arcsec": 16.25,
+            "offset_from_oot_sigma": 10.91,
+            "err_arcsec": 1.48,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": false,
+          "common_mode": null,
+          "survives_end2end": false
+        },
+        {
+          "event": {
+            "epoch_btjd": 3442.683239,
+            "sign": -1,
+            "gap_d": 8.396,
+            "coverage_frac": 0.977,
+            "depth_det1_ppm": 547.5,
+            "snr_det1": 7.19,
+            "depth_det2_ppm": 734.0,
+            "snr_det2": 6.69,
+            "red_noise_beta": 1.36,
+            "sap_snr": 7.79,
+            "sap_pdc_ratio": 0.913,
+            "fit_depth_ppm": 736.0,
+            "fit_dur_h": 10.63,
+            "fit_ing_frac": 0.129,
+            "dur_ratio_vs_orig": 1.222,
+            "z_depth_vs_orig": 1.78,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 31
+          },
+          "sector": 78,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0078/0000/0002/1909/0281/tess2024114025118-s0078-0000000219090281-0273-s_tp.fits",
+            "n_in": 287,
+            "diff_ra_deg": 268.820697,
+            "diff_dec_deg": 68.505757,
+            "offset_from_wcs_arcsec": 12.33,
+            "offset_from_wcs_sigma": 2.61,
+            "offset_from_oot_arcsec": 11.34,
+            "offset_from_oot_sigma": 2.38,
+            "err_arcsec": 4.73,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": false,
+          "common_mode": null,
+          "survives_end2end": false
+        },
+        {
+          "event": {
+            "epoch_btjd": 3567.701495,
+            "sign": -1,
+            "gap_d": 8.249,
+            "coverage_frac": 0.977,
+            "depth_det1_ppm": 484.8,
+            "snr_det1": 6.6,
+            "depth_det2_ppm": 539.5,
+            "snr_det2": 7.92,
+            "red_noise_beta": 1.0,
+            "sap_snr": 8.19,
+            "sap_pdc_ratio": 1.0,
+            "fit_depth_ppm": 538.1,
+            "fit_dur_h": 10.19,
+            "fit_ing_frac": 0.075,
+            "dur_ratio_vs_orig": 1.171,
+            "z_depth_vs_orig": 0.38,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 34
+          },
+          "sector": 83,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0083/0000/0002/1909/0281/tess2024249191853-s0083-0000000219090281-0280-s_tp.fits",
+            "n_in": 275,
+            "diff_ra_deg": 268.82436,
+            "diff_dec_deg": 68.507886,
+            "offset_from_wcs_arcsec": 20.16,
+            "offset_from_wcs_sigma": 10.93,
+            "offset_from_oot_arcsec": 17.16,
+            "offset_from_oot_sigma": 9.26,
+            "err_arcsec": 1.66,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": false,
+          "common_mode": null,
+          "survives_end2end": false
+        }
+      ],
+      "survives_end2end": true,
+      "injections": [
+        {
+          "inj_id": 215,
+          "tid": 219090281,
+          "sector": 56,
+          "duration_stratum": "5_to_10h",
+          "snr_stratum": "high_ge_12",
+          "dur_h": 8.08,
+          "target_snr": 17.73,
+          "inj_depth_ppm": 1289.5,
+          "status": "ok",
+          "hit": false
+        }
+      ]
+    },
+    {
+      "tid": 229596524,
+      "matched_template_ctoi": "388134787.01",
+      "n_sectors_expected": 9,
+      "n_sectors_ok": 9,
+      "errors": [],
+      "n_lc_triggers": 1,
+      "vetted_triggers": [
+        {
+          "event": {
+            "epoch_btjd": 2851.571691,
+            "sign": -1,
+            "gap_d": 1.618,
+            "coverage_frac": 0.977,
+            "depth_det1_ppm": 466.4,
+            "snr_det1": 9.47,
+            "depth_det2_ppm": 493.2,
+            "snr_det2": 10.04,
+            "red_noise_beta": 1.0,
+            "sap_snr": 13.16,
+            "sap_pdc_ratio": 1.345,
+            "fit_depth_ppm": 705.7,
+            "fit_dur_h": 7.99,
+            "fit_ing_frac": 0.276,
+            "dur_ratio_vs_orig": 1.089,
+            "z_depth_vs_orig": 2.29,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 19
+          },
+          "sector": 56,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0056/0000/0002/2959/6524/tess2022244194134-s0056-0000000229596524-0243-s_tp.fits",
+            "n_in": 215,
+            "diff_ra_deg": 273.397021,
+            "diff_dec_deg": 74.554471,
+            "offset_from_wcs_arcsec": 57.42,
+            "offset_from_wcs_sigma": 13.78,
+            "offset_from_oot_arcsec": 56.77,
+            "offset_from_oot_sigma": 13.73,
+            "err_arcsec": 4.03,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": false,
+          "common_mode": null,
+          "survives_end2end": false
+        }
+      ],
+      "survives_end2end": false,
+      "injections": [
+        {
+          "inj_id": 222,
+          "tid": 229596524,
+          "sector": 76,
+          "duration_stratum": "5_to_10h",
+          "snr_stratum": "high_ge_12",
+          "dur_h": 9.44,
+          "target_snr": 20.87,
+          "inj_depth_ppm": 705.1,
+          "status": "ok",
+          "hit": true
+        }
+      ]
+    },
+    {
+      "tid": 232632293,
+      "matched_template_ctoi": "388134787.01",
+      "n_sectors_expected": 9,
+      "n_sectors_ok": 9,
+      "errors": [],
+      "n_lc_triggers": 1,
+      "vetted_triggers": [
+        {
+          "event": {
+            "epoch_btjd": 3563.640198,
+            "sign": -1,
+            "gap_d": 4.167,
+            "coverage_frac": 0.977,
+            "depth_det1_ppm": 641.0,
+            "snr_det1": 6.49,
+            "depth_det2_ppm": 757.3,
+            "snr_det2": 6.18,
+            "red_noise_beta": 1.17,
+            "sap_snr": 5.82,
+            "sap_pdc_ratio": 1.149,
+            "fit_depth_ppm": 786.8,
+            "fit_dur_h": 9.18,
+            "fit_ing_frac": 0.087,
+            "dur_ratio_vs_orig": 1.055,
+            "z_depth_vs_orig": 2.0,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 34
+          },
+          "sector": 83,
+          "tpf": {
+            "status": "psf_fit_failed",
+            "peak_diff_pix_from_target": 0.2
+          },
+          "passes_tpf": true,
+          "common_mode": {
+            "n_same_detector_stars": 3,
+            "n_ge_3sigma_same_sign": 1,
+            "veto_triggered_ge_3": false,
+            "max_comp_snr": 4.64
+          },
+          "passes_common_mode": true,
+          "survives_end2end": true
+        }
+      ],
+      "survives_end2end": true,
+      "injections": [
+        {
+          "inj_id": 225,
+          "tid": 232632293,
+          "sector": 56,
+          "duration_stratum": "5_to_10h",
+          "snr_stratum": "high_ge_12",
+          "dur_h": 8.83,
+          "target_snr": 21.0,
+          "inj_depth_ppm": 10161.7,
+          "status": "ok",
+          "hit": true
+        }
+      ]
+    },
+    {
+      "tid": 258701096,
+      "matched_template_ctoi": "388134787.01",
+      "n_sectors_expected": 9,
+      "n_sectors_ok": 9,
+      "errors": [],
+      "n_lc_triggers": 3,
+      "vetted_triggers": [
+        {
+          "event": {
+            "epoch_btjd": 3391.049641,
+            "sign": -1,
+            "gap_d": 3.706,
+            "coverage_frac": 0.977,
+            "depth_det1_ppm": 246.1,
+            "snr_det1": 6.44,
+            "depth_det2_ppm": 355.5,
+            "snr_det2": 7.34,
+            "red_noise_beta": 1.0,
+            "sap_snr": 8.07,
+            "sap_pdc_ratio": 0.975,
+            "fit_depth_ppm": 344.6,
+            "fit_dur_h": 13.68,
+            "fit_ing_frac": 0.228,
+            "dur_ratio_vs_orig": 1.572,
+            "z_depth_vs_orig": 1.74,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 30
+          },
+          "sector": 76,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0076/0000/0002/5870/1096/tess2024058030222-s0076-0000000258701096-0271-s_tp.fits",
+            "n_in": 369,
+            "diff_ra_deg": 285.94418,
+            "diff_dec_deg": 68.915502,
+            "offset_from_wcs_arcsec": 8.2,
+            "offset_from_wcs_sigma": 2.36,
+            "offset_from_oot_arcsec": 8.71,
+            "offset_from_oot_sigma": 2.11,
+            "err_arcsec": 4.42,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": true,
+          "common_mode": {
+            "n_same_detector_stars": 0,
+            "n_ge_3sigma_same_sign": 0,
+            "veto_triggered_ge_3": false,
+            "max_comp_snr": null
+          },
+          "passes_common_mode": true,
+          "survives_end2end": true
+        },
+        {
+          "event": {
+            "epoch_btjd": 3566.313882,
+            "sign": -1,
+            "gap_d": 6.854,
+            "coverage_frac": 0.977,
+            "depth_det1_ppm": 278.6,
+            "snr_det1": 6.91,
+            "depth_det2_ppm": 283.3,
+            "snr_det2": 7.05,
+            "red_noise_beta": 1.0,
+            "sap_snr": 7.7,
+            "sap_pdc_ratio": 1.214,
+            "fit_depth_ppm": 297.2,
+            "fit_dur_h": 9.04,
+            "fit_ing_frac": 0.109,
+            "dur_ratio_vs_orig": 1.039,
+            "z_depth_vs_orig": 2.38,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 34
+          },
+          "sector": 83,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0083/0000/0002/5870/1096/tess2024249191853-s0083-0000000258701096-0280-s_tp.fits",
+            "n_in": 244,
+            "diff_ra_deg": 285.95148,
+            "diff_dec_deg": 68.920524,
+            "offset_from_wcs_arcsec": 15.31,
+            "offset_from_wcs_sigma": 4.13,
+            "offset_from_oot_arcsec": 14.91,
+            "offset_from_oot_sigma": 3.96,
+            "err_arcsec": 3.59,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": false,
+          "common_mode": null,
+          "survives_end2end": false
+        },
+        {
+          "event": {
+            "epoch_btjd": 3609.712123,
+            "sign": -1,
+            "gap_d": 0.594,
+            "coverage_frac": 0.977,
+            "depth_det1_ppm": 342.1,
+            "snr_det1": 6.8,
+            "depth_det2_ppm": 404.7,
+            "snr_det2": 8.05,
+            "red_noise_beta": 1.0,
+            "sap_snr": 8.31,
+            "sap_pdc_ratio": 0.996,
+            "fit_depth_ppm": 446.9,
+            "fit_dur_h": 7.98,
+            "fit_ing_frac": 0.02,
+            "dur_ratio_vs_orig": 1.09,
+            "z_depth_vs_orig": 0.59,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 34
+          },
+          "sector": 84,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0084/0000/0002/5870/1096/tess2024274222008-s0084-0000000258701096-0281-s_tp.fits",
+            "n_in": 216,
+            "diff_ra_deg": 285.928617,
+            "diff_dec_deg": 68.915742,
+            "offset_from_wcs_arcsec": 20.36,
+            "offset_from_wcs_sigma": 7.55,
+            "offset_from_oot_arcsec": 18.9,
+            "offset_from_oot_sigma": 7.02,
+            "err_arcsec": 3.02,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": false,
+          "common_mode": null,
+          "survives_end2end": false
+        }
+      ],
+      "survives_end2end": true,
+      "injections": [
+        {
+          "inj_id": 234,
+          "tid": 258701096,
+          "sector": 76,
+          "duration_stratum": "5_to_10h",
+          "snr_stratum": "high_ge_12",
+          "dur_h": 8.36,
+          "target_snr": 19.83,
+          "inj_depth_ppm": 1547.0,
+          "status": "ok",
+          "hit": true
+        }
+      ]
+    },
+    {
+      "tid": 32001054,
+      "matched_template_ctoi": "167653919.01",
+      "n_sectors_expected": 8,
+      "n_sectors_ok": 8,
+      "errors": [],
+      "n_lc_triggers": 1,
+      "vetted_triggers": [
+        {
+          "event": {
+            "epoch_btjd": 3062.131241,
+            "sign": -1,
+            "gap_d": 5.928,
+            "coverage_frac": 0.946,
+            "depth_det1_ppm": 396.4,
+            "snr_det1": 11.13,
+            "depth_det2_ppm": 455.1,
+            "snr_det2": 6.68,
+            "red_noise_beta": 2.45,
+            "sap_snr": 5.18,
+            "sap_pdc_ratio": 1.424,
+            "fit_depth_ppm": 516.9,
+            "fit_dur_h": 7.65,
+            "fit_ing_frac": 0.179,
+            "dur_ratio_vs_orig": 1.113,
+            "z_depth_vs_orig": 2.04,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 16
+          },
+          "sector": 64,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0064/0000/0000/3200/1054/tess2023096110322-s0064-0000000032001054-0257-s_tp.fits",
+            "n_in": 165,
+            "diff_ra_deg": 56.201901,
+            "diff_dec_deg": -70.0335,
+            "offset_from_wcs_arcsec": 26.63,
+            "offset_from_wcs_sigma": 63.4,
+            "offset_from_oot_arcsec": 22.34,
+            "offset_from_oot_sigma": 53.18,
+            "err_arcsec": 0.42,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": false,
+          "common_mode": null,
+          "survives_end2end": false
+        }
+      ],
+      "survives_end2end": false,
+      "injections": [
+        {
+          "inj_id": 260,
+          "tid": 32001054,
+          "sector": 65,
+          "duration_stratum": "5_to_10h",
+          "snr_stratum": "high_ge_12",
+          "dur_h": 5.91,
+          "target_snr": 18.26,
+          "inj_depth_ppm": 632.2,
+          "status": "ok",
+          "hit": true
+        }
+      ]
+    },
+    {
+      "tid": 38680734,
+      "matched_template_ctoi": "167653919.01",
+      "n_sectors_expected": 8,
+      "n_sectors_ok": 8,
+      "errors": [],
+      "n_lc_triggers": 1,
+      "vetted_triggers": [
+        {
+          "event": {
+            "epoch_btjd": 3077.672082,
+            "sign": -1,
+            "gap_d": 6.39,
+            "coverage_frac": 0.946,
+            "depth_det1_ppm": 457.0,
+            "snr_det1": 6.98,
+            "depth_det2_ppm": 493.8,
+            "snr_det2": 9.2,
+            "red_noise_beta": 1.0,
+            "sap_snr": 9.58,
+            "sap_pdc_ratio": 1.026,
+            "fit_depth_ppm": 520.4,
+            "fit_dur_h": 9.08,
+            "fit_ing_frac": 0.227,
+            "dur_ratio_vs_orig": 1.322,
+            "z_depth_vs_orig": 2.12,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 16
+          },
+          "sector": 65,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0065/0000/0000/3868/0734/tess2023124020739-s0065-0000000038680734-0259-s_tp.fits",
+            "n_in": 245,
+            "diff_ra_deg": 65.474677,
+            "diff_dec_deg": -63.398595,
+            "offset_from_wcs_arcsec": 44.88,
+            "offset_from_wcs_sigma": 11.56,
+            "offset_from_oot_arcsec": 9.41,
+            "offset_from_oot_sigma": 2.92,
+            "err_arcsec": 2.97,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": false,
+          "common_mode": null,
+          "survives_end2end": false
+        }
+      ],
+      "survives_end2end": false,
+      "injections": [
+        {
+          "inj_id": 263,
+          "tid": 38680734,
+          "sector": 61,
+          "duration_stratum": "5_to_10h",
+          "snr_stratum": "high_ge_12",
+          "dur_h": 5.48,
+          "target_snr": 13.07,
+          "inj_depth_ppm": 3830.0,
+          "status": "ok",
+          "hit": true
+        }
+      ]
+    },
+    {
+      "tid": 219853206,
+      "matched_template_ctoi": "188835620.01",
+      "n_sectors_expected": 7,
+      "n_sectors_ok": 7,
+      "errors": [],
+      "n_lc_triggers": 1,
+      "vetted_triggers": [
+        {
+          "event": {
+            "epoch_btjd": 2899.261606,
+            "sign": -1,
+            "gap_d": 2.012,
+            "coverage_frac": 1.0,
+            "depth_det1_ppm": 506.1,
+            "snr_det1": 6.03,
+            "depth_det2_ppm": 538.3,
+            "snr_det2": 7.64,
+            "red_noise_beta": 1.0,
+            "sap_snr": 7.41,
+            "sap_pdc_ratio": 0.984,
+            "fit_depth_ppm": 566.6,
+            "fit_dur_h": 9.89,
+            "fit_ing_frac": 0.141,
+            "dur_ratio_vs_orig": 1.206,
+            "z_depth_vs_orig": 2.92,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 3
+          },
+          "sector": 58,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0058/0000/0002/1985/3206/tess2022302161335-s0058-0000000219853206-0247-s_tp.fits",
+            "n_in": 267,
+            "diff_ra_deg": 256.709274,
+            "diff_dec_deg": 70.000931,
+            "offset_from_wcs_arcsec": 20.66,
+            "offset_from_wcs_sigma": 8.62,
+            "offset_from_oot_arcsec": 18.39,
+            "offset_from_oot_sigma": 7.59,
+            "err_arcsec": 2.25,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": false,
+          "common_mode": null,
+          "survives_end2end": false
+        }
+      ],
+      "survives_end2end": false,
+      "injections": [
+        {
+          "inj_id": 308,
+          "tid": 219853206,
+          "sector": 57,
+          "duration_stratum": "5_to_10h",
+          "snr_stratum": "high_ge_12",
+          "dur_h": 7.61,
+          "target_snr": 13.42,
+          "inj_depth_ppm": 1025.2,
+          "status": "ok",
+          "hit": false
+        }
+      ]
+    },
+    {
+      "tid": 232614964,
+      "matched_template_ctoi": "188835620.01",
+      "n_sectors_expected": 7,
+      "n_sectors_ok": 7,
+      "errors": [],
+      "n_lc_triggers": 1,
+      "vetted_triggers": [
+        {
+          "event": {
+            "epoch_btjd": 3499.674365,
+            "sign": -1,
+            "gap_d": 3.975,
+            "coverage_frac": 1.0,
+            "depth_det1_ppm": 710.8,
+            "snr_det1": 5.65,
+            "depth_det2_ppm": 907.2,
+            "snr_det2": 12.06,
+            "red_noise_beta": 1.0,
+            "sap_snr": 10.84,
+            "sap_pdc_ratio": 0.87,
+            "fit_depth_ppm": 905.5,
+            "fit_dur_h": 12.91,
+            "fit_ing_frac": 0.175,
+            "dur_ratio_vs_orig": 1.575,
+            "z_depth_vs_orig": 1.0,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 15
+          },
+          "sector": 80,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0080/0000/0002/3261/4964/tess2024170053053-s0080-0000000232614964-0275-s_tp.fits",
+            "n_in": 348,
+            "diff_ra_deg": 259.128004,
+            "diff_dec_deg": 60.658244,
+            "offset_from_wcs_arcsec": 46.44,
+            "offset_from_wcs_sigma": 110.58,
+            "offset_from_oot_arcsec": 43.0,
+            "offset_from_oot_sigma": 102.39,
+            "err_arcsec": 0.42,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": false,
+          "common_mode": null,
+          "survives_end2end": false
+        }
+      ],
+      "survives_end2end": false,
+      "injections": [
+        {
+          "inj_id": 315,
+          "tid": 232614964,
+          "sector": 79,
+          "duration_stratum": "5_to_10h",
+          "snr_stratum": "high_ge_12",
+          "dur_h": 9.5,
+          "target_snr": 13.67,
+          "inj_depth_ppm": 6494.9,
+          "status": "ok",
+          "hit": true
+        }
+      ]
+    },
+    {
+      "tid": 198409739,
+      "matched_template_ctoi": "164365027.01",
+      "n_sectors_expected": 3,
+      "n_sectors_ok": 3,
+      "errors": [],
+      "n_lc_triggers": 1,
+      "vetted_triggers": [
+        {
+          "event": {
+            "epoch_btjd": 3463.43362,
+            "sign": -1,
+            "gap_d": 0.578,
+            "coverage_frac": 0.833,
+            "depth_det1_ppm": 566.0,
+            "snr_det1": 12.84,
+            "depth_det2_ppm": 241.0,
+            "snr_det2": 6.84,
+            "red_noise_beta": 1.0,
+            "sap_snr": 4.43,
+            "sap_pdc_ratio": 1.161,
+            "fit_depth_ppm": 283.9,
+            "fit_dur_h": 1.91,
+            "fit_ing_frac": 0.02,
+            "dur_ratio_vs_orig": 1.062,
+            "z_depth_vs_orig": 2.9,
+            "passes_two_event_consistency": true,
+            "n_aliases_50_1000d": 28
+          },
+          "sector": 79,
+          "tpf": {
+            "status": "measured",
+            "key": "tess/public/tid/s0079/0000/0001/9840/9739/tess2024142205832-s0079-0000000198409739-0274-s_tp.fits",
+            "n_in": 52,
+            "diff_ra_deg": 259.00449,
+            "diff_dec_deg": 54.99777,
+            "offset_from_wcs_arcsec": 25.39,
+            "offset_from_wcs_sigma": 2.27,
+            "offset_from_oot_arcsec": 26.84,
+            "offset_from_oot_sigma": 1.89,
+            "err_arcsec": 12.49,
+            "peak_in_aperture": true
+          },
+          "passes_tpf": false,
+          "common_mode": null,
+          "survives_end2end": false
+        }
+      ],
+      "survives_end2end": false,
+      "injections": [
+        {
+          "inj_id": 345,
+          "tid": 198409739,
+          "sector": 80,
+          "duration_stratum": "5_to_10h",
+          "snr_stratum": "mid_8_to_12",
+          "dur_h": 6.12,
+          "target_snr": 10.1,
+          "inj_depth_ppm": 400.0,
+          "status": "ok",
+          "hit": false
+        }
+      ]
+    }
+  ]
+}

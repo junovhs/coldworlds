@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-15T01:38:00Z",
+  "observed_at": "2026-12-15T01:57:00Z",
   "valid_until": "2026-12-15T10:00:00Z",
   "state": "idle",
   "active_agents": 0,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Phase 3D bright CTOI readiness cleared Science Review (Conditional Go)",
-    "detail": "Zero-download curation screened 832 bright TESS community monotransit hosts down to 22 clean post-discovery SPOC targets (120 host-sectors in the proposed 20-host pilot). Independent Science Review approved a staged plan: first run a 600-host exposure-matched SPOC calibration (~9 min), then run the 20-host pilot (~2 min) if calibration clears zero false alarms. Awaiting Captain sign-off on Q29 while TOI 2298.01 stays preserved for its frozen February 15, 2027 transit test.",
+    "title": "Phase 3D calibration halted before science pilot (fail-closed gate worked)",
+    "detail": "The 600-star exposure-matched TESS calibration completed cleanly in 11 minutes (3,867 star-sectors, zero errors) but failed both acceptance bars: 5 of 600 noise controls survived and simulated planet recovery was 69% (high-SNR) and 47% (mid-SNR). Per our rules, the pipeline halted automatically before downloading any science target light curves. Awaiting Captain direction on Q30 while TOI 2298.01 stays preserved for its February 15, 2027 transit test.",
     "started": "2026-12-15"
   },
   "readiness": {

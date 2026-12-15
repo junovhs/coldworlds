@@ -1,0 +1,59 @@
+{
+  "mode": "throughput_20",
+  "freeze_sha256": "f34ced3a10c356c7e8eb7b2c5f1ddb25b3e149f21a509d1064573465adf48181",
+  "elapsed_s": 58.98,
+  "hosts_done": 20,
+  "sectors_done": 300,
+  "errors": 0,
+  "lc_triggers": 1,
+  "surviving_hosts": 0,
+  "injections_summary": {
+    "overall": {
+      "hits": 16,
+      "total": 20,
+      "rate": 0.8
+    },
+    "by_snr": {
+      "high_ge_12": {
+        "hits": 16,
+        "total": 20,
+        "rate": 0.8
+      },
+      "mid_8_to_12": {
+        "hits": 0,
+        "total": 0,
+        "rate": 0.0
+      }
+    },
+    "by_duration": {
+      "lt_5h": {
+        "hits": 16,
+        "total": 20,
+        "rate": 0.8
+      },
+      "5_to_10h": {
+        "hits": 0,
+        "total": 0,
+        "rate": 0.0
+      },
+      "10_to_20h": {
+        "hits": 0,
+        "total": 0,
+        "rate": 0.0
+      }
+    },
+    "duration_10_to_20h_by_snr": {
+      "high_ge_12": {
+        "hits": 0,
+        "total": 0,
+        "rate": 0.0
+      },
+      "mid_8_to_12": {
+        "hits": 0,
+        "total": 0,
+        "rate": 0.0
+      }
+    }
+  },
+  "projected_full_stage1_min": 12.67
+}
