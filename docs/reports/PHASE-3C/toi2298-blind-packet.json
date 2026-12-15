@@ -1,0 +1,336 @@
+{
+  "packet_type": "cw-cr-020-blind-second-review-v1",
+  "withheld_items": [
+    "preferred_interpretation",
+    "captain_recommendation",
+    "first_reviewer_science_conclusions",
+    "selected_period_ranking"
+  ],
+  "target_metadata": {
+    "tic": 229608594,
+    "toi_identifier": "2298.01",
+    "tmag": 11.19,
+    "distance_pc": 84.17,
+    "gaia_dr4_100arcsec": {
+      "status": "resolved",
+      "target_source_id": "2267279837892767488",
+      "target_gmag": 11.964,
+      "target_ruwe": 1.009,
+      "n_sources_100arcsec": 31,
+      "n_viable_contaminants": 3,
+      "top_viable_contaminants": [
+        {
+          "source_id": "2267279842189300608",
+          "sep_arcsec": 18.82,
+          "gmag": 16.55,
+          "delta_g": 4.59,
+          "ap_flux_frac": 0.01001,
+          "min_eb_depth_pct": 19.9,
+          "ra": 274.494207,
+          "dec": 74.469106
+        },
+        {
+          "source_id": "2267278364720550656",
+          "sep_arcsec": 37.31,
+          "gmag": 16.53,
+          "delta_g": 4.56,
+          "ap_flux_frac": 0.00447,
+          "min_eb_depth_pct": 44.6,
+          "ra": 274.47377,
+          "dec": 74.468784
+        },
+        {
+          "source_id": "2267278360424017792",
+          "sep_arcsec": 58.62,
+          "gmag": 11.83,
+          "delta_g": -0.13,
+          "ap_flux_frac": 0.06565,
+          "min_eb_depth_pct": 3.0,
+          "ra": 274.451021,
+          "dec": 74.466148
+        }
+      ]
+    },
+    "exofop_historical_comment": "background contamination in s24; possible IS; still a single"
+  },
+  "events_measured": {
+    "event_1_s24": {
+      "label": "orig_S24",
+      "sector": 24,
+      "btjd": 1960.029434,
+      "sign": 1,
+      "camera": 3,
+      "ccd": 1,
+      "crowdsap": 0.94134766,
+      "fit": {
+        "status": "fitted",
+        "t0_btjd": 1960.034223,
+        "t0_err_d": 0.006015,
+        "depth_ppm": 2285.7,
+        "depth_err_ppm": 138.7,
+        "dur_h": 6.46,
+        "dur_err_h": 0.59,
+        "ing_frac": 0.032,
+        "red_noise_beta": 1.0,
+        "sap_bkg_excursion_sigma": 1.87,
+        "detrending_sensitivity": {
+          "win_2.5x": {
+            "depth_ppm": 1892.7,
+            "snr": 14.29,
+            "beta": 1.0
+          },
+          "win_3.5x": {
+            "depth_ppm": 1883.7,
+            "snr": 13.39,
+            "beta": 1.0
+          },
+          "win_5.0x": {
+            "depth_ppm": 2086.5,
+            "snr": 13.61,
+            "beta": 1.12
+          }
+        }
+      },
+      "tpf": {
+        "status": "measured",
+        "key": "tess/public/tid/s0024/0000/0002/2960/8594/tess2020106103520-s0024-0000000229608594-0180-s_tp.fits",
+        "n_in": 206,
+        "diff_ra_deg": 274.512826,
+        "diff_dec_deg": 74.466727,
+        "offset_from_wcs_arcsec": 1.08,
+        "offset_from_wcs_sigma": 0.42,
+        "offset_from_oot_arcsec": 9.49,
+        "offset_from_oot_sigma": 3.5,
+        "err_arcsec": 2.96,
+        "peak_in_aperture": true
+      },
+      "common_mode": {
+        "n_same_detector_stars": 0,
+        "n_ge_3sigma_same_sign": 0,
+        "veto_triggered_ge_3": false,
+        "max_comp_snr": null
+      }
+    },
+    "event_2_s56": {
+      "label": "revisit_S56",
+      "sector": 56,
+      "btjd": 2839.48752,
+      "sign": 1,
+      "camera": 4,
+      "ccd": 2,
+      "crowdsap": 0.94071233,
+      "fit": {
+        "status": "fitted",
+        "t0_btjd": 2839.487489,
+        "t0_err_d": 0.011043,
+        "depth_ppm": 1608.9,
+        "depth_err_ppm": 126.1,
+        "dur_h": 7.37,
+        "dur_err_h": 1.34,
+        "ing_frac": 0.048,
+        "red_noise_beta": 1.0,
+        "sap_bkg_excursion_sigma": 0.21,
+        "detrending_sensitivity": {
+          "win_2.5x": {
+            "depth_ppm": 1395.2,
+            "snr": 12.46,
+            "beta": 1.0
+          },
+          "win_3.5x": {
+            "depth_ppm": 1370.8,
+            "snr": 12.47,
+            "beta": 1.0
+          },
+          "win_5.0x": {
+            "depth_ppm": 1248.0,
+            "snr": 6.91,
+            "beta": 1.43
+          }
+        }
+      },
+      "tpf": {
+        "status": "measured",
+        "key": "tess/public/tid/s0056/0000/0002/2960/8594/tess2022244194134-s0056-0000000229608594-0243-s_tp.fits",
+        "n_in": 206,
+        "diff_ra_deg": 274.508611,
+        "diff_dec_deg": 74.466366,
+        "offset_from_wcs_arcsec": 3.55,
+        "offset_from_wcs_sigma": 1.48,
+        "offset_from_oot_arcsec": 2.73,
+        "offset_from_oot_sigma": 1.19,
+        "err_arcsec": 2.4,
+        "peak_in_aperture": true
+      },
+      "common_mode": {
+        "n_same_detector_stars": 30,
+        "n_ge_3sigma_same_sign": 3,
+        "veto_triggered_ge_3": true,
+        "max_comp_snr": 6.2
+      }
+    },
+    "retrospective_window_s83": {
+      "sector": 83,
+      "camera": 4,
+      "ccd": 2,
+      "crowdsap": 0.93351477,
+      "predicted_btjd_pre_fit": 3572.37333,
+      "timing_residual_d": 0.01701,
+      "fit": {
+        "status": "fitted",
+        "t0_btjd": 3572.390339,
+        "t0_err_d": 0.026254,
+        "depth_ppm": 1452.6,
+        "depth_err_ppm": 678.7,
+        "dur_h": 6.66,
+        "dur_err_h": 1.95,
+        "ing_frac": 0.039,
+        "red_noise_beta": 1.7,
+        "sap_bkg_excursion_sigma": -0.43,
+        "detrending_sensitivity": {
+          "win_2.5x": {
+            "depth_ppm": 1420.9,
+            "snr": 7.28,
+            "beta": 1.0
+          },
+          "win_3.5x": {
+            "depth_ppm": 1167.3,
+            "snr": 4.28,
+            "beta": 1.75
+          },
+          "win_5.0x": {
+            "depth_ppm": 990.5,
+            "snr": 1.7,
+            "beta": 3.87
+          }
+        }
+      },
+      "sap_depth_ppm": 1343.8,
+      "sap_snr": 3.64,
+      "tpf": {
+        "status": "measured",
+        "key": "tess/public/tid/s0083/0000/0002/2960/8594/tess2024249191853-s0083-0000000229608594-0280-s_tp.fits",
+        "n_in": 199,
+        "diff_ra_deg": 274.504556,
+        "diff_dec_deg": 74.470982,
+        "offset_from_wcs_arcsec": 16.88,
+        "offset_from_wcs_sigma": 2.62,
+        "offset_from_oot_arcsec": 16.15,
+        "offset_from_oot_sigma": 2.51,
+        "err_arcsec": 6.56,
+        "peak_in_aperture": true
+      },
+      "s83_common_mode": {
+        "n_same_detector_stars": 25,
+        "n_ge_3sigma_same_sign": 1,
+        "max_comp_snr": 3.35
+      }
+    }
+  },
+  "s56_common_mode_30star_diagnostics": {
+    "n_same_detector_stars": 30,
+    "n_flagged_ge_3sigma": 3,
+    "flagged_stars": [
+      {
+        "tic": 229441400,
+        "tmag": 5.32,
+        "ra": 293.69313,
+        "dec": 63.43417,
+        "sep_deg_from_2298": 12.872,
+        "pdc_depth_ppm": 1261.0,
+        "pdc_snr": 5.41,
+        "sap_depth_ppm": 1216.0,
+        "sap_snr": 4.66,
+        "red_noise_beta": 1.0,
+        "sector_rms_ppm": 1119.7,
+        "local_min_btjd": 2840.7892,
+        "dt_min_from_2298_h": 31.24,
+        "sap_bkg_sigma": -1.74
+      },
+      {
+        "tic": 229464312,
+        "tmag": 9.01,
+        "ra": 295.12973,
+        "dec": 64.8004,
+        "sep_deg_from_2298": 11.903,
+        "pdc_depth_ppm": 3967.7,
+        "pdc_snr": 6.2,
+        "sap_depth_ppm": 3890.8,
+        "sap_snr": 6.44,
+        "red_noise_beta": 1.34,
+        "sector_rms_ppm": 5165.4,
+        "local_min_btjd": 2840.8114,
+        "dt_min_from_2298_h": 31.77,
+        "sap_bkg_sigma": -1.05
+      },
+      {
+        "tic": 229582807,
+        "tmag": 8.05,
+        "ra": 270.41803,
+        "dec": 75.87576,
+        "sep_deg_from_2298": 1.755,
+        "pdc_depth_ppm": 671.4,
+        "pdc_snr": 3.24,
+        "sap_depth_ppm": 610.4,
+        "sap_snr": 4.04,
+        "red_noise_beta": 2.8,
+        "sector_rms_ppm": 978.7,
+        "local_min_btjd": 2838.288,
+        "dt_min_from_2298_h": -28.79,
+        "sap_bkg_sigma": -0.94
+      }
+    ],
+    "all_30_snrs_sorted_desc": [
+      6.2,
+      5.41,
+      3.24,
+      2.93,
+      2.46,
+      1.4,
+      1.17,
+      0.56,
+      0.56,
+      0.43
+    ]
+  },
+  "s56_spacecraft_diagnostics": {
+    "s56_lc_key": "tess/public/tid/s0056/0000/0002/2960/8594/tess2022244194134-s0056-0000000229608594-0243-s_lc.fits",
+    "in_transit_cadences_total": 222,
+    "in_transit_quality_nonzero": 0,
+    "momentum_dumps_within_2d": 4,
+    "nearest_momentum_dump_d": 0.7591,
+    "straylight_flags_in_transit": 0,
+    "sap_bkg_shift_sigma": -0.13,
+    "pos_corr1_shift_sigma": -0.52,
+    "pos_corr2_shift_sigma": -0.93,
+    "mom_centr1_shift_sigma": -0.52,
+    "mom_centr2_shift_sigma": -0.66
+  },
+  "unranked_surviving_aliases_d": [
+    146.57554,
+    293.15109,
+    439.72663,
+    879.45327
+  ],
+  "eliminated_aliases_ge_95pct_inj_d": [
+    51.73255,
+    54.96583,
+    58.63022,
+    62.81809,
+    67.65025,
+    73.28777,
+    79.9503,
+    87.94533,
+    97.71703,
+    109.93166,
+    125.63618,
+    175.89065,
+    219.86332
+  ],
+  "reviewer_form": {
+    "reviewer_class": null,
+    "strongest_alternative": null,
+    "decisive_next_test": null,
+    "confidence": null,
+    "blocking_objections": null
+  }
+}

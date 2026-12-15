@@ -1,0 +1,67 @@
+{
+  "schema": "coldworlds-prospective-prediction-frozen-v1",
+  "authority": "CW-CR-020 \u00a74; CW-EO-001 \u00a78.3 (internal timestamped prediction; NOT an external announcement)",
+  "frozen_at_utc": "2026-12-15T01:02:08Z",
+  "target": {
+    "toi": "2298.01",
+    "tic": 229608594,
+    "ra_deg": 274.50236,
+    "dec_deg": 74.47015,
+    "tmag": 11.19,
+    "distance_pc": 84.17
+  },
+  "time_standard": "BTJD = BJD_TDB - 2457000.0; UTC converted via astropy.time.Time(bjd_tdb, format='jd', scale='tdb').utc (includes leap seconds + TDB-TT offset; observatory light-travel time < 8.3 min absorbed in +/-48 min 1-sigma window)",
+  "primary_discriminating_window": {
+    "alias_n": 6,
+    "period_d": 146.575544,
+    "cycle_after_s56": 11,
+    "coprime_to_6": true,
+    "predicted_mid_btjd": 4451.81848,
+    "predicted_mid_bjd_tdb": 2461451.81848,
+    "sigma_d": 0.03317,
+    "sigma_min": 47.77,
+    "predicted_mid_utc": "2027-02-15 07:37:27.199",
+    "window_3sigma_utc": [
+      "2027-02-15 05:14:08.257",
+      "2027-02-15 10:00:46.141"
+    ],
+    "predicted_depth_ppm_range": [
+      1400,
+      2300
+    ],
+    "predicted_duration_h_range": [
+      6.0,
+      7.8
+    ]
+  },
+  "alternative_alias_predictions": [
+    {
+      "alias_n": 1,
+      "period_d": 879.453266,
+      "next_btjd": 4598.39402,
+      "sigma_d": 0.03525,
+      "next_utc": "2027-07-11 21:26:14.231"
+    },
+    {
+      "alias_n": 2,
+      "period_d": 439.726633,
+      "next_btjd": 4598.39402,
+      "sigma_d": 0.03525,
+      "next_utc": "2027-07-11 21:26:14.231"
+    },
+    {
+      "alias_n": 3,
+      "period_d": 293.151089,
+      "next_btjd": 4598.39402,
+      "sigma_d": 0.03525,
+      "next_utc": "2027-07-11 21:26:14.231"
+    }
+  ],
+  "scoring_criteria": {
+    "required_coverage": "Continuous photometric coverage spanning >= 80% of predicted 6.7 h transit + >= 2.0 h baseline on at least one side, covering +/- 2 sigma of predicted midpoint.",
+    "required_precision": "Binned 1-hour photometric scatter <= 500 ppm (giving >= 5 sigma on a 1,600 ppm transit).",
+    "detection_criterion": "On-target flat-bottomed dip with depth in [1,000, 2,800] ppm, duration in [4.5, 9.5] h, midpoint within +/- 3 sigma, red-noise-adjusted SNR >= 5.0.",
+    "exclusion_criterion": "Adequate coverage & precision (>= 95% local injection recovery for a 1,400 ppm, 6.5 h transit across the +/- 3 sigma window) with measured SNR < 2.0 rules out the strictly periodic 146.575544 d ephemeris (leaving 293 / 440 / 879 d or TTVs open).",
+    "inconclusive_criterion": "Coverage < 80%, precision > 500 ppm/hr, weather/spacecraft gap across ingress/egress, or unlocalized blend."
+  }
+}

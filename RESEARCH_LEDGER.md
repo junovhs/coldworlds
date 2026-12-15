@@ -1,5 +1,13 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-15T01:04:00Z — CW-CR-020 End-to-End `v1` TPF Null Vetting DONE (`18/508` → `4/508` TPF → `1/508` TPF+flat → `0/508` isolated); Prediction & Blind Packet Frozen (Execution Lead)
+- Filed [CW-CR-020](docs/orders/CW-CR-020.md) verbatim and executed end-to-end S56 TPF pixel localization on all `18` `v1` inverted null survivors ([phase3c-v1-downstream.md](docs/reports/PHASE-3C/results/phase3c-v1-downstream.md), `71.0 s`, preserved `18/508` light-curve count unchanged):
+  - **TPF pixel localization alone (`offset <= 10.5″` & `<= 3σ`, `peak_in_aperture`):** **`4 / 508`** (`E[N_FA]_95 = 0.2868`).
+  - **TPF + flat-bottomed shape (`ing <= 0.25`):** **`1 / 508`** (`TIC 218046095`, `E[N_FA]_95 = 0.1489`).
+  - **TPF + flat-bottomed + isolated single-peak sector:** **`0 / 508`** (`E[N_FA]_95 = 0.0941 <= 0.10`).
+- Froze verified immutable prospective prediction ([toi2298-prediction-frozen-v1.json](docs/reports/PHASE-3C/toi2298-prediction-frozen-v1.json), `sha256 a0ef1e98…`: **`2027-02-15 07:37:27 UTC ± 47.8 min`**, exact `BJD_TDB → UTC` via `astropy.time.Time`, explicit detection/exclusion/inconclusive criteria) and stripped Blind Second Review packet ([toi2298-blind-packet.json](docs/reports/PHASE-3C/toi2298-blind-packet.json)).
+- Ready for Independent Science Review & Blind Second Review of `TOI 2298.01` (`Q28`).
+
 ## 2026-12-15T00:57:00Z — Phase 3C `v2` Disjoint 508-Host Holdout Achieves **`0 / 508` FALSE ALARMS** (`E[N_FA]_95 = 0.0941 <= 0.10`); `TOI 2298.01` Prospective Transit Logged for **`2027-02-15 07:37 UTC`** (Execution Lead)
 - Diagnosed all `18 / 508` `v1` null survivors (`14` V-shaped flares `ing = 0.27–0.48`, `3` low-SNR/SAP mismatches, `1` multi-peak variable star `TIC 218046095`), froze tightened `v2` physical gates (`SNR >= 7.0`, `SAP/PDC in [0.75, 1.35]`, flat-bottomed `ing <= 0.22`, isolated single-peak sector) on a **brand-new, strictly disjoint 508-star held-out set** ([freeze-v2-holdout.json](docs/reports/PHASE-3C/freeze-v2-holdout.json), `sha256 6733b054…`, `0` overlap with `v1`), and ran in `75.8 s` (`0` errors; [phase3c-v2-full508-report.md](docs/reports/PHASE-3C/results/phase3c-v2-full508-report.md)):
   - **Empirical Null Gate — PASS (`0 / 508` inverted AND `0 / 508` positive!!):** exact one-sided 95% upper bound `p_95 = 0.588%`, **`E[N_FA]_95 = 0.0941 <= 0.10`** across the 16-host pilot. `TOI 2298.01` `S56` passes `v2` with wide margin (`SNR 8.4/8.5`, `SAP/PDC = 0.994`, `ing = 0.040`, isolated).
