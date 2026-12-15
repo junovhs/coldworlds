@@ -1,5 +1,12 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-15T00:25:00Z — Stage 3B Deep Vetting DONE: `TOI 2270.01` & `2263.01` REJECTED (off-target blends); `TOI 2298.01` (`84 pc`) is SOLE ON-TARGET SURVIVOR (quarantined); Q25 queued (Execution Lead)
+- Executed [CW-CR-017](docs/orders/CW-CR-017.md) Stage 3B deep vetting ([phase3b-report.md](docs/reports/PHASE-3B/phase3b-report.md), [phase3b-results.json](docs/reports/PHASE-3B/phase3b-results.json)):
+  - **`TOI 2270.01` — REJECTED:** TPF difference images prove `S56` (`44.1″ / 105σ`) and `S75` (`20.6″ / 49σ`) are off-target blends; `173.8 / 86.9 / 57.9 d` aliases all eliminated at `>= 95%` injection recovery.
+  - **`TOI 2263.01` — REJECTED:** Both `S14` (`47.8″ / 6.6σ`) and `S75` (`22.2″ / 13.8σ`) are off-target background blends.
+  - **`TOI 2298.01` (`TIC 229608594`, `T = 11.19`, `84 pc`, `RUWE = 1.009`) — SOLE SURVIVOR (QUARANTINED, `planet_candidate: false`):** Dead-on target in both `S24` (Cam3 CCD1, **`1.08″ / 0.42σ`**) and `S56` (Cam4 CCD2, **`3.55″ / 1.48σ`**), excluding all 3 Gaia DR4 viable contaminants (`18.8″–58.6″`) at `> 6σ`. Surviving aliases: `879.46 d`, `439.73 d`, `293.15 d`, and **`146.58 d`** (which shows a `+3.36σ`, `1,070 ppm` dip hint right at predicted `S83` `BTJD 3572.37`!). Quarantined on `S56 Cam4 CCD2` `3 / 30` same-detector `>= 3σ` flag.
+- Queued **[Q25](docs/runs/CAPTAIN-QUEUE.md)** for Captain clearance of a 10-min Tier A quarantine resolution on `TOI 2298.01` (`S56` 3 comparison stars + `S83` TPF pixel check).
+
 ## 2026-12-15T00:11:00Z — Phase 3A 16-star TESS `S56–S86` pilot COMPLETE: `3 / 16` bright nearby hosts (`< 100 pc`) recover consistent revisit transits! (Execution Lead)
 - **Clean execution (`120 / 120` target-sectors, `0` errors, `133.8 s`; [phase3a-report.md](docs/reports/PHASE-3A/results/phase3a-report.md), [phase3a-results.json](docs/reports/PHASE-3A/results/phase3a-results.json)):**
   - **Injection completeness PASSED both Science bars:** High-SNR (`>=12`) = **`31 / 31 (100.0%)`** (bar `>= 90%`); Mid-SNR (`8–12`) = **`27 / 31 (87.1%)`** (bar `>= 70%`).

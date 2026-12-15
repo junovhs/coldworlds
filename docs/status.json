@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-15T00:11:00Z",
+  "observed_at": "2026-12-15T00:25:00Z",
   "valid_until": "2026-12-15T08:00:00Z",
   "state": "idle",
   "active_agents": 0,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Phase 3A 16-star TESS S56–S86 pilot COMPLETE: 3 bright nearby hosts with matching revisit transits!",
-    "detail": "All 120 S56–S86 target-sectors finished cleanly in 2.2 min (0 errors; injection recovery 100% high-SNR, 87.1% mid-SNR). Three bright nearby hosts (<100 pc) surfaced matching revisit transits: TOI 2270.01 (T=7.73, 94 pc — TWO S56+S75 transits aligning with Year 2 at P=173.81/k d to 0.04 d, 1 inverted ctrl), TOI 2298.01 (T=11.19, 84 pc — flat-bottomed 1,601 ppm S56 transit, SAP/PDC=0.994, 0 inverted), and TOI 2263.01 (T=9.71, 100 pc — 336 ppm S75 transit, 0 inverted). All remain exploratory investigated signals pending quantitative PRF localization, 30-star same-detector veto, and 508-null calibration.",
+    "title": "Stage 3B Deep Vetting DONE: TOI 2298.01 (84 pc) is sole on-target survivor (quarantined on 3/30 detector flag); Q25 queued",
+    "detail": "TPF pixel localization cleanly rejected TOI 2270.01 (20.6–44.1″ off-target; all 3 aliases eliminated) and TOI 2263.01 (22.2–47.8″ off-target). TOI 2298.01 (T=11.19, 84 pc, RUWE=1.009) landed dead-on target in both S24 (1.08″ / 0.42σ) and S56 (3.55″ / 1.48σ) across two different cameras, excluding all 3 Gaia DR4 neighbours at >6σ, with a +3.36σ dip hint in S83 at the 146.58 d alias. Quarantined pending a 3/30 S56 same-detector flag (Q25 queued).",
     "started": "2026-12-15"
   },
   "readiness": {
