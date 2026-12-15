@@ -1,5 +1,10 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-15T00:03:00Z — Science Review (`CONDITIONAL GO`) recorded; zero-download 17-TOI `S56–S86` audit confirms `16` Class B hosts (`121` fresh revisit sectors); Q23 queued (Execution Lead)
+- Recorded [Independent Science Review](docs/reports/TESS-SCOPING/science-review-phase3a.md) (`CONDITIONAL GO` for readiness; `HOLD` on FITS pending `S56+` target-by-sector audit and frozen statistical protocol).
+- Completed zero-download 17-TOI `S56–S86` audit ([phase3a-17toi-audit.md](docs/reports/TESS-SCOPING/phase3a-17toi-audit.md), `0` light curves downloaded): **`16 / 17` Class B** unresolved bright monotransits (`T = 7.23–11.40`, `15 / 16` within `160 pc`, **`121` fresh `S56–S86` SPOC/QLP target-sectors**, conditional yield ~$2.2$ expected recoveries), `1` Class C excluded (`TOI 4319.01`, no S56+ coverage), `0` Class U.
+- Queued **[Q23](docs/runs/CAPTAIN-QUEUE.md)** for Captain clearance to freeze and run the restricted 16-host `S56–S86` exploratory pilot.
+
 ## 2026-12-14T23:56:00Z — Filed CW-CR-015: Captain restricts Option B to unsearched `S50–S82+` revisit delta & clears Independent Science Review (Execution Lead)
 - Filed [CW-CR-015](docs/orders/CW-CR-015.md) verbatim and closed Q22: broad CVZ sweep halted; Phase 3A restricted strictly to the `17` qualifying Year 1–4 bright monotransit TOIs + curated CTOI monotransits from the `804`-candidate pool under a pre-look freeze, with **zero light-curve downloads** pending Independent Science Review (including validation of the `15%` unsearched-delta assumption).
 

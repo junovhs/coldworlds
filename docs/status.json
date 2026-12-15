@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-14T23:56:00Z",
-  "valid_until": "2026-12-15T06:00:00Z",
+  "observed_at": "2026-12-15T00:03:00Z",
+  "valid_until": "2026-12-15T08:00:00Z",
   "state": "idle",
   "active_agents": 0,
   "metrics": {
@@ -433,9 +433,9 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Captain cleared Option B S50–S82+ revisit delta for Independent Science Review (CW-CR-015)",
-    "detail": "Captain's Ruling CW-CR-015 halted the broad CVZ sweep and restricted Campaign 3 Phase 3A strictly to the unsearched S50–S82+ revisit delta (17 Year 1–4 bright monotransit TOIs + curated bright CTOIs). Independent Science Review is now underway to validate the 15% unsearched-delta assumption, null controls, and TESS systematics gates. Zero light curves downloaded pending science clearance.",
-    "started": "2026-12-14"
+    "title": "Science gave Conditional Go; 16 of 17 bright monotransit TOIs confirmed with 121 fresh S56–S86 sectors (Q23 queued)",
+    "detail": "Independent Science Review granted Conditional Go for Phase 3A readiness pending a target-by-sector S56+ audit. Our zero-download audit confirmed 16 of 17 bright Year 1–4 monotransit TOIs (T=7.2–11.4, 15/16 within 160 pc) are unresolved Class B targets with 121 fresh S56–S86 revisit sectors (conditional yield ~2.2 expected recoveries). Q23 asks the Captain to clear the restricted 16-host S56–S86 exploratory pilot; zero light curves downloaded yet.",
+    "started": "2026-12-15"
   },
   "readiness": {
     "R1": {
