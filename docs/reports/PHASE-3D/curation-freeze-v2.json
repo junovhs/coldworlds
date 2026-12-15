@@ -1,0 +1,53 @@
+{
+  "schema": "coldworlds-phase3d-ctoi-curation-freeze-v2",
+  "authority": "CW-CR-021 (Q28 — Phase 3D CTOI Readiness, zero-download; remediating Science Review v1 HOLD)",
+  "frozen_at_utc": "2026-12-15T01:33:00Z",
+  "hard_boundary": "Zero light-curve, TPF, or FFI downloads. Catalog metadata, official TESS orbit times, S3 ListObjectsV2 SPOC listings, and Gaia DR4 astrometry/crowding only.",
+  "catalog_sources": {
+    "exofop_ctoi_csv": "https://exofop.ipac.caltech.edu/tess/download_ctoi.php?sort=ctoi&output=csv",
+    "nasa_toi_tap": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+    "gaia_dr4_tap": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "tess_orbit_times_csv": "https://tess.mit.edu/public/files/TESS_orbit_times.csv"
+  },
+  "parent_filter": {
+    "tmag_max": 12.0,
+    "period_rule": "Period is NULL/0 (unresolved monotransit) OR Period >= 50.0 d (long-period CTOI)",
+    "geographic_scope": "Option B high-ecliptic-latitude multi-sector zone: |elat| >= 60.0 deg (hosts with |elat| < 60.0 deg are classified separately as Out-of-Scope, not Class C)."
+  },
+  "product_parity_rule": "SPOC-only (_lc.fits + _tp.fits available in AWS Open Data). QLP-only sectors are excluded from Phase 3D pilot scope to enforce 100% product and TPF pixel-localization parity between science and null calibration.",
+  "post_discovery_rule": "Strictly post-discovery S56-S86 SPOC sectors only: sector_start_bjd > orig_epoch_bjd + 5.0 days (excludes discovery sector and all pre-discovery sectors).",
+  "deduplication_rule": "Aggregate ALL CTOI rows per unique TIC; exclude as Class C if ANY row carries a resolved period (>0 d) or FP/FA/EB/SB/duotransit/v-shaped disposition or note.",
+  "classification_rules": {
+    "OOS": "Out-of-Scope: |elat| < 60.0 deg (outside Option B high-latitude multi-sector zone).",
+    "C": "Excluded: duplicated in NASA TOI or confirmed planets (pscomppars), OR period already resolved (>0 d) on any row, OR FP/FA/EB/SB/duotransit/v-shaped disposition/notes on any row, OR Gaia DR4 giant (M_G < 2.0), binary (RUWE > 1.4, or RUWE NULL with ipd_frac_multi_peak > 10 or astrometric_excess_noise > 0.5), or crowded (contratio_60 > 0.5).",
+    "U": "Quarantined: missing epoch/duration/depth/coords, OR unphysical/corrupted depth (> 100,000 ppm), OR Gaia DR4 unresolved / missing parallax (M_G NULL).",
+    "X": "Excluded (absent coverage): unresolved monotransit passing metadata and scope, but zero strictly post-discovery S56-S86 SPOC sectors.",
+    "B": "Secondary eligible cohort: unresolved monotransit with complete physical metadata (depth <= 100,000 ppm), clean Gaia DR4 astrometry/crowding (non-null M_G >= 2.0, clean RUWE/IPD, contratio_60 <= 0.5), and >= 1 strictly post-discovery S56-S86 SPOC sector.",
+    "A": "Primary eligible cohort: documented absence of any relevant prior search in post-discovery S56-S86 (none assumed without explicit proof)."
+  },
+  "ranking_weights_prelook": {
+    "post_discovery_spoc_sectors": 0.35,
+    "brightness_tmag": 0.25,
+    "gaia_unblended_crowding": 0.20,
+    "original_depth_snr_proxy": 0.20
+  },
+  "conditional_yield_priors": {
+    "p_planet": [0.10, 0.20, 0.35],
+    "p_revisit_formula": "min(1.0, 27.4 * N_post_disc_SPOC / 400.0)",
+    "eps_recovery": 0.85,
+    "p_unresolved": 0.50
+  },
+  "calibration_design_frozen": {
+    "product": "SPOC-only (_lc.fits + _tp.fits), identical to science",
+    "null_hosts_per_pilot_host": 30,
+    "template_matching": "Each of the 30 matched independent non-TOI/non-CTOI null hosts inherits the exact post-discovery SPOC sector count and (orig_dur_h, orig_depth_ppm) template of its paired pilot host",
+    "vetting_parity": "Vet ALL surviving events per null host (not top-1); treat psf_fit_failed conservatively as surviving; apply identical same-detector 30-star common-mode check",
+    "injections": "600 stratified SPOC injections across duration bins (<5 h, 5-10 h, 10-16 h) and SNR bins (high >= 12, mid 8-12)",
+    "pass_bars": {
+      "null_survivors_max": 0,
+      "expected_fa_95_upper_max": 0.10,
+      "high_snr_recovery_min": 0.90,
+      "mid_snr_recovery_min": 0.70
+    }
+  }
+}
