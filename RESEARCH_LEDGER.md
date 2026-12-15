@@ -1,5 +1,9 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-15T01:08:00Z — Both Independent Science & Blind Second Reviews Complete for `TOI 2298.01`: Unanimous `CONTINUE HOLD` (`investigated signal`, `planet_candidate: false`); Q28 Filed (Execution Lead)
+- Recorded [Independent Science Review](docs/reports/PHASE-3C/science-review-cw-cr-020.md) and [Blind Second Review](docs/reports/PHASE-3C/blind-review-toi2298.md) (strictly from `toi2298-blind-packet.json`): **both unanimously recommend `CONTINUE HOLD` (`investigated signal`, `planet_candidate: false`)**, independently catching (1) a `3.61σ` `S24`/`S56` depth mismatch (`2286` vs `1609 ppm` at identical `CROWDSAP = 0.941`), (2) an unexplained `S24` `9.49″` (`3.50σ`) OOT centroid offset, (3) missing `S24` common-mode/spacecraft diagnostics (`0` stars), and (4) Science's `7.5×` sector-exposure mismatch catch in Phase 3C calibration (`1` sector/host vs `120` host-sectors).
+- Filed **[Q28](docs/runs/CAPTAIN-QUEUE.md)** preserving the frozen `2027-02-15 07:37:27 UTC` prospective prediction and recommending the zero-cost `S24` archival diagnostic audit next.
+
 ## 2026-12-15T01:04:00Z — CW-CR-020 End-to-End `v1` TPF Null Vetting DONE (`18/508` → `4/508` TPF → `1/508` TPF+flat → `0/508` isolated); Prediction & Blind Packet Frozen (Execution Lead)
 - Filed [CW-CR-020](docs/orders/CW-CR-020.md) verbatim and executed end-to-end S56 TPF pixel localization on all `18` `v1` inverted null survivors ([phase3c-v1-downstream.md](docs/reports/PHASE-3C/results/phase3c-v1-downstream.md), `71.0 s`, preserved `18/508` light-curve count unchanged):
   - **TPF pixel localization alone (`offset <= 10.5″` & `<= 3σ`, `peak_in_aperture`):** **`4 / 508`** (`E[N_FA]_95 = 0.2868`).

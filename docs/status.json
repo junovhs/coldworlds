@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-15T01:04:00Z",
+  "observed_at": "2026-12-15T01:08:00Z",
   "valid_until": "2026-12-15T09:00:00Z",
   "state": "idle",
   "active_agents": 0,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "CW-CR-020 end-to-end v1 TPF vetting DONE (18/508 -> 4/508 TPF -> 1/508 TPF+flat -> 0/508 isolated); prediction & blind packet frozen",
-    "detail": "End-to-end S56 TPF pixel localization on all 18 v1 inverted null survivors killed 14/18 by pixels alone (4/508), 17/18 with flat-bottomed shape (1/508: multi-peak variable star TIC 218046095), and 18/18 with isolated-event check (0/508, E[N_FA]_95 = 0.0941 <= 0.10). Verified 2027-02-15 07:37:27 UTC +/- 47.8 min prospective prediction (sha256 a0ef1e98…) and stripped Blind Second Review packet are frozen on main for TOI 2298.01 adjudication.",
+    "title": "Both Independent Science & Blind Second Reviews complete: unanimous CONTINUE HOLD on TOI 2298.01 (Q28 filed)",
+    "detail": "Both fresh independent reviewers unanimously recommended keeping TOI 2298.01 as an investigated signal (planet_candidate: false) with its frozen 2027-02-15 07:37 UTC prospective transit prediction. Both independently caught a 3.61σ S24/S56 depth mismatch, an unexplained S24 9.49″ (3.5σ) OOT centroid offset, and a missing S24 common-mode check; Science also caught a 7.5× sector-exposure mismatch in the Phase 3C null count. Q28 is filed on main.",
     "started": "2026-12-15"
   },
   "readiness": {
