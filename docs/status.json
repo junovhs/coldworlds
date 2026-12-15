@@ -1,9 +1,9 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-15T00:48:00Z",
+  "observed_at": "2026-12-15T00:51:00Z",
   "valid_until": "2026-12-15T08:00:00Z",
-  "state": "running",
+  "state": "idle",
   "active_agents": 0,
   "metrics": {
     "stars_processed": 500,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "RUNNING Phase 3C Calibration: 508 independent null hosts + 500 transit injections for TOI 2298.01",
-    "detail": "Captain's Ruling CW-CR-019 conditionally released TOI 2298.01 from S56 quarantine and authorized full empirical calibration. The 508-host null manifest and 500-injection suite (350 high-SNR + 150 near-threshold) are now SHA-256-frozen on main (db62309f…) with the S83 timing calculation reconciled (0.75σ combined, 1.21σ prediction-only). Executing now.",
+    "title": "Phase 3C 508-host calibration COMPLETE: injections PASS (90.9%/84.7%), light-curve null gate FAILS (18/508) — promotion halted",
+    "detail": "All 508 independent TESS S56 null hosts and 500 synthetic transit injections finished cleanly in 76.2 s (0 errors). Both injection gates passed (90.9% high-SNR >=12, 84.7% near-threshold 8–12), but 18 of 508 inverted-polarity hosts survived the light-curve-only filter (E[N_FA]_95 = 0.83 vs <= 0.10 bar). Per CW-CR-019, candidate promotion of TOI 2298.01 is halted under the current light-curve rule; it remains a high-priority investigated signal pending a tightened detector or prospective transit test (Q27 filed).",
     "started": "2026-12-15"
   },
   "readiness": {

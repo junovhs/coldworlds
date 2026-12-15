@@ -1,5 +1,12 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-15T00:51:00Z — Phase 3C 508-host empirical null + 500-injection calibration COMPLETE (`76.2 s`, `0` errors): Injections PASS (`90.9%`/`84.7%`), Null Gate FAILS (`18/508`) — Promotion HALTED per `CW-CR-019` (Execution Lead)
+- Executed full `508`-host empirical null + `500`-injection suite under frozen [freeze-v1.json](docs/reports/PHASE-3C/freeze-v1.json) (`sha256 db62309f…`, `508/508` valid, `0` errors, `76.19 s`; [phase3c-full508-report.md](docs/reports/PHASE-3C/results/phase3c-full508-report.md), [phase3c-full508-results.json](docs/reports/PHASE-3C/results/phase3c-full508-results.json)):
+  - **High-SNR Injections (`>= 12`):** **`318 / 350 (90.9%)`** — **PASS** (`>= 90%`).
+  - **Near-Threshold Injections (`8–12`):** **`127 / 150 (84.7%)`** — **PASS** (`>= 70%`).
+  - **Empirical Nulls (Inverted `-1`, light-curve stage before TPF localization):** **`18 / 508 (3.54%)`**, exact one-sided 95% upper bound `5.21%`, `E[N_FA]_95 = 0.8335` across 16 hosts (`> 0.10` bar) — **FAIL** *(unvetted `+1` comparison: `12 / 508`)*.
+- **Binding `CW-CR-019 §3` action:** **HALT promotion** of `TOI 2298.01` under the current light-curve-only calibration design. `TOI 2298.01` (`84 pc`, on-target `S24` `1.1″` & `S56` `3.5″`, `ing=0.04`, `S83` `+36 min` `146.58 d` hint) remains an `investigated signal` (`planet_candidate: false`); filed **[Q27](docs/runs/CAPTAIN-QUEUE.md)** for Captain adjudication on next steps (tightened `v2` detector with flat-bottomed + SNR + pixel gates, or prospective `146.57555 d` transit prediction).
+
 ## 2026-12-15T00:48:00Z — CW-CR-019 GO! Phase 3C 508-host empirical null + 500-injection calibration frozen on `main` & launching now (Execution Lead)
 - Filed [CW-CR-019](docs/orders/CW-CR-019.md) verbatim (reconciling S83 timing: $\sigma_{\rm comb} = \sqrt{0.02078^2 + 0.026254^2} = 0.03348\text{ d} = 48.21\text{ min} \implies +36.13\text{ min} = 0.749\sigma$; `1.21σ` prediction-only).
 - Froze [`docs/reports/PHASE-3C/freeze-v1.json`](docs/reports/PHASE-3C/freeze-v1.json) (`sha256 db62309f8d525168d591b4b2d714e09ecbe15785059d7127009afaf44dc9471c`, `508` independent non-TOI `S56` SPOC hosts + `350` high-SNR + `150` near-threshold injections) and pushed pre-launch dashboard update before any FITS download.
