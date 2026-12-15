@@ -1,0 +1,4119 @@
+{
+  "schema": "coldworlds-phase3c-calibration-freeze-v1",
+  "version": "v2",
+  "authority": "CW-CR-019 (Q26) \u2014 fresh disjoint held-out v2",
+  "frozen_at_utc": "2026-12-15T00:53:41Z",
+  "parent_git_sha": "80499e1a8d06221ffe2bd66a736953bcb46bc6f3",
+  "seed": 20261216,
+  "excluded_prior_freeze_sha256": "db62309f8d525168d591b4b2d714e09ecbe15785059d7127009afaf44dc9471c",
+  "dependency_versions": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "reference_target": {
+    "toi": "2298.01",
+    "tid": 229608594,
+    "orig_btjd": 1960.034223,
+    "orig_dur_d": 0.3183852875,
+    "orig_depth": 0.0019901263914,
+    "reconciled_p6_d": 146.575544,
+    "s83_reconciled_sigma_comb_d": 0.03348,
+    "s83_reconciled_residual_sigma": 0.75
+  },
+  "n_null_hosts": 508,
+  "n_injections_high": 350,
+  "n_injections_mid": 150,
+  "thresholds": {
+    "gap_min_d": 0.5,
+    "in_transit_cov_min": 0.8,
+    "side_baseline_dur_mult": 1.0,
+    "pdc_snr_min": 7.0,
+    "sap_snr_min": 3.0,
+    "sap_pdc_ratio_min": 0.75,
+    "sap_pdc_ratio_max": 1.35,
+    "depth_agree_sigma_max": 3.0,
+    "depth_agree_floor_frac": 0.15,
+    "dur_ratio_max": 1.6,
+    "alias_period_min_d": 50.0,
+    "alias_period_max_d": 1000.0,
+    "injection_high_snr_bar": 0.9,
+    "injection_mid_snr_bar": 0.7,
+    "wall_cap_seconds": 1800.0,
+    "ing_frac_max": 0.22,
+    "isolated_sector_only": true
+  },
+  "acceptance_criteria": {
+    "null_max_surviving_hosts": 0,
+    "null_upper_95_per_host_at_0": 0.00588,
+    "expected_fa_16hosts_max": 0.1,
+    "inj_high_snr_min_rate": 0.9,
+    "inj_mid_snr_min_rate": 0.7
+  },
+  "hosts": [
+    {
+      "tid": 301986284,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0198/6284/tess2022244194134-s0056-0000000301986284-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.69,
+      "injection_ing_frac": 0.157
+    },
+    {
+      "tid": 301986627,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0198/6627/tess2022244194134-s0056-0000000301986627-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 14.49,
+      "injection_ing_frac": 0.067
+    },
+    {
+      "tid": 302017187,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0201/7187/tess2022244194134-s0056-0000000302017187-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.621,
+      "injection_ing_frac": 0.138
+    },
+    {
+      "tid": 302018402,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0201/8402/tess2022244194134-s0056-0000000302018402-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.596,
+      "injection_ing_frac": 0.123
+    },
+    {
+      "tid": 302018418,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0201/8418/tess2022244194134-s0056-0000000302018418-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.505,
+      "injection_ing_frac": 0.065
+    },
+    {
+      "tid": 302018430,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0201/8430/tess2022244194134-s0056-0000000302018430-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.716,
+      "injection_ing_frac": 0.153
+    },
+    {
+      "tid": 302018509,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0201/8509/tess2022244194134-s0056-0000000302018509-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 12.942,
+      "injection_ing_frac": 0.093
+    },
+    {
+      "tid": 302019203,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0201/9203/tess2022244194134-s0056-0000000302019203-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.223,
+      "injection_ing_frac": 0.091
+    },
+    {
+      "tid": 302019893,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0201/9893/tess2022244194134-s0056-0000000302019893-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 14.896,
+      "injection_ing_frac": 0.084
+    },
+    {
+      "tid": 302033700,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0203/3700/tess2022244194134-s0056-0000000302033700-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.527,
+      "injection_ing_frac": 0.155
+    },
+    {
+      "tid": 302033714,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0203/3714/tess2022244194134-s0056-0000000302033714-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.181,
+      "injection_ing_frac": 0.131
+    },
+    {
+      "tid": 302033722,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0203/3722/tess2022244194134-s0056-0000000302033722-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.468,
+      "injection_ing_frac": 0.148
+    },
+    {
+      "tid": 302034072,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0203/4072/tess2022244194134-s0056-0000000302034072-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.067,
+      "injection_ing_frac": 0.082
+    },
+    {
+      "tid": 302034185,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0203/4185/tess2022244194134-s0056-0000000302034185-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.101,
+      "injection_ing_frac": 0.173
+    },
+    {
+      "tid": 302034353,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0203/4353/tess2022244194134-s0056-0000000302034353-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.96,
+      "injection_ing_frac": 0.099
+    },
+    {
+      "tid": 302034915,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0203/4915/tess2022244194134-s0056-0000000302034915-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.891,
+      "injection_ing_frac": 0.083
+    },
+    {
+      "tid": 302034938,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0203/4938/tess2022244194134-s0056-0000000302034938-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.38,
+      "injection_ing_frac": 0.062
+    },
+    {
+      "tid": 302035050,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0203/5050/tess2022244194134-s0056-0000000302035050-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.021,
+      "injection_ing_frac": 0.126
+    },
+    {
+      "tid": 302035141,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0203/5141/tess2022244194134-s0056-0000000302035141-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.03,
+      "injection_ing_frac": 0.111
+    },
+    {
+      "tid": 302035303,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0203/5303/tess2022244194134-s0056-0000000302035303-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.501,
+      "injection_ing_frac": 0.133
+    },
+    {
+      "tid": 302035733,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0203/5733/tess2022244194134-s0056-0000000302035733-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.376,
+      "injection_ing_frac": 0.155
+    },
+    {
+      "tid": 302036001,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0203/6001/tess2022244194134-s0056-0000000302036001-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.571,
+      "injection_ing_frac": 0.165
+    },
+    {
+      "tid": 302036609,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0203/6609/tess2022244194134-s0056-0000000302036609-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.094,
+      "injection_ing_frac": 0.127
+    },
+    {
+      "tid": 302036827,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0203/6827/tess2022244194134-s0056-0000000302036827-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.011,
+      "injection_ing_frac": 0.089
+    },
+    {
+      "tid": 302043880,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0204/3880/tess2022244194134-s0056-0000000302043880-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.505,
+      "injection_ing_frac": 0.131
+    },
+    {
+      "tid": 302044455,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0204/4455/tess2022244194134-s0056-0000000302044455-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.06,
+      "injection_ing_frac": 0.072
+    },
+    {
+      "tid": 302044745,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0204/4745/tess2022244194134-s0056-0000000302044745-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.708,
+      "injection_ing_frac": 0.152
+    },
+    {
+      "tid": 302045000,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0204/5000/tess2022244194134-s0056-0000000302045000-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.414,
+      "injection_ing_frac": 0.119
+    },
+    {
+      "tid": 302045927,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0204/5927/tess2022244194134-s0056-0000000302045927-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.709,
+      "injection_ing_frac": 0.084
+    },
+    {
+      "tid": 302046553,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0204/6553/tess2022244194134-s0056-0000000302046553-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.025,
+      "injection_ing_frac": 0.094
+    },
+    {
+      "tid": 302048026,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0204/8026/tess2022244194134-s0056-0000000302048026-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.212,
+      "injection_ing_frac": 0.138
+    },
+    {
+      "tid": 302048086,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0204/8086/tess2022244194134-s0056-0000000302048086-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.694,
+      "injection_ing_frac": 0.179
+    },
+    {
+      "tid": 302048388,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0204/8388/tess2022244194134-s0056-0000000302048388-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.329,
+      "injection_ing_frac": 0.154
+    },
+    {
+      "tid": 302048682,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0204/8682/tess2022244194134-s0056-0000000302048682-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.733,
+      "injection_ing_frac": 0.061
+    },
+    {
+      "tid": 302048842,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0204/8842/tess2022244194134-s0056-0000000302048842-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.644,
+      "injection_ing_frac": 0.157
+    },
+    {
+      "tid": 302048865,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0204/8865/tess2022244194134-s0056-0000000302048865-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.7,
+      "injection_ing_frac": 0.052
+    },
+    {
+      "tid": 302101177,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0210/1177/tess2022244194134-s0056-0000000302101177-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.675,
+      "injection_ing_frac": 0.156
+    },
+    {
+      "tid": 302101632,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0210/1632/tess2022244194134-s0056-0000000302101632-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.57,
+      "injection_ing_frac": 0.064
+    },
+    {
+      "tid": 302102379,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0210/2379/tess2022244194134-s0056-0000000302102379-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.856,
+      "injection_ing_frac": 0.073
+    },
+    {
+      "tid": 302102576,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0210/2576/tess2022244194134-s0056-0000000302102576-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 12.56,
+      "injection_ing_frac": 0.079
+    },
+    {
+      "tid": 302103081,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0210/3081/tess2022244194134-s0056-0000000302103081-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 14.044,
+      "injection_ing_frac": 0.099
+    },
+    {
+      "tid": 302103100,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0210/3100/tess2022244194134-s0056-0000000302103100-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.152,
+      "injection_ing_frac": 0.161
+    },
+    {
+      "tid": 302103229,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0210/3229/tess2022244194134-s0056-0000000302103229-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.674,
+      "injection_ing_frac": 0.17
+    },
+    {
+      "tid": 302103627,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0210/3627/tess2022244194134-s0056-0000000302103627-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.59,
+      "injection_ing_frac": 0.149
+    },
+    {
+      "tid": 302103807,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0210/3807/tess2022244194134-s0056-0000000302103807-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.486,
+      "injection_ing_frac": 0.156
+    },
+    {
+      "tid": 302103893,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0210/3893/tess2022244194134-s0056-0000000302103893-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.604,
+      "injection_ing_frac": 0.088
+    },
+    {
+      "tid": 302104084,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0210/4084/tess2022244194134-s0056-0000000302104084-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.948,
+      "injection_ing_frac": 0.067
+    },
+    {
+      "tid": 302104451,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0210/4451/tess2022244194134-s0056-0000000302104451-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.609,
+      "injection_ing_frac": 0.177
+    },
+    {
+      "tid": 302110207,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0211/0207/tess2022244194134-s0056-0000000302110207-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.822,
+      "injection_ing_frac": 0.158
+    },
+    {
+      "tid": 302110394,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0211/0394/tess2022244194134-s0056-0000000302110394-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.106,
+      "injection_ing_frac": 0.107
+    },
+    {
+      "tid": 302111706,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0211/1706/tess2022244194134-s0056-0000000302111706-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 14.905,
+      "injection_ing_frac": 0.07
+    },
+    {
+      "tid": 302111716,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0211/1716/tess2022244194134-s0056-0000000302111716-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.614,
+      "injection_ing_frac": 0.093
+    },
+    {
+      "tid": 302111722,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0211/1722/tess2022244194134-s0056-0000000302111722-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.65,
+      "injection_ing_frac": 0.059
+    },
+    {
+      "tid": 302112610,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0211/2610/tess2022244194134-s0056-0000000302112610-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.844,
+      "injection_ing_frac": 0.169
+    },
+    {
+      "tid": 302126630,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0212/6630/tess2022244194134-s0056-0000000302126630-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.297,
+      "injection_ing_frac": 0.098
+    },
+    {
+      "tid": 302126716,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0212/6716/tess2022244194134-s0056-0000000302126716-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.172,
+      "injection_ing_frac": 0.169
+    },
+    {
+      "tid": 302126738,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0212/6738/tess2022244194134-s0056-0000000302126738-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.98,
+      "injection_ing_frac": 0.099
+    },
+    {
+      "tid": 302126994,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0212/6994/tess2022244194134-s0056-0000000302126994-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.87,
+      "injection_ing_frac": 0.172
+    },
+    {
+      "tid": 302128304,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0212/8304/tess2022244194134-s0056-0000000302128304-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.262,
+      "injection_ing_frac": 0.106
+    },
+    {
+      "tid": 302128448,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0212/8448/tess2022244194134-s0056-0000000302128448-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.713,
+      "injection_ing_frac": 0.144
+    },
+    {
+      "tid": 302129549,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0212/9549/tess2022244194134-s0056-0000000302129549-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.665,
+      "injection_ing_frac": 0.146
+    },
+    {
+      "tid": 302129710,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0212/9710/tess2022244194134-s0056-0000000302129710-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.073,
+      "injection_ing_frac": 0.116
+    },
+    {
+      "tid": 302129796,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0212/9796/tess2022244194134-s0056-0000000302129796-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 12.519,
+      "injection_ing_frac": 0.055
+    },
+    {
+      "tid": 303037872,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0303/7872/tess2022244194134-s0056-0000000303037872-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 12.707,
+      "injection_ing_frac": 0.109
+    },
+    {
+      "tid": 303057601,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0305/7601/tess2022244194134-s0056-0000000303057601-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 12.581,
+      "injection_ing_frac": 0.144
+    },
+    {
+      "tid": 303058219,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0305/8219/tess2022244194134-s0056-0000000303058219-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 14.096,
+      "injection_ing_frac": 0.144
+    },
+    {
+      "tid": 303058409,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0305/8409/tess2022244194134-s0056-0000000303058409-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 12.822,
+      "injection_ing_frac": 0.171
+    },
+    {
+      "tid": 303059298,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0305/9298/tess2022244194134-s0056-0000000303059298-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.167,
+      "injection_ing_frac": 0.12
+    },
+    {
+      "tid": 303132348,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0313/2348/tess2022244194134-s0056-0000000303132348-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 12.663,
+      "injection_ing_frac": 0.069
+    },
+    {
+      "tid": 303132358,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0313/2358/tess2022244194134-s0056-0000000303132358-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.042,
+      "injection_ing_frac": 0.124
+    },
+    {
+      "tid": 303154143,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0315/4143/tess2022244194134-s0056-0000000303154143-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.702,
+      "injection_ing_frac": 0.148
+    },
+    {
+      "tid": 303180852,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0318/0852/tess2022244194134-s0056-0000000303180852-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.116,
+      "injection_ing_frac": 0.147
+    },
+    {
+      "tid": 303244180,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0324/4180/tess2022244194134-s0056-0000000303244180-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.546,
+      "injection_ing_frac": 0.163
+    },
+    {
+      "tid": 303247278,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0324/7278/tess2022244194134-s0056-0000000303247278-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.419,
+      "injection_ing_frac": 0.124
+    },
+    {
+      "tid": 303251368,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0325/1368/tess2022244194134-s0056-0000000303251368-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.888,
+      "injection_ing_frac": 0.072
+    },
+    {
+      "tid": 303252170,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0325/2170/tess2022244194134-s0056-0000000303252170-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.818,
+      "injection_ing_frac": 0.078
+    },
+    {
+      "tid": 303252818,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0325/2818/tess2022244194134-s0056-0000000303252818-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.986,
+      "injection_ing_frac": 0.131
+    },
+    {
+      "tid": 303351921,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0335/1921/tess2022244194134-s0056-0000000303351921-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.289,
+      "injection_ing_frac": 0.143
+    },
+    {
+      "tid": 303450696,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0345/0696/tess2022244194134-s0056-0000000303450696-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 14.44,
+      "injection_ing_frac": 0.078
+    },
+    {
+      "tid": 303566738,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0356/6738/tess2022244194134-s0056-0000000303566738-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.031,
+      "injection_ing_frac": 0.138
+    },
+    {
+      "tid": 303570082,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0357/0082/tess2022244194134-s0056-0000000303570082-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.663,
+      "injection_ing_frac": 0.067
+    },
+    {
+      "tid": 303746187,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0374/6187/tess2022244194134-s0056-0000000303746187-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.2,
+      "injection_ing_frac": 0.146
+    },
+    {
+      "tid": 303964484,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0396/4484/tess2022244194134-s0056-0000000303964484-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.565,
+      "injection_ing_frac": 0.121
+    },
+    {
+      "tid": 304108055,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0410/8055/tess2022244194134-s0056-0000000304108055-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.793,
+      "injection_ing_frac": 0.058
+    },
+    {
+      "tid": 304114338,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0411/4338/tess2022244194134-s0056-0000000304114338-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 12.59,
+      "injection_ing_frac": 0.165
+    },
+    {
+      "tid": 304379558,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0437/9558/tess2022244194134-s0056-0000000304379558-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.104,
+      "injection_ing_frac": 0.164
+    },
+    {
+      "tid": 304379819,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0437/9819/tess2022244194134-s0056-0000000304379819-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.669,
+      "injection_ing_frac": 0.085
+    },
+    {
+      "tid": 304387398,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0438/7398/tess2022244194134-s0056-0000000304387398-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.106,
+      "injection_ing_frac": 0.132
+    },
+    {
+      "tid": 304510782,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0451/0782/tess2022244194134-s0056-0000000304510782-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.058,
+      "injection_ing_frac": 0.134
+    },
+    {
+      "tid": 304527477,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0452/7477/tess2022244194134-s0056-0000000304527477-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.173,
+      "injection_ing_frac": 0.093
+    },
+    {
+      "tid": 304628774,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0462/8774/tess2022244194134-s0056-0000000304628774-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 14.958,
+      "injection_ing_frac": 0.099
+    },
+    {
+      "tid": 304755534,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0475/5534/tess2022244194134-s0056-0000000304755534-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.485,
+      "injection_ing_frac": 0.115
+    },
+    {
+      "tid": 304876003,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0487/6003/tess2022244194134-s0056-0000000304876003-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.761,
+      "injection_ing_frac": 0.159
+    },
+    {
+      "tid": 304879130,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0487/9130/tess2022244194134-s0056-0000000304879130-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 14.653,
+      "injection_ing_frac": 0.154
+    },
+    {
+      "tid": 304966912,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0496/6912/tess2022244194134-s0056-0000000304966912-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.769,
+      "injection_ing_frac": 0.109
+    },
+    {
+      "tid": 304967943,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0496/7943/tess2022244194134-s0056-0000000304967943-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.792,
+      "injection_ing_frac": 0.089
+    },
+    {
+      "tid": 304969065,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0496/9065/tess2022244194134-s0056-0000000304969065-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.703,
+      "injection_ing_frac": 0.095
+    },
+    {
+      "tid": 305156719,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0515/6719/tess2022244194134-s0056-0000000305156719-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.211,
+      "injection_ing_frac": 0.14
+    },
+    {
+      "tid": 305167549,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0516/7549/tess2022244194134-s0056-0000000305167549-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.636,
+      "injection_ing_frac": 0.054
+    },
+    {
+      "tid": 305168532,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0516/8532/tess2022244194134-s0056-0000000305168532-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.332,
+      "injection_ing_frac": 0.071
+    },
+    {
+      "tid": 305255936,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0525/5936/tess2022244194134-s0056-0000000305255936-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.351,
+      "injection_ing_frac": 0.054
+    },
+    {
+      "tid": 305291855,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0529/1855/tess2022244194134-s0056-0000000305291855-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.216,
+      "injection_ing_frac": 0.113
+    },
+    {
+      "tid": 305296614,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0529/6614/tess2022244194134-s0056-0000000305296614-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.594,
+      "injection_ing_frac": 0.07
+    },
+    {
+      "tid": 305296872,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0529/6872/tess2022244194134-s0056-0000000305296872-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.062,
+      "injection_ing_frac": 0.161
+    },
+    {
+      "tid": 305303748,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0530/3748/tess2022244194134-s0056-0000000305303748-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.147,
+      "injection_ing_frac": 0.059
+    },
+    {
+      "tid": 305308009,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0530/8009/tess2022244194134-s0056-0000000305308009-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.195,
+      "injection_ing_frac": 0.108
+    },
+    {
+      "tid": 305383469,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0538/3469/tess2022244194134-s0056-0000000305383469-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.035,
+      "injection_ing_frac": 0.079
+    },
+    {
+      "tid": 305386053,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0538/6053/tess2022244194134-s0056-0000000305386053-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.082,
+      "injection_ing_frac": 0.053
+    },
+    {
+      "tid": 305389899,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0538/9899/tess2022244194134-s0056-0000000305389899-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.958,
+      "injection_ing_frac": 0.132
+    },
+    {
+      "tid": 305390313,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0539/0313/tess2022244194134-s0056-0000000305390313-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.461,
+      "injection_ing_frac": 0.055
+    },
+    {
+      "tid": 305390965,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0539/0965/tess2022244194134-s0056-0000000305390965-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.221,
+      "injection_ing_frac": 0.172
+    },
+    {
+      "tid": 305399324,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0539/9324/tess2022244194134-s0056-0000000305399324-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.093,
+      "injection_ing_frac": 0.173
+    },
+    {
+      "tid": 305466446,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0546/6446/tess2022244194134-s0056-0000000305466446-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.144,
+      "injection_ing_frac": 0.107
+    },
+    {
+      "tid": 305477665,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0547/7665/tess2022244194134-s0056-0000000305477665-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.921,
+      "injection_ing_frac": 0.085
+    },
+    {
+      "tid": 305544030,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0554/4030/tess2022244194134-s0056-0000000305544030-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.285,
+      "injection_ing_frac": 0.079
+    },
+    {
+      "tid": 305557277,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0555/7277/tess2022244194134-s0056-0000000305557277-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.355,
+      "injection_ing_frac": 0.11
+    },
+    {
+      "tid": 305559898,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0555/9898/tess2022244194134-s0056-0000000305559898-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.046,
+      "injection_ing_frac": 0.175
+    },
+    {
+      "tid": 305559941,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0555/9941/tess2022244194134-s0056-0000000305559941-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.372,
+      "injection_ing_frac": 0.115
+    },
+    {
+      "tid": 305633328,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0563/3328/tess2022244194134-s0056-0000000305633328-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 14.541,
+      "injection_ing_frac": 0.174
+    },
+    {
+      "tid": 305642408,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0564/2408/tess2022244194134-s0056-0000000305642408-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.363,
+      "injection_ing_frac": 0.16
+    },
+    {
+      "tid": 305680056,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0568/0056/tess2022244194134-s0056-0000000305680056-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.206,
+      "injection_ing_frac": 0.101
+    },
+    {
+      "tid": 305721914,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0572/1914/tess2022244194134-s0056-0000000305721914-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.945,
+      "injection_ing_frac": 0.152
+    },
+    {
+      "tid": 305781964,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0578/1964/tess2022244194134-s0056-0000000305781964-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.129,
+      "injection_ing_frac": 0.063
+    },
+    {
+      "tid": 305794603,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0579/4603/tess2022244194134-s0056-0000000305794603-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.844,
+      "injection_ing_frac": 0.151
+    },
+    {
+      "tid": 305850400,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0585/0400/tess2022244194134-s0056-0000000305850400-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.458,
+      "injection_ing_frac": 0.101
+    },
+    {
+      "tid": 305851118,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0585/1118/tess2022244194134-s0056-0000000305851118-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 14.088,
+      "injection_ing_frac": 0.155
+    },
+    {
+      "tid": 305926717,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0592/6717/tess2022244194134-s0056-0000000305926717-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.814,
+      "injection_ing_frac": 0.091
+    },
+    {
+      "tid": 305926770,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0592/6770/tess2022244194134-s0056-0000000305926770-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.996,
+      "injection_ing_frac": 0.142
+    },
+    {
+      "tid": 305927529,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0592/7529/tess2022244194134-s0056-0000000305927529-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.02,
+      "injection_ing_frac": 0.163
+    },
+    {
+      "tid": 305928703,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0592/8703/tess2022244194134-s0056-0000000305928703-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.351,
+      "injection_ing_frac": 0.173
+    },
+    {
+      "tid": 305929905,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0592/9905/tess2022244194134-s0056-0000000305929905-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.159,
+      "injection_ing_frac": 0.132
+    },
+    {
+      "tid": 305978694,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0597/8694/tess2022244194134-s0056-0000000305978694-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.436,
+      "injection_ing_frac": 0.093
+    },
+    {
+      "tid": 305979369,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0597/9369/tess2022244194134-s0056-0000000305979369-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.14,
+      "injection_ing_frac": 0.147
+    },
+    {
+      "tid": 305980383,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0598/0383/tess2022244194134-s0056-0000000305980383-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.523,
+      "injection_ing_frac": 0.053
+    },
+    {
+      "tid": 305980774,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0598/0774/tess2022244194134-s0056-0000000305980774-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.068,
+      "injection_ing_frac": 0.139
+    },
+    {
+      "tid": 305980894,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0598/0894/tess2022244194134-s0056-0000000305980894-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.102,
+      "injection_ing_frac": 0.08
+    },
+    {
+      "tid": 305981268,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0598/1268/tess2022244194134-s0056-0000000305981268-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.624,
+      "injection_ing_frac": 0.063
+    },
+    {
+      "tid": 305981792,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0598/1792/tess2022244194134-s0056-0000000305981792-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.892,
+      "injection_ing_frac": 0.12
+    },
+    {
+      "tid": 305982032,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0598/2032/tess2022244194134-s0056-0000000305982032-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.9,
+      "injection_ing_frac": 0.078
+    },
+    {
+      "tid": 305995364,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0599/5364/tess2022244194134-s0056-0000000305995364-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.892,
+      "injection_ing_frac": 0.06
+    },
+    {
+      "tid": 305995411,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0599/5411/tess2022244194134-s0056-0000000305995411-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.389,
+      "injection_ing_frac": 0.076
+    },
+    {
+      "tid": 305997185,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0599/7185/tess2022244194134-s0056-0000000305997185-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 12.659,
+      "injection_ing_frac": 0.063
+    },
+    {
+      "tid": 305997555,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0599/7555/tess2022244194134-s0056-0000000305997555-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.143,
+      "injection_ing_frac": 0.103
+    },
+    {
+      "tid": 305998308,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0599/8308/tess2022244194134-s0056-0000000305998308-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.735,
+      "injection_ing_frac": 0.142
+    },
+    {
+      "tid": 305998382,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0599/8382/tess2022244194134-s0056-0000000305998382-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.107,
+      "injection_ing_frac": 0.056
+    },
+    {
+      "tid": 305999017,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0599/9017/tess2022244194134-s0056-0000000305999017-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.845,
+      "injection_ing_frac": 0.135
+    },
+    {
+      "tid": 305999633,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0599/9633/tess2022244194134-s0056-0000000305999633-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.321,
+      "injection_ing_frac": 0.116
+    },
+    {
+      "tid": 306000198,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0600/0198/tess2022244194134-s0056-0000000306000198-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 12.503,
+      "injection_ing_frac": 0.072
+    },
+    {
+      "tid": 306035825,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0603/5825/tess2022244194134-s0056-0000000306035825-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.141,
+      "injection_ing_frac": 0.158
+    },
+    {
+      "tid": 306035909,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0603/5909/tess2022244194134-s0056-0000000306035909-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 12.529,
+      "injection_ing_frac": 0.144
+    },
+    {
+      "tid": 306036008,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0603/6008/tess2022244194134-s0056-0000000306036008-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.709,
+      "injection_ing_frac": 0.075
+    },
+    {
+      "tid": 306036373,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0603/6373/tess2022244194134-s0056-0000000306036373-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 12.522,
+      "injection_ing_frac": 0.069
+    },
+    {
+      "tid": 306039762,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0603/9762/tess2022244194134-s0056-0000000306039762-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.888,
+      "injection_ing_frac": 0.12
+    },
+    {
+      "tid": 306039898,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0603/9898/tess2022244194134-s0056-0000000306039898-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.181,
+      "injection_ing_frac": 0.118
+    },
+    {
+      "tid": 306071222,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0607/1222/tess2022244194134-s0056-0000000306071222-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.868,
+      "injection_ing_frac": 0.084
+    },
+    {
+      "tid": 306073418,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0607/3418/tess2022244194134-s0056-0000000306073418-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.928,
+      "injection_ing_frac": 0.106
+    },
+    {
+      "tid": 306073912,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0607/3912/tess2022244194134-s0056-0000000306073912-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.483,
+      "injection_ing_frac": 0.094
+    },
+    {
+      "tid": 306074268,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0607/4268/tess2022244194134-s0056-0000000306074268-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.112,
+      "injection_ing_frac": 0.074
+    },
+    {
+      "tid": 306074318,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0607/4318/tess2022244194134-s0056-0000000306074318-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 12.819,
+      "injection_ing_frac": 0.168
+    },
+    {
+      "tid": 306074333,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0607/4333/tess2022244194134-s0056-0000000306074333-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.608,
+      "injection_ing_frac": 0.121
+    },
+    {
+      "tid": 306074697,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0607/4697/tess2022244194134-s0056-0000000306074697-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 14.712,
+      "injection_ing_frac": 0.146
+    },
+    {
+      "tid": 306075333,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0607/5333/tess2022244194134-s0056-0000000306075333-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.443,
+      "injection_ing_frac": 0.136
+    },
+    {
+      "tid": 307956353,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0795/6353/tess2022244194134-s0056-0000000307956353-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.994,
+      "injection_ing_frac": 0.072
+    },
+    {
+      "tid": 307956653,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0795/6653/tess2022244194134-s0056-0000000307956653-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.851,
+      "injection_ing_frac": 0.079
+    },
+    {
+      "tid": 307956735,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0795/6735/tess2022244194134-s0056-0000000307956735-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 14.687,
+      "injection_ing_frac": 0.12
+    },
+    {
+      "tid": 307957392,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0795/7392/tess2022244194134-s0056-0000000307957392-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.331,
+      "injection_ing_frac": 0.075
+    },
+    {
+      "tid": 307957487,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0795/7487/tess2022244194134-s0056-0000000307957487-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.779,
+      "injection_ing_frac": 0.061
+    },
+    {
+      "tid": 307957724,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0795/7724/tess2022244194134-s0056-0000000307957724-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.578,
+      "injection_ing_frac": 0.089
+    },
+    {
+      "tid": 307984288,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0798/4288/tess2022244194134-s0056-0000000307984288-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.454,
+      "injection_ing_frac": 0.094
+    },
+    {
+      "tid": 307984782,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0798/4782/tess2022244194134-s0056-0000000307984782-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.175,
+      "injection_ing_frac": 0.169
+    },
+    {
+      "tid": 307984785,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0798/4785/tess2022244194134-s0056-0000000307984785-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.541,
+      "injection_ing_frac": 0.142
+    },
+    {
+      "tid": 307985456,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0798/5456/tess2022244194134-s0056-0000000307985456-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.791,
+      "injection_ing_frac": 0.139
+    },
+    {
+      "tid": 307986421,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0798/6421/tess2022244194134-s0056-0000000307986421-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.277,
+      "injection_ing_frac": 0.115
+    },
+    {
+      "tid": 307986889,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0798/6889/tess2022244194134-s0056-0000000307986889-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 12.804,
+      "injection_ing_frac": 0.129
+    },
+    {
+      "tid": 307986891,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0798/6891/tess2022244194134-s0056-0000000307986891-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.281,
+      "injection_ing_frac": 0.117
+    },
+    {
+      "tid": 307986909,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0798/6909/tess2022244194134-s0056-0000000307986909-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.727,
+      "injection_ing_frac": 0.113
+    },
+    {
+      "tid": 307987183,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/0798/7183/tess2022244194134-s0056-0000000307987183-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.838,
+      "injection_ing_frac": 0.082
+    },
+    {
+      "tid": 310759362,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1075/9362/tess2022244194134-s0056-0000000310759362-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.223,
+      "injection_ing_frac": 0.127
+    },
+    {
+      "tid": 310773108,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1077/3108/tess2022244194134-s0056-0000000310773108-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.793,
+      "injection_ing_frac": 0.093
+    },
+    {
+      "tid": 310779921,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1077/9921/tess2022244194134-s0056-0000000310779921-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.543,
+      "injection_ing_frac": 0.148
+    },
+    {
+      "tid": 310805963,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1080/5963/tess2022244194134-s0056-0000000310805963-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.771,
+      "injection_ing_frac": 0.161
+    },
+    {
+      "tid": 310806059,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1080/6059/tess2022244194134-s0056-0000000310806059-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.007,
+      "injection_ing_frac": 0.171
+    },
+    {
+      "tid": 310806136,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1080/6136/tess2022244194134-s0056-0000000310806136-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.057,
+      "injection_ing_frac": 0.151
+    },
+    {
+      "tid": 310808897,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1080/8897/tess2022244194134-s0056-0000000310808897-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.206,
+      "injection_ing_frac": 0.123
+    },
+    {
+      "tid": 310826739,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1082/6739/tess2022244194134-s0056-0000000310826739-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.119,
+      "injection_ing_frac": 0.165
+    },
+    {
+      "tid": 310827003,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1082/7003/tess2022244194134-s0056-0000000310827003-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.567,
+      "injection_ing_frac": 0.085
+    },
+    {
+      "tid": 310842836,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1084/2836/tess2022244194134-s0056-0000000310842836-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.047,
+      "injection_ing_frac": 0.165
+    },
+    {
+      "tid": 310843158,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1084/3158/tess2022244194134-s0056-0000000310843158-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.216,
+      "injection_ing_frac": 0.086
+    },
+    {
+      "tid": 310845545,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1084/5545/tess2022244194134-s0056-0000000310845545-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.265,
+      "injection_ing_frac": 0.13
+    },
+    {
+      "tid": 310852121,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1085/2121/tess2022244194134-s0056-0000000310852121-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.316,
+      "injection_ing_frac": 0.089
+    },
+    {
+      "tid": 310852205,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1085/2205/tess2022244194134-s0056-0000000310852205-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.775,
+      "injection_ing_frac": 0.13
+    },
+    {
+      "tid": 310853458,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1085/3458/tess2022244194134-s0056-0000000310853458-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 12.501,
+      "injection_ing_frac": 0.145
+    },
+    {
+      "tid": 310918413,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1091/8413/tess2022244194134-s0056-0000000310918413-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.928,
+      "injection_ing_frac": 0.1
+    },
+    {
+      "tid": 310919422,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1091/9422/tess2022244194134-s0056-0000000310919422-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.823,
+      "injection_ing_frac": 0.08
+    },
+    {
+      "tid": 310934746,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1093/4746/tess2022244194134-s0056-0000000310934746-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.289,
+      "injection_ing_frac": 0.103
+    },
+    {
+      "tid": 310934750,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1093/4750/tess2022244194134-s0056-0000000310934750-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.613,
+      "injection_ing_frac": 0.054
+    },
+    {
+      "tid": 310934793,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1093/4793/tess2022244194134-s0056-0000000310934793-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.943,
+      "injection_ing_frac": 0.108
+    },
+    {
+      "tid": 310934795,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1093/4795/tess2022244194134-s0056-0000000310934795-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.909,
+      "injection_ing_frac": 0.142
+    },
+    {
+      "tid": 310976716,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1097/6716/tess2022244194134-s0056-0000000310976716-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.949,
+      "injection_ing_frac": 0.09
+    },
+    {
+      "tid": 310977626,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1097/7626/tess2022244194134-s0056-0000000310977626-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.254,
+      "injection_ing_frac": 0.129
+    },
+    {
+      "tid": 310979172,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1097/9172/tess2022244194134-s0056-0000000310979172-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.204,
+      "injection_ing_frac": 0.121
+    },
+    {
+      "tid": 310990132,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1099/0132/tess2022244194134-s0056-0000000310990132-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.657,
+      "injection_ing_frac": 0.162
+    },
+    {
+      "tid": 310999048,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1099/9048/tess2022244194134-s0056-0000000310999048-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.453,
+      "injection_ing_frac": 0.172
+    },
+    {
+      "tid": 310999216,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1099/9216/tess2022244194134-s0056-0000000310999216-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.253,
+      "injection_ing_frac": 0.165
+    },
+    {
+      "tid": 310999719,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1099/9719/tess2022244194134-s0056-0000000310999719-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.93,
+      "injection_ing_frac": 0.145
+    },
+    {
+      "tid": 311024757,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1102/4757/tess2022244194134-s0056-0000000311024757-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.157,
+      "injection_ing_frac": 0.18
+    },
+    {
+      "tid": 311188656,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1118/8656/tess2022244194134-s0056-0000000311188656-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.895,
+      "injection_ing_frac": 0.095
+    },
+    {
+      "tid": 311233661,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1123/3661/tess2022244194134-s0056-0000000311233661-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.579,
+      "injection_ing_frac": 0.09
+    },
+    {
+      "tid": 311236477,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1123/6477/tess2022244194134-s0056-0000000311236477-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.295,
+      "injection_ing_frac": 0.064
+    },
+    {
+      "tid": 311236539,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1123/6539/tess2022244194134-s0056-0000000311236539-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.736,
+      "injection_ing_frac": 0.085
+    },
+    {
+      "tid": 311464176,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1146/4176/tess2022244194134-s0056-0000000311464176-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.586,
+      "injection_ing_frac": 0.065
+    },
+    {
+      "tid": 311464422,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1146/4422/tess2022244194134-s0056-0000000311464422-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.654,
+      "injection_ing_frac": 0.091
+    },
+    {
+      "tid": 311517421,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1151/7421/tess2022244194134-s0056-0000000311517421-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 14.669,
+      "injection_ing_frac": 0.084
+    },
+    {
+      "tid": 311519281,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1151/9281/tess2022244194134-s0056-0000000311519281-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.264,
+      "injection_ing_frac": 0.174
+    },
+    {
+      "tid": 311519347,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1151/9347/tess2022244194134-s0056-0000000311519347-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.723,
+      "injection_ing_frac": 0.116
+    },
+    {
+      "tid": 311550477,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1155/0477/tess2022244194134-s0056-0000000311550477-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.561,
+      "injection_ing_frac": 0.172
+    },
+    {
+      "tid": 311550486,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1155/0486/tess2022244194134-s0056-0000000311550486-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.833,
+      "injection_ing_frac": 0.09
+    },
+    {
+      "tid": 311551678,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1155/1678/tess2022244194134-s0056-0000000311551678-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.683,
+      "injection_ing_frac": 0.096
+    },
+    {
+      "tid": 311571307,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1157/1307/tess2022244194134-s0056-0000000311571307-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.518,
+      "injection_ing_frac": 0.112
+    },
+    {
+      "tid": 311571582,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1157/1582/tess2022244194134-s0056-0000000311571582-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.419,
+      "injection_ing_frac": 0.158
+    },
+    {
+      "tid": 311572064,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1157/2064/tess2022244194134-s0056-0000000311572064-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.57,
+      "injection_ing_frac": 0.139
+    },
+    {
+      "tid": 311682650,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1168/2650/tess2022244194134-s0056-0000000311682650-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.891,
+      "injection_ing_frac": 0.179
+    },
+    {
+      "tid": 311683078,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1168/3078/tess2022244194134-s0056-0000000311683078-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.599,
+      "injection_ing_frac": 0.068
+    },
+    {
+      "tid": 311686082,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1168/6082/tess2022244194134-s0056-0000000311686082-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.845,
+      "injection_ing_frac": 0.064
+    },
+    {
+      "tid": 311781341,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1178/1341/tess2022244194134-s0056-0000000311781341-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.609,
+      "injection_ing_frac": 0.134
+    },
+    {
+      "tid": 311785189,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1178/5189/tess2022244194134-s0056-0000000311785189-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.889,
+      "injection_ing_frac": 0.121
+    },
+    {
+      "tid": 311898870,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1189/8870/tess2022244194134-s0056-0000000311898870-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.579,
+      "injection_ing_frac": 0.146
+    },
+    {
+      "tid": 312160410,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1216/0410/tess2022244194134-s0056-0000000312160410-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.497,
+      "injection_ing_frac": 0.056
+    },
+    {
+      "tid": 312286761,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1228/6761/tess2022244194134-s0056-0000000312286761-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.239,
+      "injection_ing_frac": 0.139
+    },
+    {
+      "tid": 312288232,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1228/8232/tess2022244194134-s0056-0000000312288232-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.787,
+      "injection_ing_frac": 0.157
+    },
+    {
+      "tid": 312290058,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1229/0058/tess2022244194134-s0056-0000000312290058-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.862,
+      "injection_ing_frac": 0.136
+    },
+    {
+      "tid": 312400007,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1240/0007/tess2022244194134-s0056-0000000312400007-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.473,
+      "injection_ing_frac": 0.101
+    },
+    {
+      "tid": 312662432,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1266/2432/tess2022244194134-s0056-0000000312662432-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.462,
+      "injection_ing_frac": 0.074
+    },
+    {
+      "tid": 312824065,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1282/4065/tess2022244194134-s0056-0000000312824065-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 14.709,
+      "injection_ing_frac": 0.133
+    },
+    {
+      "tid": 312945549,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1294/5549/tess2022244194134-s0056-0000000312945549-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.112,
+      "injection_ing_frac": 0.18
+    },
+    {
+      "tid": 312950276,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1295/0276/tess2022244194134-s0056-0000000312950276-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.068,
+      "injection_ing_frac": 0.088
+    },
+    {
+      "tid": 313100058,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1310/0058/tess2022244194134-s0056-0000000313100058-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.623,
+      "injection_ing_frac": 0.106
+    },
+    {
+      "tid": 313325645,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1332/5645/tess2022244194134-s0056-0000000313325645-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.962,
+      "injection_ing_frac": 0.078
+    },
+    {
+      "tid": 313327480,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1332/7480/tess2022244194134-s0056-0000000313327480-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.766,
+      "injection_ing_frac": 0.134
+    },
+    {
+      "tid": 313543047,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1354/3047/tess2022244194134-s0056-0000000313543047-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.052,
+      "injection_ing_frac": 0.107
+    },
+    {
+      "tid": 313545268,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1354/5268/tess2022244194134-s0056-0000000313545268-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.07,
+      "injection_ing_frac": 0.074
+    },
+    {
+      "tid": 313625338,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1362/5338/tess2022244194134-s0056-0000000313625338-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.39,
+      "injection_ing_frac": 0.121
+    },
+    {
+      "tid": 313876419,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1387/6419/tess2022244194134-s0056-0000000313876419-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.654,
+      "injection_ing_frac": 0.081
+    },
+    {
+      "tid": 313879523,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1387/9523/tess2022244194134-s0056-0000000313879523-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.624,
+      "injection_ing_frac": 0.137
+    },
+    {
+      "tid": 313883837,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1388/3837/tess2022244194134-s0056-0000000313883837-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.344,
+      "injection_ing_frac": 0.166
+    },
+    {
+      "tid": 313975570,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1397/5570/tess2022244194134-s0056-0000000313975570-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.127,
+      "injection_ing_frac": 0.158
+    },
+    {
+      "tid": 314096419,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1409/6419/tess2022244194134-s0056-0000000314096419-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 14.006,
+      "injection_ing_frac": 0.114
+    },
+    {
+      "tid": 314213956,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1421/3956/tess2022244194134-s0056-0000000314213956-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.351,
+      "injection_ing_frac": 0.127
+    },
+    {
+      "tid": 314381859,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1438/1859/tess2022244194134-s0056-0000000314381859-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.66,
+      "injection_ing_frac": 0.146
+    },
+    {
+      "tid": 314381959,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1438/1959/tess2022244194134-s0056-0000000314381959-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.94,
+      "injection_ing_frac": 0.057
+    },
+    {
+      "tid": 314385220,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1438/5220/tess2022244194134-s0056-0000000314385220-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.579,
+      "injection_ing_frac": 0.107
+    },
+    {
+      "tid": 314385221,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1438/5221/tess2022244194134-s0056-0000000314385221-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.267,
+      "injection_ing_frac": 0.081
+    },
+    {
+      "tid": 314385774,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1438/5774/tess2022244194134-s0056-0000000314385774-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.009,
+      "injection_ing_frac": 0.101
+    },
+    {
+      "tid": 314387558,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1438/7558/tess2022244194134-s0056-0000000314387558-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.819,
+      "injection_ing_frac": 0.1
+    },
+    {
+      "tid": 314459000,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1445/9000/tess2022244194134-s0056-0000000314459000-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.06,
+      "injection_ing_frac": 0.177
+    },
+    {
+      "tid": 314472689,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1447/2689/tess2022244194134-s0056-0000000314472689-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 14.207,
+      "injection_ing_frac": 0.122
+    },
+    {
+      "tid": 314506779,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1450/6779/tess2022244194134-s0056-0000000314506779-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.936,
+      "injection_ing_frac": 0.148
+    },
+    {
+      "tid": 314510981,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1451/0981/tess2022244194134-s0056-0000000314510981-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.477,
+      "injection_ing_frac": 0.089
+    },
+    {
+      "tid": 314571009,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1457/1009/tess2022244194134-s0056-0000000314571009-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.464,
+      "injection_ing_frac": 0.089
+    },
+    {
+      "tid": 314576961,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1457/6961/tess2022244194134-s0056-0000000314576961-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.44,
+      "injection_ing_frac": 0.097
+    },
+    {
+      "tid": 314587435,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1458/7435/tess2022244194134-s0056-0000000314587435-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.568,
+      "injection_ing_frac": 0.179
+    },
+    {
+      "tid": 314642598,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1464/2598/tess2022244194134-s0056-0000000314642598-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.854,
+      "injection_ing_frac": 0.149
+    },
+    {
+      "tid": 314643558,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1464/3558/tess2022244194134-s0056-0000000314643558-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.749,
+      "injection_ing_frac": 0.145
+    },
+    {
+      "tid": 314668420,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1466/8420/tess2022244194134-s0056-0000000314668420-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.576,
+      "injection_ing_frac": 0.058
+    },
+    {
+      "tid": 314771701,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0003/1477/1701/tess2022244194134-s0056-0000000314771701-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.196,
+      "injection_ing_frac": 0.124
+    },
+    {
+      "tid": 400404701,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0040/4701/tess2022244194134-s0056-0000000400404701-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.107,
+      "injection_ing_frac": 0.062
+    },
+    {
+      "tid": 400433153,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0043/3153/tess2022244194134-s0056-0000000400433153-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.925,
+      "injection_ing_frac": 0.147
+    },
+    {
+      "tid": 400470317,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0047/0317/tess2022244194134-s0056-0000000400470317-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.209,
+      "injection_ing_frac": 0.114
+    },
+    {
+      "tid": 400470543,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0047/0543/tess2022244194134-s0056-0000000400470543-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.185,
+      "injection_ing_frac": 0.091
+    },
+    {
+      "tid": 400471036,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0047/1036/tess2022244194134-s0056-0000000400471036-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.131,
+      "injection_ing_frac": 0.113
+    },
+    {
+      "tid": 400472941,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0047/2941/tess2022244194134-s0056-0000000400472941-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.789,
+      "injection_ing_frac": 0.054
+    },
+    {
+      "tid": 400474338,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0047/4338/tess2022244194134-s0056-0000000400474338-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 12.727,
+      "injection_ing_frac": 0.114
+    },
+    {
+      "tid": 401362410,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0136/2410/tess2022244194134-s0056-0000000401362410-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.463,
+      "injection_ing_frac": 0.093
+    },
+    {
+      "tid": 401372306,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0137/2306/tess2022244194134-s0056-0000000401372306-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.258,
+      "injection_ing_frac": 0.169
+    },
+    {
+      "tid": 401372442,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0137/2442/tess2022244194134-s0056-0000000401372442-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.177,
+      "injection_ing_frac": 0.16
+    },
+    {
+      "tid": 401397653,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0139/7653/tess2022244194134-s0056-0000000401397653-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 14.811,
+      "injection_ing_frac": 0.17
+    },
+    {
+      "tid": 402374584,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0237/4584/tess2022244194134-s0056-0000000402374584-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.578,
+      "injection_ing_frac": 0.156
+    },
+    {
+      "tid": 402442878,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0244/2878/tess2022244194134-s0056-0000000402442878-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.581,
+      "injection_ing_frac": 0.081
+    },
+    {
+      "tid": 402658809,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0265/8809/tess2022244194134-s0056-0000000402658809-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.825,
+      "injection_ing_frac": 0.161
+    },
+    {
+      "tid": 402659713,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0265/9713/tess2022244194134-s0056-0000000402659713-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.85,
+      "injection_ing_frac": 0.08
+    },
+    {
+      "tid": 402739447,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0273/9447/tess2022244194134-s0056-0000000402739447-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.382,
+      "injection_ing_frac": 0.135
+    },
+    {
+      "tid": 402739614,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0273/9614/tess2022244194134-s0056-0000000402739614-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.325,
+      "injection_ing_frac": 0.076
+    },
+    {
+      "tid": 402739636,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0273/9636/tess2022244194134-s0056-0000000402739636-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.029,
+      "injection_ing_frac": 0.118
+    },
+    {
+      "tid": 402739788,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0273/9788/tess2022244194134-s0056-0000000402739788-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 14.801,
+      "injection_ing_frac": 0.138
+    },
+    {
+      "tid": 402740294,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0274/0294/tess2022244194134-s0056-0000000402740294-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 14.769,
+      "injection_ing_frac": 0.116
+    },
+    {
+      "tid": 402740795,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0274/0795/tess2022244194134-s0056-0000000402740795-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.045,
+      "injection_ing_frac": 0.112
+    },
+    {
+      "tid": 402883024,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0288/3024/tess2022244194134-s0056-0000000402883024-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.97,
+      "injection_ing_frac": 0.169
+    },
+    {
+      "tid": 402883177,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0288/3177/tess2022244194134-s0056-0000000402883177-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.546,
+      "injection_ing_frac": 0.153
+    },
+    {
+      "tid": 402891878,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0289/1878/tess2022244194134-s0056-0000000402891878-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.539,
+      "injection_ing_frac": 0.145
+    },
+    {
+      "tid": 402892644,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0289/2644/tess2022244194134-s0056-0000000402892644-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.264,
+      "injection_ing_frac": 0.136
+    },
+    {
+      "tid": 402893991,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0289/3991/tess2022244194134-s0056-0000000402893991-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.671,
+      "injection_ing_frac": 0.085
+    },
+    {
+      "tid": 402894425,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0289/4425/tess2022244194134-s0056-0000000402894425-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.526,
+      "injection_ing_frac": 0.111
+    },
+    {
+      "tid": 402894814,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0289/4814/tess2022244194134-s0056-0000000402894814-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.413,
+      "injection_ing_frac": 0.097
+    },
+    {
+      "tid": 402897610,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0289/7610/tess2022244194134-s0056-0000000402897610-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.296,
+      "injection_ing_frac": 0.129
+    },
+    {
+      "tid": 402898299,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0289/8299/tess2022244194134-s0056-0000000402898299-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.519,
+      "injection_ing_frac": 0.085
+    },
+    {
+      "tid": 402928921,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0292/8921/tess2022244194134-s0056-0000000402928921-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.234,
+      "injection_ing_frac": 0.146
+    },
+    {
+      "tid": 402929924,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0292/9924/tess2022244194134-s0056-0000000402929924-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.251,
+      "injection_ing_frac": 0.166
+    },
+    {
+      "tid": 402930986,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0293/0986/tess2022244194134-s0056-0000000402930986-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.644,
+      "injection_ing_frac": 0.082
+    },
+    {
+      "tid": 402931024,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0293/1024/tess2022244194134-s0056-0000000402931024-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.105,
+      "injection_ing_frac": 0.094
+    },
+    {
+      "tid": 402931098,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0293/1098/tess2022244194134-s0056-0000000402931098-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.089,
+      "injection_ing_frac": 0.1
+    },
+    {
+      "tid": 402931722,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0293/1722/tess2022244194134-s0056-0000000402931722-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 12.898,
+      "injection_ing_frac": 0.062
+    },
+    {
+      "tid": 402931835,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0293/1835/tess2022244194134-s0056-0000000402931835-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.277,
+      "injection_ing_frac": 0.148
+    },
+    {
+      "tid": 402932883,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0293/2883/tess2022244194134-s0056-0000000402932883-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.921,
+      "injection_ing_frac": 0.175
+    },
+    {
+      "tid": 402933655,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0293/3655/tess2022244194134-s0056-0000000402933655-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.762,
+      "injection_ing_frac": 0.072
+    },
+    {
+      "tid": 402934237,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0293/4237/tess2022244194134-s0056-0000000402934237-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 12.932,
+      "injection_ing_frac": 0.15
+    },
+    {
+      "tid": 402934759,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0293/4759/tess2022244194134-s0056-0000000402934759-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.658,
+      "injection_ing_frac": 0.146
+    },
+    {
+      "tid": 402934892,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0293/4892/tess2022244194134-s0056-0000000402934892-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 12.907,
+      "injection_ing_frac": 0.081
+    },
+    {
+      "tid": 402992759,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0299/2759/tess2022244194134-s0056-0000000402992759-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.194,
+      "injection_ing_frac": 0.097
+    },
+    {
+      "tid": 402992867,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0299/2867/tess2022244194134-s0056-0000000402992867-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 12.57,
+      "injection_ing_frac": 0.102
+    },
+    {
+      "tid": 402995118,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0299/5118/tess2022244194134-s0056-0000000402995118-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.087,
+      "injection_ing_frac": 0.138
+    },
+    {
+      "tid": 403115718,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0311/5718/tess2022244194134-s0056-0000000403115718-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.235,
+      "injection_ing_frac": 0.121
+    },
+    {
+      "tid": 403117476,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0311/7476/tess2022244194134-s0056-0000000403117476-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 12.867,
+      "injection_ing_frac": 0.13
+    },
+    {
+      "tid": 403118018,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0311/8018/tess2022244194134-s0056-0000000403118018-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.969,
+      "injection_ing_frac": 0.063
+    },
+    {
+      "tid": 403332798,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0333/2798/tess2022244194134-s0056-0000000403332798-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.548,
+      "injection_ing_frac": 0.16
+    },
+    {
+      "tid": 403335239,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0333/5239/tess2022244194134-s0056-0000000403335239-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.198,
+      "injection_ing_frac": 0.161
+    },
+    {
+      "tid": 403585118,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0358/5118/tess2022244194134-s0056-0000000403585118-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.577,
+      "injection_ing_frac": 0.094
+    },
+    {
+      "tid": 403592677,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0359/2677/tess2022244194134-s0056-0000000403592677-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.001,
+      "injection_ing_frac": 0.081
+    },
+    {
+      "tid": 404103665,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0410/3665/tess2022244194134-s0056-0000000404103665-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.957,
+      "injection_ing_frac": 0.109
+    },
+    {
+      "tid": 404113070,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0411/3070/tess2022244194134-s0056-0000000404113070-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.042,
+      "injection_ing_frac": 0.101
+    },
+    {
+      "tid": 404113676,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0411/3676/tess2022244194134-s0056-0000000404113676-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 12.898,
+      "injection_ing_frac": 0.166
+    },
+    {
+      "tid": 404361690,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0436/1690/tess2022244194134-s0056-0000000404361690-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.979,
+      "injection_ing_frac": 0.136
+    },
+    {
+      "tid": 404362594,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0436/2594/tess2022244194134-s0056-0000000404362594-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.351,
+      "injection_ing_frac": 0.127
+    },
+    {
+      "tid": 404362719,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0436/2719/tess2022244194134-s0056-0000000404362719-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 17.726,
+      "injection_ing_frac": 0.075
+    },
+    {
+      "tid": 404363060,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0436/3060/tess2022244194134-s0056-0000000404363060-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.966,
+      "injection_ing_frac": 0.118
+    },
+    {
+      "tid": 404405498,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0440/5498/tess2022244194134-s0056-0000000404405498-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.544,
+      "injection_ing_frac": 0.14
+    },
+    {
+      "tid": 404407344,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0440/7344/tess2022244194134-s0056-0000000404407344-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.346,
+      "injection_ing_frac": 0.065
+    },
+    {
+      "tid": 404408236,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0440/8236/tess2022244194134-s0056-0000000404408236-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.012,
+      "injection_ing_frac": 0.092
+    },
+    {
+      "tid": 404408393,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0440/8393/tess2022244194134-s0056-0000000404408393-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 14.831,
+      "injection_ing_frac": 0.143
+    },
+    {
+      "tid": 404408505,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0440/8505/tess2022244194134-s0056-0000000404408505-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 12.514,
+      "injection_ing_frac": 0.177
+    },
+    {
+      "tid": 404409000,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0440/9000/tess2022244194134-s0056-0000000404409000-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.231,
+      "injection_ing_frac": 0.103
+    },
+    {
+      "tid": 404410122,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0441/0122/tess2022244194134-s0056-0000000404410122-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.673,
+      "injection_ing_frac": 0.125
+    },
+    {
+      "tid": 404410207,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0441/0207/tess2022244194134-s0056-0000000404410207-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 13.866,
+      "injection_ing_frac": 0.086
+    },
+    {
+      "tid": 404410842,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0441/0842/tess2022244194134-s0056-0000000404410842-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.064,
+      "injection_ing_frac": 0.097
+    },
+    {
+      "tid": 404423060,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0442/3060/tess2022244194134-s0056-0000000404423060-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.873,
+      "injection_ing_frac": 0.095
+    },
+    {
+      "tid": 404424038,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0442/4038/tess2022244194134-s0056-0000000404424038-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.656,
+      "injection_ing_frac": 0.112
+    },
+    {
+      "tid": 404426648,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0442/6648/tess2022244194134-s0056-0000000404426648-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.521,
+      "injection_ing_frac": 0.084
+    },
+    {
+      "tid": 404427433,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0442/7433/tess2022244194134-s0056-0000000404427433-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.493,
+      "injection_ing_frac": 0.179
+    },
+    {
+      "tid": 404427961,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0442/7961/tess2022244194134-s0056-0000000404427961-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.003,
+      "injection_ing_frac": 0.154
+    },
+    {
+      "tid": 404428127,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0442/8127/tess2022244194134-s0056-0000000404428127-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.476,
+      "injection_ing_frac": 0.174
+    },
+    {
+      "tid": 404452996,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0445/2996/tess2022244194134-s0056-0000000404452996-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.523,
+      "injection_ing_frac": 0.088
+    },
+    {
+      "tid": 404453340,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0445/3340/tess2022244194134-s0056-0000000404453340-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 14.518,
+      "injection_ing_frac": 0.056
+    },
+    {
+      "tid": 404453485,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0445/3485/tess2022244194134-s0056-0000000404453485-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 19.569,
+      "injection_ing_frac": 0.156
+    },
+    {
+      "tid": 404454042,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0445/4042/tess2022244194134-s0056-0000000404454042-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.836,
+      "injection_ing_frac": 0.159
+    },
+    {
+      "tid": 404454299,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0445/4299/tess2022244194134-s0056-0000000404454299-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 20.291,
+      "injection_ing_frac": 0.177
+    },
+    {
+      "tid": 404454990,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0445/4990/tess2022244194134-s0056-0000000404454990-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.82,
+      "injection_ing_frac": 0.08
+    },
+    {
+      "tid": 404455539,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0445/5539/tess2022244194134-s0056-0000000404455539-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 15.167,
+      "injection_ing_frac": 0.143
+    },
+    {
+      "tid": 404455852,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0445/5852/tess2022244194134-s0056-0000000404455852-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 18.443,
+      "injection_ing_frac": 0.109
+    },
+    {
+      "tid": 404456011,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0445/6011/tess2022244194134-s0056-0000000404456011-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 12.644,
+      "injection_ing_frac": 0.177
+    },
+    {
+      "tid": 404456120,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0445/6120/tess2022244194134-s0056-0000000404456120-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 21.581,
+      "injection_ing_frac": 0.083
+    },
+    {
+      "tid": 404457054,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0445/7054/tess2022244194134-s0056-0000000404457054-0243-s_lc.fits",
+      "injection_tier": "high",
+      "injection_target_snr": 16.008,
+      "injection_ing_frac": 0.176
+    },
+    {
+      "tid": 404457122,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0445/7122/tess2022244194134-s0056-0000000404457122-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.097,
+      "injection_ing_frac": 0.061
+    },
+    {
+      "tid": 404457123,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0445/7123/tess2022244194134-s0056-0000000404457123-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.589,
+      "injection_ing_frac": 0.112
+    },
+    {
+      "tid": 404457323,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0445/7323/tess2022244194134-s0056-0000000404457323-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.737,
+      "injection_ing_frac": 0.126
+    },
+    {
+      "tid": 404457500,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0445/7500/tess2022244194134-s0056-0000000404457500-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.585,
+      "injection_ing_frac": 0.095
+    },
+    {
+      "tid": 404457533,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0445/7533/tess2022244194134-s0056-0000000404457533-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.783,
+      "injection_ing_frac": 0.077
+    },
+    {
+      "tid": 404458329,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0445/8329/tess2022244194134-s0056-0000000404458329-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.715,
+      "injection_ing_frac": 0.114
+    },
+    {
+      "tid": 404458336,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0445/8336/tess2022244194134-s0056-0000000404458336-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.551,
+      "injection_ing_frac": 0.106
+    },
+    {
+      "tid": 404470366,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0447/0366/tess2022244194134-s0056-0000000404470366-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.784,
+      "injection_ing_frac": 0.064
+    },
+    {
+      "tid": 404470511,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0447/0511/tess2022244194134-s0056-0000000404470511-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.497,
+      "injection_ing_frac": 0.131
+    },
+    {
+      "tid": 404471080,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0447/1080/tess2022244194134-s0056-0000000404471080-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.056,
+      "injection_ing_frac": 0.156
+    },
+    {
+      "tid": 404471497,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0447/1497/tess2022244194134-s0056-0000000404471497-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.104,
+      "injection_ing_frac": 0.079
+    },
+    {
+      "tid": 404472614,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0447/2614/tess2022244194134-s0056-0000000404472614-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.558,
+      "injection_ing_frac": 0.107
+    },
+    {
+      "tid": 404473922,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0447/3922/tess2022244194134-s0056-0000000404473922-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.262,
+      "injection_ing_frac": 0.128
+    },
+    {
+      "tid": 404475459,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0447/5459/tess2022244194134-s0056-0000000404475459-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.902,
+      "injection_ing_frac": 0.17
+    },
+    {
+      "tid": 404475536,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0447/5536/tess2022244194134-s0056-0000000404475536-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.961,
+      "injection_ing_frac": 0.07
+    },
+    {
+      "tid": 404475827,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0447/5827/tess2022244194134-s0056-0000000404475827-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.438,
+      "injection_ing_frac": 0.132
+    },
+    {
+      "tid": 404487000,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0448/7000/tess2022244194134-s0056-0000000404487000-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.99,
+      "injection_ing_frac": 0.117
+    },
+    {
+      "tid": 404487338,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0448/7338/tess2022244194134-s0056-0000000404487338-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.246,
+      "injection_ing_frac": 0.175
+    },
+    {
+      "tid": 404489377,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0448/9377/tess2022244194134-s0056-0000000404489377-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.365,
+      "injection_ing_frac": 0.064
+    },
+    {
+      "tid": 404489551,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0448/9551/tess2022244194134-s0056-0000000404489551-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.594,
+      "injection_ing_frac": 0.082
+    },
+    {
+      "tid": 404489623,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0448/9623/tess2022244194134-s0056-0000000404489623-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.975,
+      "injection_ing_frac": 0.14
+    },
+    {
+      "tid": 404489968,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0448/9968/tess2022244194134-s0056-0000000404489968-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.425,
+      "injection_ing_frac": 0.12
+    },
+    {
+      "tid": 404490461,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0449/0461/tess2022244194134-s0056-0000000404490461-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.7,
+      "injection_ing_frac": 0.096
+    },
+    {
+      "tid": 404490513,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0449/0513/tess2022244194134-s0056-0000000404490513-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.136,
+      "injection_ing_frac": 0.179
+    },
+    {
+      "tid": 404491523,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0449/1523/tess2022244194134-s0056-0000000404491523-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.414,
+      "injection_ing_frac": 0.119
+    },
+    {
+      "tid": 404491649,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0449/1649/tess2022244194134-s0056-0000000404491649-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.464,
+      "injection_ing_frac": 0.152
+    },
+    {
+      "tid": 404511748,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0451/1748/tess2022244194134-s0056-0000000404511748-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.98,
+      "injection_ing_frac": 0.161
+    },
+    {
+      "tid": 404511962,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0451/1962/tess2022244194134-s0056-0000000404511962-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.251,
+      "injection_ing_frac": 0.109
+    },
+    {
+      "tid": 404512091,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0451/2091/tess2022244194134-s0056-0000000404512091-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.142,
+      "injection_ing_frac": 0.11
+    },
+    {
+      "tid": 404512577,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0451/2577/tess2022244194134-s0056-0000000404512577-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.261,
+      "injection_ing_frac": 0.161
+    },
+    {
+      "tid": 404512745,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0451/2745/tess2022244194134-s0056-0000000404512745-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.407,
+      "injection_ing_frac": 0.058
+    },
+    {
+      "tid": 404514109,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0451/4109/tess2022244194134-s0056-0000000404514109-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.869,
+      "injection_ing_frac": 0.09
+    },
+    {
+      "tid": 404514669,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0451/4669/tess2022244194134-s0056-0000000404514669-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.705,
+      "injection_ing_frac": 0.122
+    },
+    {
+      "tid": 404514946,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0451/4946/tess2022244194134-s0056-0000000404514946-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.338,
+      "injection_ing_frac": 0.1
+    },
+    {
+      "tid": 404515009,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0451/5009/tess2022244194134-s0056-0000000404515009-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.733,
+      "injection_ing_frac": 0.126
+    },
+    {
+      "tid": 404515051,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0451/5051/tess2022244194134-s0056-0000000404515051-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.802,
+      "injection_ing_frac": 0.08
+    },
+    {
+      "tid": 404516182,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0451/6182/tess2022244194134-s0056-0000000404516182-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.0,
+      "injection_ing_frac": 0.136
+    },
+    {
+      "tid": 404516439,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0451/6439/tess2022244194134-s0056-0000000404516439-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.301,
+      "injection_ing_frac": 0.149
+    },
+    {
+      "tid": 404530115,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0453/0115/tess2022244194134-s0056-0000000404530115-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.608,
+      "injection_ing_frac": 0.101
+    },
+    {
+      "tid": 404530706,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0453/0706/tess2022244194134-s0056-0000000404530706-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.267,
+      "injection_ing_frac": 0.164
+    },
+    {
+      "tid": 404530903,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0453/0903/tess2022244194134-s0056-0000000404530903-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.269,
+      "injection_ing_frac": 0.075
+    },
+    {
+      "tid": 404532977,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0453/2977/tess2022244194134-s0056-0000000404532977-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.567,
+      "injection_ing_frac": 0.109
+    },
+    {
+      "tid": 404533189,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0453/3189/tess2022244194134-s0056-0000000404533189-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.123,
+      "injection_ing_frac": 0.149
+    },
+    {
+      "tid": 404534096,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0453/4096/tess2022244194134-s0056-0000000404534096-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.544,
+      "injection_ing_frac": 0.062
+    },
+    {
+      "tid": 404534364,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0453/4364/tess2022244194134-s0056-0000000404534364-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.866,
+      "injection_ing_frac": 0.167
+    },
+    {
+      "tid": 404534574,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0453/4574/tess2022244194134-s0056-0000000404534574-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.898,
+      "injection_ing_frac": 0.175
+    },
+    {
+      "tid": 404534579,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0453/4579/tess2022244194134-s0056-0000000404534579-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.778,
+      "injection_ing_frac": 0.131
+    },
+    {
+      "tid": 404534759,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0453/4759/tess2022244194134-s0056-0000000404534759-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.075,
+      "injection_ing_frac": 0.116
+    },
+    {
+      "tid": 404552569,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0455/2569/tess2022244194134-s0056-0000000404552569-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.91,
+      "injection_ing_frac": 0.082
+    },
+    {
+      "tid": 404552677,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0455/2677/tess2022244194134-s0056-0000000404552677-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.204,
+      "injection_ing_frac": 0.052
+    },
+    {
+      "tid": 404552716,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0455/2716/tess2022244194134-s0056-0000000404552716-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.113,
+      "injection_ing_frac": 0.161
+    },
+    {
+      "tid": 404552734,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0455/2734/tess2022244194134-s0056-0000000404552734-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.305,
+      "injection_ing_frac": 0.119
+    },
+    {
+      "tid": 404555227,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0455/5227/tess2022244194134-s0056-0000000404555227-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.029,
+      "injection_ing_frac": 0.079
+    },
+    {
+      "tid": 404555325,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0455/5325/tess2022244194134-s0056-0000000404555325-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.217,
+      "injection_ing_frac": 0.078
+    },
+    {
+      "tid": 404555403,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0455/5403/tess2022244194134-s0056-0000000404555403-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.549,
+      "injection_ing_frac": 0.172
+    },
+    {
+      "tid": 404555454,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0455/5454/tess2022244194134-s0056-0000000404555454-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.584,
+      "injection_ing_frac": 0.148
+    },
+    {
+      "tid": 404555470,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0455/5470/tess2022244194134-s0056-0000000404555470-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.086,
+      "injection_ing_frac": 0.1
+    },
+    {
+      "tid": 404555780,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0455/5780/tess2022244194134-s0056-0000000404555780-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.991,
+      "injection_ing_frac": 0.078
+    },
+    {
+      "tid": 404555959,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0455/5959/tess2022244194134-s0056-0000000404555959-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.849,
+      "injection_ing_frac": 0.063
+    },
+    {
+      "tid": 404556184,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0455/6184/tess2022244194134-s0056-0000000404556184-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.521,
+      "injection_ing_frac": 0.105
+    },
+    {
+      "tid": 404573980,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0457/3980/tess2022244194134-s0056-0000000404573980-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.988,
+      "injection_ing_frac": 0.101
+    },
+    {
+      "tid": 404575392,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0457/5392/tess2022244194134-s0056-0000000404575392-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.359,
+      "injection_ing_frac": 0.162
+    },
+    {
+      "tid": 404576348,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0457/6348/tess2022244194134-s0056-0000000404576348-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.792,
+      "injection_ing_frac": 0.128
+    },
+    {
+      "tid": 404576926,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0457/6926/tess2022244194134-s0056-0000000404576926-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.644,
+      "injection_ing_frac": 0.163
+    },
+    {
+      "tid": 404577786,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0457/7786/tess2022244194134-s0056-0000000404577786-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.304,
+      "injection_ing_frac": 0.145
+    },
+    {
+      "tid": 404578525,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0457/8525/tess2022244194134-s0056-0000000404578525-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.375,
+      "injection_ing_frac": 0.101
+    },
+    {
+      "tid": 404578723,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0457/8723/tess2022244194134-s0056-0000000404578723-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.941,
+      "injection_ing_frac": 0.093
+    },
+    {
+      "tid": 404579157,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0457/9157/tess2022244194134-s0056-0000000404579157-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.187,
+      "injection_ing_frac": 0.109
+    },
+    {
+      "tid": 404579183,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0457/9183/tess2022244194134-s0056-0000000404579183-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.121,
+      "injection_ing_frac": 0.112
+    },
+    {
+      "tid": 404579307,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0457/9307/tess2022244194134-s0056-0000000404579307-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.867,
+      "injection_ing_frac": 0.146
+    },
+    {
+      "tid": 404580187,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0458/0187/tess2022244194134-s0056-0000000404580187-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.323,
+      "injection_ing_frac": 0.112
+    },
+    {
+      "tid": 404580688,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0458/0688/tess2022244194134-s0056-0000000404580688-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.912,
+      "injection_ing_frac": 0.079
+    },
+    {
+      "tid": 404580856,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0458/0856/tess2022244194134-s0056-0000000404580856-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.576,
+      "injection_ing_frac": 0.125
+    },
+    {
+      "tid": 404581316,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0458/1316/tess2022244194134-s0056-0000000404581316-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.438,
+      "injection_ing_frac": 0.073
+    },
+    {
+      "tid": 404582192,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0458/2192/tess2022244194134-s0056-0000000404582192-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.638,
+      "injection_ing_frac": 0.163
+    },
+    {
+      "tid": 404582268,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0458/2268/tess2022244194134-s0056-0000000404582268-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.536,
+      "injection_ing_frac": 0.122
+    },
+    {
+      "tid": 404582748,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0458/2748/tess2022244194134-s0056-0000000404582748-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.286,
+      "injection_ing_frac": 0.094
+    },
+    {
+      "tid": 404582874,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0458/2874/tess2022244194134-s0056-0000000404582874-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.8,
+      "injection_ing_frac": 0.148
+    },
+    {
+      "tid": 404583607,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0458/3607/tess2022244194134-s0056-0000000404583607-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.355,
+      "injection_ing_frac": 0.07
+    },
+    {
+      "tid": 404607972,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0460/7972/tess2022244194134-s0056-0000000404607972-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.639,
+      "injection_ing_frac": 0.167
+    },
+    {
+      "tid": 404607982,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0460/7982/tess2022244194134-s0056-0000000404607982-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.671,
+      "injection_ing_frac": 0.147
+    },
+    {
+      "tid": 404609422,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0460/9422/tess2022244194134-s0056-0000000404609422-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.978,
+      "injection_ing_frac": 0.099
+    },
+    {
+      "tid": 404609619,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0460/9619/tess2022244194134-s0056-0000000404609619-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.203,
+      "injection_ing_frac": 0.099
+    },
+    {
+      "tid": 404609665,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0460/9665/tess2022244194134-s0056-0000000404609665-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.744,
+      "injection_ing_frac": 0.155
+    },
+    {
+      "tid": 404609675,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0460/9675/tess2022244194134-s0056-0000000404609675-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.563,
+      "injection_ing_frac": 0.149
+    },
+    {
+      "tid": 404610222,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0461/0222/tess2022244194134-s0056-0000000404610222-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.303,
+      "injection_ing_frac": 0.16
+    },
+    {
+      "tid": 404610592,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0461/0592/tess2022244194134-s0056-0000000404610592-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.053,
+      "injection_ing_frac": 0.156
+    },
+    {
+      "tid": 404625945,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0462/5945/tess2022244194134-s0056-0000000404625945-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.443,
+      "injection_ing_frac": 0.174
+    },
+    {
+      "tid": 404626304,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0462/6304/tess2022244194134-s0056-0000000404626304-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.535,
+      "injection_ing_frac": 0.128
+    },
+    {
+      "tid": 404626463,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0462/6463/tess2022244194134-s0056-0000000404626463-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.81,
+      "injection_ing_frac": 0.18
+    },
+    {
+      "tid": 404627315,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0462/7315/tess2022244194134-s0056-0000000404627315-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.243,
+      "injection_ing_frac": 0.157
+    },
+    {
+      "tid": 404627342,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0462/7342/tess2022244194134-s0056-0000000404627342-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.894,
+      "injection_ing_frac": 0.053
+    },
+    {
+      "tid": 404628121,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0462/8121/tess2022244194134-s0056-0000000404628121-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.436,
+      "injection_ing_frac": 0.122
+    },
+    {
+      "tid": 404654491,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0465/4491/tess2022244194134-s0056-0000000404654491-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.751,
+      "injection_ing_frac": 0.139
+    },
+    {
+      "tid": 405155076,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0515/5076/tess2022244194134-s0056-0000000405155076-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.239,
+      "injection_ing_frac": 0.102
+    },
+    {
+      "tid": 405155333,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0515/5333/tess2022244194134-s0056-0000000405155333-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.137,
+      "injection_ing_frac": 0.105
+    },
+    {
+      "tid": 405155913,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0515/5913/tess2022244194134-s0056-0000000405155913-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.883,
+      "injection_ing_frac": 0.131
+    },
+    {
+      "tid": 405170860,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0517/0860/tess2022244194134-s0056-0000000405170860-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.09,
+      "injection_ing_frac": 0.144
+    },
+    {
+      "tid": 405170915,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0517/0915/tess2022244194134-s0056-0000000405170915-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.092,
+      "injection_ing_frac": 0.137
+    },
+    {
+      "tid": 405170940,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0517/0940/tess2022244194134-s0056-0000000405170940-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.249,
+      "injection_ing_frac": 0.178
+    },
+    {
+      "tid": 405171315,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0517/1315/tess2022244194134-s0056-0000000405171315-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.277,
+      "injection_ing_frac": 0.102
+    },
+    {
+      "tid": 405171685,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0517/1685/tess2022244194134-s0056-0000000405171685-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.137,
+      "injection_ing_frac": 0.176
+    },
+    {
+      "tid": 405171909,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0517/1909/tess2022244194134-s0056-0000000405171909-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.568,
+      "injection_ing_frac": 0.119
+    },
+    {
+      "tid": 405173126,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0517/3126/tess2022244194134-s0056-0000000405173126-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.262,
+      "injection_ing_frac": 0.176
+    },
+    {
+      "tid": 405173130,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0517/3130/tess2022244194134-s0056-0000000405173130-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.472,
+      "injection_ing_frac": 0.14
+    },
+    {
+      "tid": 405173276,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0517/3276/tess2022244194134-s0056-0000000405173276-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.569,
+      "injection_ing_frac": 0.133
+    },
+    {
+      "tid": 405173403,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0517/3403/tess2022244194134-s0056-0000000405173403-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.202,
+      "injection_ing_frac": 0.132
+    },
+    {
+      "tid": 405174804,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0517/4804/tess2022244194134-s0056-0000000405174804-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.18,
+      "injection_ing_frac": 0.065
+    },
+    {
+      "tid": 405175651,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0517/5651/tess2022244194134-s0056-0000000405175651-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.54,
+      "injection_ing_frac": 0.086
+    },
+    {
+      "tid": 405185629,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0518/5629/tess2022244194134-s0056-0000000405185629-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.308,
+      "injection_ing_frac": 0.059
+    },
+    {
+      "tid": 405266556,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0526/6556/tess2022244194134-s0056-0000000405266556-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.152,
+      "injection_ing_frac": 0.148
+    },
+    {
+      "tid": 405528932,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0552/8932/tess2022244194134-s0056-0000000405528932-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.035,
+      "injection_ing_frac": 0.089
+    },
+    {
+      "tid": 405529042,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0552/9042/tess2022244194134-s0056-0000000405529042-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.671,
+      "injection_ing_frac": 0.174
+    },
+    {
+      "tid": 405529093,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0552/9093/tess2022244194134-s0056-0000000405529093-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.628,
+      "injection_ing_frac": 0.171
+    },
+    {
+      "tid": 405529160,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0552/9160/tess2022244194134-s0056-0000000405529160-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.594,
+      "injection_ing_frac": 0.158
+    },
+    {
+      "tid": 405529780,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0552/9780/tess2022244194134-s0056-0000000405529780-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.593,
+      "injection_ing_frac": 0.144
+    },
+    {
+      "tid": 405530065,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0553/0065/tess2022244194134-s0056-0000000405530065-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.771,
+      "injection_ing_frac": 0.167
+    },
+    {
+      "tid": 405591045,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0559/1045/tess2022244194134-s0056-0000000405591045-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.245,
+      "injection_ing_frac": 0.15
+    },
+    {
+      "tid": 405591240,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0559/1240/tess2022244194134-s0056-0000000405591240-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.247,
+      "injection_ing_frac": 0.158
+    },
+    {
+      "tid": 405713211,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0571/3211/tess2022244194134-s0056-0000000405713211-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.476,
+      "injection_ing_frac": 0.058
+    },
+    {
+      "tid": 405714720,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0571/4720/tess2022244194134-s0056-0000000405714720-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.379,
+      "injection_ing_frac": 0.062
+    },
+    {
+      "tid": 405714774,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0571/4774/tess2022244194134-s0056-0000000405714774-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.338,
+      "injection_ing_frac": 0.127
+    },
+    {
+      "tid": 405715847,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0571/5847/tess2022244194134-s0056-0000000405715847-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.499,
+      "injection_ing_frac": 0.064
+    },
+    {
+      "tid": 405740371,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0574/0371/tess2022244194134-s0056-0000000405740371-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.644,
+      "injection_ing_frac": 0.161
+    },
+    {
+      "tid": 405758050,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0575/8050/tess2022244194134-s0056-0000000405758050-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.868,
+      "injection_ing_frac": 0.136
+    },
+    {
+      "tid": 405764678,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0576/4678/tess2022244194134-s0056-0000000405764678-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.786,
+      "injection_ing_frac": 0.072
+    },
+    {
+      "tid": 405836863,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0583/6863/tess2022244194134-s0056-0000000405836863-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.959,
+      "injection_ing_frac": 0.158
+    },
+    {
+      "tid": 405892692,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0589/2692/tess2022244194134-s0056-0000000405892692-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.572,
+      "injection_ing_frac": 0.059
+    },
+    {
+      "tid": 406014562,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0601/4562/tess2022244194134-s0056-0000000406014562-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.663,
+      "injection_ing_frac": 0.132
+    },
+    {
+      "tid": 406015087,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0601/5087/tess2022244194134-s0056-0000000406015087-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.93,
+      "injection_ing_frac": 0.098
+    },
+    {
+      "tid": 406124137,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0612/4137/tess2022244194134-s0056-0000000406124137-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.278,
+      "injection_ing_frac": 0.167
+    },
+    {
+      "tid": 406519850,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0651/9850/tess2022244194134-s0056-0000000406519850-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.313,
+      "injection_ing_frac": 0.127
+    },
+    {
+      "tid": 406526590,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0652/6590/tess2022244194134-s0056-0000000406526590-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.709,
+      "injection_ing_frac": 0.118
+    },
+    {
+      "tid": 406539080,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0653/9080/tess2022244194134-s0056-0000000406539080-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.05,
+      "injection_ing_frac": 0.085
+    },
+    {
+      "tid": 406540069,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0654/0069/tess2022244194134-s0056-0000000406540069-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.281,
+      "injection_ing_frac": 0.16
+    },
+    {
+      "tid": 406540138,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0654/0138/tess2022244194134-s0056-0000000406540138-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.638,
+      "injection_ing_frac": 0.171
+    },
+    {
+      "tid": 406855226,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0685/5226/tess2022244194134-s0056-0000000406855226-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.576,
+      "injection_ing_frac": 0.088
+    },
+    {
+      "tid": 406856680,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0685/6680/tess2022244194134-s0056-0000000406856680-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.545,
+      "injection_ing_frac": 0.174
+    },
+    {
+      "tid": 406927285,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0692/7285/tess2022244194134-s0056-0000000406927285-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.913,
+      "injection_ing_frac": 0.08
+    },
+    {
+      "tid": 406927322,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0692/7322/tess2022244194134-s0056-0000000406927322-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 8.66,
+      "injection_ing_frac": 0.145
+    },
+    {
+      "tid": 406927453,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0692/7453/tess2022244194134-s0056-0000000406927453-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.125,
+      "injection_ing_frac": 0.069
+    },
+    {
+      "tid": 406929271,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0692/9271/tess2022244194134-s0056-0000000406929271-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.093,
+      "injection_ing_frac": 0.107
+    },
+    {
+      "tid": 406931389,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0693/1389/tess2022244194134-s0056-0000000406931389-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.847,
+      "injection_ing_frac": 0.122
+    },
+    {
+      "tid": 406946922,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0694/6922/tess2022244194134-s0056-0000000406946922-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.766,
+      "injection_ing_frac": 0.143
+    },
+    {
+      "tid": 406947380,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0694/7380/tess2022244194134-s0056-0000000406947380-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.969,
+      "injection_ing_frac": 0.104
+    },
+    {
+      "tid": 406950963,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0695/0963/tess2022244194134-s0056-0000000406950963-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.418,
+      "injection_ing_frac": 0.053
+    },
+    {
+      "tid": 407267038,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0726/7038/tess2022244194134-s0056-0000000407267038-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 11.248,
+      "injection_ing_frac": 0.092
+    },
+    {
+      "tid": 407267416,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0726/7416/tess2022244194134-s0056-0000000407267416-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.223,
+      "injection_ing_frac": 0.121
+    },
+    {
+      "tid": 407267905,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0726/7905/tess2022244194134-s0056-0000000407267905-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 10.861,
+      "injection_ing_frac": 0.083
+    },
+    {
+      "tid": 407268591,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0726/8591/tess2022244194134-s0056-0000000407268591-0243-s_lc.fits",
+      "injection_tier": "mid",
+      "injection_target_snr": 9.996,
+      "injection_ing_frac": 0.115
+    },
+    {
+      "tid": 407269332,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0726/9332/tess2022244194134-s0056-0000000407269332-0243-s_lc.fits",
+      "injection_tier": null,
+      "injection_target_snr": null,
+      "injection_ing_frac": null
+    },
+    {
+      "tid": 407298556,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0729/8556/tess2022244194134-s0056-0000000407298556-0243-s_lc.fits",
+      "injection_tier": null,
+      "injection_target_snr": null,
+      "injection_ing_frac": null
+    },
+    {
+      "tid": 407539214,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0753/9214/tess2022244194134-s0056-0000000407539214-0243-s_lc.fits",
+      "injection_tier": null,
+      "injection_target_snr": null,
+      "injection_ing_frac": null
+    },
+    {
+      "tid": 407545321,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0754/5321/tess2022244194134-s0056-0000000407545321-0243-s_lc.fits",
+      "injection_tier": null,
+      "injection_target_snr": null,
+      "injection_ing_frac": null
+    },
+    {
+      "tid": 407651886,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0765/1886/tess2022244194134-s0056-0000000407651886-0243-s_lc.fits",
+      "injection_tier": null,
+      "injection_target_snr": null,
+      "injection_ing_frac": null
+    },
+    {
+      "tid": 407660801,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0766/0801/tess2022244194134-s0056-0000000407660801-0243-s_lc.fits",
+      "injection_tier": null,
+      "injection_target_snr": null,
+      "injection_ing_frac": null
+    },
+    {
+      "tid": 407688400,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0768/8400/tess2022244194134-s0056-0000000407688400-0243-s_lc.fits",
+      "injection_tier": null,
+      "injection_target_snr": null,
+      "injection_ing_frac": null
+    },
+    {
+      "tid": 407690405,
+      "sector": 56,
+      "key": "tess/public/tid/s0056/0000/0004/0769/0405/tess2022244194134-s0056-0000000407690405-0243-s_lc.fits",
+      "injection_tier": null,
+      "injection_target_snr": null,
+      "injection_ing_frac": null
+    }
+  ]
+}
