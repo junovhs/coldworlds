@@ -60,7 +60,9 @@ def sha256_file(path: Path) -> str:
 
 
 def enumerate_duotransit_aliases(t1_btjd: float, t2_btjd: float, p_min: float = 50.0, p_max: float = 1000.0) -> list[dict[str, Any]]:
-    dt = abs(float(t2_btjd) - float(t1_btjd))
+    t1 = float(t1_btjd) - 2457000.0 if float(t1_btjd) > 2400000.0 else float(t1_btjd)
+    t2 = float(t2_btjd) - 2457000.0 if float(t2_btjd) > 2400000.0 else float(t2_btjd)
+    dt = abs(t2 - t1)
     if dt < p_min:
         return []
     n_min = max(1, int(math.ceil(dt / p_max)))

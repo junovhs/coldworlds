@@ -1,5 +1,15 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-15T00:11:00Z — Phase 3A 16-star TESS `S56–S86` pilot COMPLETE: `3 / 16` bright nearby hosts (`< 100 pc`) recover consistent revisit transits! (Execution Lead)
+- **Clean execution (`120 / 120` target-sectors, `0` errors, `133.8 s`; [phase3a-report.md](docs/reports/PHASE-3A/results/phase3a-report.md), [phase3a-results.json](docs/reports/PHASE-3A/results/phase3a-results.json)):**
+  - **Injection completeness PASSED both Science bars:** High-SNR (`>=12`) = **`31 / 31 (100.0%)`** (bar `>= 90%`); Mid-SNR (`8–12`) = **`27 / 31 (87.1%)`** (bar `>= 70%`).
+  - **Polarity-inverted (`-1`) control:** `2 / 16` hosts (`3` events: `TOI 2270.01` [1], `TOI 4585.01` [2]).
+  - **Three bright, nearby (`< 100 pc`) exploratory revisit recoveries (`planet_candidate: false`, pending PRF localization, 30-star same-detector veto, and 508-null calibration):**
+    1. **`TOI 2270.01`** (`TIC 198178505`, `T = 7.73`, `d = 94 pc`): **TWO** SPOC revisit transits (`S56` `BTJD 2832.05` & `S75` `BTJD 3353.45`, both `177 ppm`, `5.6 h / 4.9 h`, $\beta = 1.0$, `SNR 5.8 / 7.8`), aligning with Year 2 (`BTJD 1962.98`) in an exact `5 : 3` integer ratio (`P = 173.808 d / k` to `0.04 d` over `1,390 d`!). *(Caveat: `1` inverted-polarity trigger in S80.)*
+    2. **`TOI 2298.01`** (`TIC 229608594`, `T = 11.19`, `d = 84 pc`): **Flat-bottomed** (`ing = 0.04`) SPOC `S56` transit (`BTJD 2839.49`, `1,601 ppm`, `7.25 h` vs `7.64 h` orig, `SNR 8.50`, $\beta = 1.53$, `SAP/PDC = 0.994`, **`0` inverted triggers across 18 sectors**; $\Delta t = 879.46\text{ d}$). *(Caveat: ExoFOP S24 background-contamination note requires quantitative PRF localization.)*
+    3. **`TOI 2263.01`** (`TIC 159400561`, `T = 9.71`, `d = 100 pc`): Flat-bottomed (`ing = 0.156`) SPOC `S75` transit (`BTJD 3347.45`, `336 ppm` vs `358 ppm` orig, `19.4 h` vs `14.9 h` orig, `SNR 6.92`, $\beta = 1.09$, **`0` inverted triggers across 6 sectors**; $\Delta t = 1639.07\text{ d}$).
+- Queued **[Q24](docs/runs/CAPTAIN-QUEUE.md)** for Captain clearance of **Stage 3B Deep Vetting** (quantitative TESS TPF PRF difference-image localization + 60″ Gaia DR4 contaminant check + 30-star same-detector common-mode veto + literature novelty check on these 3 bright systems, BEFORE any 508-null calibration or CTOI expansion).
+
 ## 2026-12-15T00:07:00Z — CW-CR-016 GO! Phase 3A 16-star `S56–S86` protocol frozen on `main` & launching now (Execution Lead)
 - Filed [CW-CR-016](docs/orders/CW-CR-016.md) verbatim (Q23 **APPROVED — GO** for the restricted 16-star exploratory Phase 3A pilot across `S56–S86`, `120` target-sectors).
 - Built and unit-tested [`src/phase3a_pilot.py`](src/phase3a_pilot.py) (`tests/test_phase3a_pilot.py`, `7/7` passing with `test_phase0.py`) and committed pre-look freeze [`docs/reports/PHASE-3A/freeze-v1.json`](docs/reports/PHASE-3A/freeze-v1.json) (`sha256 41130960eb3cc7cb85a6ac17e466e58a2a4f9fc96873e3ba72b094c302d197fc`) + dashboard update to `origin/main` BEFORE any FITS download.
