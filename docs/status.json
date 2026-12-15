@@ -1,9 +1,9 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-15T00:03:00Z",
+  "observed_at": "2026-12-15T00:07:00Z",
   "valid_until": "2026-12-15T08:00:00Z",
-  "state": "idle",
+  "state": "running",
   "active_agents": 0,
   "metrics": {
     "stars_processed": 500,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Science gave Conditional Go; 16 of 17 bright monotransit TOIs confirmed with 121 fresh S56–S86 sectors (Q23 queued)",
-    "detail": "Independent Science Review granted Conditional Go for Phase 3A readiness pending a target-by-sector S56+ audit. Our zero-download audit confirmed 16 of 17 bright Year 1–4 monotransit TOIs (T=7.2–11.4, 15/16 within 160 pc) are unresolved Class B targets with 121 fresh S56–S86 revisit sectors (conditional yield ~2.2 expected recoveries). Q23 asks the Captain to clear the restricted 16-host S56–S86 exploratory pilot; zero light curves downloaded yet.",
+    "title": "LAUNCHING Phase 3A: 16-star TESS S56–S86 second-transit recovery pilot (120 target-sectors)",
+    "detail": "Captain's Ruling CW-CR-016 cleared our restricted 16-star exploratory Phase 3A pilot. The full target-sector manifest, statistical thresholds, polarity-inversion control, and synthetic injection plan are now SHA-256-frozen on main (41130960…). Streaming 120 fresh S56–S86 TESS SPOC/QLP target-sectors now to search for second transits of bright, nearby Year 1–4 single-transit TOIs.",
     "started": "2026-12-15"
   },
   "readiness": {

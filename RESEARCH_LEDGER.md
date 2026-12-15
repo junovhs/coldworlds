@@ -1,5 +1,10 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-15T00:07:00Z — CW-CR-016 GO! Phase 3A 16-star `S56–S86` protocol frozen on `main` & launching now (Execution Lead)
+- Filed [CW-CR-016](docs/orders/CW-CR-016.md) verbatim (Q23 **APPROVED — GO** for the restricted 16-star exploratory Phase 3A pilot across `S56–S86`, `120` target-sectors).
+- Built and unit-tested [`src/phase3a_pilot.py`](src/phase3a_pilot.py) (`tests/test_phase3a_pilot.py`, `7/7` passing with `test_phase0.py`) and committed pre-look freeze [`docs/reports/PHASE-3A/freeze-v1.json`](docs/reports/PHASE-3A/freeze-v1.json) (`sha256 41130960eb3cc7cb85a6ac17e466e58a2a4f9fc96873e3ba72b094c302d197fc`) + dashboard update to `origin/main` BEFORE any FITS download.
+- Launching `python -m src.phase3a_pilot run docs/reports/PHASE-3A/freeze-v1.json --out docs/reports/PHASE-3A/results` now (16 Class B TOIs, 120 `S56–S86` target-sectors, identical polarity-inverted controls, and 64 synthetic transit injections).
+
 ## 2026-12-15T00:03:00Z — Science Review (`CONDITIONAL GO`) recorded; zero-download 17-TOI `S56–S86` audit confirms `16` Class B hosts (`121` fresh revisit sectors); Q23 queued (Execution Lead)
 - Recorded [Independent Science Review](docs/reports/TESS-SCOPING/science-review-phase3a.md) (`CONDITIONAL GO` for readiness; `HOLD` on FITS pending `S56+` target-by-sector audit and frozen statistical protocol).
 - Completed zero-download 17-TOI `S56–S86` audit ([phase3a-17toi-audit.md](docs/reports/TESS-SCOPING/phase3a-17toi-audit.md), `0` light curves downloaded): **`16 / 17` Class B** unresolved bright monotransits (`T = 7.23–11.40`, `15 / 16` within `160 pc`, **`121` fresh `S56–S86` SPOC/QLP target-sectors**, conditional yield ~$2.2$ expected recoveries), `1` Class C excluded (`TOI 4319.01`, no S56+ coverage), `0` Class U.

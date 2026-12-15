@@ -1,0 +1,845 @@
+{
+  "schema": "coldworlds-phase3a-freeze-v1",
+  "authority": "CW-CR-016 (Q23 GO for restricted 16-star exploratory Phase 3A pilot)",
+  "frozen_at_utc": "2026-12-15T00:06:30Z",
+  "parent_git_sha": "2a97e03edc3beacda9120cfb02166759f9b07a13",
+  "seed": 20261215,
+  "audit_source_sha256": "7eb40d344275ed1ad9d67a42f30d14cac5240a316da78e1ccf057bea6fa38090",
+  "dependency_versions": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "astropy": "8.0.3"
+  },
+  "n_targets": 16,
+  "n_target_sectors": 120,
+  "conditional_yield_forecast": {
+    "expected_recoveries": 2.25,
+    "priors": {
+      "p_planet": 0.5,
+      "p_revisit_formula": "min(1, 27.4 * N_S56 / 400)",
+      "eps_recovery": 0.85,
+      "p_unresolved": 0.7
+    }
+  },
+  "controls_and_injections": {
+    "polarity_inversion": "Identical scanner + gates run on sign=-1 residuals of all 16 hosts (120 target-sectors).",
+    "injections": "4 synthetic transits per host (64 total: 32 high-SNR >=12, 32 mid-SNR 8-12) injected into actual S56-S86 curves.",
+    "calibration_note": "Exploratory pilot per CW-CR-016; no discovery-grade claim until 508-null calibration + Science/Captain adjudication."
+  },
+  "thresholds": {
+    "gap_min_d": 0.5,
+    "in_transit_cov_min": 0.8,
+    "side_baseline_dur_mult": 1.0,
+    "pdc_snr_min": 5.0,
+    "sap_snr_min": 3.0,
+    "sap_pdc_ratio_min": 0.25,
+    "sap_pdc_ratio_max": 3.0,
+    "depth_agree_sigma_max": 3.0,
+    "depth_agree_floor_frac": 0.15,
+    "dur_ratio_max": 1.6,
+    "alias_period_min_d": 50.0,
+    "alias_period_max_d": 1000.0,
+    "injection_high_snr_bar": 0.9,
+    "injection_mid_snr_bar": 0.7,
+    "wall_cap_seconds": 1800.0
+  },
+  "stopping_rules": {
+    "zero_qualifying_recoveries": "HALT Phase 3A expansion; publish completeness and negative results.",
+    "one_or_more_qualifying_recoveries": "Proceed to full 508-null calibration, quantitative PRF localization, same-detector 30-star veto, and Science/Captain adjudication before any CTOI expansion."
+  },
+  "targets": [
+    {
+      "toi": "429.01",
+      "tid": 259592689,
+      "tmag": 10.1672,
+      "abs_elat": 74.82,
+      "st_dist_pc": 120.218,
+      "orig_epoch_btjd": 2458439.648711,
+      "orig_dur_h": 9.528,
+      "orig_depth_ppm": 7525.67,
+      "revisit_products": [
+        {
+          "sector": 63,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0063/0000/0002/5959/2689/tess2023069172124-s0063-0000000259592689-0255-s_lc.fits"
+        },
+        {
+          "sector": 66,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0066/0000/0002/5959/2689/tess2023153011303-s0066-0000000259592689-0260-s_lc.fits"
+        }
+      ]
+    },
+    {
+      "toi": "1893.01",
+      "tid": 264544388,
+      "tmag": 8.43389,
+      "abs_elat": 70.41,
+      "st_dist_pc": 134.912,
+      "orig_epoch_btjd": 2458824.861486,
+      "orig_dur_h": 16.2000201,
+      "orig_depth_ppm": 560.4004393,
+      "revisit_products": [
+        {
+          "sector": 58,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0058/0000/0002/6454/4388/tess2022302161335-s0058-0000000264544388-0247-s_lc.fits"
+        },
+        {
+          "sector": 59,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0059/0000/0002/6454/4388/tess2022330142927-s0059-0000000264544388-0248-s_lc.fits"
+        },
+        {
+          "sector": 60,
+          "product": "QLP",
+          "key": "mast/hlsp/qlp/s0060/0000/0002/6454/4388/hlsp_qlp_tess_ffi_s0060-0000000264544388_tess_v01_llc.fits"
+        },
+        {
+          "sector": 73,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0073/0000/0002/6454/4388/tess2023341045131-s0073-0000000264544388-0268-s_lc.fits"
+        },
+        {
+          "sector": 78,
+          "product": "QLP",
+          "key": "mast/hlsp/qlp/s0078/0000/0002/6454/4388/hlsp_qlp_tess_ffi_s0078-0000000264544388_tess_v02_llc.fits"
+        },
+        {
+          "sector": 79,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0079/0000/0002/6454/4388/tess2024142205832-s0079-0000000264544388-0274-s_lc.fits"
+        },
+        {
+          "sector": 85,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0085/0000/0002/6454/4388/tess2024300212641-s0085-0000000264544388-0282-s_lc.fits"
+        },
+        {
+          "sector": 86,
+          "product": "QLP",
+          "key": "mast/hlsp/qlp/s0086/0000/0002/6454/4388/hlsp_qlp_tess_ffi_s0086-0000000264544388_tess_v01_llc.fits"
+        }
+      ]
+    },
+    {
+      "toi": "2007.01",
+      "tid": 219466784,
+      "tmag": 10.199,
+      "abs_elat": 69.5,
+      "st_dist_pc": 115.409,
+      "orig_epoch_btjd": 2458872.68991,
+      "orig_dur_h": 9.1654068,
+      "orig_depth_ppm": 912.2762923,
+      "revisit_products": [
+        {
+          "sector": 60,
+          "product": "QLP",
+          "key": "mast/hlsp/qlp/s0060/0000/0002/1946/6784/hlsp_qlp_tess_ffi_s0060-0000000219466784_tess_v01_llc.fits"
+        },
+        {
+          "sector": 74,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0074/0000/0002/1946/6784/tess2024003055635-s0074-0000000219466784-0269-s_lc.fits"
+        },
+        {
+          "sector": 75,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0075/0000/0002/1946/6784/tess2024030031500-s0075-0000000219466784-0270-s_lc.fits"
+        }
+      ]
+    },
+    {
+      "toi": "2087.01",
+      "tid": 219462190,
+      "tmag": 10.0537,
+      "abs_elat": 69.2,
+      "st_dist_pc": 131.542,
+      "orig_epoch_btjd": 2458709.129054,
+      "orig_dur_h": 16.0960466,
+      "orig_depth_ppm": 548.082765,
+      "revisit_products": [
+        {
+          "sector": 60,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0060/0000/0002/1946/2190/tess2022357055054-s0060-0000000219462190-0249-s_lc.fits"
+        },
+        {
+          "sector": 74,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0074/0000/0002/1946/2190/tess2024003055635-s0074-0000000219462190-0269-s_lc.fits"
+        },
+        {
+          "sector": 75,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0075/0000/0002/1946/2190/tess2024030031500-s0075-0000000219462190-0270-s_lc.fits"
+        }
+      ]
+    },
+    {
+      "toi": "2098.01",
+      "tid": 356700488,
+      "tmag": 8.20773,
+      "abs_elat": 83.73,
+      "st_dist_pc": 148.944,
+      "orig_epoch_btjd": 2458756.674319,
+      "orig_dur_h": 12.4131426,
+      "orig_depth_ppm": 230.8387014,
+      "revisit_products": [
+        {
+          "sector": 56,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0056/0000/0003/5670/0488/tess2022244194134-s0056-0000000356700488-0243-s_lc.fits"
+        },
+        {
+          "sector": 57,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0057/0000/0003/5670/0488/tess2022273165103-s0057-0000000356700488-0245-s_lc.fits"
+        },
+        {
+          "sector": 59,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0059/0000/0003/5670/0488/tess2022330142927-s0059-0000000356700488-0248-s_lc.fits"
+        },
+        {
+          "sector": 60,
+          "product": "QLP",
+          "key": "mast/hlsp/qlp/s0060/0000/0003/5670/0488/hlsp_qlp_tess_ffi_s0060-0000000356700488_tess_v01_llc.fits"
+        },
+        {
+          "sector": 73,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0073/0000/0003/5670/0488/tess2023341045131-s0073-0000000356700488-0268-s_lc.fits"
+        },
+        {
+          "sector": 74,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0074/0000/0003/5670/0488/tess2024003055635-s0074-0000000356700488-0269-s_lc.fits"
+        },
+        {
+          "sector": 75,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0075/0000/0003/5670/0488/tess2024030031500-s0075-0000000356700488-0270-s_lc.fits"
+        },
+        {
+          "sector": 76,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0076/0000/0003/5670/0488/tess2024058030222-s0076-0000000356700488-0271-s_lc.fits"
+        },
+        {
+          "sector": 77,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0077/0000/0003/5670/0488/tess2024085201119-s0077-0000000356700488-0272-s_lc.fits"
+        },
+        {
+          "sector": 78,
+          "product": "QLP",
+          "key": "mast/hlsp/qlp/s0078/0000/0003/5670/0488/hlsp_qlp_tess_ffi_s0078-0000000356700488_tess_v02_llc.fits"
+        },
+        {
+          "sector": 79,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0079/0000/0003/5670/0488/tess2024142205832-s0079-0000000356700488-0274-s_lc.fits"
+        },
+        {
+          "sector": 80,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0080/0000/0003/5670/0488/tess2024170053053-s0080-0000000356700488-0275-s_lc.fits"
+        },
+        {
+          "sector": 81,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0081/0000/0003/5670/0488/tess2024196212429-s0081-0000000356700488-0276-s_lc.fits"
+        },
+        {
+          "sector": 82,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0082/0000/0003/5670/0488/tess2024223182411-s0082-0000000356700488-0278-s_lc.fits"
+        },
+        {
+          "sector": 83,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0083/0000/0003/5670/0488/tess2024249191853-s0083-0000000356700488-0280-s_lc.fits"
+        },
+        {
+          "sector": 84,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0084/0000/0003/5670/0488/tess2024274222008-s0084-0000000356700488-0281-s_lc.fits"
+        },
+        {
+          "sector": 86,
+          "product": "QLP",
+          "key": "mast/hlsp/qlp/s0086/0000/0003/5670/0488/hlsp_qlp_tess_ffi_s0086-0000000356700488_tess_v01_llc.fits"
+        }
+      ]
+    },
+    {
+      "toi": "2263.01",
+      "tid": 159400561,
+      "tmag": 9.7115,
+      "abs_elat": 72.05,
+      "st_dist_pc": 99.9023,
+      "orig_epoch_btjd": 2458708.384365,
+      "orig_dur_h": 14.9235889,
+      "orig_depth_ppm": 357.7289632,
+      "revisit_products": [
+        {
+          "sector": 59,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0059/0000/0001/5940/0561/tess2022330142927-s0059-0000000159400561-0248-s_lc.fits"
+        },
+        {
+          "sector": 73,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0073/0000/0001/5940/0561/tess2023341045131-s0073-0000000159400561-0268-s_lc.fits"
+        },
+        {
+          "sector": 74,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0074/0000/0001/5940/0561/tess2024003055635-s0074-0000000159400561-0269-s_lc.fits"
+        },
+        {
+          "sector": 75,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0075/0000/0001/5940/0561/tess2024030031500-s0075-0000000159400561-0270-s_lc.fits"
+        },
+        {
+          "sector": 79,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0079/0000/0001/5940/0561/tess2024142205832-s0079-0000000159400561-0274-s_lc.fits"
+        },
+        {
+          "sector": 86,
+          "product": "QLP",
+          "key": "mast/hlsp/qlp/s0086/0000/0001/5940/0561/hlsp_qlp_tess_ffi_s0086-0000000159400561_tess_v01_llc.fits"
+        }
+      ]
+    },
+    {
+      "toi": "2270.01",
+      "tid": 198178505,
+      "tmag": 7.7293,
+      "abs_elat": 77.73,
+      "st_dist_pc": 94.2106,
+      "orig_epoch_btjd": 2458962.984125,
+      "orig_dur_h": 4.6288711,
+      "orig_depth_ppm": 261.9656428,
+      "revisit_products": [
+        {
+          "sector": 56,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0056/0000/0001/9817/8505/tess2022244194134-s0056-0000000198178505-0243-s_lc.fits"
+        },
+        {
+          "sector": 57,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0057/0000/0001/9817/8505/tess2022273165103-s0057-0000000198178505-0245-s_lc.fits"
+        },
+        {
+          "sector": 58,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0058/0000/0001/9817/8505/tess2022302161335-s0058-0000000198178505-0247-s_lc.fits"
+        },
+        {
+          "sector": 59,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0059/0000/0001/9817/8505/tess2022330142927-s0059-0000000198178505-0248-s_lc.fits"
+        },
+        {
+          "sector": 75,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0075/0000/0001/9817/8505/tess2024030031500-s0075-0000000198178505-0270-s_lc.fits"
+        },
+        {
+          "sector": 76,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0076/0000/0001/9817/8505/tess2024058030222-s0076-0000000198178505-0271-s_lc.fits"
+        },
+        {
+          "sector": 77,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0077/0000/0001/9817/8505/tess2024085201119-s0077-0000000198178505-0272-s_lc.fits"
+        },
+        {
+          "sector": 78,
+          "product": "QLP",
+          "key": "mast/hlsp/qlp/s0078/0000/0001/9817/8505/hlsp_qlp_tess_ffi_s0078-0000000198178505_tess_v02_llc.fits"
+        },
+        {
+          "sector": 79,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0079/0000/0001/9817/8505/tess2024142205832-s0079-0000000198178505-0274-s_lc.fits"
+        },
+        {
+          "sector": 80,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0080/0000/0001/9817/8505/tess2024170053053-s0080-0000000198178505-0275-s_lc.fits"
+        },
+        {
+          "sector": 81,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0081/0000/0001/9817/8505/tess2024196212429-s0081-0000000198178505-0276-s_lc.fits"
+        },
+        {
+          "sector": 82,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0082/0000/0001/9817/8505/tess2024223182411-s0082-0000000198178505-0278-s_lc.fits"
+        },
+        {
+          "sector": 83,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0083/0000/0001/9817/8505/tess2024249191853-s0083-0000000198178505-0280-s_lc.fits"
+        },
+        {
+          "sector": 84,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0084/0000/0001/9817/8505/tess2024274222008-s0084-0000000198178505-0281-s_lc.fits"
+        },
+        {
+          "sector": 85,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0085/0000/0001/9817/8505/tess2024300212641-s0085-0000000198178505-0282-s_lc.fits"
+        },
+        {
+          "sector": 86,
+          "product": "QLP",
+          "key": "mast/hlsp/qlp/s0086/0000/0001/9817/8505/hlsp_qlp_tess_ffi_s0086-0000000198178505_tess_v01_llc.fits"
+        }
+      ]
+    },
+    {
+      "toi": "2277.01",
+      "tid": 288516853,
+      "tmag": 7.98614,
+      "abs_elat": 75.87,
+      "st_dist_pc": 156.777,
+      "orig_epoch_btjd": 2458998.981604,
+      "orig_dur_h": 12.4042036,
+      "orig_depth_ppm": 178.9213506,
+      "revisit_products": [
+        {
+          "sector": 58,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0058/0000/0002/8851/6853/tess2022302161335-s0058-0000000288516853-0247-s_lc.fits"
+        },
+        {
+          "sector": 59,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0059/0000/0002/8851/6853/tess2022330142927-s0059-0000000288516853-0248-s_lc.fits"
+        },
+        {
+          "sector": 60,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0060/0000/0002/8851/6853/tess2022357055054-s0060-0000000288516853-0249-s_lc.fits"
+        },
+        {
+          "sector": 73,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0073/0000/0002/8851/6853/tess2023341045131-s0073-0000000288516853-0268-s_lc.fits"
+        },
+        {
+          "sector": 74,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0074/0000/0002/8851/6853/tess2024003055635-s0074-0000000288516853-0269-s_lc.fits"
+        },
+        {
+          "sector": 75,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0075/0000/0002/8851/6853/tess2024030031500-s0075-0000000288516853-0270-s_lc.fits"
+        },
+        {
+          "sector": 78,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0078/0000/0002/8851/6853/tess2024114025118-s0078-0000000288516853-0273-s_lc.fits"
+        },
+        {
+          "sector": 79,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0079/0000/0002/8851/6853/tess2024142205832-s0079-0000000288516853-0274-s_lc.fits"
+        },
+        {
+          "sector": 81,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0081/0000/0002/8851/6853/tess2024196212429-s0081-0000000288516853-0276-s_lc.fits"
+        },
+        {
+          "sector": 85,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0085/0000/0002/8851/6853/tess2024300212641-s0085-0000000288516853-0282-s_lc.fits"
+        },
+        {
+          "sector": 86,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0086/0000/0002/8851/6853/tess2024326142117-s0086-0000000288516853-0283-s_lc.fits"
+        }
+      ]
+    },
+    {
+      "toi": "2298.01",
+      "tid": 229608594,
+      "tmag": 11.1919,
+      "abs_elat": 81.96,
+      "st_dist_pc": 84.1738,
+      "orig_epoch_btjd": 2458960.029434,
+      "orig_dur_h": 7.6412469,
+      "orig_depth_ppm": 1990.1263914,
+      "revisit_products": [
+        {
+          "sector": 56,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0056/0000/0002/2960/8594/tess2022244194134-s0056-0000000229608594-0243-s_lc.fits"
+        },
+        {
+          "sector": 57,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0057/0000/0002/2960/8594/tess2022273165103-s0057-0000000229608594-0245-s_lc.fits"
+        },
+        {
+          "sector": 58,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0058/0000/0002/2960/8594/tess2022302161335-s0058-0000000229608594-0247-s_lc.fits"
+        },
+        {
+          "sector": 59,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0059/0000/0002/2960/8594/tess2022330142927-s0059-0000000229608594-0248-s_lc.fits"
+        },
+        {
+          "sector": 60,
+          "product": "QLP",
+          "key": "mast/hlsp/qlp/s0060/0000/0002/2960/8594/hlsp_qlp_tess_ffi_s0060-0000000229608594_tess_v01_llc.fits"
+        },
+        {
+          "sector": 74,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0074/0000/0002/2960/8594/tess2024003055635-s0074-0000000229608594-0269-s_lc.fits"
+        },
+        {
+          "sector": 75,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0075/0000/0002/2960/8594/tess2024030031500-s0075-0000000229608594-0270-s_lc.fits"
+        },
+        {
+          "sector": 76,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0076/0000/0002/2960/8594/tess2024058030222-s0076-0000000229608594-0271-s_lc.fits"
+        },
+        {
+          "sector": 77,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0077/0000/0002/2960/8594/tess2024085201119-s0077-0000000229608594-0272-s_lc.fits"
+        },
+        {
+          "sector": 78,
+          "product": "QLP",
+          "key": "mast/hlsp/qlp/s0078/0000/0002/2960/8594/hlsp_qlp_tess_ffi_s0078-0000000229608594_tess_v02_llc.fits"
+        },
+        {
+          "sector": 79,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0079/0000/0002/2960/8594/tess2024142205832-s0079-0000000229608594-0274-s_lc.fits"
+        },
+        {
+          "sector": 80,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0080/0000/0002/2960/8594/tess2024170053053-s0080-0000000229608594-0275-s_lc.fits"
+        },
+        {
+          "sector": 81,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0081/0000/0002/2960/8594/tess2024196212429-s0081-0000000229608594-0276-s_lc.fits"
+        },
+        {
+          "sector": 82,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0082/0000/0002/2960/8594/tess2024223182411-s0082-0000000229608594-0278-s_lc.fits"
+        },
+        {
+          "sector": 83,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0083/0000/0002/2960/8594/tess2024249191853-s0083-0000000229608594-0280-s_lc.fits"
+        },
+        {
+          "sector": 84,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0084/0000/0002/2960/8594/tess2024274222008-s0084-0000000229608594-0281-s_lc.fits"
+        },
+        {
+          "sector": 85,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0085/0000/0002/2960/8594/tess2024300212641-s0085-0000000229608594-0282-s_lc.fits"
+        },
+        {
+          "sector": 86,
+          "product": "QLP",
+          "key": "mast/hlsp/qlp/s0086/0000/0002/2960/8594/hlsp_qlp_tess_ffi_s0086-0000000229608594_tess_v01_llc.fits"
+        }
+      ]
+    },
+    {
+      "toi": "2318.01",
+      "tid": 88840705,
+      "tmag": 8.6512,
+      "abs_elat": 63.48,
+      "st_dist_pc": 45.0103,
+      "orig_epoch_btjd": 2459026.647613,
+      "orig_dur_h": 4.6833042,
+      "orig_depth_ppm": 2749.2099367,
+      "revisit_products": [
+        {
+          "sector": 79,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0079/0000/0000/8884/0705/tess2024142205832-s0079-0000000088840705-0274-s_lc.fits"
+        },
+        {
+          "sector": 80,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0080/0000/0000/8884/0705/tess2024170053053-s0080-0000000088840705-0275-s_lc.fits"
+        }
+      ]
+    },
+    {
+      "toi": "2423.01",
+      "tid": 197807043,
+      "tmag": 9.5137,
+      "abs_elat": 71.08,
+      "st_dist_pc": 133.354,
+      "orig_epoch_btjd": 2459097.062,
+      "orig_dur_h": 4.208,
+      "orig_depth_ppm": 12640.0,
+      "revisit_products": [
+        {
+          "sector": 69,
+          "product": "QLP",
+          "key": "mast/hlsp/qlp/s0069/0000/0001/9780/7043/hlsp_qlp_tess_ffi_s0069-0000000197807043_tess_v01_llc.fits"
+        }
+      ]
+    },
+    {
+      "toi": "2435.01",
+      "tid": 298164705,
+      "tmag": 10.5142,
+      "abs_elat": 64.84,
+      "st_dist_pc": 150.086,
+      "orig_epoch_btjd": 2458743.374055,
+      "orig_dur_h": 5.0482027,
+      "orig_depth_ppm": 1840.1196782,
+      "revisit_products": [
+        {
+          "sector": 76,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0076/0000/0002/9816/4705/tess2024058030222-s0076-0000000298164705-0271-s_lc.fits"
+        },
+        {
+          "sector": 77,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0077/0000/0002/9816/4705/tess2024085201119-s0077-0000000298164705-0272-s_lc.fits"
+        }
+      ]
+    },
+    {
+      "toi": "2436.01",
+      "tid": 154568734,
+      "tmag": 8.55595,
+      "abs_elat": 63.78,
+      "st_dist_pc": 102.97,
+      "orig_epoch_btjd": 2458722.393707,
+      "orig_dur_h": 8.7302689,
+      "orig_depth_ppm": 367.8233419,
+      "revisit_products": [
+        {
+          "sector": 74,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0074/0000/0001/5456/8734/tess2024003055635-s0074-0000000154568734-0269-s_lc.fits"
+        },
+        {
+          "sector": 75,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0075/0000/0001/5456/8734/tess2024030031500-s0075-0000000154568734-0270-s_lc.fits"
+        }
+      ]
+    },
+    {
+      "toi": "4355.01",
+      "tid": 260655847,
+      "tmag": 7.2298,
+      "abs_elat": 78.42,
+      "st_dist_pc": 76.6142,
+      "orig_epoch_btjd": 2458507.585878,
+      "orig_dur_h": 12.2281537,
+      "orig_depth_ppm": 186.2920833,
+      "revisit_products": [
+        {
+          "sector": 61,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0061/0000/0002/6065/5847/tess2023018032328-s0061-0000000260655847-0250-s_lc.fits"
+        },
+        {
+          "sector": 62,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0062/0000/0002/6065/5847/tess2023043185947-s0062-0000000260655847-0254-s_lc.fits"
+        },
+        {
+          "sector": 63,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0063/0000/0002/6065/5847/tess2023069172124-s0063-0000000260655847-0255-s_lc.fits"
+        },
+        {
+          "sector": 65,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0065/0000/0002/6065/5847/tess2023124020739-s0065-0000000260655847-0259-s_lc.fits"
+        },
+        {
+          "sector": 66,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0066/0000/0002/6065/5847/tess2023153011303-s0066-0000000260655847-0260-s_lc.fits"
+        },
+        {
+          "sector": 67,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0067/0000/0002/6065/5847/tess2023181235917-s0067-0000000260655847-0261-s_lc.fits"
+        },
+        {
+          "sector": 68,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0068/0000/0002/6065/5847/tess2023209231226-s0068-0000000260655847-0262-s_lc.fits"
+        },
+        {
+          "sector": 69,
+          "product": "QLP",
+          "key": "mast/hlsp/qlp/s0069/0000/0002/6065/5847/hlsp_qlp_tess_ffi_s0069-0000000260655847_tess_v01_llc.fits"
+        }
+      ]
+    },
+    {
+      "toi": "4509.01",
+      "tid": 319610598,
+      "tmag": 11.4003,
+      "abs_elat": 75.07,
+      "st_dist_pc": 629.031,
+      "orig_epoch_btjd": 2459231.763893,
+      "orig_dur_h": 6.4567709,
+      "orig_depth_ppm": 3177.6204985,
+      "revisit_products": [
+        {
+          "sector": 61,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0061/0000/0003/1961/0598/tess2023018032328-s0061-0000000319610598-0250-s_lc.fits"
+        },
+        {
+          "sector": 62,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0062/0000/0003/1961/0598/tess2023043185947-s0062-0000000319610598-0254-s_lc.fits"
+        },
+        {
+          "sector": 66,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0066/0000/0003/1961/0598/tess2023153011303-s0066-0000000319610598-0260-s_lc.fits"
+        },
+        {
+          "sector": 69,
+          "product": "QLP",
+          "key": "mast/hlsp/qlp/s0069/0000/0003/1961/0598/hlsp_qlp_tess_ffi_s0069-0000000319610598_tess_v01_llc.fits"
+        }
+      ]
+    },
+    {
+      "toi": "4585.01",
+      "tid": 233529335,
+      "tmag": 9.64656,
+      "abs_elat": 84.04,
+      "st_dist_pc": 156.873,
+      "orig_epoch_btjd": 2458915.989125,
+      "orig_dur_h": 12.8976378,
+      "orig_depth_ppm": 384.7552746,
+      "revisit_products": [
+        {
+          "sector": 56,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0056/0000/0002/3352/9335/tess2022244194134-s0056-0000000233529335-0243-s_lc.fits"
+        },
+        {
+          "sector": 57,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0057/0000/0002/3352/9335/tess2022273165103-s0057-0000000233529335-0245-s_lc.fits"
+        },
+        {
+          "sector": 58,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0058/0000/0002/3352/9335/tess2022302161335-s0058-0000000233529335-0247-s_lc.fits"
+        },
+        {
+          "sector": 59,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0059/0000/0002/3352/9335/tess2022330142927-s0059-0000000233529335-0248-s_lc.fits"
+        },
+        {
+          "sector": 60,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0060/0000/0002/3352/9335/tess2022357055054-s0060-0000000233529335-0249-s_lc.fits"
+        },
+        {
+          "sector": 73,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0073/0000/0002/3352/9335/tess2023341045131-s0073-0000000233529335-0268-s_lc.fits"
+        },
+        {
+          "sector": 75,
+          "product": "QLP",
+          "key": "mast/hlsp/qlp/s0075/0000/0002/3352/9335/hlsp_qlp_tess_ffi_s0075-0000000233529335_tess_v02_llc.fits"
+        },
+        {
+          "sector": 76,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0076/0000/0002/3352/9335/tess2024058030222-s0076-0000000233529335-0271-s_lc.fits"
+        },
+        {
+          "sector": 77,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0077/0000/0002/3352/9335/tess2024085201119-s0077-0000000233529335-0272-s_lc.fits"
+        },
+        {
+          "sector": 78,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0078/0000/0002/3352/9335/tess2024114025118-s0078-0000000233529335-0273-s_lc.fits"
+        },
+        {
+          "sector": 79,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0079/0000/0002/3352/9335/tess2024142205832-s0079-0000000233529335-0274-s_lc.fits"
+        },
+        {
+          "sector": 80,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0080/0000/0002/3352/9335/tess2024170053053-s0080-0000000233529335-0275-s_lc.fits"
+        },
+        {
+          "sector": 81,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0081/0000/0002/3352/9335/tess2024196212429-s0081-0000000233529335-0276-s_lc.fits"
+        },
+        {
+          "sector": 83,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0083/0000/0002/3352/9335/tess2024249191853-s0083-0000000233529335-0280-s_lc.fits"
+        },
+        {
+          "sector": 84,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0084/0000/0002/3352/9335/tess2024274222008-s0084-0000000233529335-0281-s_lc.fits"
+        },
+        {
+          "sector": 85,
+          "product": "SPOC",
+          "key": "tess/public/tid/s0085/0000/0002/3352/9335/tess2024300212641-s0085-0000000233529335-0282-s_lc.fits"
+        },
+        {
+          "sector": 86,
+          "product": "QLP",
+          "key": "mast/hlsp/qlp/s0086/0000/0002/3352/9335/hlsp_qlp_tess_ffi_s0086-0000000233529335_tess_v01_llc.fits"
+        }
+      ]
+    }
+  ]
+}
