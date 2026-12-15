@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-15T00:25:00Z",
+  "observed_at": "2026-12-15T00:37:00Z",
   "valid_until": "2026-12-15T08:00:00Z",
   "state": "idle",
   "active_agents": 0,
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Stage 3B Deep Vetting DONE: TOI 2298.01 (84 pc) is sole on-target survivor (quarantined on 3/30 detector flag); Q25 queued",
-    "detail": "TPF pixel localization cleanly rejected TOI 2270.01 (20.6–44.1″ off-target; all 3 aliases eliminated) and TOI 2263.01 (22.2–47.8″ off-target). TOI 2298.01 (T=11.19, 84 pc, RUWE=1.009) landed dead-on target in both S24 (1.08″ / 0.42σ) and S56 (3.55″ / 1.48σ) across two different cameras, excluding all 3 Gaia DR4 neighbours at >6σ, with a +3.36σ dip hint in S83 at the 146.58 d alias. Quarantined pending a 3/30 S56 same-detector flag (Q25 queued).",
+    "title": "TOI 2298.01 quarantine checks DONE: S56 spotless, S83 third transit lands +24 min from 146.58 d prediction — referred to Science",
+    "detail": "CW-CR-018 quarantine checks on TOI 2298.01 (84 pc) showed the 3 flagged S56 comparison stars are unrelated variable stars peaking 29–32 h away, S56 has 222/222 clean QUALITY==0 cadences with zero pointing/background shifts, 13 of 17 aliases are eliminated at >=95% injection recovery, and the S83 146.58 d predicted transit is a flat-bottomed 6.66 h, 1,453 ppm dip landing +0.017 d (0.65σ) from prediction (S83 common-mode 1/25, TPF 2.6σ). Dossier referred to Independent Science Review.",
     "started": "2026-12-15"
   },
   "readiness": {

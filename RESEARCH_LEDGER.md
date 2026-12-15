@@ -1,5 +1,13 @@
 # ColdWorlds Research Ledger
 
+## 2026-12-15T00:37:00Z — `TOI 2298.01` (`84 pc`) quarantine checks DONE: `S56` spotless, `S83` third transit lands `+24 min` from `146.58 d` prediction; referred to Independent Science Review (Execution Lead)
+- Executed [CW-CR-018](docs/orders/CW-CR-018.md) Orders A–D ([toi2298-quarantine.md](docs/reports/PHASE-3B/toi2298-quarantine.md), [toi2298-quarantine.json](docs/reports/PHASE-3B/toi2298-quarantine.json)):
+  - **Order A (`S56` `3/30` flag):** All 3 flagged comparison stars (`TIC 229441400`, `229464312`, `229582807`) are variable stars (`rms = 979–5,165 ppm`) with local minima **`29–32 h` away** from `BTJD 2839.49` — zero synchronous instrumental signature.
+  - **Order B (`S83` `146.57667 d` prediction `3572.37333`):** Fitted midpoint **`3572.39034 ± 0.02625`** (`+0.0170 d` / `0.65σ`), **`1,453 ± 679 ppm`** (raw `SAP 1,344 ppm`, `SNR 3.64`; `win_2.5x SNR = 7.28`), **`6.66 ± 1.95 h`** (matching `S24` `6.46 h` & `S56` `7.37 h`), **flat-bottomed `ing = 0.039`**, `S83` TPF `< 3σ` (`16.9″ ± 6.6″`, `2.62σ`), `S83` common-mode **`1/25`** clean.
+  - **Order C (`S56` spacecraft):** `222/222` in-transit `QUALITY == 0`, `0` straylight, nearest momentum dump `0.76 d` away, `SAP_BKG = -0.13σ`, pointing/centroids `< 1σ`.
+  - **Order D (`n = 1..17` aliases):** `13/17` eliminated at `>= 95%` injection recovery; only **`879.45 d`**, **`439.73 d`**, **`293.15 d`**, and **`146.58 d`** survive.
+- Quarantine remains in force pending mandatory **Independent Science Review** (then Q26 to Captain).
+
 ## 2026-12-15T00:25:00Z — Stage 3B Deep Vetting DONE: `TOI 2270.01` & `2263.01` REJECTED (off-target blends); `TOI 2298.01` (`84 pc`) is SOLE ON-TARGET SURVIVOR (quarantined); Q25 queued (Execution Lead)
 - Executed [CW-CR-017](docs/orders/CW-CR-017.md) Stage 3B deep vetting ([phase3b-report.md](docs/reports/PHASE-3B/phase3b-report.md), [phase3b-results.json](docs/reports/PHASE-3B/phase3b-results.json)):
   - **`TOI 2270.01` — REJECTED:** TPF difference images prove `S56` (`44.1″ / 105σ`) and `S75` (`20.6″ / 49σ`) are off-target blends; `173.8 / 86.9 / 57.9 d` aliases all eliminated at `>= 95%` injection recovery.
