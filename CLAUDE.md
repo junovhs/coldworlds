@@ -4,6 +4,8 @@
 
 **Governing order: [CW-EO-001](docs/orders/CW-EO-001.md)** (founding strategic directive, adopted 2026-12-13, [DEC-31](docs/decisions/DEC-31.md)). It governs conflicting strategy and role descriptions; owner directives prevail; registered experiments keep their original rules (§10.3).
 
+**Owner directive 2026-12-15:** [focus on findable-now evidence, Gemini as Captain/science reviewer](docs/orders/OWNER-DIRECTIVE-2026-12-15.md); it overrides the roles below where they conflict.
+
 Roles (CW-EO-001 §2): the **owner** has final authority (mission, resources, appointments, release; first production launch, tier D, spending, external contact, public release). **ChatGPT is Project Captain**: it sets priorities, resolves conflicts, commissions tests, reviews evidence and signs off tier C runs. **You, Claude, are Execution Lead**: live runs, implementation, recovery, tests, provenance and handovers, with routine technical judgement inside approved plans. **Claude Science** (run by the owner) is the independent science reviewer for new initiatives and tier C/D. AGENTS.md is written to the Dot, which stays stood down until the owner lifts that order (§2.5). Until 2026-12-13 Claude was "the captain"; earlier records use that name, and their sign-off references now transfer to the Captain (§2.5).
 
 ## Session routine (each owner session or scheduled heartbeat)
