@@ -1,0 +1,123 @@
+{
+  "schema": "coldworlds-phase4a-gaia-scoping-v1",
+  "authority": "CW-CR-023 (Q30 \u2014 Phase 4A Gaia DR4 Tier A Readiness, aggregate only)",
+  "run_at_utc": "2026-12-17T15:57:08Z",
+  "elapsed_s": 528.04,
+  "hard_boundary_verified": "Aggregate counts & schema exploration only; zero target lists, zero candidate sweeps, zero photometry downloaded.",
+  "dr4_nss_table_sizes": {
+    "gaiadr4.nss_acceleration_astro": 3365947,
+    "gaiadr4.nss_acceleration_astro_supp": 6888,
+    "gaiadr4.nss_masses": 4323300,
+    "gaiadr4.nss_masses_supp": 34362,
+    "gaiadr4.nss_multiple_orbits": 16681,
+    "gaiadr4.nss_multiple_orbits_supp": 1153,
+    "gaiadr4.nss_multiplicity": 229083823,
+    "gaiadr4.nss_non_linear_spectro": 79653,
+    "gaiadr4.nss_orbital_alternative_validation_criteria_k1_a0": 135489,
+    "gaiadr4.nss_orbital_alternative_validation_criteria_k1_a23": 13483,
+    "gaiadr4.nss_orbital_alternative_validation_criteria_k2_a0": 1088,
+    "gaiadr4.nss_resolved_pair": 22829105,
+    "gaiadr4.nss_resolved_pair_supp": 5666,
+    "gaiadr4.nss_two_body_orbit": 5901111,
+    "gaiadr4.nss_two_body_orbit_supp": 37603,
+    "gaiadr4.nss_vim_fl": 3775
+  },
+  "solution_types_all": {
+    "Orbital": 3411353,
+    "EclipsingBinary": 1182252,
+    "OrbitalPoorlyConstrained": 540552,
+    "SB1": 356545,
+    "AstroSpectroSB1": 253233,
+    "OrbitalAlternative": 132616,
+    "SB2": 6699,
+    "EclipsingSpectroSB1": 5749,
+    "SB1ScanAngleK1": 5541,
+    "Pulsation": 4355,
+    "AstroSpectroSB2": 1156,
+    "EclipsingSpectroSB2": 429,
+    "SB1ScanAngleK12": 255,
+    "VIMO": 200,
+    "SB2ScanAngleK1": 98,
+    "PulsationScanAngleK1": 69,
+    "SB2ScanAngleK12": 5,
+    "PulsationScanAngleK12": 4
+  },
+  "solution_types_50_1000d": {
+    "Orbital": 1612506,
+    "AstroSpectroSB1": 141280,
+    "SB1": 124530,
+    "OrbitalAlternative": 59241,
+    "OrbitalPoorlyConstrained": 38914,
+    "EclipsingBinary": 3219,
+    "Pulsation": 2889,
+    "SB1ScanAngleK1": 2736,
+    "SB2": 701,
+    "AstroSpectroSB2": 528,
+    "SB1ScanAngleK12": 103,
+    "PulsationScanAngleK1": 64,
+    "VIMO": 38,
+    "SB2ScanAngleK1": 26,
+    "EclipsingSpectroSB1": 19,
+    "PulsationScanAngleK12": 4,
+    "SB2ScanAngleK12": 3
+  },
+  "total_dr4_two_body_50_1000d": 1986801,
+  "total_dr3_two_body_50_1000d": 249064,
+  "dr4_to_dr3_expansion_factor_50_1000d": 7.98,
+  "period_bands_50_1000d": {
+    "50_100d": 103166,
+    "100_300d": 376019,
+    "300_600d": 587401,
+    "600_1000d": 920215,
+    "alias_half_yr_175_190d": 19506,
+    "alias_1yr_345_385d": 34636
+  },
+  "distance_bands_50_1000d": {
+    "d_le_50pc": 2354,
+    "d_50_100pc": 14086,
+    "d_100_200pc": 68895,
+    "d_gt_200pc": 1767172
+  },
+  "mass_bands_all_nss_masses": {
+    "total_nss_masses_m2_le_13Mj": 935,
+    "total_nss_masses_m2_upper_le_13Mj": 878,
+    "total_nss_masses_m2_13_25Mj": 442,
+    "total_nss_masses_m2_25_80Mj_BD": 2789,
+    "total_nss_masses_m2_gt_80Mj_stellar": 554444
+  },
+  "lane_a_known_planet_hosts": {
+    "nea_confirmed_hosts_with_gaia_id": 4526,
+    "in_dr4_two_body_all_periods": 177,
+    "in_dr4_two_body_50_1000d": 47,
+    "in_dr4_masses_m2_le_25Mj": 17,
+    "in_dr4_masses_m2_le_13Mj": 16,
+    "in_dr4_acceleration_astro": 237,
+    "in_dr4_multiple_orbits": 34,
+    "in_dr3_two_body_50_1000d": 22
+  },
+  "lane_b_nearby_bright_substellar": {
+    "all_sky_50_1000d_m2_le_25Mj": 293,
+    "bright_nearby_G12_d200_m2_le_25Mj": 170,
+    "bright_nearby_G12_d200_m2_le_13Mj": 135,
+    "bright_nearby_m2_upper_le_25Mj": 166,
+    "bright_nearby_sig_ge_10": 29,
+    "bright_nearby_fluxratio_le_0p01_or_null": 170,
+    "bright_nearby_outside_annual_aliases": 164,
+    "bright_nearby_with_rvs_epochs": 5,
+    "bright_nearby_ruwe_gt_1p4_or_null": 120,
+    "bright_nearby_also_in_dr3_nss": 4,
+    "bright_nearby_also_in_dr4_multiple_orbits": 11,
+    "bright_nearby_solution_types": {
+      "OrbitalAlternative": 147,
+      "Orbital": 112,
+      "AstroSpectroSB1": 5,
+      "OrbitalPoorlyConstrained": 1
+    },
+    "bright_nearby_also_in_nea_hosts": 6
+  },
+  "lane_c_exploratory_accelerations": {
+    "dr4_nss_acceleration_astro_total": 3365947,
+    "dr4_nss_acceleration_nearby_d200": 71136,
+    "note": "Exploratory only per CW-CR-023 \u00a72; acceleration alone does not establish an orbital period."
+  }
+}

@@ -23,14 +23,14 @@ GAIA_TAP = "https://gea.esac.esa.int/tap-server/tap/sync"
 NEA_TAP = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync"
 
 
-def _gaia_query(adql: str, retries: int = 3) -> list[dict[str, str]]:
+def _gaia_query(adql: str, retries: int = 3, timeout: int = 120) -> list[dict[str, str]]:
     last_err = None
     for a in range(retries):
         try:
-            r = requests.get(
+            r = requests.post(
                 GAIA_TAP,
-                params={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": adql},
-                timeout=45,
+                data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": adql},
+                timeout=timeout,
             )
             if r.status_code == 503:
                 time.sleep(1.5 * (a + 1))
@@ -43,6 +43,96 @@ def _gaia_query(adql: str, retries: int = 3) -> list[dict[str, str]]:
             last_err = e
             time.sleep(1.0 * (a + 1))
     raise RuntimeError(f"Gaia TAP failed: {last_err}\nSQL: {adql}")
+
+
+# Single-query Lane B fetch: joins nss_masses and nss_two_body_orbit on source_id
+# (they carry distinct DPAC module solution_ids, so joining on solution_id returns 0 rows)
+# and joins gaia_source once instead of 11 separate 1.8B-row scans.
+# source_id is used strictly in-memory for DISTINCT counting and overlap tallies; never persisted or printed.
+LANE_B_SQL = (
+    "SELECT m.source_id, m.m2, m.m2_upper, m.fluxratio, "
+    "o.period, o.significance, o.rv_n_good_obs_primary, o.solution_type, "
+    "g.phot_g_mean_mag, g.parallax, g.ruwe "
+    "FROM gaiadr4.nss_masses m "
+    "JOIN gaiadr4.nss_two_body_orbit o ON m.source_id=o.source_id "
+    "JOIN gaiadr4.gaia_source g ON m.source_id=g.source_id "
+    "WHERE m.m2 IS NOT NULL AND m.m2 <= 0.02387 AND o.period BETWEEN 50 AND 1000"
+)
+
+
+def _opt_float(val: str | None) -> float | None:
+    if val is None or val == "":
+        return None
+    return float(val)
+
+
+def aggregate_lane_b(
+    rows: list[dict[str, str]],
+    dr3_count: int = 0,
+    multi_count: int = 0,
+) -> tuple[dict[str, int | dict[str, int]], list[int]]:
+    """Aggregate Lane B substellar rows into DISTINCT source_id counts without retaining IDs in the receipt."""
+    all_sky: set[int] = set()
+    bright_nearby: set[int] = set()
+    m2_le_13: set[int] = set()
+    m2_upper_le_25: set[int] = set()
+    sig_ge_10: set[int] = set()
+    fluxratio_ok: set[int] = set()
+    outside_aliases: set[int] = set()
+    with_rvs: set[int] = set()
+    ruwe_high_or_null: set[int] = set()
+    sol_types_by_source: dict[str, set[int]] = {}
+
+    for row in rows:
+        sid = int(row["source_id"])
+        all_sky.add(sid)
+        gmag = _opt_float(row.get("phot_g_mean_mag"))
+        plx = _opt_float(row.get("parallax"))
+        if gmag is None or plx is None or gmag > 12.0 or plx < 5.0:
+            continue
+        bright_nearby.add(sid)
+        sol = (row.get("solution_type") or "UNKNOWN").strip()
+        sol_types_by_source.setdefault(sol, set()).add(sid)
+
+        m2 = _opt_float(row.get("m2"))
+        if m2 is not None and m2 <= 0.01241:
+            m2_le_13.add(sid)
+        m2_upper = _opt_float(row.get("m2_upper"))
+        if m2_upper is not None and m2_upper <= 0.02387:
+            m2_upper_le_25.add(sid)
+        sig = _opt_float(row.get("significance"))
+        if sig is not None and sig >= 10.0:
+            sig_ge_10.add(sid)
+        fr = _opt_float(row.get("fluxratio"))
+        if fr is None or fr <= 0.01:
+            fluxratio_ok.add(sid)
+        period = _opt_float(row.get("period"))
+        if period is not None and not (175.0 <= period <= 190.0) and not (345.0 <= period <= 385.0):
+            outside_aliases.add(sid)
+        rvs = _opt_float(row.get("rv_n_good_obs_primary"))
+        if rvs is not None and rvs > 0:
+            with_rvs.add(sid)
+        ruwe = _opt_float(row.get("ruwe"))
+        if ruwe is None or ruwe > 1.4:
+            ruwe_high_or_null.add(sid)
+
+    counts: dict[str, int | dict[str, int]] = {
+        "all_sky_50_1000d_m2_le_25Mj": len(all_sky),
+        "bright_nearby_G12_d200_m2_le_25Mj": len(bright_nearby),
+        "bright_nearby_G12_d200_m2_le_13Mj": len(m2_le_13),
+        "bright_nearby_m2_upper_le_25Mj": len(m2_upper_le_25),
+        "bright_nearby_sig_ge_10": len(sig_ge_10),
+        "bright_nearby_fluxratio_le_0p01_or_null": len(fluxratio_ok),
+        "bright_nearby_outside_annual_aliases": len(outside_aliases),
+        "bright_nearby_with_rvs_epochs": len(with_rvs),
+        "bright_nearby_ruwe_gt_1p4_or_null": len(ruwe_high_or_null),
+        "bright_nearby_also_in_dr3_nss": dr3_count,
+        "bright_nearby_also_in_dr4_multiple_orbits": multi_count,
+        "bright_nearby_solution_types": {
+            k: len(v) for k, v in sorted(sol_types_by_source.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+        },
+    }
+    return counts, sorted(bright_nearby)
 
 
 def _gaia_count(adql: str) -> int:
@@ -104,35 +194,13 @@ def main() -> int:
         "total_nss_masses_m2_gt_80Mj_stellar": _gaia_count("SELECT COUNT(*) FROM gaiadr4.nss_masses WHERE m2 > 0.07637"),
     }
 
-    # Lane B: filter on small substellar nss_masses first (fast!) then join two_body + gaia_source
-    lb_base = (
-        "FROM gaiadr4.nss_masses m "
-        "JOIN gaiadr4.nss_two_body_orbit o ON m.source_id=o.source_id AND m.solution_id=o.solution_id "
-        "JOIN gaiadr4.gaia_source g ON m.source_id=g.source_id "
-        "WHERE m.m2 IS NOT NULL AND m.m2 <= 0.02387 AND o.period BETWEEN 50 AND 1000"
-    )
-    lane_b = {
-        "all_sky_50_1000d_m2_le_25Mj": _gaia_count(f"SELECT COUNT(DISTINCT m.source_id) {lb_base}"),
-        "bright_nearby_G12_d200_m2_le_25Mj": _gaia_count(f"SELECT COUNT(DISTINCT m.source_id) {lb_base} AND g.phot_g_mean_mag <= 12.0 AND g.parallax >= 5.0"),
-        "bright_nearby_G12_d200_m2_le_13Mj": _gaia_count(f"SELECT COUNT(DISTINCT m.source_id) {lb_base} AND g.phot_g_mean_mag <= 12.0 AND g.parallax >= 5.0 AND m.m2 <= 0.01241"),
-        "bright_nearby_m2_upper_le_25Mj": _gaia_count(f"SELECT COUNT(DISTINCT m.source_id) {lb_base} AND g.phot_g_mean_mag <= 12.0 AND g.parallax >= 5.0 AND m.m2_upper <= 0.02387"),
-        "bright_nearby_sig_ge_10": _gaia_count(f"SELECT COUNT(DISTINCT m.source_id) {lb_base} AND g.phot_g_mean_mag <= 12.0 AND g.parallax >= 5.0 AND o.significance >= 10.0"),
-        "bright_nearby_fluxratio_le_0p01_or_null": _gaia_count(f"SELECT COUNT(DISTINCT m.source_id) {lb_base} AND g.phot_g_mean_mag <= 12.0 AND g.parallax >= 5.0 AND (m.fluxratio IS NULL OR m.fluxratio <= 0.01)"),
-        "bright_nearby_outside_annual_aliases": _gaia_count(
-            f"SELECT COUNT(DISTINCT m.source_id) {lb_base} AND g.phot_g_mean_mag <= 12.0 AND g.parallax >= 5.0 "
-            "AND NOT (o.period BETWEEN 175 AND 190) AND NOT (o.period BETWEEN 345 AND 385)"
-        ),
-        "bright_nearby_with_rvs_epochs": _gaia_count(f"SELECT COUNT(DISTINCT m.source_id) {lb_base} AND g.phot_g_mean_mag <= 12.0 AND g.parallax >= 5.0 AND o.rv_n_good_obs_primary > 0"),
-        "bright_nearby_ruwe_gt_1p4_or_null": _gaia_count(f"SELECT COUNT(DISTINCT m.source_id) {lb_base} AND g.phot_g_mean_mag <= 12.0 AND g.parallax >= 5.0 AND (g.ruwe IS NULL OR g.ruwe > 1.4)"),
-        "bright_nearby_also_in_dr3_nss": _gaia_count(
-            f"SELECT COUNT(DISTINCT m.source_id) {lb_base} AND g.phot_g_mean_mag <= 12.0 AND g.parallax >= 5.0 "
-            "AND m.source_id IN (SELECT source_id FROM gaiadr3.nss_two_body_orbit)"
-        ),
-        "bright_nearby_also_in_dr4_multiple_orbits": _gaia_count(
-            f"SELECT COUNT(DISTINCT m.source_id) {lb_base} AND g.phot_g_mean_mag <= 12.0 AND g.parallax >= 5.0 "
-            "AND m.source_id IN (SELECT source_id FROM gaiadr4.nss_multiple_orbits)"
-        ),
-    }
+    # Lane B: single query joining nss_masses + nss_two_body_orbit (on source_id) + gaia_source once,
+    # then aggregate in-memory without retaining or printing any source_ids.
+    lane_b_rows = _gaia_query(LANE_B_SQL)
+    _, bright_sids = aggregate_lane_b(lane_b_rows)
+    dr3_overlap = _gaia_batched_count("gaiadr3.nss_two_body_orbit", bright_sids) if bright_sids else 0
+    multi_overlap = _gaia_batched_count("gaiadr4.nss_multiple_orbits", bright_sids) if bright_sids else 0
+    lane_b, _ = aggregate_lane_b(lane_b_rows, dr3_count=dr3_overlap, multi_count=multi_overlap)
 
     print("4/5 Lane A (Priority 1 — known confirmed planet hosts aggregate overlap)...", flush=True)
     r_nea = requests.get(
@@ -147,6 +215,7 @@ def main() -> int:
         for m in [re.search(r"(\d{15,20})", row.get("gaia_dr3_id") or "")]
         if m
     })
+    lane_b["bright_nearby_also_in_nea_hosts"] = len(set(bright_sids) & set(nea_sids))
     lane_a = {
         "nea_confirmed_hosts_with_gaia_id": len(nea_sids),
         "in_dr4_two_body_all_periods": _gaia_batched_count("gaiadr4.nss_two_body_orbit", nea_sids),

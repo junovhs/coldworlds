@@ -119,3 +119,76 @@ A single dip inside a Gaia DR4 conjunction window cannot be treated like a folde
    - For `nss_two_body_orbit`: run a **1,000$\times$ phase-permutation null** (fixing the 228 Queue C times/durations while randomly shifting DR4 $T_p \bmod P$), and require at least one duotransit alias $P_n = \Delta t / n$ within the DR4 $3\sigma$ period interval.
    - For `nss_acceleration_astro`: never count as phase confirmation; compute dynamical minimum mass $M_{c,\min} \approx 2.65\,M_J (g/\mathrm{mas\,yr^{-2}})(d/100\,\mathrm{pc})(a_{\rm est}/\mathrm{AU})^2$ and quarantine $M_{c,\min} > 30\text{–}80\,M_J$ (or $P < 5.5\,\mathrm{yr}$ unresolved by DR4) as outer stellar/BD companions.
 4. **Duplicate-Publication & Tier Accounting:** Log matches already in DR3/HGCA or Week-1 DR4 papers and `nss_two_body_orbit_supp`-only matches separately.
+
+---
+
+## 8. Phase 4A Live Gaia DR4 Tier A Readiness Census (`CW-CR-023` & `OWNER-DIRECTIVE-2026-12-15`)
+
+**Status:** **Sealed & Science-Reviewed** (`2026-12-17T15:57:08Z`, `elapsed_s = 528.04 s`, receipt `docs/reports/PHASE-4A/phase4a-gaia-scoping.json`, `sha256 = a1d431da924dbe7aa67f62433c9e7f5f0f29d14b483603e68a206b5a1ebee6c5`).  
+**Binding Boundary Verified:** Aggregate catalogue counts and schema exploration only — **zero** target lists, **zero** candidate sweeps, **zero** target freezes, **zero** science photometry downloaded.  
+**Priority Realignment (`OWNER-DIRECTIVE-2026-12-15.md`):** Narrows ColdWorlds to **"findable now" signals** strongly supported from data that already exists (no wait for a future transit), promoting **Lane C** (DR4 astrometric orbits/accelerations crossmatched against unexplained archival Kepler/K2/TESS transit events) and the **archival-evidence subset of Lane B** (bright nearby DR4 substellar orbits corroborated by existing archival photometry or public RVs) above future-transit-only searches.
+
+### 8.1 Live Schema Verification (`CW-CR-023 §3.1`)
+Verified live against `https://gea.esac.esa.int/tap-server/tap/sync` across all 16 `gaiadr4.nss*` tables (`docs/reports/PHASE-4A/dr4-schema-verified.md` + `phase4a-gaia-scoping.json`):
+
+| Live `gaiadr4` Table | Verified Rows | Role |
+|---|---:|---|
+| `gaiadr4.nss_two_body_orbit` | **5,901,111** | Primary two-body orbital solutions (114 cols) |
+| `gaiadr4.nss_two_body_orbit_supp` | **37,603** | Supplementary two-body orbital solutions |
+| `gaiadr4.nss_masses` | **4,323,300** | Derived companion masses (`m2`, `m2_upper`, `fluxratio`, 17 cols) |
+| `gaiadr4.nss_masses_supp` | **34,362** | Supplementary derived masses |
+| `gaiadr4.nss_acceleration_astro` | **3,365,947** | 7- and 9-parameter astrometric accelerations (62 cols) |
+| `gaiadr4.nss_acceleration_astro_supp` | **6,888** | Supplementary astrometric accelerations |
+| `gaiadr4.nss_multiple_orbits` / `_supp` | **16,681** / **1,153** | Hierarchical two-orbit / orbit+acceleration solutions |
+| `gaiadr4.nss_orbital_alternative_validation_criteria_k1_a0` | **135,489** | Alternative validation criteria (`k1_a23`: 13,483; `k2_a0`: 1,088) |
+| `gaiadr4.nss_resolved_pair` / `nss_multiplicity` | **22,829,105** / **229,083,823** | Resolved-pair & multiplicity cross-checks |
+
+- **Critical Schema Discovery (`GAIA-02`):** `gaiadr4.nss_masses` and `gaiadr4.nss_two_body_orbit` carry **distinct DPAC module `solution_id`s** (e.g., `4329405996008407073` vs `4329405996008423489`). Joining on `m.solution_id = o.solution_id` silently returns **0 rows**; all DR4 joins between `nss_masses` and `nss_two_body_orbit` must join on `source_id` (and deduplicate by `DISTINCT source_id`, since a single source can hold both `Orbital` and `OrbitalAlternative` rows).
+
+### 8.2 Aggregate Population Census (`P = 50–1,000 d`, `CW-CR-023 §3.2`)
+- **Total DR4 `nss_two_body_orbit` (`50–1,000 d`):** **`1,986,801`** vs **`249,064`** in Gaia DR3 (**`7.98×` expansion**).
+- **By solution class (`50–1,000 d`):** `Orbital` = `1,612,506` | `AstroSpectroSB1` = `141,280` | `SB1` = `124,530` | `OrbitalAlternative` = `59,241` | `OrbitalPoorlyConstrained` = `38,914` | `EclipsingBinary` = `3,219` | `Pulsation` = `2,889` | `SB1ScanAngleK1` = `2,736` | other = `1,486`.
+- **By period band (`50–1,000 d`):** `50–100 d`: `103,166` | `100–300 d`: `376,019` | `300–600 d`: `587,401` | `600–1,000 d`: `920,215`.
+- **By native parallax distance (`50–1,000 d`):** `d <= 50 pc`: **`2,354`** | `50–100 pc`: **`14,086`** | `100–200 pc`: **`68,895`** (`<= 200 pc` subtotal: **`85,335`**) | `d > 200 pc`: `1,767,172`.
+- **All `gaiadr4.nss_masses` mass regimes (`m2 IS NOT NULL`):** `m2 <= 13 M_J`: **`935`** (`m2_upper <= 13 M_J`: **`878`**) | `13–25 M_J`: **`442`** (`<= 25 M_J` subtotal: **`1,377`**) | `25–80 M_J` (BD): **`2,789`** | `> 80 M_J` (stellar): **`554,444`**.
+
+#### Lane-by-Lane Aggregate Breakdown (Live Counts)
+| Lane | Population / Metric | Live DR4 Count | Notes |
+|---|---|---:|---|
+| **Lane A** (Known NEA hosts, `4,526` with Gaia ID) | `nss_two_body_orbit` (all periods / `50–1,000 d`) | **177** / **47** | `2.14×` DR3 (`22` in DR3 `50–1,000 d`) |
+| **Lane A** | `nss_masses` (`m2 <= 25 M_J` / `<= 13 M_J`) | **17** / **16** | Nearly all planetary-mass NEA matches are `<= 13 M_J` |
+| **Lane A** | `nss_acceleration_astro` / `nss_multiple_orbits` | **237** / **34** | Direct outer-companion / hierarchical pool around known transiting/RV hosts |
+| **Lane B** (Nearby bright substellar, `50–1,000 d`, `m2 <= 25 M_J`) | All-sky / Bright & nearby (`G <= 12`, `d <= 200 pc`) | **293** / **170** | `135/170` (`79.4%`) have `m2 <= 13 M_J`; `166/170` (`97.6%`) have `m2_upper <= 25 M_J` |
+| **Lane B** (Quality & corroboration slices of the `170`) | `significance >= 10` / RVS epochs (`AstroSpectroSB1`) | **29** / **5** | Strong astrometric SNR cuts `170 → 29`; `147` carry `OrbitalAlternative`, `112` `Orbital`, `5` `AstroSpectroSB1`, `1` `OrbitalPoorlyConstrained` (sources may have >1 row) |
+| **Lane C** (Exploratory accelerations) | `nss_acceleration_astro` total / `d <= 200 pc` | **3,365,947** / **71,136** | Acceleration alone does not fix period; requires archival transit/RV anchor |
+
+### 8.3 Novelty Assessment (`CW-CR-023 §3.3`)
+- **Gaia DR3 NSS overlap:** Only **`4 / 170` (`2.4%`)** of the bright nearby Lane B substellar sample existed in `gaiadr3.nss_two_body_orbit` (`97.6%` are new to DR4). Across Lane A (`50–1,000 d`), DR4 adds `25` net-new orbital solutions (`47` vs `22` in DR3).
+- **NASA Exoplanet Archive overlap:** Only **`6 / 170` (`3.5%`)** of the Lane B bright nearby substellar sample are already confirmed NEA planet hosts (`164` are non-NEA stars).
+- **Published companion / day-one duplication boundary:** Because `170` bright nearby `nss_masses` substellar stars are trivial for day-one community teams to list from DR4 alone, ColdWorlds claims **zero novelty** from a DR4 astrometric orbit by itself. Novelty requires **independent archival corroboration** (an unreported archival Kepler/K2/TESS transit matching the DR4 conjunction window, an unreported archival RV orbit/trend corroboration, or an unreported outer companion around a known host).
+
+### 8.4 Contamination Controls (`CW-CR-023 §3.4`)
+Live DR4 counts expose five mandatory contamination controls — and prove that one Phase 3 rule must **not** be carried forward mechanically:
+1. **Do NOT apply a mechanical `RUWE <= 1.4` cut:** **`120 / 170` (`70.6%`)** of the bright nearby Lane B substellar orbits have `RUWE > 1.4` or `NULL`. Because an unmodeled orbital wobble inflates single-star `RUWE`, carrying forward clean `RUWE <= 1.4` would discard >70% of real astrometric planet signals. Replace single-star `RUWE` with orbital goodness-of-fit (`significance >= 10`, `astrometric_jitter`, `nss_orbital_alternative_validation_criteria`, and `ipd_frac_multi_peak <= 2`).
+2. **Low-significance & `OrbitalAlternative` dominance:** Only **`29 / 170` (`17.1%`)** clear `significance >= 10`, and **`147 / 170`** appear in `OrbitalAlternative` (vs `112` in `Orbital`). Any Phase 4B pilot must stratify `Orbital` (`significance >= 10`) separately from `OrbitalAlternative` and `significance < 10`.
+3. **Luminous companions & photocentre degeneracy:** Although **`170 / 170`** pass `fluxratio <= 0.01 OR fluxratio IS NULL`, a null `fluxratio` does **not** prove a dark companion (equal-mass binaries cancel photocentre motion and mimic low `m2`). Require CMD/Gaia BP-RP excess checks, `nss_resolved_pair` / 30" neighbour checks, and secondary-eclipse/RV-amplitude bounds.
+4. **Annual & half-year scanning aliases:** **`6 / 170` (`3.5%`)** sit inside the `175–190 d` or `345–385 d` alias bands (`164 / 170` outside); exclude or quarantine both alias windows by default.
+5. **Hierarchical multiples:** **`11 / 170` (`6.5%`)** of Lane B and **`34`** NEA hosts also appear in `gaiadr4.nss_multiple_orbits`. Cross-check `nss_multiple_orbits` and `nss_multiplicity` before treating any two-body mass as planetary.
+
+### 8.5 Independent Archival Confirmation Leverage (`CW-CR-023 §3.5` & Owner Directive)
+Aligned with `OWNER-DIRECTIVE-2026-12-15.md` ("findable now" only, no waiting for future transits):
+- **Lane C + Archive-Anchored Hosts (Top Priority):** Crossmatch already-archived unexplained single/double transit events (ColdWorlds' `228` frozen `HOSTS-500` Queue C pairs + public Kepler/K2/TESS mono/duo-transit catalogues) against `gaiadr4.nss_two_body_orbit` and `gaiadr4.nss_acceleration_astro` (with internal non-Queue-C base-rate control and 1,000× phase-permutation null per §7.4).
+- **Lane B Archival Corroboration (Co-Top Priority):** Start from the **`29`** high-significance (`significance >= 10`) bright nearby `m2 <= 25 M_J` orbits (especially the **`5`** `AstroSpectroSB1` systems where RVS breaks the $180^\circ$ node degeneracy), compute MC Thiele–Innes conjunction windows $W_{95}$, and check **existing** archival TESS/Kepler/K2 photometry and public RV archives (HARPS/ESO, Keck/HIRES, SOPHIE, Gaia RVS) for corroboration.
+- **Lane A Known Planet Hosts (`47` orbits + `237` accelerations + `34` multiples):** High-leverage archival check for outer cold giants around known transiting hosts (near-edge-on geometry raises outer transit probability 3–5×), checking existing Kepler/TESS/RV archives first.
+
+### 8.6 Yield Forecast (`CW-CR-023 §3.6`)
+Under the "findable now" archival-evidence-only bar (requiring independent archival transit or RV corroboration, not astrometry alone):
+
+| Scenario | Archival Corroborated Candidates (12-Month Horizon) | Driving Mechanism & Assumptions |
+|---|---:|---|
+| **Conservative** | **0–1** | Most of the `29` high-significance Lane B orbits are non-transiting ($P_{\rm tr} \sim 1\text{–}3\%$ even after inclination cuts) or already claimed in Week-1 DR4 papers; Queue C × DR4 matches resolve mostly to outer stellar/BD binaries (`M_c,min > 30 M_J`). |
+| **Central** | **1–3** | `1–2` archival transit+astrometry or RV+astrometry discoveries from Lane C (`HOSTS-500` Queue C + public TESS/Kepler mono-transits × DR4) plus `0–1` archival-corroborated Lane B/A bright nearby giant (`significance >= 10`, `d <= 200 pc`), prepared as owner-approved ExoFOP/community packages. |
+| **Optimistic** | **4–6** | High-inclination subset of the `164` non-NEA Lane B orbits (`29` at `sig >= 10`) yields `1–2` archival TESS/Kepler single-transit matches, plus `2–3` outer companions around Lane A hosts (`47` orbits / `237` accelerations) corroborated by archival RVs/photometry, plus `1` Lane C Queue C match. |
+
+### 8.7 Independent Science Review & `Q31` Referral (`CW-CR-023 §3.7`)
+Recorded in `docs/reports/PHASE-4A/science-review-phase4a.md` and submitted as **`Q31`** in `docs/runs/CAPTAIN-QUEUE.md`. No target list, target freeze, or photometry download is authorized until `Q31` is cleared.
