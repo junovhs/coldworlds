@@ -1,8 +1,8 @@
 {
   "version": 1,
   "project": "ColdWorlds",
-  "observed_at": "2026-12-15T02:02:00Z",
-  "valid_until": "2026-12-15T10:00:00Z",
+  "observed_at": "2026-12-19T06:00:00Z",
+  "valid_until": "2026-12-20T06:00:00Z",
   "state": "idle",
   "active_agents": 0,
   "metrics": {
@@ -433,8 +433,8 @@
     "negative_control_stars_processed": 386
   },
   "now": {
-    "title": "Phase 4A live Gaia DR4 census sealed & science-reviewed (Q31 filed)",
-    "detail": "Live ESA Gaia DR4 aggregate scoping (CW-CR-023, zero target lists or photometry) found 1,986,801 orbits at 50-1,000 days (7.98x DR3), 170 bright nearby substellar solutions (29 at significance >= 10; 97.6% new since DR3; 70.6% with RUWE > 1.4), and 237 DR4 accelerations around known planet hosts. Independent Science Review granted Conditional GO for bounded archival-only Phase 4B crossmatch and coverage audit (Q31 awaiting authorization). TOI 2298.01 remains preserved for its February 15, 2027 transit test.",
+    "title": "Checking new Gaia orbits against data that already exists",
+    "detail": "We checked 25 bright, nearby stars whose wobble in the new Gaia catalogue points to a heavy planet or brown dwarf. Their orbits are tilted too far from edge-on for old telescope light curves to catch a transit, so that route is closed. Among known planet systems, one star shows a new wobble that suggests a companion about ten times Jupiter's mass on a 2.3-year orbit; it is not a candidate, and the next step, waiting on independent review, is to compare it with published velocity measurements of that star.",
     "started": "2026-12-17"
   },
   "readiness": {

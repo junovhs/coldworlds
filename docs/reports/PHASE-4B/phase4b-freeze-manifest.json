@@ -1,0 +1,55 @@
+{
+  "authority": "CW-CR-024 / Q31 / OWNER-DIRECTIVE-2026-12-15",
+  "frozen_utc": "2026-12-17T17:42:14Z",
+  "workstream_4b1_lane_b": {
+    "cuts": {
+      "alias_bands_excluded_d": [
+        [
+          175.0,
+          190.0
+        ],
+        [
+          345.0,
+          385.0
+        ]
+      ],
+      "d_max_pc": 200.0,
+      "exclude_confirmed_nea_hosts": true,
+      "exclude_nss_multiple_orbits": true,
+      "g_max": 12.0,
+      "m2_max_mj": 25.0,
+      "mechanical_ruwe_cut": false,
+      "period_range_d": [
+        50.0,
+        1000.0
+      ],
+      "significance_min": 10.0
+    },
+    "description": "Lane B Tier-1 high-significance bright nearby substellar archival overlap & window audit",
+    "mc_samples": 10000,
+    "mc_seed": 42,
+    "sql": "SELECT m.source_id, m.m1, m.m1_lower, m.m1_upper, m.m2, m.m2_lower, m.m2_upper, m.fluxratio, m.fluxratio_upper, m.exoplanet_candidate_hrd_proba, m.lowmass_candidate_hrd_proba, m.combination_method, m.flag AS mass_flag, o.solution_type, o.subtype, o.period, o.period_error, o.eccentricity, o.eccentricity_error, o.t_periastron, o.t_periastron_error, o.inclination, o.inclination_error, o.arg_periastron, o.arg_periastron_error, o.pos_ascending_node, o.semi_major_axis, o.semi_major_axis_error, o.a_thiele_innes, o.a_thiele_innes_error, o.b_thiele_innes, o.b_thiele_innes_error, o.f_thiele_innes, o.f_thiele_innes_error, o.g_thiele_innes, o.g_thiele_innes_error, o.semi_amplitude_primary, o.semi_amplitude_primary_error, o.rv_n_good_obs_primary, o.significance, o.gof, o.tuwe, o.astrometric_jitter, o.flags AS orbit_flags, g.ra, g.dec, g.parallax, g.parallax_error, g.phot_g_mean_mag, g.bp_rp, g.ruwe, g.ipd_frac_multi_peak FROM gaiadr4.nss_masses m JOIN gaiadr4.nss_two_body_orbit o ON m.source_id = o.source_id JOIN gaiadr4.gaia_source g ON m.source_id = g.source_id WHERE m.m2 IS NOT NULL AND m.m2 <= 0.02387 AND o.period BETWEEN 50 AND 1000 AND o.significance >= 10 AND g.phot_g_mean_mag <= 12.0 AND g.parallax >= 5.0",
+    "stop_rules": {
+      "expected_archival_transit_yield_min": 0.5,
+      "median_p_over_w95_min": 5.0,
+      "window_washout_frac": 0.7,
+      "window_washout_w95_d": 60.0
+    },
+    "stratification": [
+      "P < 400 d vs P >= 400 d",
+      "AstroSpectroSB1 vs Orbital/OrbitalAlternative"
+    ]
+  },
+  "workstream_4b2_lane_a": {
+    "description": "Lane A known NEA planet hosts x DR4 substellar (m2 <= 25 M_J) and 50-1,000 d novelty audit",
+    "harmonic_factors": [
+      0.5,
+      2.0
+    ],
+    "harmonic_rel_tol": 0.1,
+    "nea_match_rel_tol": 0.2,
+    "nea_match_sigma_tol": 3.0,
+    "substellar_m2_max_mj": 25.0
+  },
+  "zero_photometry_downloads": true
+}
